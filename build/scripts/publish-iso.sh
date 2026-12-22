@@ -14,7 +14,8 @@
 # The state (upload id, ETag of each part, no secret) is kept in
 # out/rc/iso-upload/. publish-r2.sh never deletes anything under iso/.
 #
-# Environment: R2_ENV and R2_ENDPOINT as in publish-r2.sh. The credentials
+# Environment: ISO_JOBS parts at a time (default 4); R2_ENV and R2_ENDPOINT as
+# in publish-r2.sh. The credentials
 # reach curl only through its standard input.
 set -euo pipefail
 
@@ -42,7 +43,7 @@ BASE="${R2_ENDPOINT:-https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com}"
 BASE="${BASE%/}/${R2_BUCKET}/iso"
 
 PART_BYTES=$(( 64 * 1024 * 1024 ))
-JOBS=4
+JOBS="${ISO_JOBS:-4}"
 SHA="$(cut -d' ' -f1 "${SUM_FILE}")"
 [[ "${SHA}" =~ ^[0-9a-f]{64}$ ]] || die "no SHA-256 in ${SUM_FILE}"
 SIZE="$(stat -c %s "${ISO}")"

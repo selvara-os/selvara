@@ -291,11 +291,18 @@ def nightly3_attempt():
 
 
 def nightly3():
+    # A refresh that fails offers Try Again: a person presses it once. The
+    # result names it, and a second failure is a failure (ADR-0976).
+    pressed = ""
     for attempt in (1, 2):
         done, _, reason = nightly3_attempt()
         print(f"attempt {attempt}: {reason}", flush=True)
+        if reason.startswith("the refresh fails") and not pressed:
+            pressed = ", after one Try Again because the first refresh failed"
+            done, _, reason = nightly3_attempt()
+            print(f"attempt {attempt}, Try Again: {reason}", flush=True)
         if done:
-            result(reason.startswith("PASS"), reason.removeprefix("PASS "))
+            result(reason.startswith("PASS"), reason.removeprefix("PASS ") + pressed)
     result(False, f"after a second refresh: {reason}")
 
 
