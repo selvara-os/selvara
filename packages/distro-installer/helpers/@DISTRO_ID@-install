@@ -16,25 +16,50 @@
 set -u
 
 sudo mv /etc/fstab /etc/fstab.live 2>/dev/null
-xhost +si:localuser:root >/dev/null
+
+# Qt aborts when the X server does not let it in, and right after login that
+# can happen for a moment: wait until root can connect, at most 15 seconds.
+waited=0
+while :; do
+    xhost +si:localuser:root >/dev/null 2>&1
+    sudo env DISPLAY="${DISPLAY:-:0}" XAUTHORITY="${XAUTHORITY:-}" xhost >/dev/null 2>&1 && break
+    [ "${waited}" -lt 60 ] || break
+    waited=$((waited + 1))
+    sleep 0.25
+done
 # The installer's own pages keep the User and Apps choices here
 # (ADR-0257); QML reads and writes local files only when allowed.
 sudo install -d -m 0700 /tmp/@DISTRO_ID@-installer
-sudo env \
-    DISPLAY="${DISPLAY:-:0}" \
-    XAUTHORITY="${XAUTHORITY:-}" \
-    LANG="${LANG:-C.UTF-8}" \
-    LANGUAGE="${LANGUAGE:-}" \
-    LC_ALL="${LC_ALL:-}" \
-    QT_QPA_PLATFORM=xcb \
-    QT_QPA_PLATFORMTHEME=kde \
-    KDE_FULL_SESSION=true \
-    XDG_CURRENT_DESKTOP=KDE \
-    XDG_CONFIG_DIRS=/usr/share/@DISTRO_ID@/dark-xdg:/etc/xdg \
-    QML_XHR_ALLOW_FILE_READ=1 \
-    QML_XHR_ALLOW_FILE_WRITE=1 \
-    calamares
-status=$?
+# A crash in the first seconds, before anything can be chosen, starts it again;
+# later ones never do (ADR-0977).
+attempt=1
+while :; do
+    started="$(date +%s)"
+    sudo env \
+        DISPLAY="${DISPLAY:-:0}" \
+        XAUTHORITY="${XAUTHORITY:-}" \
+        LANG="${LANG:-C.UTF-8}" \
+        LANGUAGE="${LANGUAGE:-}" \
+        LC_ALL="${LC_ALL:-}" \
+        QT_QPA_PLATFORM=xcb \
+        QT_QPA_PLATFORMTHEME=kde \
+        KDE_FULL_SESSION=true \
+        XDG_CURRENT_DESKTOP=KDE \
+        XDG_CONFIG_DIRS=/usr/share/@DISTRO_ID@/dark-xdg:/etc/xdg \
+        QML_XHR_ALLOW_FILE_READ=1 \
+        QML_XHR_ALLOW_FILE_WRITE=1 \
+        calamares
+    status=$?
+    case "${status}" in
+        134 | 139) ;;
+        *) break ;;
+    esac
+    if [ "${attempt}" -ge 3 ] || [ "$(($(date +%s) - started))" -ge 15 ]; then
+        break
+    fi
+    attempt=$((attempt + 1))
+    sleep 1
+done
 xhost -si:localuser:root >/dev/null
 sudo mv /etc/fstab.live /etc/fstab 2>/dev/null
 exit "${status}"

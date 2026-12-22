@@ -89,6 +89,7 @@ updates/20-@DISTRO_ID@-auto-upgrades etc/apt/apt.conf.d/
 apt/@DISTRO_ID@-held-stack.pref etc/apt/preferences.d/
 apt/@DISTRO_ID@-kernel.pref etc/apt/preferences.d/
 apt/@DISTRO_ID@-kernel.conf etc/apt/apt.conf.d/
+apt/@DISTRO_ID@-lists.conf etc/apt/apt.conf.d/
 updates/auto-updates usr/libexec/@DISTRO_ID@/
 pam/kde etc/pam.d/
 pam/pam-configs/* usr/share/pam-configs/

@@ -75,13 +75,18 @@ etag_of() {
     awk '{ sub(/\r$/, "") } tolower($1) == "etag:" { gsub(/"/, "", $2); print $2 }' "$1"
 }
 
+# Hexadecimal text to bytes.
+unhex() {
+    python3 -I -c 'import sys; sys.stdout.buffer.write(bytes.fromhex(sys.stdin.read()))'
+}
+
 send_part() {
     local number="$1" part="${STATE}/part-$1" md5 status etag
     [[ -s "${STATE}/etag-${number}" ]] && return 0
     dd if="${ISO}" of="${part}" bs="${PART_BYTES}" skip="$(( number - 1 ))" count=1 status=none
     md5="$(md5sum < "${part}" | cut -d' ' -f1)"
     status="$(request "${STATE}/reply-${number}" --upload-file "${part}" \
-        --header "Content-MD5: $(xxd -r -p <<< "${md5}" | base64)" \
+        --header "Content-MD5: $(openssl dgst -md5 -binary "${part}" | base64)" \
         --header "x-amz-content-sha256: $(sha256sum < "${part}" | cut -d' ' -f1)" \
         "${BASE}/${NAME}?partNumber=${number}&uploadId=${UPLOAD_ID}")"
     rm -f "${part}"
@@ -142,7 +147,7 @@ case "${command}" in
         [[ "${status}" == 200 ]] || die "uploading the .sha256: HTTP ${status}"
         status="$(request "${STATE}/head" --head "${BASE}/${NAME}")"
         length="$(awk '{ sub(/\r$/, "") } tolower($1) == "content-length:" { print $2 }' "${STATE}/head.headers")"
-        expected="$(xxd -r -p "${STATE}/md5s" | md5sum | cut -d' ' -f1)-${COUNT}"
+        expected="$(unhex < "${STATE}/md5s" | md5sum | cut -d' ' -f1)-${COUNT}"
         [[ "${status}" == 200 && "${length}" == "${SIZE}" && "$(etag_of "${STATE}/head.headers")" == "${expected}" ]] \
             || die "the object online is not the ISO (HTTP ${status}, ${length} bytes)"
         log "online: iso/${NAME} (${SIZE} bytes) and iso/${NAME}.sha256"
