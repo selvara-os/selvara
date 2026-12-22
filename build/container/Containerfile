@@ -1,0 +1,81 @@
+# Debian build environment for packages, the APT repository, ISOs and VM tests.
+# Every package name below was checked against the trixie archive indices
+# (see docs/decisions.md). Recommends are not installed, so everything needed
+# is listed explicitly.
+
+ARG DEBIAN_SUITE=trixie
+FROM docker.io/library/debian:${DEBIAN_SUITE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+# Keep downloaded .debs so a cache volume mounted on /var/cache/apt/archives
+# speeds up build-dependency installs.
+RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+    && printf 'Binary::apt::APT::Keep-Downloaded-Packages "true";\n' \
+        > /etc/apt/apt.conf.d/10keep-downloaded
+
+# Package building and checks.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        apt-utils \
+        build-essential \
+        ca-certificates \
+        curl \
+        debhelper \
+        devscripts \
+        dpkg-dev \
+        equivs \
+        fakeroot \
+        file \
+        git \
+        gnupg \
+        gpgv \
+        lintian \
+        python3 \
+        reprepro \
+        rsync \
+        shellcheck \
+        sqv \
+        xz-utils \
+        zstd \
+    && rm -rf /var/lib/apt/lists/*
+
+# ISO building with live-build (Phase 0B). In trixie the statically linked
+# user-mode emulators are in qemu-user (qemu-user-static is a transitional
+# package) and their binfmt rules, with the fix-binary flag, in
+# qemu-user-binfmt. binfmt-support is not used by qemu in trixie.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        arch-test \
+        bzip2 \
+        cpio \
+        debian-archive-keyring \
+        debootstrap \
+        dosfstools \
+        live-build \
+        mtools \
+        qemu-user \
+        qemu-user-binfmt \
+        squashfs-tools \
+        wget \
+        xorriso \
+    && rm -rf /var/lib/apt/lists/*
+
+# Virtual machines for boot and privacy tests: QEMU, UEFI firmware for
+# amd64 (ovmf) and arm64 (qemu-efi-aarch64), SeaBIOS for the BIOS run,
+# and capture tooling.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ovmf \
+        qemu-efi-aarch64 \
+        qemu-system-arm \
+        qemu-system-x86 \
+        qemu-utils \
+        seabios \
+        socat \
+        tcpdump \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src

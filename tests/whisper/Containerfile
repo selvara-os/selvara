@@ -1,0 +1,15 @@
+# Image for tests/whisper/run.sh: the build container plus the build
+# dependencies of the shell, the design module and a real PipeWire stack
+# (no sound card: the tests make null outputs). Built by run.sh when missing.
+FROM localhost/selvara-build:trixie
+RUN apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    cmake extra-cmake-modules gettext libkf6config-dev libkf6coreaddons-dev libkf6globalaccel-dev libkf6guiaddons-dev \
+    libkf6i18n-dev libkf6iconthemes-dev liblayershellqtinterface-dev libkf6kio-dev libkf6networkmanagerqt-dev \
+    libkf6pulseaudioqt-dev libkf6runner-dev libkf6service-dev libkf6solid-dev libkf6wallet-dev libkf6windowsystem-dev \
+    libkscreen-dev libwayland-bin libwayland-dev libxcb-shape0-dev libxcb1-dev plasma-wayland-protocols \
+    qt6-base-private-dev qt6-base-dev qt6-declarative-dev qt6-declarative-private-dev qt6-shadertools-dev \
+    pipewire pipewire-bin pipewire-pulse wireplumber pulseaudio-utils dbus dbus-daemon procps \
+    qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-templates \
+    qml6-module-org-kde-kirigami qml6-module-org-kde-layershell qml6-module-org-kde-pipewire qml6-module-org-kde-bluezqt qml6-module-org-kde-draganddrop \
+    kirigami2-dev libkirigami-dev kde-style-breeze breeze-icon-theme papirus-icon-theme \
+    && rm -rf /var/lib/apt/lists/*

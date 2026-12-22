@@ -1,0 +1,295 @@
+# Dutch translation of @DISTRO_ID@-preview.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-preview\n"
+"PO-Revision-Date: 2026-11-13 02:31+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Preview"
+msgstr "@DISTRO_BRAND@ Voorvertoning"
+
+msgctxt "@info"
+msgid "View and edit images and PDFs"
+msgstr "Afbeeldingen en pdf's bekijken en bewerken"
+
+msgctxt "@info:shell"
+msgid "Image or PDF to open"
+msgstr "Afbeelding of pdf om te openen"
+
+msgctxt "@info"
+msgid "This PDF could not be opened. It may be damaged or protected by a password."
+msgstr "Deze pdf kon niet worden geopend. Hij is misschien beschadigd of met een wachtwoord beveiligd."
+
+msgctxt "@info"
+msgid "This file no longer exists."
+msgstr "Dit bestand bestaat niet meer."
+
+msgctxt "@info"
+msgid "This image could not be opened. It may be damaged or in a format that is not supported."
+msgstr "Deze afbeelding kon niet worden geopend. Ze is misschien beschadigd of in een formaat dat niet wordt ondersteund."
+
+msgctxt "@info"
+msgid "The changes could not be saved: this folder cannot be written to."
+msgstr "De wijzigingen konden niet worden opgeslagen: in deze map kan niet worden geschreven."
+
+msgctxt "@info"
+msgid "The changes could not be saved."
+msgstr "De wijzigingen konden niet worden opgeslagen."
+
+msgctxt "@info"
+msgid "The image could not be exported in this format."
+msgstr "De afbeelding kon niet in dit formaat worden geëxporteerd."
+
+msgctxt "@info"
+msgid "This PDF could not be added. It may be damaged or protected by a password."
+msgstr "Deze pdf kon niet worden toegevoegd. Hij is misschien beschadigd of met een wachtwoord beveiligd."
+
+msgctxt "@info"
+msgid "The pages could not be put together. The file was not changed."
+msgstr "De pagina's konden niet worden samengevoegd. Het bestand is niet gewijzigd."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "@action:button"
+msgid "Crop"
+msgstr "Bijsnijden"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Bestand"
+
+msgctxt "@action:inmenu"
+msgid "Open…"
+msgstr "Openen…"
+
+msgctxt "@action:inmenu"
+msgid "Save"
+msgstr "Opslaan"
+
+msgctxt "@action:inmenu"
+msgid "Export…"
+msgstr "Exporteren…"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Beeld"
+
+msgctxt "@action:inmenu"
+msgid "Fit to Window"
+msgstr "Passend in venster"
+
+msgctxt "@action:inmenu"
+msgid "Pages"
+msgstr "Pagina's"
+
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgctxt "@info:tooltip"
+msgid "Previous file"
+msgstr "Vorig bestand"
+
+msgctxt "@info:tooltip"
+msgid "Next file"
+msgstr "Volgend bestand"
+
+msgctxt "@info file 3 of 12"
+msgid "%1 of %2"
+msgstr "%1 van %2"
+
+msgctxt "@info:tooltip"
+msgid "Rotate left"
+msgstr "Linksom draaien"
+
+msgctxt "@info:tooltip"
+msgid "Rotate right"
+msgstr "Rechtsom draaien"
+
+msgctxt "@info:tooltip"
+msgid "Crop"
+msgstr "Bijsnijden"
+
+msgctxt "@info:tooltip"
+msgid "Resize"
+msgstr "Formaat wijzigen"
+
+msgctxt "@info:tooltip"
+msgid "Pages"
+msgstr "Pagina's"
+
+msgctxt "@info:tooltip"
+msgid "Highlight"
+msgstr "Markeren"
+
+msgctxt "@info:tooltip"
+msgid "Add text"
+msgstr "Tekst toevoegen"
+
+msgctxt "@info:tooltip"
+msgid "Sign"
+msgstr "Ondertekenen"
+
+msgctxt "@info:tooltip"
+msgid "Add the pages of another PDF"
+msgstr "De pagina's van een andere pdf toevoegen"
+
+msgctxt "@info:tooltip"
+msgid "Export"
+msgstr "Exporteren"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Opslaan"
+
+msgctxt "@info"
+msgid "Drag over the part to keep, then choose Crop. Esc cancels."
+msgstr "Sleep over het deel dat je wilt houden en kies dan Bijsnijden. Esc annuleert."
+
+msgctxt "@info"
+msgid "Drag over the text to highlight. Esc stops."
+msgstr "Sleep over de tekst die je wilt markeren. Esc stopt."
+
+msgctxt "@info"
+msgid "Click where the text goes. Esc stops."
+msgstr "Klik waar de tekst moet komen. Esc stopt."
+
+msgctxt "@info"
+msgid "Drag where the signature goes. Esc stops."
+msgstr "Sleep waar de handtekening moet komen. Esc stopt."
+
+msgctxt "@item:inlistbox"
+msgid "Images and PDFs (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tiff *.tif *.heic *.avif *.pdf)"
+msgstr "Afbeeldingen en pdf's (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tiff *.tif *.heic *.avif *.pdf)"
+
+msgctxt "@item:inlistbox"
+msgid "PDF documents (*.pdf)"
+msgstr "Pdf-documenten (*.pdf)"
+
+msgctxt "@title:window"
+msgid "Preview Settings"
+msgstr "Instellingen van Voorvertoning"
+
+msgctxt "@option:check"
+msgid "Show pictures at their real size when they fit"
+msgstr "Afbeeldingen op ware grootte tonen als ze passen"
+
+msgctxt "@info:whatsthis"
+msgid "Pages"
+msgstr "Pagina's"
+
+msgctxt "@action:inmenu"
+msgid "Rotate"
+msgstr "Draaien"
+
+msgctxt "@action:inmenu"
+msgid "Remove Page"
+msgstr "Pagina verwijderen"
+
+msgctxt "@info page number"
+msgid "Page %1"
+msgstr "Pagina %1"
+
+msgctxt "@info:placeholder"
+msgid "Type the text"
+msgstr "Typ de tekst"
+
+msgctxt "@info:whatsthis"
+msgid "Text to add"
+msgstr "Tekst om toe te voegen"
+
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Toevoegen"
+
+msgctxt "@info"
+msgid "Open an image or a PDF to see it here."
+msgstr "Open een afbeelding of pdf om die hier te zien."
+
+msgctxt "@action:button"
+msgid "Open…"
+msgstr "Openen…"
+
+msgctxt "@title:window"
+msgid "Resize"
+msgstr "Formaat wijzigen"
+
+msgctxt "@label:spinbox"
+msgid "Width:"
+msgstr "Breedte:"
+
+msgctxt "@label:spinbox"
+msgid "Width"
+msgstr "Breedte"
+
+msgctxt "@label:spinbox"
+msgid "Height:"
+msgstr "Hoogte:"
+
+msgctxt "@label:spinbox"
+msgid "Height"
+msgstr "Hoogte"
+
+msgctxt "@option:check"
+msgid "Keep proportions"
+msgstr "Verhoudingen behouden"
+
+msgctxt "@title:window"
+msgid "Signature"
+msgstr "Handtekening"
+
+msgctxt "@info"
+msgid "Sign in the box below."
+msgstr "Onderteken in het vak hieronder."
+
+msgctxt "@info:whatsthis"
+msgid "Signature area"
+msgstr "Handtekeningvak"
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Wissen"
+
+msgctxt "@action:button"
+msgid "Place on Page"
+msgstr "Op pagina plaatsen"
+
+msgctxt "@info:whatsthis a page of the PDF"
+msgid "Page %1"
+msgstr "Pagina %1"
+
+msgctxt "@info:shell"
+msgid "Close with the space bar, as opened from Files"
+msgstr "Sluiten met de spatiebalk, zoals geopend vanuit Bestanden"
+
+msgctxt "@info:tooltip"
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+msgctxt "@info:tooltip"
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+msgctxt "@action:inmenu"
+msgid "Zoom In"
+msgstr "Inzoomen"
+
+msgctxt "@action:inmenu"
+msgid "Zoom Out"
+msgstr "Uitzoomen"

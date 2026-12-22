@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  AppImage files as a document, not a program. The shared type
+  application/vnd.appimage is a kind of executable, so a double-click in
+  Files or a link asks "Execute?" instead of opening the question of the
+  Store (docs/features/install-file.md). This type wins over it by its
+  higher weight and priority; it is not a kind of executable.
+-->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-@DISTRO_ID@-appimage">
+    <comment>AppImage app</comment>
+    <comment xml:lang="it">App AppImage</comment>
+    <comment xml:lang="fr">Application AppImage</comment>
+    <comment xml:lang="de">AppImage-App</comment>
+    <comment xml:lang="es">Aplicación AppImage</comment>
+    <comment xml:lang="nl">AppImage-app</comment>
+    <icon name="application-vnd.appimage"/>
+    <glob pattern="*.AppImage" weight="80"/>
+    <magic priority="90">
+      <match type="string" value="\x7fELF" offset="0">
+        <match type="string" value="AI\x02" offset="8"/>
+        <match type="string" value="AI\x01" offset="8"/>
+      </match>
+    </magic>
+  </mime-type>
+</mime-info>

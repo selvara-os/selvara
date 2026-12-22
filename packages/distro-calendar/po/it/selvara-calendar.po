@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Selvara Calendar\n"
+"Language: it\n"
+"Language-Team: Italian\n"
+"Last-Translator: SelvaraOS contributors\n"
+"PO-Revision-Date: 2026-12-12 19:00+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "%1 altro"
+msgstr[1] "%1 altri"
+
+msgid "1 hour before"
+msgstr "1 ora prima"
+
+msgid "15 minutes before"
+msgstr "15 minuti prima"
+
+msgid "30 minutes before"
+msgstr "30 minuti prima"
+
+msgid "5 minutes before"
+msgstr "5 minuti prima"
+
+msgid "Add calendar"
+msgstr "Aggiungi calendario"
+
+msgid "All day"
+msgstr "Tutto il giorno"
+
+msgid "At event time"
+msgstr "All’ora dell’evento"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Calendar actions"
+msgstr "Azioni del calendario"
+
+msgid "Calendar color"
+msgstr "Colore del calendario"
+
+msgid "Calendar files (*.ics)"
+msgstr "File calendario (*.ics)"
+
+msgid "Calendar files are stored in %1"
+msgstr "I file del calendario sono salvati in %1"
+
+msgid "Calendar name"
+msgstr "Nome del calendario"
+
+msgid "Calendar settings"
+msgstr "Impostazioni calendario"
+
+msgid "Calendar view"
+msgstr "Vista calendario"
+
+msgid "Color in hexadecimal"
+msgstr "Colore in formato esadecimale"
+
+msgid "Current time zone"
+msgstr "Fuso orario attuale"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date, YYYY-MM-DD"
+msgstr "Data, YYYY-MM-DD"
+
+msgid "Day"
+msgstr "Giorno"
+
+msgid "Delete event"
+msgstr "Elimina evento"
+
+msgid "Does not repeat"
+msgstr "Non si ripete"
+
+msgid "Edit event"
+msgstr "Modifica evento"
+
+msgid "End date"
+msgstr "Data di fine"
+
+msgid "End date, YYYY-MM-DD"
+msgstr "Data di fine, YYYY-MM-DD"
+
+msgid "End time"
+msgstr "Ora di fine"
+
+msgid "Event name"
+msgstr "Nome dell’evento"
+
+msgid "Every day"
+msgstr "Ogni giorno"
+
+msgid "Every month"
+msgstr "Ogni mese"
+
+msgid "Every week"
+msgstr "Ogni settimana"
+
+msgid "Every year"
+msgstr "Ogni anno"
+
+msgid "Export calendar"
+msgstr "Esporta calendario"
+
+msgid "Export selected calendar…"
+msgstr "Esporta il calendario selezionato…"
+
+msgid "Fri"
+msgstr "Ven"
+
+msgid "Go to date"
+msgstr "Vai alla data"
+
+msgid "Import calendar file"
+msgstr "Importa file calendario"
+
+msgid "Import calendar file…"
+msgstr "Importa file calendario…"
+
+msgid "Location"
+msgstr "Luogo"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Month"
+msgstr "Mese"
+
+msgid "My calendars"
+msgstr "I miei calendari"
+
+msgid "New calendar"
+msgstr "Nuovo calendario"
+
+msgid "New event"
+msgstr "Nuovo evento"
+
+msgid "Next period"
+msgstr "Periodo successivo"
+
+msgid "No reminder"
+msgstr "Nessun promemoria"
+
+msgid "Notes"
+msgstr "Note"
+
+msgid "Personal"
+msgstr "Personale"
+
+msgid "Previous period"
+msgstr "Periodo precedente"
+
+msgid "Reminder"
+msgstr "Promemoria"
+
+msgid "Repeat"
+msgstr "Ripeti"
+
+msgid "Repeat count"
+msgstr "Numero di ripetizioni"
+
+msgid "Repeat interval"
+msgstr "Intervallo di ripetizione"
+
+msgid "Repeat until"
+msgstr "Ripeti fino a"
+
+msgid "Repeat until, YYYY-MM-DD"
+msgstr "Ripeti fino a, YYYY-MM-DD"
+
+msgid "Sat"
+msgstr "Sab"
+
+msgid "Start date"
+msgstr "Data di inizio"
+
+msgid "Start date, YYYY-MM-DD"
+msgstr "Data di inizio, YYYY-MM-DD"
+
+msgid "Start time"
+msgstr "Ora di inizio"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "Thu"
+msgstr "Gio"
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "Time zone"
+msgstr "Fuso orario"
+
+msgid "Time zone, for example Europe/Rome"
+msgstr "Fuso orario, per esempio Europe/Rome"
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mer"
+
+msgid "Week"
+msgstr "Settimana"
+
+msgid "Your events stay on this device."
+msgstr "I tuoi eventi restano su questo dispositivo."
+
+msgid "Check the dates and times. Write a date like 2026-12-31 and a time like 18:30."
+msgstr "Controlla date e orari. Scrivi una data come 2026-12-31 e un orario come 18:30."
+
+msgid "The event cannot end before it starts."
+msgstr "L'evento non può finire prima di iniziare."
+
+msgid "Check the date the repeat stops. Write it like 2026-12-31."
+msgstr "Controlla la data in cui finisce la ripetizione. Scrivila come 2026-12-31."
+
+msgid "The event could not be saved. Your other events are safe. Try again."
+msgstr "Non è stato possibile salvare l'evento. Gli altri eventi sono al sicuro. Riprova."
+
+msgid "Color"
+msgstr "Colore"
+
+msgid "Calendar color %1"
+msgstr "Colore del calendario %1"
+
+msgid "Repeat every"
+msgstr "Ripeti ogni"
+
+msgid "Stop after"
+msgstr "Termina dopo"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "Or stop on, YYYY-MM-DD"
+msgstr "Oppure termina il, AAAA-MM-GG"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@info:shell"
+msgid "Calendar files to open"
+msgstr "File di calendario da aprire"
+
+msgctxt "@option"
+msgid "Deliver due calendar reminders"
+msgstr "Mostra i promemoria del calendario in scadenza"
+
+msgctxt "@option"
+msgid "Save the calendar window for a visual test"
+msgstr "Salva la finestra del calendario per una prova visiva"
+
+msgctxt "@title:window"
+msgid "@DISTRO_BRAND@ Calendar"
+msgstr "@DISTRO_BRAND@ Calendario"
+
+msgctxt "@info"
+msgid "Organize local events and reminders"
+msgstr "Organizza eventi e promemoria locali"

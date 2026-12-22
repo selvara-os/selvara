@@ -1,0 +1,104 @@
+# Dutch translation of kcm_@DISTRO_ID@_trackpad.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_trackpad\n"
+"PO-Revision-Date: 2026-11-13 01:53+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "No trackpad is connected."
+msgstr "Er is geen trackpad aangesloten."
+
+msgctxt "@info"
+msgid "The gestures below work with any trackpad."
+msgstr "De gebaren hieronder werken met elk trackpad."
+
+msgctxt "@title:group"
+msgid "Point and click"
+msgstr "Aanwijzen en klikken"
+
+msgctxt "@label:slider"
+msgid "Tracking speed"
+msgstr "Aanwijzersnelheid"
+
+msgctxt "@option:check"
+msgid "Tap to click"
+msgstr "Tikken om te klikken"
+
+msgctxt "@info"
+msgid "Tap with one finger to click."
+msgstr "Tik met één vinger om te klikken."
+
+msgctxt "@option:check"
+msgid "Tap and drag"
+msgstr "Tikken en slepen"
+
+msgctxt "@info"
+msgid "Tap, then touch again and slide to drag."
+msgstr "Tik, raak opnieuw aan en schuif om te slepen."
+
+msgctxt "@label"
+msgid "Secondary click"
+msgstr "Secundaire klik"
+
+msgctxt "@item:inlistbox secondary click"
+msgid "Click with two fingers"
+msgstr "Klikken met twee vingers"
+
+msgctxt "@item:inlistbox secondary click"
+msgid "Click in the bottom right corner"
+msgstr "Klikken in de hoek rechtsonder"
+
+msgctxt "@option:check"
+msgid "Ignore the trackpad while typing"
+msgstr "Trackpad negeren tijdens het typen"
+
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Scrollen"
+
+msgctxt "@option:check"
+msgid "Natural scrolling"
+msgstr "Natuurlijk scrollen"
+
+msgctxt "@info"
+msgid "The content follows your fingers."
+msgstr "De inhoud volgt je vingers."
+
+msgctxt "@label:slider"
+msgid "Scrolling speed"
+msgstr "Scrollsnelheid"
+
+msgctxt "@title:group"
+msgid "Gestures"
+msgstr "Gebaren"
+
+msgctxt "@info"
+msgid "These gestures are built into the system and cannot be changed yet."
+msgstr "Deze gebaren zijn ingebouwd in het systeem en kunnen nog niet worden gewijzigd."
+
+msgctxt "@info gesture"
+msgid "Switch between desktops"
+msgstr "Wisselen tussen bureaubladen"
+
+msgctxt "@info gesture"
+msgid "Swipe left or right with three or four fingers."
+msgstr "Veeg met drie of vier vingers naar links of rechts."
+
+msgctxt "@info gesture"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@info gesture"
+msgid "Swipe up with three or four fingers to see every window; swipe down to close it."
+msgstr "Veeg met drie of vier vingers omhoog om alle vensters te zien; omlaag om te sluiten."
+

@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The text screen of @DISTRO_ID@-wake-rescue.service (ADR-0791): shown on
+# its own console when the desktop did not come back after sleep, even
+# after KWin was restarted. Never a black screen without a way out:
+#   Enter   restart the desktop (the session ends; the login screen comes)
+#   R       restart the computer
+#   Esc     go back to the desktop and keep waiting
+set -uo pipefail
+
+lang="$(sed -n 's/^LANG=["]\{0,1\}\([^"._]*\).*/\1/p' /etc/default/locale 2>/dev/null | tail -n1)"
+case "${lang}" in
+    it*)
+        title="Lo schermo non si è riacceso dopo la sospensione"
+        lines=(
+            "Abbiamo già provato a riavviare lo schermo, senza riuscirci."
+            ""
+            "  Invio   Riavvia il desktop: le app si chiudono e il lavoro non salvato va perso"
+            "  R       Riavvia il computer"
+            "  Esc     Torna al desktop e aspetta ancora"
+        )
+        ;;
+    *)
+        title="The screen did not come back after sleep"
+        lines=(
+            "We already tried to restart the screen, without success."
+            ""
+            "  Enter   Restart the desktop: apps close and unsaved work is lost"
+            "  R       Restart the computer"
+            "  Esc     Go back to the desktop and wait a little longer"
+        )
+        ;;
+esac
+
+# The console of the desktop session on seat0, to go back to.
+session_vt() {
+    local s
+    for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '$4 == "seat0" { print $1 }'); do
+        [[ "$(loginctl show-session "${s}" -p Class --value 2>/dev/null)" == user ]] || continue
+        loginctl show-session "${s}" -p VTNr --value 2>/dev/null
+        return 0
+    done
+}
+
+desktop_sessions() {
+    loginctl list-sessions --no-legend 2>/dev/null | awk '$4 == "seat0" { print $1 }' | while read -r s; do
+        [[ "$(loginctl show-session "${s}" -p Class --value 2>/dev/null)" == user ]] && echo "${s}"
+    done
+}
+
+printf '\033[2J\033[H\n  %s\n\n' "${title}"
+printf '  %s\n' "${lines[@]}"
+printf '\n'
+logger -t @DISTRO_ID@-wake-check "showing the text screen after a wake-up" 2>/dev/null || true
+
+while :; do
+    IFS= read -rsn1 key || exit 0
+    case "${key}" in
+        "")
+            logger -t @DISTRO_ID@-wake-check "text screen: restarting the desktop" 2>/dev/null || true
+            for s in $(desktop_sessions); do
+                loginctl terminate-session "${s}" 2>/dev/null || true
+            done
+            exit 0
+            ;;
+        r|R)
+            logger -t @DISTRO_ID@-wake-check "text screen: restarting the computer" 2>/dev/null || true
+            systemctl reboot
+            exit 0
+            ;;
+        $'\e')
+            vt="$(session_vt)"
+            [[ -n "${vt}" && "${vt}" != 0 ]] && chvt "${vt}"
+            exit 0
+            ;;
+    esac
+done

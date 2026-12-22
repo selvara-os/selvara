@@ -1,0 +1,55 @@
+# French translation of kcm_@DISTRO_ID@_cursors.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_cursors\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@info error, %1 is the reason"
+msgid "The download failed: %1"
+msgstr "Le téléchargement a échoué : %1"
+
+msgctxt "@info error"
+msgid "The downloaded file is not the expected one, so it was not used."
+msgstr "Le fichier téléchargé n'est pas celui attendu, il n'a donc pas été utilisé."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be saved."
+msgstr "Le thème de pointeur n'a pas pu être enregistré."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be unpacked."
+msgstr "Le thème de pointeur n'a pas pu être extrait."
+
+msgctxt "@info"
+msgid "Size and other pointer themes are in Settings > Colors & Themes > Cursors."
+msgstr "La taille et les autres thèmes de pointeur se trouvent dans Paramètres > Couleurs & Thèmes > Pointeurs."
+
+msgctxt "@option:radio"
+msgid "@DISTRO_NAME@ pointer"
+msgstr "Pointeur @DISTRO_NAME@"
+
+msgctxt "@option:radio"
+msgid "Rounded black pointer (downloaded)"
+msgstr "Pointeur noir arrondi (téléchargé)"
+
+msgctxt "@info %1 is a link"
+msgid "A third-party theme, free software under the GPL-3.0, by ful1e5 (%1). It is not part of @DISTRO_NAME@: pressing Download fetches about 5.5 MB from GitHub, which sees your IP address. The file is checked before use and installed only for you."
+msgstr "Un thème tiers, logiciel libre sous GPL-3.0, par ful1e5 (%1). Il ne fait pas partie de @DISTRO_NAME@ : le bouton Télécharger et utiliser récupère environ 5,5 Mo depuis GitHub, qui voit votre adresse IP. Le fichier est vérifié avant utilisation et installé pour vous seul."
+
+msgctxt "@action:button"
+msgid "Download and Use"
+msgstr "Télécharger et utiliser"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Supprimer"

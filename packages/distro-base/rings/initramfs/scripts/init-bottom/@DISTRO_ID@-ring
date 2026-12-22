@@ -1,0 +1,64 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# initramfs-tools init-bottom script of @DISTRO_ID@-base (ADR-0466): when the
+# boot menu starts a ring (@DISTRO_ID@.ring=NAME), the ring is mounted
+# read-only at the root; this puts a layer in memory over it, so the
+# system starts as it was in the ring and nothing written while it runs
+# is kept. The ring's own fstab is kept in /run/@DISTRO_ID@-ring/fstab
+# and the root's line is left out of the one the system reads (systemd
+# would remount the root with the options of the system's subvolume). A
+# system update that was waiting in the ring does not start again.
+PREREQ=""
+prereqs() {
+    echo "${PREREQ}"
+}
+case "${1:-}" in
+    prereqs)
+        prereqs
+        exit 0
+        ;;
+esac
+
+ring=""
+for word in $(cat /proc/cmdline); do
+    case "${word}" in
+        @DISTRO_ID@.ring=*) ring="${word#@DISTRO_ID@.ring=}" ;;
+    esac
+done
+[ -n "${ring}" ] || exit 0
+# shellcheck disable=SC2154
+root="${rootmnt}"
+dir=/run/@DISTRO_ID@-ring
+
+modprobe overlay 2>/dev/null || true
+mkdir -p "${dir}/lower" "${dir}/memory"
+if ! mount -n -o move "${root}" "${dir}/lower"; then
+    echo "@DISTRO_ID@-ring: the ring could not be moved; it starts read-only" >&2
+    exit 0
+fi
+mount -n -t tmpfs -o mode=0755 tmpfs "${dir}/memory"
+mkdir -p "${dir}/memory/upper" "${dir}/memory/work"
+if ! mount -n -t overlay -o "lowerdir=${dir}/lower,upperdir=${dir}/memory/upper,workdir=${dir}/memory/work" overlay "${root}"; then
+    echo "@DISTRO_ID@-ring: no overlay; the ring starts read-only" >&2
+    umount -n "${dir}/memory" 2>/dev/null || true
+    mount -n -o move "${dir}/lower" "${root}"
+    exit 0
+fi
+# Only the shell's own commands and klibc's: no awk, no cp.
+set -f
+if [ -r "${dir}/lower/etc/fstab" ]; then
+    cat "${dir}/lower/etc/fstab" > "${dir}/fstab"
+    while IFS= read -r line; do
+        # shellcheck disable=SC2086
+        set -- ${line}
+        if [ "${1#\#}" = "${1:-}" ] && [ "${2:-}" = / ]; then
+            continue
+        fi
+        printf '%s\n' "${line}"
+    done < "${dir}/fstab" > "${root}/etc/fstab"
+fi
+if [ -e "${root}/system-update" ] || [ -L "${root}/system-update" ]; then
+    rm -f "${root}/system-update"
+fi
+exit 0

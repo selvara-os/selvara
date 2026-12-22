@@ -1,0 +1,18 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Drivers built in the image (ADR-0208).
+# - broadcom-sta-dkms blacklists every in-kernel Broadcom driver; the image
+#   keeps them and loads wl only for the cards that need it
+#   (@DISTRO_ID@-wifi-driver.service), so its blacklist is set aside.
+# - DKMS signed the modules with a key it made in the image. The same key
+#   on every copy of the image would let anyone sign modules that these
+#   computers trust, so it is removed: the installer makes a key for each
+#   installed computer and signs the modules again.
+set -eu
+
+conf=/etc/modprobe.d/broadcom-sta-dkms.conf
+if [ -e "${conf}" ]; then
+    dpkg-divert --package @DISTRO_ID@-base --divert "${conf}.@DISTRO_ID@-disabled" --rename "${conf}"
+fi
+rm -f /var/lib/dkms/mok.key /var/lib/dkms/mok.pub

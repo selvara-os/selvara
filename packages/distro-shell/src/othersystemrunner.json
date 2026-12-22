@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Restart into another system of this computer once",
+        "EnabledByDefault": true,
+        "Icon": "@DISTRO_ID@-restart-other-symbolic",
+        "Name": "Restart into another system"
+    }
+}

@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in SelvaraOS does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing SelvaraOS. Please check that the problem is not
+        already reported. You can also talk about it in #bug-reports on
+        Discord: https://discord.gg/3zVqjyQsq6
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Settings > About, or the first lines of `cat /etc/os-release`.
+      placeholder: SelvaraOS Canopy Beta 1
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Live session from the USB stick
+        - Installer
+        - Installed system
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. ...
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Computer
+      description: Model, processor, graphics, memory, UEFI or BIOS, or the VM you used.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional. Check that they contain nothing private before you paste them.
+      render: text

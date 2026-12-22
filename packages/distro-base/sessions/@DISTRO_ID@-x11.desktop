@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=XSession
+Name=@DISTRO_NAME@ (compatibility mode)
+Name[it]=@DISTRO_NAME@ (modalità compatibilità)
+Name[fr]=@DISTRO_NAME@ (mode de compatibilité)
+Name[de]=@DISTRO_NAME@ (Kompatibilitätsmodus)
+Name[es]=@DISTRO_NAME@ (modo de compatibilidad)
+Name[nl]=@DISTRO_NAME@ (compatibiliteitsmodus)
+Comment=@DISTRO_NAME@ for older graphics cards
+Comment[it]=@DISTRO_NAME@ per schede grafiche meno recenti
+Exec=/usr/bin/startplasma-x11
+TryExec=/usr/bin/startplasma-x11
+DesktopNames=KDE

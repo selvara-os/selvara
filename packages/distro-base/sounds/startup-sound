@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Plays the @DISTRO_NAME@ startup sound once per login (ADR-0260), unless
+# [Sounds] StartupSound=false in @DISTRO_ID@rc.
+set -u
+[ "$(kreadconfig6 --file @DISTRO_ID@rc --group Sounds --key StartupSound --default true)" = true ] || exit 0
+exec pw-play --volume 0.6 /usr/share/sounds/@DISTRO_ID@/stereo/desktop-login.oga

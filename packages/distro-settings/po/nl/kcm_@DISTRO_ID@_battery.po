@@ -1,0 +1,200 @@
+# Dutch translation of kcm_@DISTRO_ID@_battery.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_battery\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Onbekend apparaat (%1)"
+
+msgctxt "@info"
+msgid "This computer has no battery. These settings apply when it runs on a battery."
+msgstr "Deze computer heeft geen batterij. Deze instellingen gelden als hij op een batterij werkt."
+
+msgctxt "@option:check"
+msgid "Energy saver"
+msgstr "Energiebesparing"
+
+msgctxt "@info"
+msgid "Makes the battery last longer. It only acts when the computer is not plugged in."
+msgstr "Laat de batterij langer meegaan. Werkt alleen als de computer niet aan de stroom zit."
+
+msgctxt "@title:group"
+msgid "What Energy saver does"
+msgstr "Wat energiebesparing doet"
+
+msgctxt "@info"
+msgid "Dims the screen a little while on battery."
+msgstr "Dimt het scherm een beetje op de batterij."
+
+msgctxt "@info"
+msgid "Lets the processor work more calmly, so it uses less power and stays cooler."
+msgstr "Laat de processor rustiger werken, zodat hij minder stroom gebruikt en koeler blijft."
+
+msgctxt "@title:group"
+msgid "Always"
+msgstr "Altijd"
+
+msgctxt "@info"
+msgid "More choices, such as when the screen turns off, are on the Power page."
+msgstr "Meer keuzes, zoals wanneer het scherm uitgaat, staan op de pagina Energie."
+
+msgctxt "@info"
+msgid "The second graphics card turns off when no app needs it, and turns on again when one does."
+msgstr "De tweede videokaart gaat uit als geen app hem nodig heeft, en weer aan zodra een app hem nodig heeft."
+
+msgctxt "@option:check"
+msgid "Sleep when the lid closes"
+msgstr "Slaapstand als de klep sluit"
+
+msgctxt "@info"
+msgid "Unless an external display is connected: then the computer keeps working on it."
+msgstr "Behalve als er een extern beeldscherm is aangesloten: dan blijft de computer daarop werken."
+
+msgctxt "@info %1 is a percentage between 1 and 100"
+msgid "Your battery holds %1% of its original charge"
+msgstr "Je accu heeft nog %1% van de oorspronkelijke lading"
+
+msgctxt "@title battery health rating"
+msgid "Excellent"
+msgstr "Uitstekend"
+
+msgctxt "@title battery health rating"
+msgid "Good"
+msgstr "Goed"
+
+msgctxt "@title battery health rating"
+msgid "Fair"
+msgstr "Redelijk"
+
+msgctxt "@title battery health rating"
+msgid "Weak"
+msgstr "Zwak"
+
+msgctxt "@info"
+msgid "It lasts about as long as when it was new."
+msgstr "Hij gaat ongeveer even lang mee als toen hij nieuw was."
+
+msgctxt "@info"
+msgid "It lasts a little less than when it was new."
+msgstr "Hij gaat iets minder lang mee dan toen hij nieuw was."
+
+msgctxt "@info"
+msgid "It lasts clearly less than when it was new. Keep the charger at hand."
+msgstr "Hij gaat duidelijk minder lang mee dan toen hij nieuw was. Houd de oplader bij de hand."
+
+msgctxt "@info"
+msgid "It lasts much less than when it was new. Think about replacing it."
+msgstr "Hij gaat veel minder lang mee dan toen hij nieuw was. Overweeg hem te vervangen."
+
+msgid "It has been through about %1 full charge."
+msgid_plural "It has been through about %1 full charges."
+msgstr[0] "Hij is ongeveer %1 keer volledig opgeladen."
+msgstr[1] "Hij is ongeveer %1 keer volledig opgeladen."
+
+msgctxt "@info"
+msgid "This computer has no battery, so there is nothing to limit."
+msgstr "Deze computer heeft geen accu, dus er is niets te beperken."
+
+msgctxt "@info"
+msgid "This computer does not let the system limit how full the battery charges. Some makers only allow it from the setup screen that opens when the computer starts."
+msgstr "Deze computer laat het systeem niet beperken hoe vol de accu wordt opgeladen. Sommige fabrikanten staan dit alleen toe via het instellingenscherm dat opent als de computer start."
+
+msgctxt "@info %1 is a percentage"
+msgid "This computer can only stop charging at %1%, so no other level can be chosen."
+msgstr "Deze computer kan het opladen alleen stoppen bij %1%, dus een ander niveau kan niet worden gekozen."
+
+msgctxt "@info"
+msgid "Nothing was changed: the permission was not given."
+msgstr "Er is niets gewijzigd: de toestemming is niet gegeven."
+
+msgctxt "@info"
+msgid "This computer does not accept that level."
+msgstr "Deze computer accepteert dat niveau niet."
+
+msgctxt "@info"
+msgid "The limit could not be changed. Try again, and if it keeps failing, restart the computer."
+msgstr "De limiet kon niet worden gewijzigd. Probeer het opnieuw en start de computer opnieuw op als het blijft mislukken."
+
+msgctxt "@info"
+msgid "The battery now charges all the way to full."
+msgstr "De accu wordt nu helemaal vol opgeladen."
+
+msgctxt "@info %1 is a percentage"
+msgid "This computer stops charging at %1%, the nearest level it knows."
+msgstr "Deze computer stopt het opladen bij %1%, het dichtstbijzijnde niveau dat hij kent."
+
+msgctxt "@info %1 is a percentage"
+msgid "The battery now stops charging at %1%."
+msgstr "De accu stopt nu met opladen bij %1%."
+
+msgctxt "@info how much energy an app used today"
+msgid "A lot"
+msgstr "Veel"
+
+msgctxt "@info how much energy an app used today"
+msgid "Some"
+msgstr "Wat"
+
+msgctxt "@info how much energy an app used today"
+msgid "A little"
+msgstr "Weinig"
+
+msgctxt "@title:group"
+msgid "Battery health"
+msgstr "Accugezondheid"
+
+msgctxt "@title:group"
+msgid "Charge limit"
+msgstr "Oplaadlimiet"
+
+msgctxt "@info"
+msgid "Stopping before full makes the battery wear more slowly, but it lasts less on one charge. Some computers apply a higher limit only after the charger is unplugged and plugged in again."
+msgstr "Stoppen vóór vol laat de accu langzamer slijten, maar hij gaat per lading minder lang mee. Sommige computers passen een hogere limiet pas toe nadat de oplader is losgekoppeld en weer aangesloten."
+
+msgctxt "@label"
+msgid "Stop charging at"
+msgstr "Stop met laden bij"
+
+msgctxt "@info"
+msgid "Off by default: the battery charges all the way to full."
+msgstr "Standaard uit: de accu wordt helemaal vol opgeladen."
+
+msgctxt "@option:radio percentage of charge"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@option:radio no limit"
+msgid "Off"
+msgstr "Uit"
+
+msgctxt "@title:group"
+msgid "Used the most energy today"
+msgstr "Vandaag het meeste energie gebruikt"
+
+msgctxt "@info"
+msgid "Based on how much each app made the processor work since midnight. The screen and the graphics chip are not counted."
+msgstr "Gebaseerd op hoe hard elke app de processor sinds middernacht heeft laten werken. Het scherm en de grafische chip tellen niet mee."
+
+msgctxt "@info"
+msgid "No app has used much energy today."
+msgstr "Vandaag heeft geen enkele app veel energie gebruikt."
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Transparantie verminderen"
+
+msgctxt "@info"
+msgid "Lagging, or want the battery to last longer? Solid surfaces instead of see-through glass ask less of the graphics card."
+msgstr "Hapert het, of wil je dat de batterij langer meegaat? Volle vlakken in plaats van doorzichtig glas vragen minder van de videokaart."

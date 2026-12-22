@@ -1,0 +1,114 @@
+Description: Keep a file name's extension in one piece when a long name wraps onto
+ several lines.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- /dev/null
++++ b/src/filenamewrap.h
+@@ -0,0 +1,39 @@
++/*
++ * SPDX-FileCopyrightText: 2026 Davide
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef SELVARA_FILENAMEWRAP_H
++#define SELVARA_FILENAMEWRAP_H
++
++#include <KStringHandler>
++
++#include <QString>
++
++namespace SelvaraFiles
++{
++/**
++ * Prepares a file name for wrapping onto several lines: KStringHandler
++ * offers a break after every punctuation mark, which includes the dot of
++ * the extension, so "Mountain stream.jpg" could wrap as "Mountain stream."
++ * and "jpg". The extension (and "tar" in front of "gz" and the like) is
++ * kept in one piece; the rest of the name wraps as before.
++ */
++inline QString preProcessFileNameWrap(const QString &name)
++{
++    int dot = name.lastIndexOf(QLatin1Char('.'));
++    // A tar archive's two suffixes belong together: "backup.tar.gz".
++    if (dot > 4 && name.left(dot).endsWith(QLatin1String(".tar"), Qt::CaseInsensitive)) {
++        dot -= 4;
++    }
++    const QString extension = dot >= 0 ? name.mid(dot) : QString();
++    const bool hasExtension = extension.size() > 1 && extension.size() <= 12 && !extension.contains(QLatin1Char(' ')) && !extension.contains(QLatin1Char('\n'));
++    if (!hasExtension) {
++        return KStringHandler::preProcessWrap(name);
++    }
++    return KStringHandler::preProcessWrap(name.left(dot)) + extension;
++}
++}
++
++#endif
+--- a/src/kitemviews/kstandarditemlistwidget.cpp
++++ b/src/kitemviews/kstandarditemlistwidget.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include "kstandarditemlistwidget.h"
+ 
++#include "../filenamewrap.h"
+ #include "kfileitemlistview.h"
+ #include "private/kfileitemclipboard.h"
+ #include "private/kitemlistroleeditor.h"
+@@ -158,7 +159,7 @@ void KStandardItemListWidgetInformant::calculateIconsLayoutItemSizeHints(QVector
+         // If the current item is a link, we use the customized link font instead of the normal font.
+         const QFont &font = itemIsLink(index, view) ? linkFont : normalFont;
+ 
+-        const QString &text = KStringHandler::preProcessWrap(itemText(index, view));
++        const QString &text = SelvaraFiles::preProcessFileNameWrap(itemText(index, view));
+ 
+         // Calculate the number of lines required for wrapping the name
+         qreal textHeight = 0;
+@@ -1319,7 +1320,7 @@ void KStandardItemListWidget::updateIconsLayoutTextCache()
+     // Initialize properties for the "text" role. It will be used as anchor
+     // for initializing the position of the other roles.
+     TextInfo *nameTextInfo = m_textInfo.value("text");
+-    const QString nameText = KStringHandler::preProcessWrap(escapeString(values["text"].toString()));
++    const QString nameText = SelvaraFiles::preProcessFileNameWrap(escapeString(values["text"].toString()));
+     nameTextInfo->staticText.setText(nameText);
+ 
+     // Calculate the number of lines required for the name and the required width
+--- a/src/panels/information/informationpanelcontent.cpp
++++ b/src/panels/information/informationpanelcontent.cpp
+@@ -39,6 +39,7 @@
+ #include <QTimer>
+ #include <QVBoxLayout>
+ 
++#include "../../filenamewrap.h"
+ #include "dolphin_informationpanelsettings.h"
+ #include "phononwidget.h"
+ #include "pixmapviewer.h"
+@@ -459,7 +460,7 @@ void InformationPanelContent::setNameLabelText(const QString &text)
+     QTextOption textOption;
+     textOption.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+ 
+-    const QString processedText = Qt::mightBeRichText(text) ? text : KStringHandler::preProcessWrap(text);
++    const QString processedText = Qt::mightBeRichText(text) ? text : SelvaraFiles::preProcessFileNameWrap(text);
+ 
+     QTextLayout textLayout(processedText);
+     textLayout.setFont(m_nameLabel->font());
+--- a/src/views/tooltips/dolphinfilemetadatawidget.cpp
++++ b/src/views/tooltips/dolphinfilemetadatawidget.cpp
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include "dolphinfilemetadatawidget.h"
++#include "../../filenamewrap.h"
+ 
+ #include <Baloo/FileMetaDataWidget>
+ #include <KColorScheme>
+@@ -91,7 +92,7 @@ void DolphinFileMetaDataWidget::setName(const QString &name)
+     QTextOption textOption;
+     textOption.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+ 
+-    const QString processedName = Qt::mightBeRichText(name) ? name : KStringHandler::preProcessWrap(name);
++    const QString processedName = Qt::mightBeRichText(name) ? name : SelvaraFiles::preProcessFileNameWrap(name);
+ 
+     QTextLayout textLayout(processedName);
+     textLayout.setFont(m_name->font());

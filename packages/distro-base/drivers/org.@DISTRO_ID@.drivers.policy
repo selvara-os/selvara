@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Drivers (ADR-0208, ADR-0209): installing a graphics driver and approving
+     this computer's driver key need an administrator's password. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.drivers.install">
+    <description>Install a graphics driver</description>
+    <description xml:lang="it">Installare un driver grafico</description>
+    <message>Installing a driver changes the system. Enter your password to continue.</message>
+    <message xml:lang="it">Installare un driver modifica il sistema. Inserisci la tua password per continuare.</message>
+    <icon_name>preferences-desktop-display</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/driver-install</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.drivers.approve-key">
+    <description>Approve this computer's driver key</description>
+    <description xml:lang="it">Approvare la chiave dei driver di questo computer</description>
+    <message>Approving the driver key lets Secure Boot load the drivers built on this computer. Enter your password to continue.</message>
+    <message xml:lang="it">Approvare la chiave dei driver permette a Secure Boot di caricare i driver creati su questo computer. Inserisci la tua password per continuare.</message>
+    <icon_name>dialog-password</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/driver-key</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.graphics.session">
+    <description>Choose the session the login screen starts</description>
+    <description xml:lang="it">Scegliere la sessione avviata dalla schermata di accesso</description>
+    <message>Choosing the session the login screen starts needs your permission.</message>
+    <message xml:lang="it">Per scegliere la sessione avviata dalla schermata di accesso serve la tua autorizzazione.</message>
+    <icon_name>video-display</icon_name>
+    <!-- The emergency fallback (ADR-0209): graphics-check and the session
+         start check switch the login screen to the compatibility mode when
+         Wayland cannot be used, without a password, before any password
+         dialog could even appear. The helper only writes the login
+         screen's default session. -->
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/graphics-session</annotate>
+  </action>
+  <!-- The update helper (ADR-0972): one action for each command, and none
+       without argv1, so that only what keeps a computer updated or informed
+       runs without a password. Turning protection off asks for it. A command
+       with no action here falls back to pkexec's own, which asks too. -->
+  <action id="org.@DISTRO_ID@.updates.automatic">
+    <description>Turn automatic security updates on</description>
+    <description xml:lang="it">Attivare gli aggiornamenti di sicurezza automatici</description>
+    <message>Turning automatic security updates on needs your permission.</message>
+    <message xml:lang="it">Per attivare gli aggiornamenti di sicurezza automatici serve la tua autorizzazione.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/auto-updates</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">on</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.updates.automatic-off">
+    <description>Turn automatic security updates off</description>
+    <description xml:lang="it">Disattivare gli aggiornamenti di sicurezza automatici</description>
+    <message>Turning automatic security updates off needs your permission.</message>
+    <message xml:lang="it">Per disattivare gli aggiornamenti di sicurezza automatici serve la tua autorizzazione.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/auto-updates</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">off</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.updates.check">
+    <description>Choose whether to check for updates once a day</description>
+    <description xml:lang="it">Scegliere se controllare gli aggiornamenti una volta al giorno</description>
+    <message>Changing the daily check for updates needs your permission.</message>
+    <message xml:lang="it">Per cambiare il controllo quotidiano degli aggiornamenti serve la tua autorizzazione.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/auto-updates</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">check</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.updates.refresh">
+    <description>Check for updates</description>
+    <description xml:lang="it">Controllare gli aggiornamenti</description>
+    <message>Checking for updates needs your permission.</message>
+    <message xml:lang="it">Per controllare gli aggiornamenti serve la tua autorizzazione.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/auto-updates</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">refresh</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.updates.source-off">
+    <description>Turn off a software source</description>
+    <description xml:lang="it">Disattivare una fonte di software</description>
+    <message>Turning off a software source needs your permission.</message>
+    <message xml:lang="it">Per disattivare una fonte di software serve la tua autorizzazione.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/auto-updates</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">repo-off</annotate>
+  </action>
+</policyconfig>

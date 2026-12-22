@@ -1,0 +1,39 @@
+Source: @DISTRO_ID@-migration
+Section: utils
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libpackagekitqt6-dev (>= 1.1),
+               libqt6sql6-sqlite,
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-migration
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         apt,
+         flatpak,
+         libqt6sql6-sqlite,
+         network-manager,
+         packagekit,
+         pkexec,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         udisks2,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Bring things from another system on this computer
+ Finds another Linux system on the computer's disks, opens it for reading
+ only, and brings files, browser data (bookmarks, saved passwords and
+ extensions), saved Wi-Fi networks and apps from it. Nothing is written
+ to the other system and nothing leaves the computer except the apps the
+ user chooses to download.

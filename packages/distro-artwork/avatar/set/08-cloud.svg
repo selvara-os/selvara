@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>A rain cloud</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B1B7BF"/><stop offset="1" stop-color="#5F656D"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="206" cy="262" r="62" fill="#FFFFFF" fill-opacity="1"/><circle cx="284" cy="218" r="78" fill="#FFFFFF" fill-opacity="1"/><circle cx="350" cy="282" r="56" fill="#FFFFFF" fill-opacity="1"/><rect x="150" y="262" width="256" height="76" rx="38" fill="#FFFFFF"/><path d="M196 392 L176 428 M262 392 L242 428 M328 392 L308 428" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

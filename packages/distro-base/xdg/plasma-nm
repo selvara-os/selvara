@@ -1,0 +1,7 @@
+# Installed by @DISTRO_ID@-base (ADR-0614): a Wi-Fi network joined from the
+# Wi-Fi menu is saved for the whole computer, with its password in the
+# system's own root-only connection file, not in KWallet. The password is
+# then remembered after every restart and every login, with or without an
+# automatic login, and the network connects before anyone signs in.
+[General]
+SystemConnectionsByDefault=true

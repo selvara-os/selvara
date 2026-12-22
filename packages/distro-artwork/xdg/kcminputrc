@@ -1,0 +1,19 @@
+# Installed by @DISTRO_ID@-artwork. Default pointer: the @DISTRO_NAME@ cursors
+# with shadow at 32 px (docs/beta1-spec.md 6.8; 40 px looked like an accessibility size; ADR-0114,
+# ADR-0215). Both @DISTRO_ID@-cursors themes and Breeze stay selectable in
+# System Settings, at any size they provide.
+[Mouse]
+cursorTheme=@DISTRO_ID@-cursors
+cursorSize=40
+
+# Trackpad defaults (ADR-0169): tap to click, secondary click by pressing
+# the bottom right corner (owner, 5 December; a tap with two fingers still
+# works), natural scrolling, and the trackpad ignored while typing. KWin uses this group for any trackpad without settings of its own
+# (kwin 6.3.6 backends/libinput connection.cpp); ClickMethod 1 and
+# ScrollMethod 1 are libinput's button areas and two-finger scrolling.
+[Libinput][Defaults][Touchpad]
+TapToClick=true
+ClickMethod=1
+ScrollMethod=1
+NaturalScroll=true
+DisableWhileTyping=true

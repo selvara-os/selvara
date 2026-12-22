@@ -1,0 +1,6 @@
+[Unit]
+Description=Tell the user when the rings need attention
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/@DISTRO_ID@-rings notice

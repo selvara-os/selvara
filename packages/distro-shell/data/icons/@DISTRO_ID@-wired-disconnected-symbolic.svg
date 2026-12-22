@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A network socket with no cable in it: the socket, faint, without a
+       cross (docs/beta1-spec.md 8.1: no Ethernet icon with an X when no
+       cable is plugged in). -->
+  <g stroke-opacity="0.35">
+    <rect x="4" y="3" width="16" height="12" rx="2"/>
+    <path d="M8.5 15v3h7v-3M12 18v3"/>
+    <path d="M8.5 7v3M12 7v3M15.5 7v3"/>
+  </g>
+</svg>

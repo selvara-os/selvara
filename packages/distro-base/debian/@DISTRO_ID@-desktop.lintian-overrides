@@ -1,0 +1,25 @@
+# The terminal greeting for new users only (ADR-0253): existing users keep
+# their own ~/.bash_aliases.
+package-contains-file-in-etc-skel [etc/skel/.bash_aliases]
+# Geist Mono for Flatpak apps (ADR-0354): a Flatpak sandbox reads the
+# user's ~/.config/fontconfig, never the host's /etc/fonts, so new users
+# get it from skel.
+package-contains-file-in-etc-skel [etc/skel/.config/]
+package-contains-file-in-etc-skel [etc/skel/.config/fontconfig/]
+package-contains-file-in-etc-skel [etc/skel/.config/fontconfig/conf.d/]
+package-contains-file-in-etc-skel [etc/skel/.config/fontconfig/conf.d/60-@DISTRO_ID@-monospace.conf]
+# plasma-workspace's D-Bus activation file for the splash screen, which
+# never runs: diverted to a name D-Bus does not read, with nothing in its
+# place, so the calls to it end at once (ADR-0522).
+diversion-for-unknown-file usr/share/dbus-1/services/org.kde.KSplash.service *
+# The diversion of sddm's PAM file that versions up to Nightly 3 added
+# (ADR-0831): the postinst removes it on upgrade; the postrm removes it only
+# when an upgrade stopped before the postinst and the package is removed.
+remove-of-unknown-diversion etc/pam.d/sddm *
+# The taskbar layout as the default of new users only (ADR-0851); existing
+# users keep the layout they have.
+package-contains-file-in-etc-skel [etc/skel/.config/selvararc]
+# Plasma's System Monitor, replaced by Activity Monitor where it stays
+# installed (ADR-0916): its entry and its shortcut are diverted.
+diversion-for-unknown-file usr/share/applications/org.kde.plasma-systemmonitor.desktop *
+diversion-for-unknown-file usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop *

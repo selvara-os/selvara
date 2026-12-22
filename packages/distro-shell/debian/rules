@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+assistant := $(if $(filter pkg.selvara.assistant,$(DEB_BUILD_PROFILES)),ON,OFF)
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	DESTDIR=$(CURDIR)/debian/@DISTRO_ID@-shell cmake --install obj-$(DEB_HOST_GNU_TYPE) --prefix /usr
+ifeq ($(assistant),ON)
+	install -d debian/@DISTRO_ID@-assistant/usr/bin debian/@DISTRO_ID@-assistant/usr/share/applications
+	mv debian/@DISTRO_ID@-shell/usr/bin/@DISTRO_ID@-assistant debian/@DISTRO_ID@-assistant/usr/bin/
+	mv debian/@DISTRO_ID@-shell/usr/share/applications/@DISTRO_ID@-assistant.desktop debian/@DISTRO_ID@-assistant/usr/share/applications/
+	for language in de es fr it nl; do \
+		install -d debian/@DISTRO_ID@-assistant/usr/share/locale/$$language/LC_MESSAGES; \
+		mv debian/@DISTRO_ID@-shell/usr/share/locale/$$language/LC_MESSAGES/@DISTRO_ID@-assistant.mo debian/@DISTRO_ID@-assistant/usr/share/locale/$$language/LC_MESSAGES/; \
+	done
+endif
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DBUILD_ASSISTANT=$(assistant)

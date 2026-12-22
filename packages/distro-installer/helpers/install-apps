@@ -1,0 +1,32 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: install-apps ROOT
+# Applies the Apps page (ADR-0257) to the system installed in ROOT, from
+# the live system that has the connection: the chosen browser (set-browser)
+# and the optional apps, from Flathub into ROOT's system Flatpak
+# installation. An app that cannot be downloaded is skipped and listed in
+# ROOT's /var/log/@DISTRO_ID@-install-apps.log; it never fails the
+# installation.
+set -u
+
+root="$1"
+choice=/tmp/@DISTRO_ID@-installer/apps.json
+[ -r "${choice}" ] || exit 0
+log="${root}/var/log/@DISTRO_ID@-install-apps.log"
+
+browser="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("browser",""))' "${choice}")"
+apps="$(python3 -I -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1])).get("apps",[])))' "${choice}")"
+
+[ -n "${browser}" ] && /usr/share/@DISTRO_ID@/installer/set-browser "${root}" "${browser}" >> "${log}" 2>&1
+
+export FLATPAK_SYSTEM_DIR="${root}/var/lib/flatpak"
+for app in ${apps}; do
+    case "${app}" in *[!A-Za-z0-9._-]*) continue ;; esac
+    if flatpak install --system --noninteractive --assumeyes flathub "${app}" >> "${log}" 2>&1; then
+        echo "installed ${app}" >> "${log}"
+    else
+        echo "could not download ${app}" >> "${log}"
+    fi
+done
+exit 0

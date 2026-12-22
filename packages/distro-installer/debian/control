@@ -1,0 +1,49 @@
+Source: @DISTRO_ID@-installer
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               calamares (>= 3.3.14),
+               cmake,
+               extra-cmake-modules,
+               libyaml-cpp-dev,
+               python3,
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qt6-svg-dev,
+               qt6-tools-dev,
+               libkf6coreaddons-dev,
+               libkf6crash-dev,
+               libkf6parts-dev,
+               libkpmcore-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-installer
+Architecture: any
+Depends: calamares (>= 3.3.14), calamares (<< 3.3.15~),
+         ${shlibs:Depends},
+         sudo,
+         python3,
+         qml6-module-qtmultimedia,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick3d,
+         qml6-module-qtquick3d-assetutils,
+         qt6-quick3d-assetimporters-plugin,
+         rsync,
+         squashfs-tools,
+         x11-xserver-utils,
+         @DISTRO_ID@-base,
+         @DISTRO_ID@-design,
+         @DISTRO_ID@-artwork,
+         @DISTRO_ID@-features,
+         ${misc:Depends}
+Description: @DISTRO_NAME@ installer settings
+ Calamares settings, module configuration and branding of the
+ @DISTRO_NAME@ live system: language, keyboard, Btrfs partitioning with
+ subvolumes, users, boot loader, and the removal of the live system
+ tools from the installed system.

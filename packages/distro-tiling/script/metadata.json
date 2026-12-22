@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "@DISTRO_MAINTAINER_EMAIL@",
+                "Name": "@DISTRO_MAINTAINER_NAME@"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Arranges windows side by side, driven from the keyboard",
+        "Description[it]": "Dispone le finestre affiancate, comandate dalla tastiera",
+        "EnabledByDefault": true,
+        "Id": "@DISTRO_ID@_tiling",
+        "License": "GPL-3.0-or-later",
+        "Name": "Tiled windows",
+        "Name[it]": "Finestre affiancate"
+    },
+    "X-Plasma-API": "declarativescript"
+}

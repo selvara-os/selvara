@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-system;",
+    "KPlugin": {
+        "Description": "Your name, picture, password, account type and automatic login",
+        "Description[it]": "Il tuo nome, la tua immagine, la password, il tipo di account e l'accesso automatico",
+        "Icon": "system-users",
+        "Name": "Users",
+        "Name[it]": "Utenti"
+    },
+    "X-KDE-Keywords": "users,account,avatar,picture,photo,password,name,administrator,login,autologin",
+    "X-KDE-Keywords[it]": "utenti,account,avatar,immagine,foto,password,nome,amministratore,accesso,accesso automatico",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 55
+}

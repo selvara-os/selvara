@@ -1,0 +1,53 @@
+#!/bin/sh
+set -e
+
+# Give /usr/lib/os-release back to base-files, and the console greeting and
+# login message back to the Debian text when they still hold ours.
+ours() {
+    [ -e "$1" ] && grep -Eq '^@DISTRO_NAME@( |$)|^@DISTRO_NAME@ is built on Debian' "$1"
+}
+
+case "$1" in
+    remove|abort-install|disappear)
+        if command -v pam-auth-update >/dev/null 2>&1; then
+            pam-auth-update --package --remove @DISTRO_ID@-faillock-preauth @DISTRO_ID@-faillock @DISTRO_ID@-faillock-reset
+        fi
+        release="$(cut -d. -f1 /etc/debian_version 2>/dev/null || true)"
+        if ours /etc/issue; then
+            printf 'Debian GNU/Linux %s \\n \\l\n\n' "$release" > /etc/issue
+        fi
+        if ours /etc/issue.net; then
+            printf 'Debian GNU/Linux %s\n' "$release" > /etc/issue.net
+        fi
+        if ours /etc/motd && [ -e /usr/share/base-files/motd ]; then
+            cp /usr/share/base-files/motd /etc/motd
+        fi
+        # Debian's boot entry scripts back first, so the menu still lists
+        # the system when it is written again.
+        for script in 10_linux 30_uefi-firmware; do
+            dpkg-divert --package @DISTRO_ID@-base --remove --rename \
+                --divert "/usr/share/@DISTRO_ID@/grub/$script.debian" "/etc/grub.d/$script"
+        done
+        # The rings' boot menu list and initramfs stamps (ADR-0466); the
+        # rings themselves stay.
+        rm -f /boot/grub/@DISTRO_ID@-rings.cfg
+        rm -rf /var/lib/@DISTRO_ID@/rings-initramfs
+        if command -v update-grub >/dev/null 2>&1 && [ -e /boot/grub/grub.cfg ]; then
+            update-grub || true
+        fi
+        dpkg-divert --package @DISTRO_ID@-base --remove --no-rename \
+            --divert /usr/lib/os-release.debian /usr/lib/os-release
+        if [ -e /usr/lib/os-release.debian ]; then
+            mv /usr/lib/os-release.debian /usr/lib/os-release
+        fi
+        ;;
+esac
+
+# The record of the NVIDIA sleep options (ADR-0791).
+if [ "$1" = purge ]; then
+    rm -f /var/lib/@DISTRO_ID@/nvidia-sleep.sum
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Graphics check
+Exec=/usr/libexec/@DISTRO_ID@/graphics-check
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

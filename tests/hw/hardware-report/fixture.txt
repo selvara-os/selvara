@@ -1,0 +1,16 @@
+Nov 21 10:15:02 mybox NetworkManager[812]: <info>  [1763720102.1] device (wlp3s0): Activation: starting connection 'Casa Rossi 5G' (4b1c7b6e-2f0a-4e0b-9c53-0a1d2f3e4a5b)
+Nov 21 10:15:03 mybox wpa_supplicant[900]: wlp3s0: Trying to associate with 3c:52:a1:9f:00:7e (SSID='Casa Rossi 5G' freq=5180 MHz)
+Nov 21 10:15:05 mybox NetworkManager[812]: <info>  [1763720105.2] dhcp4 (wlp3s0): address 192.168.1.37
+Nov 21 10:15:05 mybox NetworkManager[812]: <info>  [1763720105.3] ip6 (wlp3s0): address fe80::3e52:a1ff:fe9f:7e%wlp3s0 and 2a01:4f8:c17:1234::1
+Nov 21 10:15:06 mybox kernel: usb 1-1: SerialNumber: 0123456789ABCDEF
+Nov 21 10:15:06 mybox kernel: nvme0: Samsung SSD 980 PRO, Serial Number: S5GXNF0R123456A
+Nov 21 10:15:07 mybox systemd[1]: Hostname set to <mybox>.
+Nov 21 10:15:07 mybox kwin_wayland[1500]: kwin_core: Could not load /home/mario.rossi/.config/kwinrc: file busy
+Nov 21 10:15:08 mybox systemd[1]: Started session 3 of user mario.rossi.
+Nov 21 10:15:08 mybox selvara-shell[2210]: qml: window "Documents - mario.rossi" not found
+Nov 21 10:15:09 mybox kernel: Command line: BOOT_IMAGE=/vmlinuz root=UUID=6f1c2d3e-aaaa-bbbb-cccc-0123456789ab ro quiet
+Nov 21 10:15:09 mybox kernel: machine id 0123456789abcdef0123456789abcdef
+Nov 21 10:15:10 mybox kernel: Bluetooth: hci0: AX201 address 00:1B:44:11:3A:B7 / aa-bb-cc-dd-ee-ff
+Nov 21 10:15:11 mybox selvara-shell[2210]: Scene::Frame dropped 3 of 120 frames, 12:34:56 elapsed
+Nov 21 10:15:12 mybox kernel: selvara-shell: host mybox-backup is not mybox
+Casa Rossi 5G is the home network

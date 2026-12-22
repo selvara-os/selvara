@@ -1,0 +1,11 @@
+# Installed by @DISTRO_ID@-desktop (Nightly 2.1): runs the QML cache reset again
+# when an update finishes while the session is open.
+[Unit]
+Description=Watch for updates to drop stale compiled QML
+
+[Path]
+PathChanged=/var/lib/dpkg/status
+Unit=@DISTRO_ID@-qmlcache.service
+
+[Install]
+WantedBy=paths.target

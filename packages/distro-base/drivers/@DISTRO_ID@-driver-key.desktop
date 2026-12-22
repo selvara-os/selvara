@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Driver key check
+Exec=/usr/libexec/@DISTRO_ID@/driver-key-notify
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

@@ -1,0 +1,8 @@
+Name: Pause sign-in after repeated wrong passwords, check (@DISTRO_NAME@)
+Default: yes
+Priority: 1024
+Auth-Type: Primary
+Auth:
+	requisite	pam_faillock.so preauth dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60
+Auth-Initial:
+	requisite	pam_faillock.so preauth dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60

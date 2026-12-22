@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Settings > Storage: reading the health data (SMART) of a drive needs root
+     but changes nothing; it runs only when the person asks for it. Removing an
+     app changes the computer, so it is asked for every time. Each action is
+     picked by the first argument of the helper (pkexec(1),
+     org.freedesktop.policykit.exec.argv1). Mounting, unmounting and ejecting
+     go through udisks2's own actions. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.storage.smart">
+    <description>Read the health data of a drive</description>
+    <description xml:lang="it">Leggere i dati sullo stato di salute di un'unità</description>
+    <message>Reading the health data of a drive needs your permission.</message>
+    <message xml:lang="it">Per leggere i dati sullo stato di salute di un'unità serve la tua autorizzazione.</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/storage-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">smart</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.storage.apps-remove">
+    <description>Remove an app from this computer</description>
+    <description xml:lang="it">Rimuovere un'app da questo computer</description>
+    <message>Removing an app needs your permission. Its data is deleted with it.</message>
+    <message xml:lang="it">Per rimuovere un'app serve la tua autorizzazione. I suoi dati vengono eliminati insieme a lei.</message>
+    <icon_name>edit-delete</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/storage-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">apps-remove</annotate>
+  </action>
+</policyconfig>

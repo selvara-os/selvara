@@ -1,0 +1,256 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Restart into another system once (docs/features/restart-into-other-system.md,
+ADR-0481 to ADR-0483).
+
+Usage: other-system list              the other systems this computer can
+                                      start once, one per line:
+                                      ID <tab> KIND <tab> NAME
+       other-system restart-into ID   (as root, through pkexec) the next
+                                      start, and only the next one, starts ID
+       other-system cancel            (as root, through pkexec) takes back a
+                                      restart-into whose restart did not
+                                      happen
+
+KIND is windows or macos; NAME is what the menus show ("Windows", "macOS").
+Nothing is printed when no other system is found. Neither command restarts
+the computer: the caller restarts it the usual way afterwards.
+
+The next start is chosen with the firmware's BootNext variable, which the
+firmware deletes itself before it starts that entry (UEFI 2.10, 3.1.2), so
+the choice is used once and the default never changes. The other systems
+are the firmware's own entries of Windows Boot Manager and of OpenCore
+(which starts macOS), on a disk of this computer that is not removable.
+With Secure Boot on, OpenCore is left out: the firmware would refuse an
+unsigned OpenCore and start this system again instead. BootOrder is never
+written.
+
+Computers started with BIOS get nothing (ADR-0482): the one-time choice
+would have to be cleared by GRUB, and GRUB 2.12 cannot write anything on
+our layout (/boot on Btrfs; its save_env fails there and on raw block
+lists), so grub-reboot starts Windows at every start.
+
+Listing needs no privileges: the firmware's variables and /dev/disk are
+readable by everyone. It never runs os-prober and never mounts anything.
+"""
+
+import os
+import re
+import subprocess
+import sys
+import uuid
+
+EFIVARS = "/sys/firmware/efi/efivars"
+GLOBAL_GUID = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+WINDOWS_PATH = "\\efi\\microsoft\\boot\\bootmgfw.efi"
+OPENCORE_DIR = "\\efi\\oc\\"
+NAMES = {"windows": "Windows", "macos": "macOS"}
+
+
+class Refused(Exception):
+    pass
+
+
+def run(command):
+    return subprocess.run(command, capture_output=True, text=True, check=False)
+
+
+# UEFI ---------------------------------------------------------------------
+
+def read_variable(name):
+    try:
+        with open(os.path.join(EFIVARS, "%s-%s" % (name, GLOBAL_GUID)), "rb") as handle:
+            data = handle.read()
+    except OSError:
+        return None
+    return data[4:]  # the first four bytes are the attributes
+
+
+def boot_order():
+    data = read_variable("BootOrder") or b""
+    return [int.from_bytes(data[i:i + 2], "little") for i in range(0, len(data) - 1, 2)]
+
+
+def boot_next():
+    data = read_variable("BootNext")
+    if not data or len(data) < 2:
+        return None
+    return int.from_bytes(data[0:2], "little")
+
+
+def secure_boot():
+    data = read_variable("SecureBoot")
+    return bool(data) and data[0] == 1
+
+
+def parse_load_option(data):
+    """Description, partition GUID and file path of an EFI_LOAD_OPTION
+    (UEFI 2.10, 3.1.3 and 10.3), as the installer's boot-entries reads it."""
+    entry = {"label": "", "partuuid": None, "path": "", "active": False}
+    if len(data) < 6:
+        return entry
+    entry["active"] = bool(int.from_bytes(data[0:4], "little") & 1)
+    path_length = int.from_bytes(data[4:6], "little")
+    offset = 6
+    label = bytearray()
+    while offset + 1 < len(data):
+        pair = data[offset:offset + 2]
+        offset += 2
+        if pair == b"\x00\x00":
+            break
+        label += pair
+    entry["label"] = label.decode("utf-16-le", errors="replace")
+    end = min(offset + path_length, len(data))
+    files = []
+    while offset + 4 <= end:
+        node_type, sub_type = data[offset], data[offset + 1]
+        length = int.from_bytes(data[offset + 2:offset + 4], "little")
+        if length < 4:
+            break
+        body = data[offset + 4:offset + length]
+        if node_type == 0x7F and sub_type == 0xFF:
+            break
+        if node_type == 4 and sub_type == 1 and len(body) >= 38 and body[37] == 2:
+            entry["partuuid"] = str(uuid.UUID(bytes_le=bytes(body[20:36])))
+        elif node_type == 4 and sub_type == 4:
+            files.append(body.decode("utf-16-le", errors="replace").rstrip("\x00"))
+        offset += length
+    if files:
+        path = "\\".join(part.strip("\\") for part in files).replace("/", "\\")
+        entry["path"] = "\\" + path.lstrip("\\")
+    return entry
+
+
+def fixed_partitions():
+    """Partition GUIDs of the partitions on disks that are not removable
+    (lsblk's HOTPLUG, as /etc/grub.d/25_@DISTRO_ID@_other uses it)."""
+    result = run(["lsblk", "-lnpo", "PARTUUID,HOTPLUG,TYPE"])
+    found = set()
+    for line in result.stdout.splitlines():
+        fields = line.split()
+        if len(fields) == 3 and fields[2] == "part" and fields[1] == "0":
+            found.add(fields[0].lower())
+    return found
+
+
+def efi_kind(entry):
+    label = entry["label"].strip().lower()
+    path = entry["path"].lower()
+    if path == WINDOWS_PATH:
+        return "windows"
+    if path.startswith(OPENCORE_DIR) or "opencore" in label:
+        return "macos"
+    return None
+
+
+def efi_systems():
+    try:
+        names = os.listdir(EFIVARS)
+    except OSError:
+        return []
+    order = boot_order()
+    fixed = fixed_partitions()
+    with_secure_boot = secure_boot()
+    entries = []
+    for name in names:
+        match = re.fullmatch(r"Boot([0-9A-F]{4})-" + GLOBAL_GUID, name)
+        if not match:
+            continue
+        data = read_variable("Boot" + match.group(1))
+        if data is None:
+            continue
+        number = int(match.group(1), 16)
+        entry = parse_load_option(data)
+        kind = efi_kind(entry)
+        if not kind or not entry["active"] or not entry["partuuid"]:
+            continue
+        if entry["partuuid"].lower() not in fixed:
+            continue
+        if kind == "macos" and with_secure_boot:
+            continue
+        rank = order.index(number) if number in order else len(order) + number
+        entries.append((rank, number, kind, entry["partuuid"].lower()))
+    entries.sort()
+    systems = []
+    seen = set()
+    for _, number, kind, partuuid in entries:
+        if (kind, partuuid) in seen:
+            continue
+        seen.add((kind, partuuid))
+        systems.append(("efi-%04X" % number, kind))
+    return systems
+
+
+def efi_restart_into(number):
+    result = run(["efibootmgr", "-q", "--bootnext", "%04X" % number])
+    if result.returncode != 0 or boot_next() != number:
+        raise Refused("the firmware did not keep the choice: %s" % result.stderr.strip())
+
+
+def efi_cancel(systems):
+    current = boot_next()
+    ours = {int(system_id[4:], 16) for system_id, _ in systems}
+    if current is None or current not in ours:
+        return
+    result = run(["efibootmgr", "-q", "--delete-bootnext"])
+    if result.returncode != 0 or boot_next() is not None:
+        raise Refused("the choice could not be taken back: %s" % result.stderr.strip())
+
+
+# Commands -----------------------------------------------------------------
+
+def systems():
+    found = efi_systems() if os.path.isdir("/sys/firmware/efi") else []
+    named = []
+    counts = {}
+    for system_id, kind in found:
+        counts[kind] = counts.get(kind, 0) + 1
+        name = NAMES[kind] if counts[kind] == 1 else "%s (%d)" % (NAMES[kind], counts[kind])
+        named.append((system_id, kind, name))
+    return named
+
+
+def need_root():
+    if os.geteuid() != 0:
+        raise Refused("run through pkexec")
+
+
+def cmd_list():
+    for system_id, kind, name in systems():
+        print("%s\t%s\t%s" % (system_id, kind, name))
+
+
+def cmd_restart_into(system_id):
+    need_root()
+    listed = systems()
+    if system_id not in [found for found, _, _ in listed]:
+        raise Refused("%s is not another system of this computer" % system_id)
+    efi_restart_into(int(system_id[4:], 16))
+
+
+def cmd_cancel():
+    need_root()
+    if os.path.isdir("/sys/firmware/efi"):
+        efi_cancel([(found, kind) for found, kind, _ in systems()])
+
+
+def main(argv):
+    try:
+        if len(argv) == 2 and argv[1] == "list":
+            cmd_list()
+        elif len(argv) == 3 and argv[1] == "restart-into":
+            cmd_restart_into(argv[2])
+        elif len(argv) == 2 and argv[1] == "cancel":
+            cmd_cancel()
+        else:
+            sys.stderr.write(__doc__)
+            return 2
+    except (Refused, OSError) as error:
+        sys.stderr.write("other-system: %s\n" % error)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

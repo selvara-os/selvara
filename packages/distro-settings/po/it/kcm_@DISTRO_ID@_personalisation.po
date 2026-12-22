@@ -1,0 +1,421 @@
+# Italian translation of kcm_@DISTRO_ID@_personalisation.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_personalisation\n"
+"PO-Revision-Date: 2026-11-17 13:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info accessible name"
+msgid "Preview of the desktop with your choices"
+msgstr "Anteprima della scrivania con le tue scelte"
+
+msgctxt "@info sample window title in the preview"
+msgid "Files"
+msgstr "File"
+
+msgctxt "@info sample selected row in the preview"
+msgid "Documents"
+msgstr "Documenti"
+
+msgctxt "@action:button sample button in the preview"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@info sample application name in the preview"
+msgid "Files"
+msgstr "File"
+
+msgctxt "@info sample processor load in the preview"
+msgid "CPU 12%"
+msgstr "CPU 12%"
+
+msgctxt "@info sample memory use in the preview"
+msgid "RAM 41%"
+msgstr "RAM 41%"
+
+msgctxt "@info sample battery percentage in the preview"
+msgid "80%"
+msgstr "80%"
+
+msgctxt "@title:group"
+msgid "Color"
+msgstr "Colore"
+
+msgctxt "@label"
+msgid "Light or dark"
+msgstr "Chiaro o scuro"
+
+msgctxt "@option:radio appearance"
+msgid "Light"
+msgstr "Chiaro"
+
+msgctxt "@option:radio appearance"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@label"
+msgid "Accent color"
+msgstr "Colore d'accento"
+
+msgctxt "@option:radio accent color"
+msgid "Selvara Green"
+msgstr "Verde Selvara"
+
+msgctxt "@option:radio accent color"
+msgid "Blue"
+msgstr "Blu"
+
+msgctxt "@option:radio accent color"
+msgid "Purple"
+msgstr "Viola"
+
+msgctxt "@option:radio accent color"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@option:radio accent color"
+msgid "Red"
+msgstr "Rosso"
+
+msgctxt "@option:radio accent color"
+msgid "Orange"
+msgstr "Arancione"
+
+msgctxt "@option:radio accent color"
+msgid "Yellow"
+msgstr "Giallo"
+
+msgctxt "@option:radio accent color"
+msgid "Graphite"
+msgstr "Grafite"
+
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Finestre"
+
+msgctxt "@label"
+msgid "Window buttons"
+msgstr "Pulsanti delle finestre"
+
+msgctxt "@info"
+msgid "Where close, minimize and zoom sit in every window."
+msgstr "Dove si trovano chiudi, riduci e ingrandisci in ogni finestra."
+
+msgctxt "@option:radio window buttons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio window buttons"
+msgid "Right"
+msgstr "A destra"
+
+msgctxt "@label"
+msgid "Window button style"
+msgstr "Stile dei pulsanti delle finestre"
+
+msgctxt "@info"
+msgid "How close, minimize and zoom look in every window."
+msgstr "Come appaiono chiudi, riduci e ingrandisci in ogni finestra."
+
+msgctxt "@option:radio window button style"
+msgid "@DISTRO_BRAND@"
+msgstr "@DISTRO_BRAND@"
+
+msgctxt "@option:radio window button style"
+msgid "Circles"
+msgstr "Cerchi"
+
+msgctxt "@option:radio window button style"
+msgid "Classic"
+msgstr "Classico"
+
+msgctxt "@title:group"
+msgid "Glass"
+msgstr "Vetro"
+
+msgctxt "@label:slider"
+msgid "Glass"
+msgstr "Vetro"
+
+msgctxt "@item:inrange the clear end of the glass tint slider"
+msgid "Clear"
+msgstr "Trasparente"
+
+msgctxt "@label accessible name"
+msgid "Glass tint, from clear to tinted"
+msgstr "Tinta del vetro, da trasparente a colorato"
+
+msgctxt "@item:inrange the tinted end of the glass tint slider"
+msgid "Tinted"
+msgstr "Colorato"
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Riduci la trasparenza"
+
+msgctxt "@label"
+msgid "Place on the screen"
+msgstr "Posizione sullo schermo"
+
+msgctxt "@option:radio dock place"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio dock place"
+msgid "Bottom"
+msgstr "In basso"
+
+msgctxt "@option:radio dock place"
+msgid "Right"
+msgstr "A destra"
+
+msgctxt "@label:slider"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "@item:inrange dock size"
+msgid "Small"
+msgstr "Piccolo"
+
+msgctxt "@item:inrange dock size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@label:slider"
+msgid "Dock size"
+msgstr "Dimensione del Dock"
+
+msgctxt "@label:slider"
+msgid "Magnification"
+msgstr "Ingrandimento"
+
+msgctxt "@item:inrange no magnification"
+msgid "Off"
+msgstr "No"
+
+msgctxt "@item:inrange the most magnification"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@label:slider"
+msgid "Dock magnification"
+msgstr "Ingrandimento del Dock"
+
+msgctxt "@option:check"
+msgid "Hide the Dock when not in use"
+msgstr "Nascondi il Dock quando non serve"
+
+msgctxt "@title:group"
+msgid "Control Center"
+msgstr "Centro di controllo"
+
+msgctxt "@info accessible description"
+msgid "Position %1 of %2"
+msgstr "Posizione %1 di %2"
+
+msgctxt "@action:button accessible name"
+msgid "Move %1 up"
+msgstr "Sposta %1 in su"
+
+msgctxt "@action:button accessible name"
+msgid "Move %1 down"
+msgstr "Sposta %1 in giù"
+
+msgctxt "@option:check accessible name"
+msgid "Show %1"
+msgstr "Mostra %1"
+
+msgctxt "@item Control Center tile"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@item Control Center tile"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@item Control Center tile"
+msgid "Airplane Mode"
+msgstr "Modalità aereo"
+
+msgctxt "@item Control Center tile"
+msgid "Do Not Disturb"
+msgstr "Non disturbare"
+
+msgctxt "@item Control Center tile"
+msgid "Dark Mode"
+msgstr "Modalità scura"
+
+msgctxt "@item Control Center tile"
+msgid "Night Light"
+msgstr "Luce notturna"
+
+msgctxt "@title:group"
+msgid "Clock on the login and lock screens"
+msgstr "Orologio della schermata di accesso e di blocco"
+
+msgctxt "@info"
+msgid "The login screen and the lock screen always show the same clock."
+msgstr "La schermata di accesso e quella di blocco mostrano sempre lo stesso orologio."
+
+msgctxt "@label"
+msgid "Style"
+msgstr "Stile"
+
+msgctxt "@option:radio clock style"
+msgid "Thin"
+msgstr "Sottile"
+
+msgctxt "@option:radio clock style"
+msgid "Bold"
+msgstr "Marcato"
+
+msgctxt "@option:radio clock style"
+msgid "Mono"
+msgstr "Monospazio"
+
+msgctxt "@option:radio clock style"
+msgid "Outline"
+msgstr "Contorno"
+
+msgctxt "@label"
+msgid "Clock style"
+msgstr "Stile dell'orologio"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Colore"
+
+msgctxt "@option:radio clock color"
+msgid "White"
+msgstr "Bianco"
+
+msgctxt "@option:radio clock color"
+msgid "Accent"
+msgstr "Evidenziazione"
+
+msgctxt "@option:radio clock color"
+msgid "From the picture"
+msgstr "Dall'immagine"
+
+msgctxt "@label"
+msgid "Clock color"
+msgstr "Colore dell'orologio"
+
+msgctxt "@label"
+msgid "Position"
+msgstr "Posizione"
+
+msgctxt "@option:radio clock position"
+msgid "Centered"
+msgstr "Al centro"
+
+msgctxt "@option:radio clock position"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@label"
+msgid "Clock position"
+msgstr "Posizione dell'orologio"
+
+msgctxt "@label"
+msgid "Hours"
+msgstr "Ore"
+
+msgctxt "@option:radio clock hours"
+msgid "Automatic"
+msgstr "Automatiche"
+
+msgctxt "@option:radio clock hours"
+msgid "12-hour"
+msgstr "12 ore"
+
+msgctxt "@option:radio clock hours"
+msgid "24-hour"
+msgstr "24 ore"
+
+msgctxt "@label"
+msgid "Clock hours"
+msgstr "Ore dell'orologio"
+
+msgctxt "@option:check"
+msgid "Show seconds"
+msgstr "Mostra i secondi"
+
+msgctxt "@option:check"
+msgid "Show the date below the time"
+msgstr "Mostra la data sotto l'ora"
+
+msgctxt "@item Control Center tile"
+msgid "Show Desktop"
+msgstr "Mostra la scrivania"
+
+msgid "Tiled Windows"
+msgstr "Finestre affiancate"
+
+msgctxt "@item Control Center tile"
+msgid "Tiled Windows"
+msgstr "Finestre affiancate"
+
+msgctxt "@item Control Center tile"
+msgid "Timer"
+msgstr "Timer"
+
+msgctxt "@item Control Center tile"
+msgid "Keep Awake"
+msgstr "Resta attivo"
+
+msgctxt "@item Control Center tile"
+msgid "Battery"
+msgstr "Batteria"
+
+msgctxt "@item Control Center tile"
+msgid "Display"
+msgstr "Schermo"
+
+msgctxt "@item Control Center tile"
+msgid "Sound"
+msgstr "Suono"
+
+msgctxt "@item Control Center tile"
+msgid "Now Playing"
+msgstr "In riproduzione"
+
+msgctxt "@info"
+msgid "Drag a control to move it. With the keyboard, choose a control and press Alt with the Up or Down arrow, or use the arrow buttons. To resize controls, choose Edit Controls in the Control Center."
+msgstr "Trascina un comando per spostarlo. Con la tastiera, scegli un comando e premi Alt con la freccia Su o Giù, oppure usa i pulsanti freccia. Per ridimensionare i comandi, scegli Modifica comandi nel Centro di controllo."
+
+msgctxt "@action:button"
+msgid "Restore Defaults"
+msgstr "Ripristina predefiniti"
+
+msgctxt "@label"
+msgid "Original controls"
+msgstr "Comandi originali"
+
+msgctxt "@title:group"
+msgid "Taskbar"
+msgstr "Barra delle applicazioni"
+
+msgctxt "@info"
+msgid "Position, size, hiding, the status area and the launcher are in the Taskbar page. Color, window buttons, glass and motion are in Appearance."
+msgstr "Posizione, dimensione, scomparsa automatica, area di stato e launcher sono nella pagina Barra delle applicazioni. Colore, pulsanti delle finestre, vetro e movimento sono in Aspetto."
+
+msgctxt "@label"
+msgid "Taskbar"
+msgstr "Barra delle applicazioni"
+
+msgctxt "@action:button"
+msgid "Open Taskbar Settings"
+msgstr "Apri le impostazioni della barra"
+
+msgctxt "@item Control Center tile"
+msgid "Power Mode"
+msgstr "Modalità energetica"

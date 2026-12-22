@@ -1,0 +1,96 @@
+# Spanish translation of kcm_@DISTRO_ID@_rings.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_rings\n"
+"PO-Revision-Date: 2026-11-15 06:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The setting could not be changed."
+msgstr "No se pudo cambiar el ajuste."
+
+msgctxt "@info"
+msgid "Rings are made on an installed system. In this trial session nothing is kept."
+msgstr "Los anillos se crean en un sistema instalado. En esta sesión de prueba no se guarda nada."
+
+msgctxt "@info"
+msgid "Rings need the disk layout @DISTRO_NAME@ sets up when it is installed. This computer's disk is set up differently, so no rings can be made."
+msgstr "Los anillos necesitan la organización del disco que @DISTRO_NAME@ prepara al instalarse. El disco de este ordenador está organizado de otra forma, así que no se pueden crear anillos."
+
+msgctxt "@info"
+msgid "Before updates, drivers and apps installed or removed from the system. A ring takes a moment and little space; your home folder is not part of it."
+msgstr "Antes de actualizaciones, controladores y apps que se instalan o quitan del sistema. Un anillo tarda un momento y ocupa poco espacio; tu carpeta personal no forma parte de él."
+
+msgctxt "@option:check"
+msgid "Make rings automatically"
+msgstr "Crear anillos automáticamente"
+
+msgctxt "@info"
+msgid "So you can go back if a change goes wrong."
+msgstr "Para que puedas volver atrás si un cambio sale mal."
+
+msgctxt "@title:group"
+msgid "Space"
+msgstr "Espacio"
+
+msgctxt "@info"
+msgid "Rings are never deleted without you. The ring made before the last update is always kept."
+msgstr "Los anillos nunca se eliminan sin ti. El anillo creado antes de la última actualización siempre se conserva."
+
+msgctxt "@label:spinbox"
+msgid "Ask me when there are more rings than"
+msgstr "Preguntarme cuando haya más anillos que"
+
+msgctxt "@label:listbox"
+msgid "Ask me when free space is below"
+msgstr "Preguntarme cuando el espacio libre esté por debajo de"
+
+msgctxt "@item:inlistbox %1 is a percentage"
+msgid "%1% of the disk"
+msgstr "el %1 % del disco"
+
+msgctxt "@title:group"
+msgid "Rings"
+msgstr "Anillos"
+
+msgctxt "@info"
+msgid "%1 ring"
+msgid_plural "%1 rings"
+msgstr[0] "%1 anillo"
+msgstr[1] "%1 anillos"
+
+msgctxt "@info"
+msgid "No rings yet"
+msgstr "Todavía no hay anillos"
+
+msgctxt "@info %1 is a date and time"
+msgid "The newest from %1"
+msgstr "El más reciente es del %1"
+
+msgctxt "@action:button"
+msgid "Open Rings"
+msgstr "Abrir Anillos"
+
+msgctxt "@label"
+msgid "Free space"
+msgstr "Espacio libre"
+
+msgctxt "@info %1 and %2 are sizes"
+msgid "%1 free of %2"
+msgstr "%1 libres de %2"
+
+msgctxt "@title:group"
+msgid "If the computer does not start"
+msgstr "Si el ordenador no se inicia"
+
+msgctxt "@info"
+msgid "Hold Shift while the computer starts, then choose “Go back to a ring” in the menu. The system starts as it was in that ring; from there you can go back to it for good."
+msgstr "Mantén pulsada Mayús mientras se inicia el ordenador y elige «Volver a un anillo» en el menú. El sistema se inicia como estaba en ese anillo; desde ahí puedes volver a él definitivamente."

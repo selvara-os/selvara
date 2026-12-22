@@ -1,0 +1,66 @@
+Description: A window's title is its folder's name alone; the application's
+ name stays in About and the Quit button.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -130,6 +130,10 @@
+     aboutData.addAuthor(i18nc("@info:credit", "Michael Austin"), i18nc("@info:credit", "Documentation"), QStringLiteral("tuxedup@users.sourceforge.net"));
+ 
+     KAboutData::setApplicationData(aboutData);
++    // Selvara Files: a window's title is its folder's name alone. Qt adds
++    // the application's display name to every title, so it is left empty;
++    // About and the Quit button take the name from the about data.
++    QApplication::setApplicationDisplayName(QString());
+     KCrash::initialize();
+ 
+     QCommandLineParser parser;
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -74,6 +74,7 @@
+ 
+ #include <kwidgetsaddons_version.h>
+ 
++#include <KAboutData>
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QCloseEvent>
+@@ -148,7 +149,7 @@
+ #ifndef Q_OS_WIN
+     setWindowFlags(Qt::WindowContextHelpButtonHint);
+ #endif
+-    setComponentName(QStringLiteral("dolphin"), QGuiApplication::applicationDisplayName());
++    setComponentName(QStringLiteral("dolphin"), KAboutData::applicationData().displayName());
+     setObjectName(QStringLiteral("Dolphin#"));
+ 
+     setStateConfigGroup("State");
+@@ -738,7 +739,7 @@
+         dialog->setModal(true);
+         QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Yes | QDialogButtonBox::No | QDialogButtonBox::Cancel);
+         KGuiItem::assign(buttons->button(QDialogButtonBox::Yes),
+-                         KGuiItem(i18nc("@action:button 'Quit Dolphin' button", "&Quit %1", QGuiApplication::applicationDisplayName()),
++                         KGuiItem(i18nc("@action:button 'Quit Dolphin' button", "&Quit %1", KAboutData::applicationData().displayName()),
+                                   QIcon::fromTheme(QStringLiteral("application-exit"))));
+         KGuiItem::assign(buttons->button(QDialogButtonBox::No), KGuiItem(i18n("C&lose Current Tab"), QIcon::fromTheme(QStringLiteral("tab-close"))));
+         KGuiItem::assign(buttons->button(QDialogButtonBox::Cancel), KStandardGuiItem::cancel());
+--- a/src/global.cpp
++++ b/src/global.cpp
+@@ -17,6 +17,7 @@
+ #include <KService>
+ #include <KWindowSystem>
+ 
++#include <KAboutData>
+ #include <QApplication>
+ 
+ QList<QUrl> Dolphin::validateUris(const QStringList &uriList)
+@@ -50,7 +51,7 @@
+     if (!urls.isEmpty()) {
+         command.append(QLatin1String(" %U"));
+     }
+-    KService::Ptr service(new KService(QApplication::applicationDisplayName(), command, QApplication::windowIcon().name()));
++    KService::Ptr service(new KService(KAboutData::applicationData().displayName(), command, QApplication::windowIcon().name()));
+     auto *job = new KIO::ApplicationLauncherJob(service, window);
+     job->setUrls(urls);
+     job->setUiDelegate(new KDialogJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, window));

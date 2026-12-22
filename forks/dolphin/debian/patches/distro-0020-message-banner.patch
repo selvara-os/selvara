@@ -1,0 +1,254 @@
+Description: Restyle the message banners of Files to the design of the system.
+ KMessageWidget paints a fixed bright blue for an information message and
+ takes its close icon from the icon theme, a red disc, so a note such as
+ "Quick Look is not installed" looked like nothing else in the system. The
+ banner is now a quiet raised surface of the window's own colours with a
+ hairline, a tint of the type's colour only for a warning, an error or a
+ success, and a close mark in the text colour that follows light and dark.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-22
+---
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -289,6 +289,7 @@ target_sources(dolphinstatic PRIVATE
+     dolphinmainwindow.cpp
+     dolphinviewcontainer.cpp
+     dolphincontextmenu.cpp
++    dolphinmessagewidget.cpp
+     dolphinnavigatorswidgetaction.cpp
+     dolphintabbar.cpp
+     dolphinpackageinstaller.cpp
+--- /dev/null
++++ b/src/dolphinmessagewidget.cpp
+@@ -0,0 +1,146 @@
++/*
++ * SPDX-FileCopyrightText: 2026 Davide
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "dolphinmessagewidget.h"
++
++#include <KColorScheme>
++
++#include <QAction>
++#include <QEvent>
++#include <QIcon>
++#include <QPaintEvent>
++#include <QPainter>
++#include <QPixmap>
++#include <QToolButton>
++
++namespace
++{
++// The corner of a card inside a panel (the tile radius of the design tokens).
++constexpr qreal cornerRadius = 8;
++// How much of the type's colour shows over the window's: none for a plain
++// note, a little for a warning, an error or a success.
++constexpr qreal tintAmount = 0.14;
++constexpr qreal tintBorderAmount = 0.34;
++
++QColor mixed(const QColor &over, const QColor &under, qreal amount)
++{
++    return QColor::fromRgbF(over.redF() * amount + under.redF() * (1 - amount),
++                            over.greenF() * amount + under.greenF() * (1 - amount),
++                            over.blueF() * amount + under.blueF() * (1 - amount));
++}
++}
++
++DolphinMessageWidget::DolphinMessageWidget(QWidget *parent)
++    : KMessageWidget(parent)
++{
++    init();
++}
++
++DolphinMessageWidget::DolphinMessageWidget(const QString &text, QWidget *parent)
++    : KMessageWidget(text, parent)
++{
++    init();
++}
++
++void DolphinMessageWidget::init()
++{
++    // The only tool button so far is the close button; the buttons of the
++    // message's actions are made with the layout, later.
++    const auto buttons = findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly);
++    if (!buttons.isEmpty()) {
++        m_closeButton = buttons.first();
++        updateCloseIcon();
++    }
++}
++
++QColor DolphinMessageWidget::tint() const
++{
++    const KColorScheme scheme(QPalette::Active, KColorScheme::Window);
++    switch (messageType()) {
++    case Positive:
++        return scheme.foreground(KColorScheme::PositiveText).color();
++    case Warning:
++        return scheme.foreground(KColorScheme::NeutralText).color();
++    case Error:
++        return scheme.foreground(KColorScheme::NegativeText).color();
++    case Information:
++        break;
++    }
++    return QColor();
++}
++
++void DolphinMessageWidget::paintEvent(QPaintEvent *event)
++{
++    Q_UNUSED(event)
++    // The ground is the window's own colour, not the type's.
++    const QPalette &parentPalette = parentWidget() ? parentWidget()->palette() : qApp->palette();
++    const QColor ground = parentPalette.color(QPalette::Window);
++    const QColor text = parentPalette.color(QPalette::WindowText);
++    const QColor accent = tint();
++
++    // A raised surface: a little of the text's colour over the window's,
++    // as the quiet fill of the other controls.
++    QColor fill = mixed(text, ground, 0.06);
++    QColor line = mixed(text, ground, 0.14);
++    if (accent.isValid()) {
++        fill = mixed(accent, ground, tintAmount);
++        line = mixed(accent, ground, tintBorderAmount);
++    }
++
++    QPainter painter(this);
++    painter.setRenderHint(QPainter::Antialiasing);
++    painter.setBrush(fill);
++    if (position() == Inline) {
++        painter.setPen(QPen(line, 1));
++        painter.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), cornerRadius, cornerRadius);
++        return;
++    }
++    painter.setPen(Qt::NoPen);
++    painter.drawRect(rect());
++    painter.setPen(QPen(line, 1));
++    const int y = position() == Header ? rect().height() - 1 : 0;
++    painter.drawLine(0, y, rect().width(), y);
++}
++
++void DolphinMessageWidget::changeEvent(QEvent *event)
++{
++    KMessageWidget::changeEvent(event);
++    switch (event->type()) {
++    case QEvent::PaletteChange:
++    case QEvent::StyleChange:
++    case QEvent::ScreenChangeInternal:
++        updateCloseIcon();
++        break;
++    default:
++        break;
++    }
++}
++
++void DolphinMessageWidget::updateCloseIcon()
++{
++    if (!m_closeButton || !m_closeButton->defaultAction()) {
++        return;
++    }
++    // A cross in the text colour, drawn at the screen's scale: the icon
++    // theme's close icon is a red disc and does not follow light and dark.
++    const qreal ratio = devicePixelRatioF();
++    const int size = 16;
++    QPixmap pixmap(QSize(size, size) * ratio);
++    pixmap.setDevicePixelRatio(ratio);
++    pixmap.fill(Qt::transparent);
++    {
++        QPainter painter(&pixmap);
++        painter.setRenderHint(QPainter::Antialiasing);
++        QPen pen(palette().color(QPalette::WindowText), 1.5);
++        pen.setCapStyle(Qt::RoundCap);
++        painter.setPen(pen);
++        painter.drawLine(QPointF(4.5, 4.5), QPointF(11.5, 11.5));
++        painter.drawLine(QPointF(11.5, 4.5), QPointF(4.5, 11.5));
++    }
++    m_closeButton->defaultAction()->setIcon(QIcon(pixmap));
++}
++
++#include "moc_dolphinmessagewidget.cpp"
+--- /dev/null
++++ b/src/dolphinmessagewidget.h
+@@ -0,0 +1,42 @@
++/*
++ * SPDX-FileCopyrightText: 2026 Davide
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef DOLPHINMESSAGEWIDGET_H
++#define DOLPHINMESSAGEWIDGET_H
++
++#include <KMessageWidget>
++
++class QToolButton;
++
++/**
++ * A KMessageWidget drawn like the rest of the interface: a quiet surface of
++ * the window's own colours, a hairline, a tint of the type's colour only for
++ * a warning, an error or a success, and a close mark in the text colour.
++ * KMessageWidget itself paints the message type's fixed colour (a bright
++ * blue for information) and takes the close icon from the icon theme, which
++ * is a red disc.
++ */
++class DolphinMessageWidget : public KMessageWidget
++{
++    Q_OBJECT
++
++public:
++    explicit DolphinMessageWidget(QWidget *parent = nullptr);
++    explicit DolphinMessageWidget(const QString &text, QWidget *parent = nullptr);
++
++protected:
++    void paintEvent(QPaintEvent *event) override;
++    void changeEvent(QEvent *event) override;
++
++private:
++    void init();
++    void updateCloseIcon();
++    QColor tint() const;
++
++    QToolButton *m_closeButton = nullptr;
++};
++
++#endif
+--- a/src/dolphinviewcontainer.cpp
++++ b/src/dolphinviewcontainer.cpp
+@@ -14,6 +14,7 @@
+ #include "dolphin_generalsettings.h"
+ #include "dolphin_iconsmodesettings.h"
+ #include "dolphindebug.h"
++#include "dolphinmessagewidget.h"
+ #include "dolphinplacesmodelsingleton.h"
+ #include "dolphinzipactions.h"
+ #include "filterbar/filterbar.h"
+@@ -108,7 +109,7 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
+                                      "time or rating.</item><item>More Search Tools: Install other "
+                                      "means to find an item.</item></list></para>"));
+ 
+-    m_messageWidget = new KMessageWidget(this);
++    m_messageWidget = new DolphinMessageWidget(this);
+     m_messageWidget->setCloseButtonVisible(true);
+     m_messageWidget->setPosition(KMessageWidget::Header);
+     m_messageWidget->hide();
+--- a/src/panels/terminal/terminalpanel.cpp
++++ b/src/panels/terminal/terminalpanel.cpp
+@@ -6,6 +6,8 @@
+ 
+ #include "terminalpanel.h"
+ 
++#include "dolphinmessagewidget.h"
++
+ #include <KActionCollection>
+ #include <KIO/DesktopExecParser>
+ #include <KIO/StatJob>
+@@ -184,7 +186,7 @@ void TerminalPanel::showEvent(QShowEvent *event)
+                 const auto konsoleNotInstalledText = i18n(
+                     "Terminal cannot be shown because Konsole is not installed. "
+                     "Please install it and then reopen the panel.");
+-                m_konsolePartMissingMessage = new KMessageWidget(konsoleNotInstalledText, this);
++                m_konsolePartMissingMessage = new DolphinMessageWidget(konsoleNotInstalledText, this);
+                 m_konsolePartMissingMessage->setPosition(KMessageWidget::Footer);
+                 m_konsolePartMissingMessage->setCloseButtonVisible(false);
+                 m_konsolePartMissingMessage->hide();

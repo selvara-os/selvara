@@ -1,0 +1,131 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Prints, one per line, the other systems found on this computer's disks
+# (ADR-0204) as "<kind><tab><name>", which the notice page shows in its
+# language (ADR-0323): linux with the distribution's name, windows, macos,
+# and the boot loaders on EFI system partitions: opencore, windows-loader,
+# and loader with the name of another distribution's directory; and three
+# warnings: windows-faststartup (Windows was not fully shut down),
+# bitlocker (an encrypted Windows volume) and raid-mode (no disk visible
+# behind Intel's RST or VMD mode). Everything is mounted read-only in a
+# private directory and unmounted again; nothing is written. It does not
+# use os-prober, which the partitioning page runs at the same time.
+set -u
+
+# The first word of the system's name in lower case.
+own_old="$(printf '%s' "@DISTRO_NAME@" | cut -d' ' -f1 | tr '[:upper:]' '[:lower:]')"
+work="$(mktemp -d /tmp/@DISTRO_ID@-detect.XXXXXX)" || exit 0
+trap 'umount "${work}/m" 2>/dev/null; rmdir "${work}/m" "${work}" 2>/dev/null' EXIT
+mkdir -p "${work}/m"
+
+# The live medium and anything already mounted are not other systems.
+live_disk=""
+if [ -e /run/live/medium ]; then
+    live_dev="$(findmnt -nro SOURCE /run/live/medium 2>/dev/null)"
+    [ -n "${live_dev}" ] && live_disk="$(lsblk -nro PKNAME "${live_dev}" 2>/dev/null | head -n1)"
+fi
+
+# Whether the directory DIR/ holds a file whose name ends in .efi, in any
+# case.
+has_efi() {
+    for file in "$1"*; do
+        case "$(printf '%s' "${file}" | tr '[:upper:]' '[:lower:]')" in
+            *.efi) [ -f "${file}" ] && return 0 ;;
+        esac
+    done
+    return 1
+}
+
+try_mount() {
+    mount -o ro "$@" "${work}/m" 2>/dev/null
+}
+
+lsblk -lnpo PATH,TYPE,FSTYPE,PARTTYPE,PKNAME,MOUNTPOINT | while read -r path type fstype parttype pkname mountpoint; do
+    [ "${type}" = part ] || continue
+    [ -n "${live_disk}" ] && [ "${pkname}" = "/dev/${live_disk}" ] && continue
+    [ -n "${mountpoint:-}" ] && continue
+    case "${parttype}" in
+        c12a7328-f81f-11d2-ba4b-00a0c93ec93b)
+            try_mount -t vfat "${path}" || continue
+            [ -e "${work}/m/EFI/OC/OpenCore.efi" ] && printf 'opencore\t\n'
+            [ -e "${work}/m/EFI/Microsoft/Boot/bootmgfw.efi" ] && printf 'windows-loader\t\n'
+            for dir in "${work}"/m/EFI/*/; do
+                name="$(basename "${dir}")"
+                # A directory without a boot loader in it (our own
+                # EFI/debian holds only a small configuration file) starts
+                # nothing.
+                has_efi "${dir}" || continue
+                # Our own directories: EFI/@DISTRO_ID@, and the one that
+                # GRUB updates made from the system's name before ADR-0322.
+                case "$(printf '%s' "${name}" | tr '[:upper:]' '[:lower:]')" in
+                    boot|oc|microsoft|@DISTRO_ID@|"${own_old}") continue ;;
+                esac
+                case "${name}" in
+                    ubuntu) printf 'loader\tUbuntu, Linux Mint\n' ;;
+                    debian) printf 'loader\tDebian\n' ;;
+                    fedora) printf 'loader\tFedora\n' ;;
+                    *) printf 'loader\t%s\n' "${name}" ;;
+                esac
+            done
+            umount "${work}/m"
+            continue
+            ;;
+    esac
+    case "${fstype}" in
+        apfs|hfsplus)
+            printf 'macos\t\n'
+            ;;
+        ntfs)
+            if try_mount -t ntfs3 "${path}" || try_mount "${path}"; then
+                [ -d "${work}/m/Windows/System32" ] && printf 'windows\t\n'
+                # Fast Startup (or hibernation) leaves the volume in use:
+                # hiberfil.sys then starts with "hibr" or "HIBR", the check
+                # ntfs-3g makes before it refuses to write (Nightly 3,
+                # Block 2 item 19).
+                if [ -f "${work}/m/hiberfil.sys" ]; then
+                    case "$(head -c 4 "${work}/m/hiberfil.sys" 2>/dev/null)" in
+                        hibr|HIBR) printf 'windows-faststartup\t\n' ;;
+                    esac
+                fi
+                umount "${work}/m"
+            fi
+            ;;
+        BitLocker)
+            # libblkid's name for a BitLocker volume: its contents cannot
+            # be read, and changing its size needs the recovery key.
+            printf 'bitlocker\t\n'
+            ;;
+        ext4|ext3|xfs|btrfs|f2fs)
+            if try_mount "${path}"; then
+                release=""
+                for candidate in "${work}/m/etc/os-release" "${work}/m/@/etc/os-release" "${work}/m/usr/lib/os-release"; do
+                    if [ -r "${candidate}" ]; then
+                        # Read, never sourced: the file comes from another disk.
+                        release="$(sed -n 's/^PRETTY_NAME=//p' "${candidate}" | head -n1 | tr -d "\"'" | tr -cd '[:print:]')"
+                        break
+                    fi
+                done
+                [ -n "${release}" ] && printf 'linux\t%s\n' "${release}"
+                umount "${work}/m"
+            fi
+            ;;
+    esac
+done
+
+# Intel RST (RAID) or VMD mode (Nightly 3, Block 2 item 18): the firmware
+# shows the disks through an Intel controller of the RAID class (PCI class
+# 0x0104), and when no disk is visible at all, that mode is the usual
+# reason. Disks counted: everything lsblk lists as a disk, except the live
+# medium, zram and loop devices.
+raid=0
+for dev in /sys/bus/pci/devices/*; do
+    case "$(cat "${dev}/vendor" 2>/dev/null):$(cat "${dev}/class" 2>/dev/null)" in
+        0x8086:0x0104*) raid=1 ;;
+    esac
+done
+if [ "${raid}" = 1 ]; then
+    disks="$(lsblk -dnro NAME,TYPE 2>/dev/null | awk -v live="${live_disk}" '$2 == "disk" && $1 != live && $1 !~ /^(zram|loop)/' | wc -l)"
+    [ "${disks}" = 0 ] && printf 'raid-mode\t\n'
+fi
+exit 0

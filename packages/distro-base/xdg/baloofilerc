@@ -1,0 +1,17 @@
+# Installed by @DISTRO_ID@-base. File search for Spotlight (ADR-0120):
+# indexing on, file names only by default (light on old hardware; content
+# indexing can be turned on in System Settings). The index never leaves the
+# machine.
+[Basic Settings]
+Indexing-Enabled=true
+
+[General]
+only basic indexing=true
+# Not indexed besides what Baloo leaves out by itself (ADR-0913): the
+# system trees of image builds, installed Python libraries, the game files
+# of a Steam library and Go's download cache. None of them holds a document
+# of the user's, and together they can be a large part of the index. The
+# list below is Baloo's own (version 9) with the four names added.
+exclude filters=*~,*.part,*.o,*.la,*.lo,*.loT,*.moc,moc_*.cpp,qrc_*.cpp,ui_*.h,cmake_install.cmake,CMakeCache.txt,CTestTestfile.cmake,libtool,config.status,confdefs.h,autom4te,conftest,confstat,Makefile.am,*.gcode,.ninja_deps,.ninja_log,build.ninja,*.csproj,*.m4,*.rej,*.gmo,*.pc,*.omf,*.aux,*.tmp,*.po,*.vm*,*.nvram,*.rcore,*.swp,*.swap,lzo,litmain.sh,*.orig,.histfile.*,.xsession-errors*,*.map,*.so,*.a,*.db,*.qrc,*.ini,*.init,*.img,*.vdi,*.vbox*,vbox.log,*.qcow2,*.vmdk,*.vhd,*.vhdx,*.sql,*.sql.gz,*.ytdl,*.tfstate*,*.class,*.pyc,*.pyo,*.elc,*.qmlc,*.jsc,*.fastq,*.fq,*.gb,*.fasta,*.fna,*.gbff,*.faa,po,CVS,.svn,.git,_darcs,.bzr,.hg,CMakeFiles,CMakeTmp,CMakeTmpQmake,.moc,.obj,.pch,.uic,.npm,.yarn,.yarn-cache,__pycache__,node_modules,node_packages,nbproject,.terraform,.venv,venv,core-dumps,lost+found,chroot,site-packages,dist-packages,steamapps,shadercache,compatdata
+exclude filters version=9
+exclude folders[$e]=$HOME/go/pkg/

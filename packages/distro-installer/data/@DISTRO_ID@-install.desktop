@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install @DISTRO_NAME@
+Name[it]=Installa @DISTRO_NAME@
+Comment=Install @DISTRO_NAME@ on this computer
+Comment[it]=Installa @DISTRO_NAME@ su questo computer
+Exec=@DISTRO_ID@-install
+Icon=@DISTRO_ID@-installer
+Categories=Qt;System;
+Terminal=false

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Four petals</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AE8DF0"/><stop offset="1" stop-color="#5E3AA8"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<ellipse cx="256" cy="168" rx="46" ry="92" fill="#FFFFFF" fill-opacity="0.95" transform="rotate(0 256 256)"/><ellipse cx="256" cy="168" rx="46" ry="92" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(90 256 256)"/><ellipse cx="256" cy="168" rx="46" ry="92" fill="#FFFFFF" fill-opacity="0.95" transform="rotate(180 256 256)"/><ellipse cx="256" cy="168" rx="46" ry="92" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(270 256 256)"/><circle cx="256" cy="256" r="26" fill="#F7C948" fill-opacity="1"/>
+</svg>

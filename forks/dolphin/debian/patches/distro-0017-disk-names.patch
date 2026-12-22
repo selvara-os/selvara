@@ -1,0 +1,156 @@
+Description: Name the disks in the sidebar by what they hold. Several systems'
+ installers give their system disk the label "root", so two disks showed the
+ same name. A disk whose label tells nothing, or that another disk shares,
+ shows the name of the system on it (the running one, or a mounted one) and
+ its model and size, for example "SelvaraOS (KINGSTON SNV2S500G, 465.3 GiB)".
+ Labels that tell the disks apart stay as they are.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-16
+---
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -10,14 +10,23 @@
+ 
+ #include <KAboutData>
+ #include <KConfigGroup>
++#include <KFormat>
+ #include <KLocalizedString>
++#include <KOSRelease>
+ #include <KSharedConfig>
+ 
++#include <Solid/Block>
++#include <Solid/Device>
++#include <Solid/StorageAccess>
++#include <Solid/StorageVolume>
++
+ #include <QDir>
++#include <QFile>
+ #include <QFileInfo>
+ #include <QIcon>
+ #include <QMimeData>
+ #include <QStandardPaths>
++#include <QStorageInfo>
+ 
+ DolphinPlacesModel::DolphinPlacesModel(QObject *parent)
+     : KFilePlacesModel(parent)
+@@ -143,9 +152,98 @@
+     return KFilePlacesModel::dropMimeData(data, action, row, column, parent);
+ }
+ 
++static bool isDriveGroup(KFilePlacesModel::GroupType type)
++{
++    return type == KFilePlacesModel::DevicesType || type == KFilePlacesModel::RemovableDevicesType;
++}
++
++// The name of the system on a mounted disk, from its os-release file.
++QString DolphinPlacesModel::systemNameOn(const QString &mountPath) const
++{
++    const auto cached = m_systemNames.constFind(mountPath);
++    if (cached != m_systemNames.constEnd()) {
++        return cached.value();
++    }
++
++    QString name;
++    for (const QString &relative : {QStringLiteral("/etc/os-release"), QStringLiteral("/usr/lib/os-release")}) {
++        QFile file(mountPath + relative);
++        if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
++            continue;
++        }
++        while (!file.atEnd()) {
++            const QByteArray line = file.readLine().trimmed();
++            if (line.startsWith("NAME=")) {
++                name = QString::fromUtf8(line.mid(5)).remove(QLatin1Char('"')).remove(QLatin1Char('\'')).trimmed();
++                break;
++            }
++        }
++        if (!name.isEmpty()) {
++            break;
++        }
++    }
++    m_systemNames.insert(mountPath, name);
++    return name;
++}
++
++// @DISTRO_BRAND@ Files: what a disk is called in the sidebar. A label that tells
++// the disks apart stays. A name that tells nothing ("root", which the
++// installers of several systems give every system disk) or that another
++// disk has too becomes the name of the system on it when it is the running
++// system or a mounted one, otherwise the disk's model and size.
++QString DolphinPlacesModel::driveName(const QModelIndex &index) const
++{
++    const Solid::Device device = deviceForIndex(index);
++    const auto *volume = device.as<Solid::StorageVolume>();
++    if (!volume || volume->usage() != Solid::StorageVolume::FileSystem) {
++        return QString();
++    }
++
++    const QString label = KFilePlacesModel::data(index, Qt::DisplayRole).toString();
++    static const QStringList genericLabels{QStringLiteral("root"), QStringLiteral("rootfs"), QStringLiteral("system"), QStringLiteral("linux")};
++    bool shared = false;
++    for (int row = 0; row < rowCount(); ++row) {
++        const QModelIndex other = this->index(row, 0);
++        if (other != index && isDriveGroup(KFilePlacesModel::groupType(other)) && KFilePlacesModel::data(other, Qt::DisplayRole).toString() == label) {
++            shared = true;
++            break;
++        }
++    }
++    const bool generic = genericLabels.contains(label.toLower());
++    if (!shared && !generic) {
++        return QString();
++    }
++
++    QString system;
++    const auto *block = device.as<Solid::Block>();
++    if (block && block->device() == QStorageInfo::root().device()) {
++        system = KOSRelease().name();
++    } else if (const auto *access = device.as<Solid::StorageAccess>(); access && access->isAccessible()) {
++        system = systemNameOn(access->filePath());
++    }
++    // The system's name alone, unless another disk would then read the same.
++    if (!system.isEmpty() && !shared) {
++        return system;
++    }
++
++    const QString base = !system.isEmpty() ? system : (generic ? QString() : label);
++    const QString model = !device.product().isEmpty() ? device.product() : device.vendor();
++    const QString size = KFormat().formatByteSize(volume->size());
++    const QString detail = model.isEmpty() ? size : i18nd("@DISTRO_ID@-files", "%1, %2", model, size);
++    return base.isEmpty() ? detail : i18nd("@DISTRO_ID@-files", "%1 (%2)", base, detail);
++}
++
+ QVariant DolphinPlacesModel::data(const QModelIndex &index, int role) const
+ {
+     switch (role) {
++    case Qt::DisplayRole:
++        if (isDriveGroup(KFilePlacesModel::groupType(index))) {
++            const QString name = driveName(index);
++            if (!name.isEmpty()) {
++                return name;
++            }
++        }
++        break;
+     case Qt::DecorationRole:
+         if (isTrash(index)) {
+             if (m_isEmpty) {
+--- a/src/dolphinplacesmodelsingleton.h
++++ b/src/dolphinplacesmodelsingleton.h
+@@ -7,6 +7,7 @@
+ #ifndef DOLPHINPLACESMODELSINGLETON_H
+ #define DOLPHINPLACESMODELSINGLETON_H
+ 
++#include <QHash>
+ #include <QScopedPointer>
+ #include <QString>
+ 
+@@ -41,6 +42,10 @@
+ 
+ private:
+     bool isTrash(const QModelIndex &index) const;
++    QString driveName(const QModelIndex &index) const;
++    QString systemNameOn(const QString &mountPath) const;
++
++    mutable QHash<QString, QString> m_systemNames;
+     void addFavoriteFolders(KConfigGroup &files);
+ 
+     bool m_isEmpty = false;

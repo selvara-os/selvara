@@ -1,0 +1,120 @@
+# Italian translation of kcm_@DISTRO_ID@_clipboard.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_clipboard\n"
+"PO-Revision-Date: 2026-11-12 06:30+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "History:"
+msgstr "Cronologia:"
+
+msgctxt "@info"
+msgid "Pinned items are kept until you remove them."
+msgstr "Gli elementi fissati restano finché non li togli."
+
+msgctxt "@option:check"
+msgid "Keep a history of copied text"
+msgstr "Tieni una cronologia del testo copiato"
+
+msgctxt "@label:spinbox"
+msgid "Keep up to:"
+msgstr "Tieni fino a:"
+
+msgctxt "@item:valuesuffix"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementi"
+
+msgctxt "@label accessible name"
+msgid "Number of items to keep"
+msgstr "Numero di elementi da tenere"
+
+msgctxt "@label:listbox"
+msgid "Forget items after:"
+msgstr "Dimentica gli elementi dopo:"
+
+msgctxt "@item:inlistbox"
+msgid "1 day"
+msgstr "1 giorno"
+
+msgctxt "@item:inlistbox"
+msgid "1 week"
+msgstr "1 settimana"
+
+msgctxt "@item:inlistbox"
+msgid "1 month"
+msgstr "1 mese"
+
+msgctxt "@item:inlistbox"
+msgid "3 months"
+msgstr "3 mesi"
+
+msgctxt "@item:inlistbox"
+msgid "1 year"
+msgstr "1 anno"
+
+msgctxt "@action:button"
+msgid "Clear History…"
+msgstr "Cancella cronologia…"
+
+msgctxt "@title:group"
+msgid "Never record"
+msgstr "Non registrare mai"
+
+msgctxt "@info"
+msgid "Text copied in every application is recorded."
+msgstr "Il testo copiato in tutte le applicazioni viene registrato."
+
+msgctxt "@action:button %1 is an application name"
+msgid "Record %1 again"
+msgstr "Registra di nuovo %1"
+
+msgctxt "@action:button"
+msgid "Add Application…"
+msgstr "Aggiungi applicazione…"
+
+msgctxt "@title:group"
+msgid "Always"
+msgstr "Sempre"
+
+msgctxt "@info"
+msgid "Passwords copied from a password manager are never recorded. The history is stored only on this computer, in a file only you can read, and clearing it removes it from the disk."
+msgstr "Le password copiate da un gestore di password non vengono mai registrate. La cronologia resta solo su questo computer, in un file che puoi leggere solo tu, e cancellarla la toglie dal disco."
+
+msgctxt "@title:window"
+msgid "Clear Clipboard History?"
+msgstr "Cancellare la cronologia degli appunti?"
+
+msgctxt "@info"
+msgid "Every item, pinned ones too, is deleted from the disk. This cannot be undone."
+msgstr "Ogni elemento, anche quelli fissati, viene eliminato dal disco. Non si può annullare."
+
+msgctxt "@action:button"
+msgid "Clear History"
+msgstr "Cancella cronologia"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@title:window"
+msgid "Never Record Copies From"
+msgstr "Non registrare mai le copie da"
+
+msgctxt "@label accessible name"
+msgid "Search applications"
+msgstr "Cerca applicazioni"
+
+msgctxt "@info accessible name"
+msgid "Applications"
+msgstr "Applicazioni"

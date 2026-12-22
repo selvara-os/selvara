@@ -1,0 +1,81 @@
+Description: Hide the partitions nobody opens from the sidebar of Files.
+ The boot partitions (the EFI system partition, /boot), swap space, members
+ of a RAID or LVM group, the recovery partitions of Windows and of the
+ makers of computers, and a "disk" with no size at all (an empty card reader
+ slot, the container of logical partitions, named "0 B Removable Media")
+ are not listed. "Show hidden entries" in the sidebar's menu lists them.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-22
+---
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -233,9 +233,58 @@ QString DolphinPlacesModel::driveName(const QModelIndex &index) const
+     return base.isEmpty() ? detail : i18nd("@DISTRO_ID@-files", "%1 (%2)", base, detail);
+ }
+ 
++// Files: a partition the user never opens, which is therefore not listed unless
++// "Show hidden entries" is chosen: the boot partitions (the EFI system
++// partition and /boot), swap space, members of a RAID or an LVM group, the
++// recovery partitions that Windows and the makers of computers leave, and a
++// "disk" with no size at all (an empty card reader slot, the container of
++// logical partitions), which the sidebar named "0 B Removable Media".
++bool DolphinPlacesModel::isSystemVolume(const QModelIndex &index) const
++{
++    const Solid::Device device = deviceForIndex(index);
++    const auto *volume = device.as<Solid::StorageVolume>();
++    if (!volume) {
++        return false;
++    }
++    if (volume->size() == 0) {
++        return true;
++    }
++
++    static const QStringList internalFileSystems{QStringLiteral("swap"),
++                                                 QStringLiteral("linux_raid_member"),
++                                                 QStringLiteral("LVM2_member"),
++                                                 QStringLiteral("LVM1_member"),
++                                                 QStringLiteral("zfs_member"),
++                                                 QStringLiteral("isw_raid_member")};
++    if (internalFileSystems.contains(volume->fsType())) {
++        return true;
++    }
++
++    if (const auto *access = device.as<Solid::StorageAccess>(); access && access->isAccessible()) {
++        const QString path = access->filePath();
++        if (path == QLatin1String("/boot") || path.startsWith(QLatin1String("/boot/")) || path == QLatin1String("/efi") || path.startsWith(QLatin1String("/efi/"))) {
++            return true;
++        }
++    }
++
++    static const QStringList systemLabels{QStringLiteral("efi"),
++                                          QStringLiteral("esp"),
++                                          QStringLiteral("efi system partition"),
++                                          QStringLiteral("system reserved"),
++                                          QStringLiteral("recovery"),
++                                          QStringLiteral("winre"),
++                                          QStringLiteral("windows re")};
++    return systemLabels.contains(volume->label().toLower());
++}
++
+ QVariant DolphinPlacesModel::data(const QModelIndex &index, int role) const
+ {
+     switch (role) {
++    case KFilePlacesModel::HiddenRole:
++        if (isDriveGroup(KFilePlacesModel::groupType(index)) && isSystemVolume(index)) {
++            return true;
++        }
++        break;
+     case Qt::DisplayRole:
+         if (isDriveGroup(KFilePlacesModel::groupType(index))) {
+             const QString name = driveName(index);
+--- a/src/dolphinplacesmodelsingleton.h
++++ b/src/dolphinplacesmodelsingleton.h
+@@ -43,6 +43,7 @@ private Q_SLOTS:
+ private:
+     bool isTrash(const QModelIndex &index) const;
+     QString driveName(const QModelIndex &index) const;
++    bool isSystemVolume(const QModelIndex &index) const;
+     QString systemNameOn(const QString &mountPath) const;
+ 
+     mutable QHash<QString, QString> m_systemNames;

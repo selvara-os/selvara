@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Migration
+Name[it]=Migrazione
+Name[fr]=Migration
+Name[de]=Umzug
+Name[es]=Migración
+Name[nl]=Migratie
+GenericName=@DISTRO_BRAND@ Migration Assistant
+GenericName[it]=Assistente migrazione @DISTRO_BRAND@
+GenericName[fr]=Assistant de migration @DISTRO_BRAND@
+GenericName[de]=@DISTRO_BRAND@ Umzugsassistent
+GenericName[es]=Asistente de migración de @DISTRO_BRAND@
+GenericName[nl]=@DISTRO_BRAND@ Migratieassistent
+Comment=Bring your files, browser data, Wi-Fi networks and apps from another system on this computer
+Comment[it]=Porta qui file, dati del browser, reti Wi-Fi e app da un altro sistema di questo computer
+Comment[fr]=Récupérez fichiers, données du navigateur, réseaux Wi-Fi et apps d'un autre système de cet ordinateur
+Comment[de]=Dateien, Browserdaten, WLAN-Netzwerke und Apps von einem anderen System dieses Computers übernehmen
+Comment[es]=Trae archivos, datos del navegador, redes Wi-Fi y apps de otro sistema de este ordenador
+Comment[nl]=Haal bestanden, browsergegevens, wifi-netwerken en apps op van een ander systeem op deze computer
+Exec=@DISTRO_ID@-migration
+Icon=@DISTRO_ID@-migration
+Categories=Qt;System;Utility;
+Keywords=migrate;import;transfer;move;copy;other system;old system;ubuntu;mint;fedora;windows;
+Keywords[it]=migrazione;importa;trasferisci;sposta;copia;altro sistema;vecchio sistema;
+StartupNotify=true

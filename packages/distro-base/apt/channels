@@ -1,0 +1,4 @@
+# The update channels that exist, from the earliest to the stablest
+# (ADR-0384): "<channel> <APT suite>". Settings > Software Update shows
+# them; a channel appears here only once its repository is published.
+@DISTRO_CHANNEL@ @DISTRO_REPO_SUITE@

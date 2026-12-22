@@ -1,0 +1,152 @@
+#! /bin/sh
+# Installed by @DISTRO_ID@-base (ADR-0170): the @DISTRO_NAME@ boot entries.
+# Debian's /etc/grub.d/10_linux is diverted to
+# /usr/share/@DISTRO_ID@/grub/10_linux.debian; this runs it with the same
+# environment (grub-mkconfig's) and turns its output into:
+#   @DISTRO_NAME@                      the newest kernel
+#   @DISTRO_NAME@ (Safe Graphics)      the newest kernel with nomodeset: the
+#                                      screen is driven by the firmware's
+#                                      framebuffer, for a graphics card the
+#                                      normal start cannot use (ADR-0570)
+#   Recovery                           the newest kernel, started into the
+#                                      recovery menu (@DISTRO_ID@-recovery.target,
+#                                      no root password needed, with
+#                                      nomodeset so that it always shows)
+#   Other versions >                   every kernel, normal and recovery
+# (the last two translated, see /usr/share/@DISTRO_ID@/grub/l10n)
+# without the "Loading ..." messages Debian's script prints at boot (the
+# boot stays silent from firmware to login), in the system's language
+# (ADR-0321). Entry ids are Debian's, so a saved default keeps working.
+set -e
+
+debian=/usr/share/@DISTRO_ID@/grub/10_linux.debian
+[ -x "$debian" ] || exit 0
+# shellcheck source=../l10n
+. /usr/share/@DISTRO_ID@/grub/l10n
+
+# GRUB_DISTRIBUTOR is the boot loader's id (ADR-0322); the entries show
+# the system's name. Debian's script names its entries "<GRUB_DISTRIBUTOR>
+# GNU/Linux", or "GNU/Linux" when it is empty.
+name="@DISTRO_NAME@"
+os="${GRUB_DISTRIBUTOR:+${GRUB_DISTRIBUTOR} }GNU/Linux"
+recovery_title="$(grub_text recovery)"
+versions_title="$(grub_text versions)"
+basic_title="${name} ($(grub_text basic))"
+generated="$(mktemp)"
+trap 'rm -f "$generated"' EXIT
+# Debian's titles in English whatever the language of the shell that runs
+# update-grub, so that they are recognised below.
+LC_ALL=C "$debian" "$@" > "$generated"
+
+# The first recovery entry of the submenu, one level out, as the top-level
+# "Recovery" entry with an id of its own.
+recovery="$(awk -v os="$os" '
+    index($0, "\tmenuentry '\''" os ", with Linux ") == 1 && index($0, "(recovery mode)'\''") { inside = 1 }
+    inside { line = $0; sub(/^\t/, "", line); print line }
+    inside && $0 == "\t}" { exit }
+' "$generated")"
+
+# shellcheck disable=SC1003  # awk program in single quotes
+awk -v os="$os" -v name="$name" -v recovery="$recovery" \
+    -v recovery_title="$recovery_title" -v versions_title="$versions_title" \
+    -v basic_title="$basic_title" '
+    function quote_title(text) { gsub(/'\''/, "'\''\\'\'''\''", text); return text }
+    # The kernel draws in the mode the firmware reports, on UEFI asked by
+    # the kernel itself. On QEMU and Bochs GRUB drives the standard VGA card
+    # with its own built-in driver, which shows its menu in 800x600 without
+    # telling the firmware: the kernel then drew in the firmware mode
+    # (1920x1080) on an 800x600 screen and the picture came out garbled. On
+    # a virtual machine the kernel is asked to set 800x600 through the
+    # firmware, so both agree. Real graphics cards are driven through the
+    # firmware by GRUB and keep their mode (gfxpayload=keep).
+    # With BIOS, GRUB'\''s mode can have 24 bits per pixel (VESA), which
+    # the X11 session on the framebuffer cannot use (Xorg fbdev: "mode
+    # initialization failed"): the kernel is given a 32-bit mode instead,
+    # the first one the card has (Nightly 3, item 17).
+    function video_lines(indent,   out) {
+        out = indent "set gfxpayload=keep\n"
+        out = out indent "if [ \"${grub_platform}\" = pc ]; then\n" indent "\tset gfxpayload=1024x768x32,800x600x32,640x480x32,keep\n" indent "fi\n"
+        out = out indent "set basic_video=\n"
+        out = out indent "if [ \"${grub_platform}\" = efi ]; then\n"
+        out = out indent "\tsmbios --type 1 --get-string 4 --set basic_vendor\n"
+        out = out indent "\tif [ \"${basic_vendor}\" = QEMU ]; then\n" indent "\t\tset basic_video=video=efifb:800x600\n" indent "\tfi\n" indent "fi\n"
+        return out
+    }
+    # A recovery entry (ADR-0170, Nightly 3): Debian starts it with
+    # "single", which asks for the root password (locked on this system).
+    # It starts the recovery menu instead, and the firmware framebuffer
+    # draws it (nomodeset), so that it shows on any graphics card.
+    function recovery_linux(line,   indent) {
+        indent = line
+        sub(/[^ \t].*$/, "", indent)
+        sub(/ single( |$)/, " systemd.unit=@DISTRO_ID@-recovery.target nomodeset ${basic_video} ", line)
+        return video_lines(indent) line
+    }
+    inrecovery && /^[ \t]*linux[ \t]/ { $0 = recovery_linux($0) }
+    inrecovery && $0 == "\t}" { inrecovery = 0 }
+    # No messages on screen while the kernel loads.
+    /^[ \t]*echo[ \t]/ { next }
+    index($0, "menuentry '\''" os "'\''") == 1 {
+        sub("menuentry '\''" os "'\''", "menuentry '\''" quote_title(name) "'\''")
+        simple = 1
+    }
+    index($0, "submenu '\''Advanced options for " os "'\''") == 1 {
+        sub("submenu '\''Advanced options for " os "'\''", "submenu '\''" quote_title(versions_title) "'\''")
+    }
+    index($0, "\tmenuentry '\''" os ", with Linux ") == 1 {
+        title = $0
+        sub("^\tmenuentry '\''" os ", with Linux ", "", title)
+        sub(/'\''.*/, "", title)
+        if (sub(/ \(recovery mode\)$/, "", title)) {
+            label = recovery_title ", Linux " title
+            inrecovery = 1
+        } else {
+            label = name ", Linux " title
+        }
+        rest = $0
+        sub(/^\tmenuentry '\''[^'\'']*'\''/, "", rest)
+        $0 = "\tmenuentry '\''" quote_title(label) "'\''" rest
+    }
+    { print }
+    simple { main = main $0 "\n" }
+    # After the main entry closes, the top-level entry for basic graphics and
+    # the recovery entry.
+    simple && $0 == "}" {
+        simple = 0
+        # The same entry with the kernel told not to load a graphics driver:
+        # the framebuffer of the firmware draws the screen (simpledrm).
+        basic = main
+        sub(/\n$/, "", basic)
+        n = split(basic, lines, "\n")
+        basic = ""
+        for (i = 1; i <= n; i++) {
+            line = lines[i]
+            if (i == 1) {
+                sub(/'\''[^'\'']*'\''/, "'\''" quote_title(basic_title) "'\''", line)
+                sub(/'\''([^'\'']*)'\'' \{$/, "'\''@DISTRO_ID@-basic-graphics'\'' {", line)
+            } else if (line ~ /^[ \t]*linux[ \t]/) {
+                basic = basic video_lines("\t")
+                line = line " nomodeset ${basic_video}"
+            }
+            basic = basic line "\n"
+        }
+        printf "%s", basic
+        if (recovery != "") {
+            first = recovery
+            sub(/\n.*/, "", first)
+            body = substr(recovery, length(first) + 2)
+            sub(/^menuentry '\''[^'\'']*'\''/, "menuentry '\''" quote_title(recovery_title) "'\''", first)
+            sub(/'\''([^'\'']*)'\'' \{$/, "'\''@DISTRO_ID@-recovery'\'' {", first)
+            gsub(/[ \t]*echo[ \t][^\n]*\n/, "", body)
+            n = split(body, lines, "\n")
+            body = ""
+            for (i = 1; i <= n; i++) {
+                line = lines[i]
+                if (line ~ /^[ \t]*linux[ \t]/) line = recovery_linux(line)
+                body = body line (i < n ? "\n" : "")
+            }
+            print first
+            print body
+        }
+    }
+' "$generated"

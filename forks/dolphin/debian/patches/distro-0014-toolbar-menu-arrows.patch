@@ -1,0 +1,139 @@
+Description: Take the separate menu arrows off the back, forward and view mode
+ buttons; the history menus open on a long press and the view mode menu on a click.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -84,14 +84,19 @@
+ #include <QFileInfo>
+ #include <QFontDatabase>
+ #include <QLineEdit>
++#include <QMenu>
+ #include <QMenuBar>
+ #include <QMimeType>
++#include <QMouseEvent>
+ #include <QPaintEvent>
+ #include <QPainter>
++#include <QPointer>
+ #include <QPushButton>
+ #include <QShowEvent>
+ #include <QStandardPaths>
++#include <QStyle>
+ #include <QTimer>
++#include <QToolBar>
+ #include <QToolButton>
+ #include <QWindow>
+ #include <QtConcurrentRun>
+@@ -114,6 +119,102 @@ const int CurrentDolphinVersion = 202;
+ const int MaxNumberOfNavigationentries = 12;
+ // The maximum number of "Go to Tab" shortcuts
+ const int MaxActivateTabShortcuts = 9;
++
++// @DISTRO_BRAND@ Files: the toolbar buttons that carry a menu are plain
++// buttons without the separate arrow beside them. Back and forward open
++// their history on a long press, as a delayed pop-up menu does; the view
++// mode button opens its menu on a click. The same actions stay in the menus
++// and have their shortcuts. No Q_OBJECT: the class has no signals
++// or slots of its own.
++class LongPressMenu : public QObject
++{
++public:
++    LongPressMenu(QToolButton *button, QMenu *menu)
++        : QObject(button)
++        , m_button(button)
++        , m_menu(menu)
++        , m_timer(this)
++    {
++        m_timer.setSingleShot(true);
++        m_timer.setInterval(button->style()->styleHint(QStyle::SH_ToolButton_PopupDelay, nullptr, button));
++        connect(&m_timer, &QTimer::timeout, this, [this] {
++            if (m_button->isDown() && m_menu) {
++                m_button->setDown(false);
++                m_menu->exec(m_button->mapToGlobal(QPoint(0, m_button->height())));
++                m_button->setDown(false);
++            }
++        });
++        button->installEventFilter(this);
++    }
++
++protected:
++    bool eventFilter(QObject *watched, QEvent *event) override
++    {
++        switch (event->type()) {
++        case QEvent::MouseButtonPress:
++            if (static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton && m_button->isEnabled()) {
++                m_timer.start();
++            }
++            break;
++        case QEvent::MouseButtonRelease:
++        case QEvent::Leave:
++        case QEvent::Hide:
++            m_timer.stop();
++            break;
++        default:
++            break;
++        }
++        return QObject::eventFilter(watched, event);
++    }
++
++private:
++    QToolButton *m_button;
++    QPointer<QMenu> m_menu;
++    QTimer m_timer;
++};
++
++// Takes the menu arrow off the toolbar buttons listed above, now and for the
++// buttons the toolbar creates later (it rebuilds them when it is configured).
++class ToolBarMenuArrowFilter : public QObject
++{
++public:
++    explicit ToolBarMenuArrowFilter(QToolBar *toolBar)
++        : QObject(toolBar)
++    {
++        const auto buttons = toolBar->findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly);
++        for (QToolButton *button : buttons) {
++            plain(button);
++        }
++        toolBar->installEventFilter(this);
++    }
++
++protected:
++    bool eventFilter(QObject *watched, QEvent *event) override
++    {
++        if (event->type() == QEvent::ChildPolished) {
++            plain(qobject_cast<QToolButton *>(static_cast<QChildEvent *>(event)->child()));
++        }
++        return QObject::eventFilter(watched, event);
++    }
++
++private:
++    static void plain(QToolButton *button)
++    {
++        static const QStringList names = {QStringLiteral("go_back"), QStringLiteral("go_forward"), QStringLiteral("view_mode")};
++        if (!button || !button->defaultAction() || !names.contains(button->defaultAction()->objectName())) {
++            return;
++        }
++        if (button->defaultAction()->objectName() == QLatin1String("view_mode")) {
++            // The view mode button draws its menu from its action: one click
++            // opens it, with no arrow beside the button.
++            button->setPopupMode(QToolButton::InstantPopup);
++        } else if (button->menu()) {
++            new LongPressMenu(button, button->menu());
++            button->setMenu(nullptr);
++            button->setPopupMode(QToolButton::DelayedPopup);
++        }
++    }
++};
+ }
+ 
+ DolphinMainWindow::DolphinMainWindow()
+@@ -269,6 +370,7 @@ DolphinMainWindow::DolphinMainWindow()
+     auto *middleClickEventFilter = new MiddleClickActionEventFilter(this);
+     connect(middleClickEventFilter, &MiddleClickActionEventFilter::actionMiddleClicked, this, &DolphinMainWindow::slotToolBarActionMiddleClicked);
+     toolBar()->installEventFilter(middleClickEventFilter);
++    new ToolBarMenuArrowFilter(toolBar());
+ 
+     setupWhatsThis();
+ 

@@ -1,0 +1,30 @@
+# Installed by @DISTRO_ID@-desktop (ADR-0369). The Welcome app opens full
+# screen at the first login, started by the session without an activation
+# token: KWin's focus stealing prevention then left it inactive, and an
+# inactive full-screen window stays under the top bar and the dock. With
+# no prevention for it (fsplevel 0, forced: Rules::Force is 2 in KWin
+# 6.3.6) it is active when it opens, and KWin raises it above them.
+[General]
+count=2
+rules=@DISTRO_ID@-welcome,@DISTRO_ID@-quicklook
+
+[@DISTRO_ID@-welcome]
+Description=@DISTRO_NAME@ Welcome opens in front
+wmclass=@DISTRO_ID@-welcome
+wmclassmatch=1
+fsplevel=0
+fsplevelrule=2
+
+# Quick Look (Files, space bar) is a floating glass window: centred on the
+# screen, with no frame of KWin's around it and no entry in the dock. Rule
+# values: Force is 2 in KWin 6.3.6.
+[@DISTRO_ID@-quicklook]
+Description=@DISTRO_NAME@ Quick Look floats in the middle
+wmclass=@DISTRO_ID@-quicklook
+wmclassmatch=1
+placement=Centered
+placementrule=2
+noborder=true
+noborderrule=2
+skiptaskbar=true
+skiptaskbarrule=2

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "John Towner"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-sentiero",
+        "Name": "Sentiero di luce"
+    },
+    "X-PreferredTheme": "dark"
+}

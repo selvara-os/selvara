@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Linux or macOS keyboard shortcuts",
+        "Description[de]": "Tastenkürzel wie unter Linux oder macOS",
+        "Description[es]": "Atajos de teclado de Linux o macOS",
+        "Description[fr]": "Raccourcis clavier Linux ou macOS",
+        "Description[it]": "Scorciatoie da tastiera Linux o macOS",
+        "Description[nl]": "Sneltoetsen van Linux of macOS",
+        "Icon": "preferences-desktop-keyboard-shortcut",
+        "Name": "Shortcut Scheme",
+        "Name[de]": "Tastenschema",
+        "Name[es]": "Esquema de atajos",
+        "Name[fr]": "Schéma de raccourcis",
+        "Name[it]": "Schema scorciatoie",
+        "Name[nl]": "Sneltoetsschema"
+    },
+    "X-KDE-Keywords": "shortcut,keyboard,command,mac,macos,linux,ctrl,super,alt,option,start menu,app menu",
+    "X-KDE-Keywords[it]": "scorciatoie,tastiera,comando,mac,macos,linux,ctrl,super,alt,opzione,menu start,menu app",
+    "X-KDE-System-Settings-Parent-Category": "keyboard",
+    "X-KDE-Weight": 5
+}

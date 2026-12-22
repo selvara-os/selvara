@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Calamares job (ADR-0418), after fstab: a swap file below zram in the new
+# system. The logic is @DISTRO_ID@-base's make-swapfile (ADR-0430), which
+# also gives the swap file to systems installed before it. Never fails the
+# installation: without a swap file the system still has zram.
+set -u
+
+target="$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g')"
+if [ -z "${target}" ] || [ ! -d "${target}/etc" ]; then echo "swapfile: no target"; exit 0; fi
+/usr/lib/@DISTRO_ID@/make-swapfile "${target}" || echo "swapfile: make-swapfile failed, zram only"
+exit 0

@@ -1,0 +1,7 @@
+@DISTRO_ID@-scheduler (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release from the package pipeline: scx_lavd 1.1.5 (sched_ext), built
+    from the pinned upstream tag with its Rust crates vendored and their
+    licences recorded (ADR-0940). Replaces the trial package built by hand.
+
+ -- @DISTRO_MAINTAINER@  Fri, 11 Dec 2026 19:00:00 +0100

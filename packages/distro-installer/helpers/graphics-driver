@@ -1,0 +1,133 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs in the new system during installation, after its driver signing key
+# exists (dkms-resign). On a computer with an NVIDIA card of the Maxwell
+# generation or newer it installs the newest driver for that card by itself
+# (ADR-0932): Turing and newer get NVIDIA's own driver, Maxwell to Volta
+# Debian's. It does so only with a connection and with Secure Boot off (the
+# key approval needs the user, so it cannot run here); otherwise, or when
+# anything fails, the free driver stays and System Drivers offers the driver
+# later. A Kepler card keeps the open driver and the full desktop, with
+# NVIDIA's 470 driver as a choice in System Drivers (ADR-0310). AMD and Intel
+# cards need nothing. The outcome is in /var/log/@DISTRO_ID@-drivers.log and
+# in /var/lib/@DISTRO_ID@/graphics-install (read by System Drivers). Never
+# fails the installation.
+set -u
+
+libexec=/usr/libexec/@DISTRO_ID@
+record=/var/lib/@DISTRO_ID@/graphics-install
+resolver=/run/@DISTRO_ID@-installer/resolv.conf
+
+note() {
+    "${libexec}/drivers-log" installer "$*"
+}
+
+# record RESULT: installed, offline, secure-boot or failed.
+record() {
+    mkdir -p "${record%/*}"
+    {
+        echo "result=$1"
+        echo "kind=${GPU_CHOICE}"
+        if [ "$1" = installed ]; then
+            if [ "${GPU_CHOICE}" = nvidia-newer ]; then
+                package=nvidia-driver-libs
+                echo "source=NVIDIA"
+            else
+                package=nvidia-driver-libs
+                echo "source=Debian"
+            fi
+            echo "version=$(dpkg-query -W -f='${Version}' "${package}" 2>/dev/null)"
+            echo "licence=NVIDIA proprietary"
+        fi
+    } > "${record}"
+}
+
+# Secure Boot refuses a driver signed with this computer's new key until the
+# user approves it. When the state cannot be read on a UEFI computer, it
+# counts as on.
+secure_boot_blocks() {
+    state="$(mokutil --sb-state 2>&1)"
+    case "${state}" in
+        *"SecureBoot enabled"*) return 0 ;;
+        *"SecureBoot disabled"*|*"doesn't support Secure Boot"*|*"not supported on this system"*) return 1 ;;
+    esac
+    [ -d /sys/firmware/efi ]
+}
+
+# The new system's /run is empty: when its resolver file points there, the
+# installation medium's name servers (graphics-network) are put in place for
+# this step only.
+borrowed=""
+borrow_resolver() {
+    [ -s /etc/resolv.conf ] && return 0
+    [ -s "${resolver}" ] || return 0
+    target="$(readlink -m /etc/resolv.conf)"
+    case "${target}" in
+        /run/*)
+            mkdir -p "${target%/*}" && cp "${resolver}" "${target}" && borrowed="${target}" ;;
+    esac
+}
+return_resolver() {
+    [ -n "${borrowed}" ] && rm -f "${borrowed}"
+}
+
+if [ ! -x "${libexec}/gpu-detect" ]; then
+    echo "graphics-driver: no gpu-detect in the new system" >&2
+    exit 0
+fi
+eval "$("${libexec}/gpu-detect")"
+
+if [ -z "${GPU_ID}" ]; then
+    note "no NVIDIA graphics card visible (the computer starts on ${GPU_BOOT_ID:-no card}): nothing to install"
+    exit 0
+fi
+test_note=""
+[ "${GPU_TEST}" = 1 ] && test_note=" (test override in a virtual machine)"
+note "graphics card ${GPU_ID} ${GPU_NAME}, driver now ${GPU_DRIVER}, mode ${GPU_MODE} (the computer starts on ${GPU_BOOT_ID})${test_note}: ${GPU_CHOICE}"
+
+case "${GPU_CHOICE}" in
+    nvidia-470)
+        # Nightly 3, Block 2 item 13: the 470 driver cannot run the full
+        # desktop (no GBM, ADR-0311), so a Kepler card keeps the open driver
+        # and the full desktop. The first login explains this once
+        # (driver-offer); the 470 driver stays a choice in System Drivers.
+        note "nvidia-470: not installed; the open driver keeps the full desktop, the 470 driver is offered in System Drivers"
+        ;;
+    nvidia|nvidia-newer)
+        if [ "${GPU_TEST}" = 1 ]; then
+            note "${GPU_CHOICE}: test override, nothing is downloaded"
+            exit 0
+        fi
+        if [ "$(dpkg --print-architecture)" != amd64 ]; then
+            note "${GPU_CHOICE}: not installed on this kind of computer; the free driver stays"
+            exit 0
+        fi
+        if secure_boot_blocks; then
+            note "${GPU_CHOICE}: Secure Boot is on, so the driver could not load without an approval; the free driver stays, System Drivers offers it"
+            record secure-boot
+            exit 0
+        fi
+        borrow_resolver
+        if [ "${GPU_CHOICE}" = nvidia-newer ]; then
+            probe=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/Release
+        else
+            probe=https://deb.debian.org/debian/dists/trixie/Release
+        fi
+        if ! curl -fsS -I --max-time 20 -o /dev/null "${probe}"; then
+            note "${GPU_CHOICE}: no connection; the free driver stays, offered after the first login and in System Drivers"
+            record offline
+        elif "${libexec}/driver-install" --at-install "${GPU_CHOICE}"; then
+            record installed
+            note "${GPU_CHOICE}: installed ($(tr '\n' ' ' < "${record}"))"
+        else
+            record failed
+            note "${GPU_CHOICE}: not installed; the free driver stays, System Drivers offers it"
+        fi
+        return_resolver
+        ;;
+    *)
+        note "no NVIDIA driver for this card: the free driver stays"
+        ;;
+esac
+exit 0

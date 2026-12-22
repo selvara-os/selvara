@@ -1,0 +1,3 @@
+# The crates are vendored at build time (cargo vendor), so their directories are
+# not in the source package; the paragraphs name them for the binary's notices.
+@DISTRO_ID@-scheduler source: superfluous-file-pattern *

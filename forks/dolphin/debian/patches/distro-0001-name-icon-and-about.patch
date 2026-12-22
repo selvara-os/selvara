@@ -1,0 +1,363 @@
+Description: Name the application @DISTRO_BRAND@ Files in its window
+ titles, About, menu entry and metainfo, with its icon from the system theme
+ (system-file-manager); point the home page and bug reports at
+ @DISTRO_NAME@; hide the About KDE and Handbook entries of the Help menu (no
+ handbook is installed); say Files instead of Dolphin in the messages and
+ settings people see.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+diff --git a/src/admin/workerintegration.cpp b/src/admin/workerintegration.cpp
+index 0bf6b28..1c735e0 100644
+--- a/src/admin/workerintegration.cpp
++++ b/src/admin/workerintegration.cpp
+@@ -78,8 +78,8 @@ void Admin::guideUserTowardsUsingAdminWorker()
+ 
+     KMessageBox::information(
+         nullptr,
+-        xi18nc("@info",
+-               "<para>Make use of your administrator rights in Dolphin:<numberedlist>"
++        xi18nd("@DISTRO_ID@-files",
++               "<para>Use your administrator rights in Files:<numberedlist>"
+                "<numbereditem>Navigate to the file or folder you want to change.</numbereditem>"
+                "<numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>"
+                "Default shortcut: <shortcut>%2</shortcut></numbereditem>"
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+index 739497a..a88c5ee 100644
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -201,6 +201,15 @@ DolphinMainWindow::DolphinMainWindow()
+     setupGUI(Save | Create | ToolBar, usePhoneUi ? QStringLiteral("dolphinuiforphones.rc") : QString() /* load the default dolphinui.rc file */);
+     stateChanged(QStringLiteral("new_file"));
+ 
++    // @DISTRO_BRAND@ Files ships no handbook, and the Help menu does not show
++    // the about page of the KDE community (credits stay in About).
++    for (const auto standardAction : {KStandardAction::AboutKDE, KStandardAction::HelpContents}) {
++        if (QAction *action = actionCollection()->action(KStandardAction::name(standardAction))) {
++            action->setVisible(false);
++            action->setEnabled(false);
++        }
++    }
++
+     QClipboard *clipboard = QApplication::clipboard();
+     connect(clipboard, &QClipboard::dataChanged, this, &DolphinMainWindow::updatePasteAction);
+ 
+@@ -1733,7 +1742,7 @@ void DolphinMainWindow::setupActions()
+ 
+     QAction *newWindow = KStandardAction::openNew(this, &DolphinMainWindow::openNewMainWindow, actionCollection());
+     newWindow->setText(i18nc("@action:inmenu File", "New &Window"));
+-    newWindow->setToolTip(i18nc("@info", "Open a new Dolphin window"));
++    newWindow->setToolTip(i18nd("@DISTRO_ID@-files", "Open a new Files window"));
+     newWindow->setWhatsThis(xi18nc("@info:whatsthis",
+                                    "This opens a new "
+                                    "window just like this one with the current location."
+diff --git a/src/dolphinviewcontainer.cpp b/src/dolphinviewcontainer.cpp
+index 10567db..568c95b 100644
+--- a/src/dolphinviewcontainer.cpp
++++ b/src/dolphinviewcontainer.cpp
+@@ -115,7 +115,7 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
+ #if !defined(Q_OS_WIN) && !defined(Q_OS_HAIKU)
+     if (getuid() == 0) {
+         // We must be logged in as the root user; show a big scary warning
+-        showMessage(i18n("Running Dolphin as root can be dangerous. Please be careful."), KMessageWidget::Warning);
++        showMessage(i18nd("@DISTRO_ID@-files", "Files is running as an administrator. Be careful: changes here can affect the whole system."), KMessageWidget::Warning);
+     }
+ #endif
+ 
+@@ -868,11 +868,10 @@ void DolphinViewContainer::slotUrlNavigatorLocationChanged(const QUrl &url)
+         }
+     } else if (KProtocolManager::isSourceProtocol(url)) {
+         if (url.scheme().startsWith(QLatin1String("http"))) {
+-            showMessage(i18nc("@info:status", // krazy:exclude=qmethods
+-                              "Dolphin does not support web pages, the web browser has been launched"),
++            showMessage(i18nd("@DISTRO_ID@-files", "Files does not show web pages, so the page was opened in the web browser."),
+                         KMessageWidget::Information);
+         } else {
+-            showMessage(i18nc("@info:status", "Protocol not supported by Dolphin, default application has been launched"), KMessageWidget::Information);
++            showMessage(i18nd("@DISTRO_ID@-files", "Files cannot show this location, so it was opened with its default app."), KMessageWidget::Information);
+         }
+ 
+         QDesktopServices::openUrl(url);
+diff --git a/src/main.cpp b/src/main.cpp
+index 0142e01..17bc9cf 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -72,7 +72,7 @@ int main(int argc, char **argv)
+     KIconTheme::initTheme();
+ 
+     QApplication app(argc, argv);
+-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin"), app.windowIcon()));
++    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-file-manager"), app.windowIcon()));
+ 
+ #if HAVE_STYLE_MANAGER
+     /**
+@@ -91,13 +91,17 @@ int main(int argc, char **argv)
+ 
+     KLocalizedString::setApplicationDomain(dolphinTranslationDomain);
+ 
++    // The application is @DISTRO_BRAND@ Files: its name in window titles and
++    // in About, from the @DISTRO_ID@-files catalogue. The credits below stay.
+     KAboutData aboutData(QStringLiteral("dolphin"),
+-                         i18n("Dolphin"),
++                         i18nd("@DISTRO_ID@-files", "%1 Files", QStringLiteral("@DISTRO_BRAND@")),
+                          QStringLiteral(DOLPHIN_VERSION_STRING),
+                          i18nc("@title", "File Manager"),
+                          KAboutLicense::GPL,
+                          i18nc("@info:credit", "(C) 2006-2025 The Dolphin Developers"));
+-    aboutData.setHomepage(QStringLiteral("https://apps.kde.org/dolphin"));
++    aboutData.setHomepage(QStringLiteral("@DISTRO_HOME_URL@"));
++    aboutData.setBugAddress(QByteArrayLiteral("@DISTRO_BUG_URL@"));
++    aboutData.setOtherText(i18nd("@DISTRO_ID@-files", "Based on Dolphin, the file manager of the KDE community."));
+     aboutData.addAuthor(i18nc("@info:credit", "Felix Ernst"),
+                         i18nc("@info:credit", "Maintainer (since 2021) and developer"),
+                         QStringLiteral("felixernst@kde.org"));
+diff --git a/src/org.kde.dolphin.appdata.xml b/src/org.kde.dolphin.appdata.xml
+index 2aadad9..1c657c7 100644
+--- a/src/org.kde.dolphin.appdata.xml
++++ b/src/org.kde.dolphin.appdata.xml
+@@ -7,67 +7,12 @@
+     <name translate="no">KDE</name>
+     <url>https://kde.org</url>
+   </developer>
+-  <name>Dolphin</name>
+-  <name xml:lang="ar">دولفين</name>
+-  <name xml:lang="ast">Dolphin</name>
+-  <name xml:lang="az">Dolphin</name>
+-  <name xml:lang="be">Dolphin</name>
+-  <name xml:lang="bg">Dolphin</name>
+-  <name xml:lang="bs">Dolphin</name>
+-  <name xml:lang="ca">Dolphin</name>
+-  <name xml:lang="ca-valencia">Dolphin</name>
+-  <name xml:lang="cs">Dolphin</name>
+-  <name xml:lang="da">Dolphin</name>
+-  <name xml:lang="de">Dolphin</name>
+-  <name xml:lang="el">Dolphin</name>
+-  <name xml:lang="en-GB">Dolphin</name>
+-  <name xml:lang="eo">Dolfin</name>
+-  <name xml:lang="es">Dolphin</name>
+-  <name xml:lang="et">Dolphin</name>
+-  <name xml:lang="eu">Dolphin</name>
+-  <name xml:lang="fi">Dolphin</name>
+-  <name xml:lang="fr">Dolphin</name>
+-  <name xml:lang="gl">Dolphin</name>
+-  <name xml:lang="he">Dolphin</name>
+-  <name xml:lang="hi">डॉल्फ़िन</name>
+-  <name xml:lang="hu">Dolphin</name>
+-  <name xml:lang="ia">Dolphin</name>
+-  <name xml:lang="id">Dolphin</name>
+-  <name xml:lang="ie">Dolphin</name>
+-  <name xml:lang="is">Dolphin</name>
+-  <name xml:lang="it">Dolphin</name>
+-  <name xml:lang="ja">Dolphin</name>
+-  <name xml:lang="ka">Dolphin</name>
+-  <name xml:lang="ko">Dolphin</name>
+-  <name xml:lang="lt">Dolphin</name>
+-  <name xml:lang="lv">Dolphin</name>
+-  <name xml:lang="ml">ഡോൾഫിൻ</name>
+-  <name xml:lang="my">လင်းပိုင်</name>
+-  <name xml:lang="nb">Dolphin</name>
+-  <name xml:lang="nds">Dolphin</name>
+-  <name xml:lang="nl">Dolphin</name>
+-  <name xml:lang="nn">Dolphin</name>
+-  <name xml:lang="pa">ਡਾਲਫਿਨ</name>
+-  <name xml:lang="pl">Dolphin</name>
+-  <name xml:lang="pt">Dolphin</name>
+-  <name xml:lang="pt-BR">Dolphin</name>
+-  <name xml:lang="ro">Dolphin</name>
+-  <name xml:lang="ru">Dolphin</name>
+-  <name xml:lang="sa">डॉल्फिन</name>
+-  <name xml:lang="sk">Dolphin</name>
+-  <name xml:lang="sl">Dolphin</name>
+-  <name xml:lang="sr">Делфин</name>
+-  <name xml:lang="sr-Latn">Dolphin</name>
+-  <name xml:lang="sr-ijekavian">Делфин</name>
+-  <name xml:lang="sr-ijekavianlatin">Dolphin</name>
+-  <name xml:lang="sv">Dolphin</name>
+-  <name xml:lang="ta">டால்பின்</name>
+-  <name xml:lang="tr">Dolphin</name>
+-  <name xml:lang="uk">Dolphin</name>
+-  <name xml:lang="vi">Dolphin</name>
+-  <name xml:lang="x-test">xxDolphinxx</name>
+-  <name xml:lang="zh-CN">Dolphin 文件管理器</name>
+-  <name xml:lang="zh-TW">Dolphin</name>
++  <name>Files</name>
++  <name xml:lang="de">Dateien</name>
++  <name xml:lang="es">Archivos</name>
++  <name xml:lang="fr">Fichiers</name>
++  <name xml:lang="it">File</name>
++  <name xml:lang="nl">Bestanden</name>
+   <summary>Manage your files</summary>
+   <summary xml:lang="ar">أدر ملفاتك</summary>
+   <summary xml:lang="be">Кіраванне файламі</summary>
+diff --git a/src/org.kde.dolphin.desktop b/src/org.kde.dolphin.desktop
+index df0ef4d..72b9ade 100755
+--- a/src/org.kde.dolphin.desktop
++++ b/src/org.kde.dolphin.desktop
+@@ -1,67 +1,12 @@
+ [Desktop Entry]
+-Name=Dolphin
+-Name[ar]=دولفين
+-Name[ast]=Dolphin
+-Name[az]=Dolphin
+-Name[be]=Dolphin
+-Name[bg]=Dolphin
+-Name[ca]=Dolphin
+-Name[ca@valencia]=Dolphin
+-Name[cs]=Dolphin
+-Name[da]=Dolphin
+-Name[de]=Dolphin
+-Name[el]=Dolphin
+-Name[en_GB]=Dolphin
+-Name[eo]=Dolfin
+-Name[es]=Dolphin
+-Name[et]=Dolphin
+-Name[eu]=Dolphin
+-Name[fi]=Dolphin
+-Name[fr]=Dolphin
+-Name[gl]=Dolphin
+-Name[he]=Dolphin
+-Name[hi]=डॉल्फ़िन
+-Name[hu]=Dolphin
+-Name[ia]=Dolphin
+-Name[id]=Dolphin
+-Name[ie]=Dolphin
+-Name[is]=Dolphin
+-Name[it]=Dolphin
+-Name[ja]=Dolphin
+-Name[ka]=Dolphin
+-Name[ko]=Dolphin
+-Name[lt]=Dolphin
+-Name[lv]=Dolphin
+-Name[ml]=ഡോള്‍ഫിന്‍
+-Name[my]=လင်းပိုင်
+-Name[nb]=Dolphin
+-Name[nl]=Dolphin
+-Name[nn]=Dolphin
+-Name[pa]=ਡਾਲਫਿਨ
+-Name[pl]=Dolphin
+-Name[pt]=Dolphin
+-Name[pt_BR]=Dolphin
+-Name[ro]=Dolphin
+-Name[ru]=Dolphin
+-Name[sa]=डॉल्फिन
+-Name[se]=Dolphin
+-Name[sk]=Dolphin
+-Name[sl]=Dolphin
+-Name[sr]=Делфин
+-Name[sr@ijekavian]=Делфин
+-Name[sr@ijekavianlatin]=Dolphin
+-Name[sr@latin]=Dolphin
+-Name[sv]=Dolphin
+-Name[ta]=டால்பின்
+-Name[tok]=ilo ijo Dolphin
+-Name[tr]=Dolphin
+-Name[uk]=Dolphin
+-Name[vi]=Dolphin
+-Name[x-test]=xxDolphinxx
+-Name[zh_CN]=Dolphin 文件管理器
+-Name[zh_TW]=Dolphin
++Name=Files
++Name[de]=Dateien
++Name[es]=Archivos
++Name[fr]=Fichiers
++Name[it]=File
++Name[nl]=Bestanden
+ Exec=dolphin %u
+-Icon=org.kde.dolphin
++Icon=system-file-manager
+ Type=Application
+ X-DocPath=dolphin/index.html
+ Categories=Qt;KDE;System;FileTools;FileManager;
+diff --git a/src/settings/contextmenu/contextmenusettingspage.cpp b/src/settings/contextmenu/contextmenusettingspage.cpp
+index b3585e3..554f0cd 100644
+--- a/src/settings/contextmenu/contextmenusettingspage.cpp
++++ b/src/settings/contextmenu/contextmenusettingspage.cpp
+@@ -204,9 +204,7 @@ void ContextMenuSettingsPage::applySettings()
+         if (!laterSelected) {
+             KMessageBox::ButtonCode promptRestart =
+                 KMessageBox::questionTwoActions(window(),
+-                                                i18nc("@info",
+-                                                      "Dolphin must be restarted to apply the "
+-                                                      "updated version control system settings."),
++                                                i18nd("@DISTRO_ID@-files", "Files must be restarted to apply the updated version control settings."),
+                                                 i18nc("@info", "Restart now?"),
+                                                 KGuiItem(QApplication::translate("KStandardGuiItem", "&Restart"), QStringLiteral("dialog-restart")),
+                                                 KGuiItem(QApplication::translate("KStandardGuiItem", "&Later"), QStringLiteral("dialog-later")));
+diff --git a/src/settings/dolphinsettingsdialog.cpp b/src/settings/dolphinsettingsdialog.cpp
+index 6410d96..d918475 100644
+--- a/src/settings/dolphinsettingsdialog.cpp
++++ b/src/settings/dolphinsettingsdialog.cpp
+@@ -44,7 +44,7 @@ DolphinSettingsDialog::DolphinSettingsDialog(const QUrl &url, QWidget *parent, K
+     // Interface
+     InterfaceSettingsPage *interfaceSettingsPage = new InterfaceSettingsPage(this);
+     KPageWidgetItem *interfaceSettingsFrame = addPage(interfaceSettingsPage, i18nc("@title:group Interface settings", "Interface"));
+-    interfaceSettingsFrame->setIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin")));
++    interfaceSettingsFrame->setIcon(QIcon::fromTheme(QStringLiteral("system-file-manager")));
+     connect(interfaceSettingsPage, &InterfaceSettingsPage::changed, this, &DolphinSettingsDialog::enableApply);
+ 
+     // View
+diff --git a/src/settings/interface/confirmationssettingspage.cpp b/src/settings/interface/confirmationssettingspage.cpp
+index ea8ef6d..6e201de 100644
+--- a/src/settings/interface/confirmationssettingspage.cpp
++++ b/src/settings/interface/confirmationssettingspage.cpp
+@@ -52,7 +52,7 @@ ConfirmationsSettingsPage::ConfirmationsSettingsPage(QWidget *parent)
+     m_confirmEmptyTrash = new QCheckBox(i18nc("@option:check Ask for confirmation when", "Emptying trash"), this);
+     m_confirmDelete = new QCheckBox(i18nc("@option:check Ask for confirmation when", "Deleting files or folders"), this);
+ 
+-    QLabel *confirmLabelDolphin = new QLabel(i18nc("@title:group", "Ask for confirmation in Dolphin when:"), this);
++    QLabel *confirmLabelDolphin = new QLabel(i18nd("@DISTRO_ID@-files", "Ask for confirmation in Files when:"), this);
+     confirmLabelDolphin->setWordWrap(true);
+ 
+     m_confirmClosingMultipleTabs = new QCheckBox(i18nc("@option:check Ask for confirmation in Dolphin when", "Closing windows with multiple tabs"), this);
+diff --git a/src/settings/interface/folderstabssettingspage.cpp b/src/settings/interface/folderstabssettingspage.cpp
+index c4bc0d7..dc4762f 100644
+--- a/src/settings/interface/folderstabssettingspage.cpp
++++ b/src/settings/interface/folderstabssettingspage.cpp
+@@ -101,7 +101,7 @@ FoldersTabsSettingsPage::FoldersTabsSettingsPage(QWidget *parent)
+     topLayout->addItem(new QSpacerItem(0, Dolphin::VERTICAL_SPACER_HEIGHT, QSizePolicy::Fixed, QSizePolicy::Fixed));
+     // Opening Folders
+     auto *openingFoldersLabel = new QLabel{i18nc("@label:checkbox", "Opening Folders:")};
+-    m_openExternallyCalledFolderInNewTab = new QCheckBox(i18nc("@option:check Opening Folders", "Keep a single Dolphin window, opening new folders in tabs"));
++    m_openExternallyCalledFolderInNewTab = new QCheckBox(i18nd("@DISTRO_ID@-files", "Keep a single Files window, opening new folders in tabs"));
+     openingFoldersLabel->setAccessibleName(m_openExternallyCalledFolderInNewTab->text());
+     topLayout->addRow(openingFoldersLabel, m_openExternallyCalledFolderInNewTab);
+     // Window
+diff --git a/src/settings/interface/previewssettingspage.cpp b/src/settings/interface/previewssettingspage.cpp
+index fbdcc80..1d045db 100644
+--- a/src/settings/interface/previewssettingspage.cpp
++++ b/src/settings/interface/previewssettingspage.cpp
+@@ -96,11 +96,11 @@ PreviewsSettingsPage::PreviewsSettingsPage(QWidget *parent)
+         m_enableRemoteFolderThumbnail->setEnabled(i > 0);
+     });
+ 
+-    const auto helpButtonInfo = xi18nc("@info",
+-                                       "<para>Creating <emphasis>previews</emphasis> for remote folders is "
+-                                       "very intensive in terms of network resource usage.</para>"
+-                                       "<para>Disable this if navigating remote folders in Dolphin "
+-                                       "is slow or when accessing storage over metered connections.</para>");
++    const auto helpButtonInfo = xi18nd("@DISTRO_ID@-files",
++                                       "<para>Creating <emphasis>previews</emphasis> for folders on other computers "
++                                       "uses a lot of network data.</para>"
++                                       "<para>Turn this off if browsing those folders in Files is slow "
++                                       "or your connection is metered.</para>");
+     auto contextualHelpButton = new KContextualHelpButton{helpButtonInfo, m_enableRemoteFolderThumbnail, this};
+ 
+     QHBoxLayout *enableRemoteFolderThumbnailLayout = new QHBoxLayout();
+diff --git a/src/settings/viewmodes/generalviewsettingspage.cpp b/src/settings/viewmodes/generalviewsettingspage.cpp
+index 7caffe0..8c4b627 100644
+--- a/src/settings/viewmodes/generalviewsettingspage.cpp
++++ b/src/settings/viewmodes/generalviewsettingspage.cpp
+@@ -40,9 +40,9 @@ GeneralViewSettingsPage::GeneralViewSettingsPage(const QUrl &url, QWidget *paren
+     globalViewPropsLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+ 
+     m_localViewProps = new QRadioButton(i18nc("@option:radio", "Remember display style for each folder"));
+-    QLabel *localViewPropsLabel = new QLabel(i18nc("@info",
+-                                                   "Dolphin will add file system metadata to folders you change view properties for. If that is not possible, "
+-                                                   "a hidden .directory file is created instead."));
++    QLabel *localViewPropsLabel = new QLabel(i18nd("@DISTRO_ID@-files",
++                                                   "Files saves the display style inside each folder you change. Where that is not possible, "
++                                                   "it creates a hidden .directory file instead."));
+     localViewPropsLabel->setFont(QFontDatabase::systemFont(QFontDatabase::SmallestReadableFont));
+     localViewPropsLabel->setWordWrap(true);
+     localViewPropsLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);

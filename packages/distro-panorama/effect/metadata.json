@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "@DISTRO_MAINTAINER_EMAIL@",
+                "Name": "@DISTRO_MAINTAINER_NAME@"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Every window of the desktop at once, and the desktops",
+        "Description[it]": "Tutte le finestre della scrivania insieme, e le scrivanie",
+        "EnabledByDefault": true,
+        "Id": "@DISTRO_ID@_panorama",
+        "License": "GPL-3.0-or-later",
+        "Name": "Panorama"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "declarativescript"
+}

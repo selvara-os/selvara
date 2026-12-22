@@ -1,0 +1,72 @@
+#!/bin/sh
+set -e
+
+# Flatpak apps read the user's fontconfig folder, read-only, so Geist Mono
+# is their monospace font too (ADR-0354).
+# The portal's file dialogs belong to an application named "Portal" with the
+# KDE logo, and the taskbar listed it as an app while a dialog was open. The
+# entry is the original (kept at the diverted name, where the portal package
+# keeps writing it) with a plain name and icon; its permissions stay.
+if [ "$1" = configure ]; then
+    portal=/usr/share/applications/org.freedesktop.impl.portal.desktop.kde.desktop
+    if [ -r "${portal}.kde" ]; then
+        sed -e '/^Name\[/d' -e '/^Comment\[/d' -e '/^GenericName\[/d' \
+            -e 's/^Name=.*/Name=File dialog\nName[it]=Finestra dei file/' \
+            -e 's/^Icon=.*/Icon=system-file-manager/' \
+            "${portal}.kde" > "${portal}.new" && mv -f "${portal}.new" "${portal}"
+    fi
+fi
+
+if [ "$1" = configure ] && command -v flatpak >/dev/null 2>&1; then
+    flatpak override --system --filesystem=xdg-config/fontconfig:ro || true
+fi
+
+# Until the @DISTRO_BRAND@ Store existed, KDE Discover was shown as the
+# Store through a diverted desktop file (ADR-0256). Discover is no longer
+# part of the system (ADR-0374): the diversion goes, and Discover's own
+# file with it, so that a Discover still installed stays out of sight.
+if [ "$1" = configure ] \
+    && [ "$(dpkg-divert --listpackage /usr/share/applications/org.kde.discover.desktop)" = @DISTRO_ID@-desktop ]; then
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --no-rename \
+        --divert /usr/share/applications/org.kde.discover.desktop.kde \
+        /usr/share/applications/org.kde.discover.desktop
+    rm -f /usr/share/applications/org.kde.discover.desktop.kde
+fi
+
+# Printers and scanners that need no driver (Nightly 3, Block 2 item 22):
+# CUPS, ipp-usb and sane-airscan are installed, and nothing looks for
+# printers on the network on its own (Davide, 22 Nov; ADR-0171). Avahi,
+# which announces this computer and finds printers on the local network,
+# is turned off once, on the first install of this version; it starts
+# only when the person adds a printer: plugging in a USB printer starts
+# ipp-usb, which asks for Avahi. cups-browsed (a recommendation of CUPS)
+# is not installed, and CUPS shares no printer. Whatever the person turns
+# on later stays on: the marker keeps this from running again.
+marker=/var/lib/@DISTRO_ID@/printer-discovery-default
+if [ "$1" = configure ] && [ ! -e "${marker}" ]; then
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --no-reload disable avahi-daemon.service avahi-daemon.socket >/dev/null 2>&1 || true
+        if [ -d /run/systemd/system ]; then
+            systemctl stop avahi-daemon.service avahi-daemon.socket >/dev/null 2>&1 || true
+        fi
+    fi
+    mkdir -p /var/lib/@DISTRO_ID@
+    : > "${marker}"
+fi
+
+#DEBHELPER#
+
+# sddm's PAM file gets its own name back (see the preinst, ADR-0831). The
+# file this package shipped was moved away by the preinst; anything else
+# found at the name is kept as /etc/pam.d/sddm.dpkg-old.
+if [ "$1" = configure ] && [ "$(dpkg-divert --listpackage /etc/pam.d/sddm)" = @DISTRO_ID@-desktop ]; then
+    rm -f /etc/pam.d/sddm.dpkg-remove
+    if [ -e /etc/pam.d/sddm ] && [ -e /etc/pam.d/sddm.sddm ]; then
+        mv -f /etc/pam.d/sddm /etc/pam.d/sddm.dpkg-old
+    fi
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /etc/pam.d/sddm.sddm \
+        /etc/pam.d/sddm
+fi
+
+exit 0

@@ -1,0 +1,6 @@
+singleton Style 1.0 Style.qml
+PageLayout 1.0 PageLayout.qml
+ActionButton 1.0 ActionButton.qml
+Field 1.0 Field.qml
+ChoiceList 1.0 ChoiceList.qml
+CheckRow 1.0 CheckRow.qml

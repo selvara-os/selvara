@@ -1,0 +1,5 @@
+@DISTRO_ID@-monitor (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * First version of the @DISTRO_NAME@ Activity Monitor.
+
+ -- @DISTRO_MAINTAINER@  Fri, 04 Dec 2026 08:00:00 +0100

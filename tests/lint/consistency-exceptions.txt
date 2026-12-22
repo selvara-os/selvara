@@ -1,0 +1,30 @@
+# Justified literal values in our QML (tests/lint/consistency.py, ADR-0171):
+# path:regular expression  # reason
+packages/distro-artwork/source/3d/logo3d.py:baseColorFactor=\[47, 174, 133  # the 3D logo's material is the brand green, written into the GLB
+packages/distro-preview/src/qml/PdfView.qml:color: "white"  # the paper of a PDF page, document content
+packages/distro-preview/src/qml/PdfView.qml:Qt.rgba\(0, 0, 0, 0.15\)  # the edge of the paper, document content
+packages/distro-preview/src/qml/PdfView.qml:Qt.rgba\(1, 0.84, 0.04, 0.4\)  # the highlighter colour while dragging, the same as the saved annotation
+packages/distro-preview/src/qml/PageSidebar.qml:color: "white"  # the paper of a page thumbnail, document content
+packages/distro-preview/src/qml/PageSidebar.qml:Qt.rgba\(0, 0, 0, 0.2\)  # the edge of a page thumbnail
+packages/distro-preview/src/qml/SignatureDialog.qml:color: "white"  # the signature pad is paper
+packages/distro-preview/src/qml/SignatureDialog.qml:Qt.rgba\(0, 0, 0, 0.2\)  # the edge of the signature pad
+packages/distro-preview/src/qml/SignatureDialog.qml:14286E  # the ink of a handwritten signature, saved into the PDF
+packages/distro-shell/data/@DISTRO_ID@-windows-app.svg:2FAE85  # the Windows apps icon is artwork drawn in the brand green
+packages/distro-design/controls/Slider.qml:color: "#FFFFFF"  # the knob is white in both themes, as on macOS
+packages/distro-design/controls/Switch.qml:color: "#FFFFFF"  # the knob is white in both themes, as on macOS
+packages/distro-shell/src/qml/ActivityIsland.qml:font.pixelSize: 44  # the timer's and stopwatch's large digits, a display size of their own
+packages/distro-shell/src/qml/ActivityIsland.qml:font.pixelSize: 12  # the small triangle under the timer's ruler, a glyph, not text
+packages/distro-artwork/wallpapers/tools/gen3d.py:rim2?="#  # the light colours of the 3D wallpapers' scenes, picture content, not interface colours
+packages/distro-panorama/effect/contents/ui/Theme.qml:readonly property color  # Panorama runs inside KWin, where the design module cannot be loaded (it probes OpenGL); this file repeats the values of Tokens.qml
+packages/distro-panorama/data/@DISTRO_ID@-panorama.svg:2FAE85  # the Panorama icon is artwork drawn in the brand green
+packages/distro-artwork/greeter/Clock.qml:Qt\.hsla\(accent  # the clock's accent colour mode, computed from the screen's accent
+packages/distro-artwork/greeter/Clock.qml:Qt\.rgba\(r /  # the average colour of the backdrop picture, computed
+packages/distro-artwork/greeter/Clock.qml:Qt\.hsla\(mean  # the clock's colour taken from the backdrop picture, computed
+packages/distro-artwork/tools/avatars.py:2FAE85  # the generator of the profile pictures: artwork in the brand green
+packages/distro-settings/users/ui/Avatar.qml:color: "#FFFFFF"  # the initial letter is white on the person's colour, in both themes
+packages/distro-artwork/avatar/set/13-rings.svg:2FAE85  # the profile pictures are artwork drawn in the palette of the design tokens
+packages/distro-artwork/avatar/set/17-dots.svg:2FAE85  # the profile pictures are artwork drawn in the palette of the design tokens
+packages/distro-artwork/avatar/set/24-aurora.svg:2FAE85  # the profile pictures are artwork drawn in the palette of the design tokens
+packages/distro-shell/src/qml/MixerSlider.qml:color: "#FFFFFF"  # the knob is white in both themes, as in Slider.qml and on macOS
+packages/distro-artwork/lockscreen/contents/lockscreen/LockScreen.qml:color: "black"  # the screen behind the wallpaper while it loads, before any theme is read
+packages/distro-artwork/sddm/Main.qml:color: "black"  # the screen behind the wallpaper while it loads, before any theme is read

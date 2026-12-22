@@ -1,0 +1,47 @@
+# Installed by @DISTRO_ID@-desktop. Alacritty, the terminal, follows the
+# light and dark appearance like every app (ADR-0443). Alacritty 0.15
+# reads this file from $XDG_CONFIG_DIRS when the user has no
+# ~/.config/alacritty/alacritty.toml of their own.
+#
+# The dark colours come first; the user's file, written by the appearance
+# switch (Settings, Control Center, Welcome) and at every login, imports
+# the colours of the current appearance over them. Alacritty watches both
+# files and recolours its open windows when the appearance changes.
+[general]
+import = [
+    "/usr/share/@DISTRO_ID@/alacritty/dark.toml",
+    "~/.config/@DISTRO_ID@/alacritty-colors.toml",
+]
+
+# The window is called "Terminal", whatever the shell sets (ADR-0453), and
+# keeps a margin of the design tokens' medium spacing (12 pixels) around the
+# text, spread evenly when the window does not hold a whole number of lines.
+[window]
+title = "Terminal"
+dynamic_title = false
+dynamic_padding = true
+padding = { x = 12, y = 8 }
+# A new window holds the whole fastfetch output and the prompt without
+# wrapping a line (Nightly 4, item 64b).
+dimensions = { columns = 100, lines = 27 }
+
+# Selvara Glass (Nightly 4): a see-through window with the compositor's blur
+# behind it. KWin has one blur strength for every surface (kwinrc
+# [Effect-blur] BlurStrength), so the terminal blurs as much as the shell.
+# opacity and blur are the keys of Alacritty 0.15's window table (alacritty(5);
+# blur "works on macOS/KDE Wayland"). The colour file imported above makes the
+# window opaque again, without blur, at the animation level Minimal and with
+# Reduce transparency on, as the shell's own glass does.
+opacity = 0.85
+blur = true
+
+# A terminal started from the launcher or the dock starts in the folder it
+# was started in, which for those is "/": it starts in the home folder
+# instead. One started from a folder (Files' "Open in Terminal", another
+# terminal) stays there. Alacritty's own working_directory would force the
+# home folder on those too, and does not expand "~".
+[terminal]
+shell = { program = "/bin/sh", args = [
+    "-c",
+    '''if [ "$(pwd -P)" = / ]; then cd "$HOME" 2>/dev/null || :; fi; shell="${SHELL:-$(getent passwd "$(id -un)" | cut -d: -f7)}"; exec "${shell:-/bin/sh}"''',
+] }

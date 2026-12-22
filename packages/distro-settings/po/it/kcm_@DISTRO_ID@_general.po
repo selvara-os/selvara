@@ -1,0 +1,126 @@
+# Italian translation of kcm_@DISTRO_ID@_general.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_general\n"
+"PO-Revision-Date: 2026-11-12 08:40+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Clicking"
+msgstr "Clic"
+
+msgctxt "@label"
+msgid "Open files and folders with"
+msgstr "Apri file e cartelle con"
+
+msgctxt "@item:inlistbox"
+msgid "A double click"
+msgstr "Un doppio clic"
+
+msgctxt "@item:inlistbox"
+msgid "A single click"
+msgstr "Un clic singolo"
+
+msgctxt "@label"
+msgid "Paste the selected text with a middle click"
+msgstr "Incolla il testo selezionato con il clic centrale"
+
+msgctxt "@info"
+msgid "Applies to applications started afterwards."
+msgstr "Vale per le applicazioni avviate dopo."
+
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Scorrimento"
+
+msgctxt "@label"
+msgid "Click in the scroll bar to"
+msgstr "Clic nella barra di scorrimento per"
+
+msgctxt "@item:inlistbox"
+msgid "Jump to the spot that's clicked"
+msgstr "Andare al punto cliccato"
+
+msgctxt "@item:inlistbox"
+msgid "Jump to the next page"
+msgstr "Andare alla pagina successiva"
+
+msgctxt "@label"
+msgid "Smooth scrolling"
+msgstr "Scorrimento fluido"
+
+msgctxt "@label:listbox"
+msgid "Double-click a window's title bar to"
+msgstr "Doppio clic sulla barra del titolo per"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Zoom"
+msgstr "Ingrandire"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Minimize"
+msgstr "Ridurre"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Do Nothing"
+msgstr "Non fare nulla"
+
+msgctxt "@label:listbox"
+msgid "Top left corner"
+msgstr "Angolo in alto a sinistra"
+
+msgctxt "@label:listbox"
+msgid "Top right corner"
+msgstr "Angolo in alto a destra"
+
+msgctxt "@label:listbox"
+msgid "Bottom left corner"
+msgstr "Angolo in basso a sinistra"
+
+msgctxt "@label:listbox"
+msgid "Bottom right corner"
+msgstr "Angolo in basso a destra"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Off"
+msgstr "Disattivato"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Show Desktop"
+msgstr "Mostra la scrivania"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Lock Screen"
+msgstr "Blocca lo schermo"
+
+msgctxt "@info"
+msgid "Move the pointer into a corner of the screen to do this."
+msgstr "Porta il puntatore in un angolo dello schermo per farlo."
+
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Finestre"
+
+msgctxt "@title:group"
+msgid "Hot Corners"
+msgstr "Angoli attivi"
+
+msgctxt "@label"
+msgid "Tiled windows"
+msgstr "Finestre affiancate"
+
+msgctxt "@info"
+msgid "Arranges the windows of each screen and desktop side by side. Super+Shift+T turns this on and off. The keys, with Hyprland's set, are in Keyboard Shortcuts."
+msgstr "Affianca le finestre di ogni schermo e scrivania. Super+Maiusc+T attiva e disattiva la funzione. I tasti, anche quelli di Hyprland, sono in Scorciatoie da tastiera."

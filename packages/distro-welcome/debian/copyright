@@ -1,0 +1,6 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: @DISTRO_ID@-welcome
+
+Files: *
+Copyright: 2026 @DISTRO_MAINTAINER@
+License: GPL-3+

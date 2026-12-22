@@ -1,0 +1,19 @@
+// SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Installed by @DISTRO_ID@-base (ADR-0209, Nightly 2 P0-2): after a graphics
+// driver was installed, the computer must restart before it sleeps, because
+// the new driver is not running yet and could not wake the screen.
+// driver-install blocks sleep until the restart and marks it in /run; while
+// the mark is there, nobody may override that block from the session.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.login1.suspend-ignore-inhibit" ||
+        action.id == "org.freedesktop.login1.hibernate-ignore-inhibit") {
+        try {
+            polkit.spawn(["/usr/bin/test", "-e", "/run/@DISTRO_ID@/driver-restart"]);
+        } catch (error) {
+            return polkit.Result.NOT_HANDLED;
+        }
+        return polkit.Result.NO;
+    }
+    return polkit.Result.NOT_HANDLED;
+});

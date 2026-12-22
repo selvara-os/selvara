@@ -1,0 +1,19 @@
+Description: Open archives like folders by default (BrowseThroughArchives),
+ so a double-click on a zip or tar archive browses into it.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+diff --git a/src/settings/dolphin_generalsettings.kcfg b/src/settings/dolphin_generalsettings.kcfg
+index e950099..dd4f8bc 100644
+--- a/src/settings/dolphin_generalsettings.kcfg
++++ b/src/settings/dolphin_generalsettings.kcfg
+@@ -72,7 +72,7 @@
+         </entry>
+         <entry name="BrowseThroughArchives" type="Bool">
+             <label>Browse through archives</label>
+-            <default>false</default>
++            <default>true</default>
+         </entry>
+         <entry name="ConfirmClosingMultipleTabs" type="Bool">
+             <label>Ask for confirmation when closing windows with multiple tabs.</label>

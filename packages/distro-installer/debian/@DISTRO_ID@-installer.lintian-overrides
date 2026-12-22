@@ -1,0 +1,3 @@
+# The Disk module links Calamares' partition plugin, which the calamares
+# package installs in its private module directory (ADR-0410).
+custom-library-search-path RUNPATH /usr/lib/*/calamares/modules/partition [usr/lib/calamares/modules/partition/libcalamares_viewmodule_@DISTRO_ID@_disk.so]

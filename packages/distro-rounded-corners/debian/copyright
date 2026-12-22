@@ -1,0 +1,33 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: KDE-Rounded-Corners
+Source: https://github.com/matinlotfali/KDE-Rounded-Corners
+
+Files: *
+Copyright: 2022-2026 Matin Lotfaliei <matinlotfali@gmail.com>
+License: GPL-3
+
+Files: upstream/src/Effect.cpp upstream/src/Effect.h
+Copyright: 2015 Robert Metsäranta <therealestrob@gmail.com>
+           2022-2026 Matin Lotfaliei <matinlotfali@gmail.com>
+License: GPL-2+
+
+Files: debian/*
+Copyright: 2026 @DISTRO_MAINTAINER@
+License: GPL-3
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License version 3 as published
+ by the Free Software Foundation.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the Free
+ Software Foundation; either version 2 of the License, or (at your option)
+ any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".

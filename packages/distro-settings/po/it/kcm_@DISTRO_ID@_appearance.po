@@ -1,0 +1,234 @@
+# Italian translation of kcm_@DISTRO_ID@_appearance.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_appearance\n"
+"PO-Revision-Date: 2026-11-12 04:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info reason for reduced effects"
+msgid "This computer's NVIDIA graphics card runs on the free driver, which keeps it at low speed."
+msgstr "La scheda grafica NVIDIA di questo computer funziona con il driver libero, che la tiene a bassa velocità."
+
+msgctxt "@info reason for reduced effects"
+msgid "Graphics acceleration is not available on this computer."
+msgstr "Questo computer non ha l'accelerazione grafica attiva."
+
+msgctxt "@info %1 is the reason"
+msgid "Motion and glass are reduced to keep this computer smooth. %1"
+msgstr "Animazioni e trasparenze sono ridotte per mantenere fluido questo computer. %1"
+
+msgctxt "@info"
+msgid "Motion and glass are reduced to keep this computer smooth."
+msgstr "Animazioni e trasparenze sono ridotte per mantenere fluido questo computer."
+
+msgctxt "@action:button"
+msgid "Use Full Effects"
+msgstr "Usa tutti gli effetti"
+
+msgctxt "@title:group"
+msgid "Color"
+msgstr "Colore"
+
+msgctxt "@label"
+msgid "Light or dark"
+msgstr "Chiaro o scuro"
+
+msgctxt "@option:radio appearance"
+msgid "Light"
+msgstr "Chiaro"
+
+msgctxt "@option:radio appearance"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@label"
+msgid "Accent color"
+msgstr "Colore di evidenziazione"
+
+msgctxt "@option:radio accent color"
+msgid "Selvara Green"
+msgstr "Verde Selvara"
+
+msgctxt "@option:radio accent color"
+msgid "Blue"
+msgstr "Blu"
+
+msgctxt "@option:radio accent color"
+msgid "Purple"
+msgstr "Viola"
+
+msgctxt "@option:radio accent color"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@option:radio accent color"
+msgid "Red"
+msgstr "Rosso"
+
+msgctxt "@option:radio accent color"
+msgid "Orange"
+msgstr "Arancione"
+
+msgctxt "@option:radio accent color"
+msgid "Yellow"
+msgstr "Giallo"
+
+msgctxt "@option:radio accent color"
+msgid "Graphite"
+msgstr "Grafite"
+
+msgctxt "@title:group"
+msgid "Glass"
+msgstr "Vetro"
+
+msgctxt "@info"
+msgid "The window manager is not blurring on this computer (blur is off in Desktop Effects, or the graphics run in software), so surfaces are shown solid."
+msgstr "Il gestore delle finestre non applica la sfocatura su questo computer (sfocatura disattivata negli effetti del desktop, o grafica in software), quindi le superfici sono mostrate piene."
+
+msgctxt "@info accessible name"
+msgid "Preview of a panel over the wallpaper"
+msgstr "Anteprima di un pannello sopra lo sfondo"
+
+msgctxt "@info sample title in the preview"
+msgid "Control Center"
+msgstr "Centro di controllo"
+
+msgctxt "@info sample text in the preview"
+msgid "Text stays readable over any wallpaper."
+msgstr "Il testo resta leggibile su qualsiasi sfondo."
+
+msgctxt "@label:slider"
+msgid "Glass tint"
+msgstr "Tinta del vetro"
+
+msgctxt "@item:inrange the clear end of the glass tint slider"
+msgid "Clear"
+msgstr "Trasparente"
+
+msgctxt "@label accessible name"
+msgid "Glass tint, from clear to tinted"
+msgstr "Tinta del vetro, da trasparente a colorato"
+
+msgctxt "@item:inrange the tinted end of the glass tint slider"
+msgid "Tinted"
+msgstr "Colorato"
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Riduci trasparenza"
+
+msgctxt "@title:group"
+msgid "Motion"
+msgstr "Movimento"
+
+msgctxt "@info"
+msgid "Every animation and effect."
+msgstr "Tutte le animazioni e gli effetti."
+
+msgctxt "@info"
+msgid "Shorter animations without bounce."
+msgstr "Animazioni più brevi, senza rimbalzo."
+
+msgctxt "@info"
+msgid "No animations."
+msgstr "Nessuna animazione."
+
+msgctxt "@label"
+msgid "Animations"
+msgstr "Animazioni"
+
+msgctxt "@option:radio animation level"
+msgid "Full"
+msgstr "Complete"
+
+msgctxt "@option:radio animation level"
+msgid "Reduced"
+msgstr "Ridotte"
+
+msgctxt "@option:radio animation level"
+msgid "Minimal"
+msgstr "Minime"
+
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Finestre"
+
+msgctxt "@label"
+msgid "Window buttons"
+msgstr "Pulsanti delle finestre"
+
+msgctxt "@info"
+msgid "Where close, minimize and zoom sit in every window."
+msgstr "Dove stanno chiudi, riduci e ingrandisci in ogni finestra."
+
+msgctxt "@option:radio window buttons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio window buttons"
+msgid "Right"
+msgstr "A destra"
+
+msgctxt "@title:group"
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgctxt "@label"
+msgid "Top bar"
+msgstr "Barra in alto"
+
+msgctxt "@info"
+msgid "The bar floats a little away from the edges of the screen."
+msgstr "La barra è staccata dai bordi dello schermo."
+
+msgctxt "@info"
+msgid "The bar runs along the whole top edge of the screen."
+msgstr "La barra occupa tutto il bordo alto dello schermo."
+
+msgctxt "@option:radio top bar style"
+msgid "Floating"
+msgstr "Staccata"
+
+msgctxt "@option:radio top bar style"
+msgid "Attached"
+msgstr "Attaccata"
+
+msgctxt "@label"
+msgid "Window button style"
+msgstr "Stile dei pulsanti della finestra"
+
+msgctxt "@info"
+msgid "How close, minimize and zoom look in every window."
+msgstr "Come appaiono chiudi, riduci e ingrandisci in ogni finestra."
+
+msgctxt "@option:radio window button style"
+msgid "Circles"
+msgstr "Cerchi"
+
+msgctxt "@option:radio window button style"
+msgid "Classic"
+msgstr "Classico"
+
+msgctxt "@label"
+msgid "Lagging?"
+msgstr "Scatti?"
+
+msgctxt "@info"
+msgid "Animations and see-through glass both ask work of the graphics card. Turning one off makes an older computer smoother."
+msgstr "Le animazioni e il vetro trasparente fanno lavorare la scheda grafica. Disattivarne uno rende più fluido un computer meno recente."
+
+msgctxt "@action:button"
+msgid "Turn Off Animations"
+msgstr "Disattiva le animazioni"
+
+msgctxt "@action:button"
+msgid "Reduce Transparency"
+msgstr "Riduci trasparenza"

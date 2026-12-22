@@ -1,0 +1,798 @@
+# Dutch translation of @DISTRO_ID@-store.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-store\n"
+"PO-Revision-Date: 2026-11-14 04:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title app category"
+msgid "Productivity"
+msgstr "Productiviteit"
+
+msgctxt "@title app category"
+msgid "Graphics & Photos"
+msgstr "Grafisch en foto's"
+
+msgctxt "@title app category"
+msgid "Music & Video"
+msgstr "Muziek en video"
+
+msgctxt "@title app category"
+msgid "Games"
+msgstr "Spellen"
+
+msgctxt "@title app category"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "@title app category"
+msgid "Learning & Science"
+msgstr "Leren en wetenschap"
+
+msgctxt "@title app category"
+msgid "Developer Tools"
+msgstr "Ontwikkelhulpmiddelen"
+
+msgctxt "@title app category"
+msgid "Utilities"
+msgstr "Hulpmiddelen"
+
+msgctxt "@info licence of an app"
+msgid "Proprietary"
+msgstr "Niet-vrij"
+
+msgctxt "@info separator between licence names"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info licence of an app, %1 the licence names"
+msgid "Free software: %1"
+msgstr "Vrije software: %1"
+
+msgctxt "@info"
+msgid "Apps from Flathub cannot be shown: the app service of this computer did not answer."
+msgstr "De apps van Flathub kunnen niet worden getoond: de app-dienst van deze computer gaf geen antwoord."
+
+msgctxt "@info"
+msgid "Apps from Debian cannot be shown right now. Restart this computer, then open the Store again."
+msgstr ""
+
+msgctxt "@info"
+msgid "Whether apps from Debian are installed could not be read. Open the Store again to retry."
+msgstr "Er kon niet worden gelezen welke apps van Debian geïnstalleerd zijn. Open de Store opnieuw."
+
+msgctxt "@info %1 is a source of apps"
+msgid "Apps from %1 appear when this computer is connected to the internet."
+msgstr "De apps van %1 verschijnen zodra deze computer met internet verbonden is."
+
+msgctxt "@info %1 is a source of apps"
+msgid "This computer is offline: the apps from %1 are shown as they were last time."
+msgstr "Deze computer is offline: de apps van %1 worden getoond zoals de vorige keer."
+
+msgctxt "@info %1 is a source of apps"
+msgid "%1 could not be reached. Its apps are shown as they were last time; open the Store again later."
+msgstr "%1 is niet bereikbaar. De apps worden getoond zoals de vorige keer; open de Store later opnieuw."
+
+msgctxt "@info"
+msgid "Debian could not be reached. Its apps are shown as they were last time."
+msgstr "Debian is niet bereikbaar. De apps worden getoond zoals de vorige keer."
+
+msgctxt "@info"
+msgid "This computer is offline: the apps from Debian are shown as they were last time."
+msgstr "Deze computer is offline: de apps van Debian worden getoond zoals de vorige keer."
+
+msgctxt "@info"
+msgid "This app is not in the Store's list."
+msgstr "Deze app staat niet in de lijst van de Store."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet. Connect it, then try again."
+msgstr "Deze computer is niet met internet verbonden. Maak verbinding en probeer het opnieuw."
+
+msgctxt "@info"
+msgid "The source of the apps could not be reached. Try again in a few minutes."
+msgstr "De bron van de apps is niet bereikbaar. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info %1 is a source of apps"
+msgid "%1 could not be reached. Try again in a few minutes."
+msgstr "%1 is niet bereikbaar. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info"
+msgid "There is not enough free space on this computer. Remove some files or apps, then try again."
+msgstr "Er is niet genoeg vrije ruimte op deze computer. Verwijder wat bestanden of apps en probeer het opnieuw."
+
+msgctxt "@info"
+msgid "Nothing was changed: the password was not entered, or this account may not install apps."
+msgstr "Er is niets gewijzigd: het wachtwoord is niet ingevoerd, of dit account mag geen apps installeren."
+
+msgctxt "@info %1 is an app, %2 a source of apps"
+msgid "%1 is no longer offered by %2."
+msgstr "%1 wordt niet meer aangeboden door %2."
+
+msgctxt "@info"
+msgid "Another installation or update is running. Try again when it has finished."
+msgstr "Er is een andere installatie of update bezig. Probeer het opnieuw als die klaar is."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is needed by other apps or by the system, so it stays."
+msgstr "%1 is nodig voor andere apps of voor het systeem en blijft daarom staan."
+
+msgctxt "@info %1 is an app"
+msgid "%1 needs something that is not available right now."
+msgstr "%1 heeft iets nodig dat nu niet beschikbaar is."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is installed."
+msgstr "%1 is geïnstalleerd."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is removed."
+msgstr "%1 is verwijderd."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is up to date."
+msgstr "%1 is bijgewerkt."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be opened."
+msgstr "%1 kon niet worden geopend."
+
+msgctxt "@info %1 is an app"
+msgid "%1 has no window to open."
+msgstr "%1 heeft geen venster om te openen."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet, so updates of apps from Flathub cannot be checked."
+msgstr "Deze computer is niet met internet verbonden, dus updates van apps van Flathub kunnen niet worden gecontroleerd."
+
+msgctxt "@info"
+msgid "Flathub could not be reached, so its updates are not listed. Try again in a few minutes."
+msgstr "Flathub is niet bereikbaar, dus de updates worden niet getoond. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info"
+msgid "System updates cannot be listed while another installation is running."
+msgstr "Systeemupdates kunnen niet worden getoond terwijl een andere installatie bezig is."
+
+msgctxt "@info"
+msgid "Your apps are up to date. They use the new version the next time they open."
+msgstr "Je apps zijn bijgewerkt. Ze gebruiken de nieuwe versie zodra ze opnieuw openen."
+
+msgctxt "@info"
+msgid "The system is up to date."
+msgstr "Het systeem is bijgewerkt."
+
+msgctxt "@info %1 the reason"
+msgid "The system updates could not be installed: %1"
+msgstr "De systeemupdates konden niet worden geïnstalleerd: %1"
+
+msgctxt "@title the application's full name"
+msgid "@DISTRO_BRAND@ Store"
+msgstr "@DISTRO_BRAND@ Store"
+
+msgctxt "@info"
+msgid "Find, install and update apps"
+msgstr "Apps zoeken, installeren en bijwerken"
+
+msgctxt "@info:shell"
+msgid "Show the updates"
+msgstr "De updates tonen"
+
+msgctxt "@info:shell"
+msgid "The app to show, as appstream://ID"
+msgstr "De app om te tonen, als appstream://ID"
+
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Bijwerken"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Installeren"
+
+msgctxt "@action:button accessible name, %1 the action, %2 the app"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "@info progress, %1 percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info"
+msgid "Removing…"
+msgstr "Verwijderen…"
+
+msgctxt "@info"
+msgid "Updating…"
+msgstr "Bijwerken…"
+
+msgctxt "@info"
+msgid "Installing…"
+msgstr "Installeren…"
+
+msgctxt "@info size of an installed app"
+msgid "%1 on disk"
+msgstr "%1 op de schijf"
+
+msgctxt "@info size of an app, %1 to download, %2 on disk"
+msgid "%1 to download, %2 on disk"
+msgstr "%1 te downloaden, %2 op de schijf"
+
+msgctxt "@info the size is being asked for"
+msgid "Checking…"
+msgstr "Controleren…"
+
+msgctxt "@info the size needs the internet"
+msgid "Known when online"
+msgstr "Bekend zodra je online bent"
+
+msgctxt "@action:button back to the previous page"
+msgid "Back"
+msgstr "Terug"
+
+msgctxt "@action:button accessible name, %1 the app"
+msgid "Install %1"
+msgstr "%1 installeren"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgctxt "@action:button accessible name, %1 the app"
+msgid "Remove %1"
+msgstr "%1 verwijderen"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Removing %1… %2%"
+msgstr "%1 verwijderen… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Removing %1…"
+msgstr "%1 verwijderen…"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Updating %1… %2%"
+msgstr "%1 bijwerken… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Updating %1…"
+msgstr "%1 bijwerken…"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Installing %1… %2%"
+msgstr "%1 installeren… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Installing %1…"
+msgstr "%1 installeren…"
+
+msgctxt "@action:button stop installing"
+msgid "Cancel"
+msgstr "Stoppen"
+
+msgctxt "@title section of an app page"
+msgid "Information"
+msgstr "Informatie"
+
+msgctxt "@label where an app comes from"
+msgid "Source"
+msgstr "Bron"
+
+msgctxt "@label"
+msgid "Licence"
+msgstr "Licentie"
+
+msgctxt "@info the licence of an app is not given"
+msgid "Not stated by the developer"
+msgstr "Niet opgegeven door de ontwikkelaar"
+
+msgctxt "@label"
+msgid "Size"
+msgstr "Grootte"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Versie"
+
+msgctxt "@info versions, %1 the installed one, %2 the new one"
+msgid "%1, %2 available"
+msgstr "%1, %2 beschikbaar"
+
+msgctxt "@label who makes an app"
+msgid "Developer"
+msgstr "Ontwikkelaar"
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Website"
+
+msgctxt "@title:window, %1 the app"
+msgid "Remove %1?"
+msgstr "%1 verwijderen?"
+
+msgctxt "@info"
+msgid "The app is removed from this computer. Your own files made with it stay where they are."
+msgstr "De app wordt van deze computer verwijderd. Je eigen bestanden die je ermee maakte, blijven waar ze zijn."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "@title page"
+msgid "Home"
+msgstr "Start"
+
+msgctxt "@info"
+msgid "Apps from Flathub, Debian and @DISTRO_NAME@, all in one place."
+msgstr "Apps van Flathub, Debian en @DISTRO_NAME@, allemaal op één plek."
+
+msgctxt "@info"
+msgid "Getting the newest list of apps…"
+msgstr "De nieuwste lijst met apps ophalen…"
+
+msgctxt "@info"
+msgid "Reading the list of apps…"
+msgstr "De lijst met apps lezen…"
+
+msgctxt "@info"
+msgid "No apps to show yet"
+msgstr "Nog geen apps om te tonen"
+
+msgctxt "@info"
+msgid "The list of apps could not be fetched. Open the Store again in a few minutes."
+msgstr "De lijst met apps kon niet worden opgehaald. Open de Store over een paar minuten opnieuw."
+
+msgctxt "@info"
+msgid "The list of apps arrives once this computer is connected to the internet."
+msgstr "De lijst met apps komt zodra deze computer met internet verbonden is."
+
+msgctxt "@title section of the home page"
+msgid "Selected apps"
+msgstr "Geselecteerde apps"
+
+msgctxt "@title section of the home page"
+msgid "Popular on Flathub"
+msgstr "Populair op Flathub"
+
+msgctxt "@title section of the home page"
+msgid "Categories"
+msgstr "Categorieën"
+
+msgctxt "@title search results, %1 the text searched"
+msgid "Results for “%1”"
+msgstr "Resultaten voor ‘%1’"
+
+msgctxt "@info, %1 the text searched"
+msgid "No apps match “%1”."
+msgstr "Geen apps gevonden voor ‘%1’."
+
+msgctxt "@info"
+msgid "No apps installed yet"
+msgstr "Nog geen apps geïnstalleerd"
+
+msgctxt "@info"
+msgid "No apps in this category yet"
+msgstr "Nog geen apps in deze categorie"
+
+msgctxt "@info"
+msgid "More apps appear when this computer is connected to the internet."
+msgstr "Er verschijnen meer apps zodra deze computer met internet verbonden is."
+
+msgctxt "@info"
+msgid "Apps you install from the Store appear here."
+msgstr "Apps die je uit de Store installeert, verschijnen hier."
+
+msgctxt "@title:window"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Apps zoeken"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Search apps"
+msgstr "Apps zoeken"
+
+msgctxt "@title sidebar entry"
+msgid "Home"
+msgstr "Start"
+
+msgctxt "@title sidebar entry"
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgctxt "@title sidebar entry"
+msgid "Updates"
+msgstr "Updates"
+
+msgctxt "@title sidebar section"
+msgid "Categories"
+msgstr "Categorieën"
+
+msgctxt "@title page"
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgctxt "@info accessible progress, %1 percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info accessible progress of unknown length"
+msgid "Working"
+msgstr "Bezig"
+
+msgctxt "@info"
+msgid "Pictures of this app appear when this computer is connected to the internet."
+msgstr "Afbeeldingen van deze app verschijnen zodra deze computer met internet verbonden is."
+
+msgctxt "@info"
+msgid "This picture could not be loaded."
+msgstr "Deze afbeelding kon niet worden geladen."
+
+msgctxt "@info accessible name of a sidebar entry with a count, %1 the name, %2 the count"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@title page"
+msgid "Updates"
+msgstr "Updates"
+
+msgctxt "@action:button look for updates again"
+msgid "Check again"
+msgstr "Opnieuw controleren"
+
+msgctxt "@info"
+msgid "Looking for updates…"
+msgstr "Zoeken naar updates…"
+
+msgctxt "@info"
+msgid "Everything is up to date"
+msgstr "Alles is bijgewerkt"
+
+msgctxt "@info"
+msgid "The Store looks for updates each time it opens."
+msgstr "De Store zoekt naar updates telkens als hij opent."
+
+msgctxt "@title section of the updates page"
+msgid "Apps"
+msgstr "Apps"
+
+msgctxt "@info"
+msgid "No restart needed: an open app takes the new version the next time it opens."
+msgstr "Opnieuw opstarten is niet nodig: een geopende app gebruikt de nieuwe versie zodra hij opnieuw opent."
+
+msgctxt "@action:button"
+msgid "Update All"
+msgstr "Alles bijwerken"
+
+msgctxt "@info, %1 a version"
+msgid "Version %1"
+msgstr "Versie %1"
+
+msgctxt "@info"
+msgid "One update of parts that apps share"
+msgid_plural "%1 updates of parts that apps share"
+msgstr[0] "Eén update van onderdelen die apps delen"
+msgstr[1] "%1 updates van onderdelen die apps delen"
+
+msgctxt "@title section of the updates page"
+msgid "System"
+msgstr "Systeem"
+
+msgctxt "@info"
+msgid "One update for @DISTRO_NAME@ and the apps from Debian."
+msgid_plural "%1 updates for @DISTRO_NAME@ and the apps from Debian."
+msgstr[0] "Eén update voor @DISTRO_NAME@ en de apps van Debian."
+msgstr[1] "%1 updates voor @DISTRO_NAME@ en de apps van Debian."
+
+msgctxt "@info, %1 percent"
+msgid "Installing the updates… %1%"
+msgstr "De updates installeren… %1%"
+
+msgctxt "@info"
+msgid "Installing the updates…"
+msgstr "De updates installeren…"
+
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "Details tonen"
+
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "Details verbergen"
+
+msgctxt "@action:button"
+msgid "Open Software Update"
+msgstr "Software-update openen"
+
+msgctxt "@info"
+msgid "They install when the computer restarts, with no apps open."
+msgstr "Ze worden geïnstalleerd als de computer opnieuw opstart, zonder open apps."
+
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be installed. Try again in a few minutes."
+msgstr "%1 kon niet worden geïnstalleerd. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be removed. Try again in a few minutes."
+msgstr "%1 kon niet worden verwijderd. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be updated. Try again in a few minutes."
+msgstr "%1 kon niet worden bijgewerkt. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info %1 is a source of apps"
+msgid "The list of apps from %1 could not be updated. The apps you have still work. Open the Store again later."
+msgstr "De lijst met apps van %1 kon niet worden bijgewerkt. Je apps werken nog steeds. Open de Store later opnieuw."
+
+msgctxt "@info"
+msgid "Some apps could not be updated. Try again in a few minutes."
+msgstr "Sommige apps konden niet worden bijgewerkt. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info"
+msgid "System updates could not be listed. Try again in a few minutes."
+msgstr "De systeemupdates konden niet worden getoond. Probeer het over een paar minuten opnieuw."
+
+msgctxt "@info"
+msgid "The list of apps from Debian could not be updated. The apps you have still work. Open the Store again later."
+msgstr "De lijst met apps van Debian kon niet worden bijgewerkt. Je apps werken nog steeds. Open de Store later opnieuw."
+
+msgctxt "@info"
+msgid "Updates of apps from Flathub could not be checked. Try again in a few minutes."
+msgstr "De updates van apps van Flathub konden niet worden gecontroleerd. Probeer het over een paar minuten opnieuw."
+
+
+msgctxt "@info where an app comes from"
+msgid "A file you opened"
+msgstr "Een bestand dat je hebt geopend"
+
+msgctxt "@info:shell"
+msgid "Search for an app"
+msgstr "Naar een app zoeken"
+
+msgctxt "@info %1 a number of files, %2 a size"
+msgid "%1 files, %2 once opened"
+msgstr "%1 bestanden, %2 na het openen"
+
+msgctxt "@info"
+msgid "This is an app that is ready to run."
+msgstr "Dit is een app die klaar is voor gebruik."
+
+msgctxt "@info"
+msgid "This is the source code of an app: the instructions a programmer writes, which must be turned into an app before it can run."
+msgstr "Dit is de broncode van een app: de instructies die een programmeur schrijft en die eerst in een app moeten worden omgezet voordat ze werkt."
+
+msgctxt "@info"
+msgid "This is a compressed folder of files."
+msgstr "Dit is een ingepakte map met bestanden."
+
+msgctxt "@info %1 a number of files, %2 a size"
+msgid "Adds %1 files, about %2"
+msgstr "Voegt %1 bestanden toe, ongeveer %2"
+
+msgctxt "@info"
+msgid "Adds an app to the menu"
+msgstr "Voegt een app toe aan het menu"
+
+msgctxt "@info"
+msgid "Runs its own setup steps while it installs"
+msgstr "Voert tijdens de installatie eigen voorbereidende stappen uit"
+
+msgctxt "@info %1 a kind of processor"
+msgid "This file was made for another kind of computer (%1), so it cannot be installed here."
+msgstr "Dit bestand is gemaakt voor een ander soort computer (%1) en kan hier niet worden geïnstalleerd."
+
+msgctxt "@info"
+msgid "This app comes in a single file and runs from where it is kept."
+msgstr "Deze app is één bestand en start vanaf de plek waar het staat."
+
+msgctxt "@info %1 a size"
+msgid "%1 in one file"
+msgstr "%1 in één bestand"
+
+msgctxt "@info"
+msgid "This opens an app that runs in a protected space, so it can only reach the files you let it reach."
+msgstr "Dit opent een app die in een beschermde ruimte draait en alleen bij de bestanden kan die je toestaat."
+
+msgctxt "@info %1 a web address"
+msgid "Downloaded from %1"
+msgstr "Gedownload van %1"
+
+msgctxt "@info"
+msgid "This is an app that runs in a protected space, so it can only reach the files you let it reach."
+msgstr "Dit is een app die in een beschermde ruimte draait en alleen bij de bestanden kan die je toestaat."
+
+msgctxt "@info"
+msgid "This file was made for other kinds of Linux (Fedora, openSUSE and similar). It cannot be installed on this computer."
+msgstr "Dit bestand is gemaakt voor andere soorten Linux (Fedora, openSUSE en dergelijke). Het kan niet op deze computer worden geïnstalleerd."
+
+msgctxt "@action:button"
+msgid "Show the files"
+msgstr "Bestanden tonen"
+
+msgctxt "@info %1 a version number"
+msgid "Version %1"
+msgstr "Versie %1"
+
+msgctxt "@action:button"
+msgid "Extract here"
+msgstr "Hier uitpakken"
+
+msgctxt "@action:button run an app without installing it"
+msgid "Just run"
+msgstr "Alleen starten"
+
+msgctxt "@action:button %1 an app's name"
+msgid "Look for %1 in the Store"
+msgstr "Zoek %1 in de Store"
+
+msgctxt "@title"
+msgid "This file cannot be opened here"
+msgstr "Dit bestand kan hier niet worden geopend"
+
+msgctxt "@info %1 a file name"
+msgid "“%1” is not an app or a file this computer knows how to install."
+msgstr "“%1” is geen app of bestand dat deze computer kan installeren."
+
+msgctxt "@info"
+msgid "Install apps like this only from people you trust. Once it runs, an app can read and change your files."
+msgstr "Installeer zulke apps alleen van mensen die je vertrouwt. Eenmaal gestart kan een app je bestanden lezen en wijzigen."
+
+msgctxt "@info"
+msgid "This is the same app that your computer's own sources offer"
+msgstr "Dit is dezelfde app als die de eigen bronnen van je computer aanbieden"
+
+msgctxt "@info"
+msgid "This app does not come from a source your computer knows. Install it only if you trust the person who gave it to you: once installed, it can read and change your files and settings."
+msgstr "Deze app komt niet uit een bron die je computer kent. Installeer haar alleen als je de persoon vertrouwt die haar je gaf: eenmaal geïnstalleerd kan ze je bestanden en instellingen lezen en wijzigen."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be installed."
+msgstr "%1 kon niet worden geïnstalleerd."
+
+msgctxt "@info %1 an app"
+msgid "%1 is installed."
+msgstr "%1 is geïnstalleerd."
+
+msgctxt "@info"
+msgid "Apps like this need a small part that is not on this computer yet, and it could not be installed."
+msgstr "Zulke apps hebben een klein onderdeel nodig dat nog niet op deze computer staat, en het kon niet worden geïnstalleerd."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be copied to your Applications folder."
+msgstr "%1 kon niet naar je map Applications worden gekopieerd."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be added to the menu."
+msgstr "%1 kon niet aan het menu worden toegevoegd."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be unpacked."
+msgstr "%1 kon niet worden uitgepakt."
+
+msgctxt "@info"
+msgid "The files could not be unpacked."
+msgstr "De bestanden konden niet worden uitgepakt."
+
+msgctxt "@info %1 a folder name"
+msgid "The files are in the folder “%1”."
+msgstr "De bestanden staan in de map “%1”."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be started."
+msgstr "%1 kon niet worden gestart."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet, or the source could not be reached. Connect it, then try again."
+msgstr "Deze computer is niet verbonden met internet of de bron is onbereikbaar. Maak verbinding en probeer het opnieuw."
+
+msgctxt "@info"
+msgid "Stopped. Nothing was changed."
+msgstr "Gestopt. Er is niets gewijzigd."
+
+msgctxt "@info"
+msgid "This app needs something that is not available on this computer, so it cannot be installed."
+msgstr "Deze app heeft iets nodig dat op deze computer niet beschikbaar is en kan daarom niet worden geïnstalleerd."
+
+msgctxt "@info"
+msgid "Something this app needs could not be found."
+msgstr "Iets wat deze app nodig heeft, kon niet worden gevonden."
+
+msgctxt "@info"
+msgid "Install an app from a file"
+msgstr "Een app installeren vanuit een bestand"
+
+msgctxt "@info:shell"
+msgid "Print what the file is and quit"
+msgstr "Toon wat het bestand is en stop"
+
+msgctxt "@info:shell"
+msgid "Install without asking, print what happened and quit (for tests)"
+msgstr "Installeer zonder te vragen, toon wat er gebeurde en stop (voor tests)"
+
+msgctxt "@info:shell"
+msgid "The file to install"
+msgstr "Het bestand dat je wilt installeren"
+
+msgctxt "@title:window"
+msgid "Install App"
+msgstr "App installeren"
+
+msgctxt "@title %1 an app"
+msgid "Installing %1…"
+msgstr "%1 wordt geïnstalleerd…"
+
+msgctxt "@info accessible name"
+msgid "Progress"
+msgstr "Voortgang"
+
+msgctxt "@info"
+msgid "If asked, enter your password to allow the installation."
+msgstr "Voer indien gevraagd je wachtwoord in om de installatie toe te staan."
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Sluiten"
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Klaar"
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgctxt "@info %1 a number of files"
+msgid "Adds %1 file"
+msgid_plural "Adds %1 files"
+msgstr[0] "Voegt %1 bestand toe"
+msgstr[1] "Voegt %1 bestanden toe"
+
+msgctxt "@action:button"
+msgid "Replace"
+msgstr "Vervangen"
+
+msgctxt "@info"
+msgid "This file was downloaded from the internet"
+msgstr "Dit bestand is van internet gedownload"
+
+msgctxt "@info"
+msgid "This file was downloaded from the internet. Install it only if you trust the website it came from: once installed, the app can read and change your files."
+msgstr "Dit bestand is van internet gedownload. Installeer het alleen als je de website vertrouwt waar het vandaan komt: eenmaal geïnstalleerd kan de app je bestanden lezen en wijzigen."
+
+msgctxt "@info"
+msgid "This app is already installed. Installing this file replaces it."
+msgstr "Deze app is al geïnstalleerd. Als je dit bestand installeert, wordt die vervangen."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is installed. This file is newer and replaces it."
+msgstr "Versie %1 is geïnstalleerd. Dit bestand is nieuwer en vervangt die."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is installed, and it is newer than this file. Replacing it goes back to an older version."
+msgstr "Versie %1 is geïnstalleerd en is nieuwer dan dit bestand. Die vervangen gaat terug naar een oudere versie."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is already installed. Installing this file puts it back as it was."
+msgstr "Versie %1 is al geïnstalleerd. Als je dit bestand installeert, komt de app weer zoals die was."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be updated. The version you had is still there."
+msgstr "%1 kon niet worden bijgewerkt. De versie die je had staat er nog."
+
+msgctxt "@info %1 an app"
+msgid "%1 is updated."
+msgstr "%1 is bijgewerkt."

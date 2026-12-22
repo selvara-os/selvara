@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.@DISTRO_ID@.TilingKeys
+Exec=@KDE_INSTALL_FULL_LIBEXECDIR@/@DISTRO_ID@-tiling-keys

@@ -1,0 +1,22 @@
+# The recovery menu on the console, as root and without a password
+# (Nightly 3). It is only started by @DISTRO_ID@-recovery.target.
+[Unit]
+Description=Recovery menu
+Documentation=file:/usr/libexec/@DISTRO_ID@/recovery-menu
+DefaultDependencies=no
+Conflicts=shutdown.target emergency.service rescue.service
+After=sysinit.target plymouth-start.service
+Before=shutdown.target
+
+[Service]
+Type=idle
+Environment=HOME=/root TERM=linux
+WorkingDirectory=-/root
+ExecStartPre=-/usr/bin/plymouth quit
+ExecStart=/usr/libexec/@DISTRO_ID@/recovery-menu
+StandardInput=tty-force
+StandardOutput=inherit
+StandardError=inherit
+KillMode=process
+IgnoreSIGPIPE=no
+SendSIGHUP=yes

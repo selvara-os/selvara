@@ -1,0 +1,89 @@
+# French translation of @DISTRO_ID@-quicklook.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-quicklook\n"
+"PO-Revision-Date: 2026-11-17 13:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Quick Look"
+msgstr "@DISTRO_BRAND@ Coup d'œil"
+
+msgctxt "@info"
+msgid "Look at a file without opening it"
+msgstr "Regarder un fichier sans l'ouvrir"
+
+msgctxt "@info:shell"
+msgid "File or folder to show"
+msgstr "Fichier ou dossier à afficher"
+
+msgctxt "@info:shell"
+msgid "Read the files to move through from standard input"
+msgstr "Lire sur l'entrée standard les fichiers à parcourir"
+
+msgctxt "@info:shell"
+msgid "Also move with the up and down keys"
+msgstr "Se déplacer aussi avec les touches haut et bas"
+
+msgctxt "@info a folder with nothing inside"
+msgid "Empty folder"
+msgstr "Dossier vide"
+
+msgctxt "@info the number of items in a folder and their total size"
+msgid "%1 item, %2"
+msgid_plural "%1 items, %2"
+msgstr[0] "%1 élément, %2"
+msgstr[1] "%1 éléments, %2"
+
+msgctxt "@info while a folder is being measured"
+msgid "Counting…"
+msgstr "Comptage en cours…"
+
+msgctxt "@info screen reader: position in the files Quick Look moves through"
+msgid "File %1 of %2"
+msgstr "Fichier %1 sur %2"
+
+msgctxt "@info screen reader: a page of a PDF document"
+msgid "Page %1 of %2"
+msgstr "Page %1 sur %2"
+
+msgctxt "@info"
+msgid "This file could not be shown. Open it to see what is inside."
+msgstr "Ce fichier n'a pas pu être affiché. Ouvrez-le pour voir ce qu'il contient."
+
+msgctxt "@info"
+msgid "There is no preview for this kind of file."
+msgstr "Il n'y a pas d'aperçu pour ce type de fichier."
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Pause"
+
+msgctxt "@action:button"
+msgid "Play"
+msgstr "Lecture"
+
+msgctxt "@info:tooltip"
+msgid "Position"
+msgstr "Position"
+
+msgctxt "@info"
+msgid "Showing the start of the file only."
+msgstr "Seul le début du fichier est affiché."
+
+msgctxt "@action:button %1 is the name of an app"
+msgid "Open with %1"
+msgstr "Ouvrir avec %1"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Ouvrir"

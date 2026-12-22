@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-text-editor\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Review: machine-translated, to be reviewed\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgctxt "@info:whatsthis"
+msgid "Markdown preview"
+msgstr "Aperçu Markdown"
+
+msgctxt "@title:tab a new document"
+msgid "Untitled"
+msgstr "Sans titre"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Fichier"
+
+msgctxt "@action:inmenu"
+msgid "New Tab"
+msgstr "Nouvel onglet"
+
+msgctxt "@action:inmenu"
+msgid "Open…"
+msgstr "Ouvrir…"
+
+msgctxt "@action:inmenu"
+msgid "Save Now"
+msgstr "Enregistrer maintenant"
+
+msgctxt "@action:inmenu"
+msgid "Save As…"
+msgstr "Enregistrer sous…"
+
+msgctxt "@action:inmenu"
+msgid "Earlier Versions…"
+msgstr "Versions précédentes…"
+
+msgctxt "@action:inmenu"
+msgid "Close Tab"
+msgstr "Fermer l'onglet"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Quitter"
+
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Édition"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Annuler"
+
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Rétablir"
+
+msgctxt "@action:inmenu"
+msgid "Find…"
+msgstr "Rechercher…"
+
+msgctxt "@action:inmenu"
+msgid "Find and Replace…"
+msgstr "Rechercher et remplacer…"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Affichage"
+
+msgctxt "@action:inmenu"
+msgid "Line Numbers"
+msgstr "Numéros de ligne"
+
+msgctxt "@action:inmenu"
+msgid "Wrap Long Lines"
+msgstr "Retour à la ligne"
+
+msgctxt "@action:inmenu"
+msgid "Markdown Preview"
+msgstr "Aperçu Markdown"
+
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Réglages…"
+
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Ouvrir"
+
+msgctxt "@title:window"
+msgid "Save As"
+msgstr "Enregistrer sous"
+
+msgctxt "@title:window"
+msgid "Earlier Versions"
+msgstr "Versions précédentes"
+
+msgctxt "@info"
+msgid "Every time the document is saved, the version before is kept. Choose one to go back to it; the current text becomes a version too."
+msgstr "À chaque enregistrement, la version précédente est conservée. Choisissez-en une pour y revenir ; le texte actuel devient aussi une version."
+
+msgctxt "@info"
+msgid "No earlier versions yet."
+msgstr "Pas encore de versions précédentes."
+
+msgctxt "@action:button"
+msgid "Go Back to This Version"
+msgstr "Revenir à cette version"
+
+msgctxt "@title:window"
+msgid "Text Editor Settings"
+msgstr "Réglages de l'Éditeur de texte"
+
+msgctxt "@label:spinbox"
+msgid "Text size"
+msgstr "Taille du texte"
+
+msgctxt "@label:spinbox"
+msgid "Text size:"
+msgstr "Taille du texte :"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Text Editor"
+msgstr "@DISTRO_BRAND@ Éditeur de texte"
+
+msgctxt "@info"
+msgid "Plain text and code, saved as you type"
+msgstr "Texte et code, enregistrés pendant la frappe"
+
+msgctxt "@info:shell"
+msgid "Files to open"
+msgstr "Fichiers à ouvrir"
+
+msgctxt "@info:status typing replaces the text after the cursor"
+msgid "Typing over text"
+msgstr "Remplacement du texte"
+
+msgctxt "@info:tooltip"
+msgid "Typing replaces the letters after the cursor. Press Insert to go back to normal typing."
+msgstr "Ce que vous tapez remplace les lettres après le curseur. Appuyez sur Inser pour revenir à la saisie normale."
+
+msgctxt "@info:status where the cursor is"
+msgid "Line %1, Column %2"
+msgstr "Ligne %1, colonne %2"
+
+msgctxt "@info:status kind of document"
+msgid "Plain text"
+msgstr "Texte brut"

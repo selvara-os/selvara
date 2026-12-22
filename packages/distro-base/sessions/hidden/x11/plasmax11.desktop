@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Hides Plasma's own X11 session at the login screen while @DISTRO_ID@-base
+# is installed (ADR-0833); the X11 fallback is listed as @DISTRO_NAME@ (X11)
+# by @DISTRO_ID@-desktop.
+Type=XSession
+Name=Hidden session
+Hidden=true

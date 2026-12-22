@@ -1,0 +1,6 @@
+# libdolphinprivate is a private library of the application, as in Debian.
+@DISTRO_ID@-files: package-name-doesnt-match-sonames libdolphinprivate6
+@DISTRO_ID@-files: no-symbols-control-file *
+# The programs take no options worth a manual page, as in Debian.
+@DISTRO_ID@-files: no-manual-page [usr/bin/dolphin]
+@DISTRO_ID@-files: no-manual-page [usr/bin/servicemenuinstaller]

@@ -1,0 +1,1455 @@
+Description: Give Files its own look and movement (ADR-0923). A proxy
+ style over the desktop's widget style (src/distro/distrostyle.cpp) draws
+ the toolbar's capsules and location field, rounded selections in the system
+ accent, the sidebar's gliding highlight, flat column titles and pill tabs.
+ The sidebar's pictures are tinted with the accent, the views have no frame
+ and more room, the status bar loses "Zoom:" and the second usage bar, and
+ empty views show a drawing and a hint. A folder fades and slides in, and
+ hover and selection fade; all of it follows the animation level (Reduced
+ moves nothing, Minimal animates nothing) and nothing runs while idle.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-05
+---
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 5c08e71..780496c 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -336,6 +336,7 @@ target_sources(dolphinstatic PRIVATE
+     settings/viewmodes/viewsettingstab.cpp
+     settings/viewmodes/contentdisplaytab.cpp
+     settings/viewmodes/generalviewsettingspage.cpp
++    distro/distrostyle.cpp
+     statusbar/dolphinstatusbar.cpp
+     statusbar/mountpointobserver.cpp
+     statusbar/mountpointobservercache.cpp
+diff --git a/src/distro/distrocolors.h b/src/distro/distrocolors.h
+new file mode 100644
+index 0000000..85723e9
+--- /dev/null
++++ b/src/distro/distrocolors.h
+@@ -0,0 +1,72 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROCOLORS_H
++#define DISTROCOLORS_H
++
++#include <KColorScheme>
++
++#include <QColor>
++#include <QGuiApplication>
++#include <QPalette>
++
++/** The control, selection and line colours of the design tokens, from a palette. */
++namespace DistroColors
++{
++inline bool dark(const QPalette &palette)
++{
++    return palette.color(QPalette::Window).lightness() < 128;
++}
++
++inline QColor veil(const QPalette &palette, qreal darkAlpha, qreal lightAlpha)
++{
++    QColor color = dark(palette) ? QColor(Qt::white) : QColor(Qt::black);
++    color.setAlphaF(dark(palette) ? darkAlpha : lightAlpha);
++    return color;
++}
++
++/** The system accent, from the colour scheme: the widget style's own highlight is a faint one. */
++inline QColor accent(qreal alpha)
++{
++    // Read again only when the palette changes: this is asked on every paint.
++    static qint64 key = -1;
++    static QColor scheme;
++    if (const qint64 now = QGuiApplication::palette().cacheKey(); now != key) {
++        key = now;
++        scheme = KColorScheme(QPalette::Active, KColorScheme::Selection).decoration(KColorScheme::FocusColor).color();
++    }
++    QColor color = scheme;
++    color.setAlphaF(alpha);
++    return color;
++}
++
++inline QColor control(const QPalette &palette)
++{
++    return veil(palette, 0.065, 0.045);
++}
++
++inline QColor hover(const QPalette &palette)
++{
++    return veil(palette, 0.075, 0.05);
++}
++
++inline QColor pressed(const QPalette &palette)
++{
++    return veil(palette, 0.14, 0.10);
++}
++
++inline QColor separator(const QPalette &palette)
++{
++    return veil(palette, 0.08, 0.08);
++}
++
++inline QColor secondaryText(const QPalette &palette)
++{
++    QColor color = palette.color(QPalette::Active, QPalette::WindowText);
++    color.setAlphaF(dark(palette) ? 0.68 : 0.74);
++    return color;
++}
++}
++
++#endif
+diff --git a/src/distro/distroemptystate.h b/src/distro/distroemptystate.h
+new file mode 100644
+index 0000000..5b3c5de
+--- /dev/null
++++ b/src/distro/distroemptystate.h
+@@ -0,0 +1,114 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROEMPTYSTATE_H
++#define DISTROEMPTYSTATE_H
++
++#include "distrocolors.h"
++#include "distromotion.h"
++
++#include <QIcon>
++#include <QLabel>
++#include <QPainter>
++#include <QVariantAnimation>
++
++/**
++ * What a view with nothing in it shows: a quiet drawing, the sentence (the
++ * label's text) and, when there is one, what to do next. It fades in once.
++ */
++class DistroEmptyState : public QLabel
++{
++public:
++    explicit DistroEmptyState(QWidget *parent)
++        : QLabel(parent)
++    {
++        m_fade.setStartValue(0.0);
++        m_fade.setEndValue(1.0);
++        m_fade.setEasingCurve(QEasingCurve::OutCubic);
++        QObject::connect(&m_fade, &QVariantAnimation::valueChanged, this, qOverload<>(&QWidget::update));
++    }
++
++    void setDetails(const QString &iconName, const QString &hint)
++    {
++        m_iconName = iconName;
++        m_hint = hint;
++        setAccessibleDescription(hint);
++        updateGeometry();
++        update();
++    }
++
++    QSize sizeHint() const override
++    {
++        return QSize(480, 200);
++    }
++
++    QSize minimumSizeHint() const override
++    {
++        return QSize(120, 60);
++    }
++
++protected:
++    void showEvent(QShowEvent *event) override
++    {
++        QLabel::showEvent(event);
++        const int length = DistroMotion::duration(240);
++        if (length > 0) {
++            m_fade.setDuration(length);
++            m_fade.start();
++        }
++    }
++
++    void paintEvent(QPaintEvent *) override
++    {
++        const qreal shown = m_fade.state() == QAbstractAnimation::Running ? m_fade.currentValue().toReal() : 1.0;
++        QPainter painter(this);
++        painter.setRenderHint(QPainter::Antialiasing);
++        painter.setOpacity(shown);
++
++        QFont titleFont = font();
++        titleFont.setPointSizeF(QApplication::font().pointSizeF() * 1.4);
++        titleFont.setWeight(QFont::DemiBold);
++        const QFontMetrics titleMetrics(titleFont);
++        const QFontMetrics hintMetrics(QApplication::font());
++        const int flags = Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap;
++        const QRect titleBounds = titleMetrics.boundingRect(QRect(0, 0, width(), 1000), flags, text());
++        const QRect hintBounds = m_hint.isEmpty() ? QRect() : hintMetrics.boundingRect(QRect(0, 0, width(), 1000), flags, m_hint);
++        const bool drawing = !m_iconName.isEmpty() && height() >= 170;
++        const int circle = drawing ? 88 : 0;
++        const int total = circle + (drawing ? 16 : 0) + titleBounds.height() + (m_hint.isEmpty() ? 0 : 6 + hintBounds.height());
++        int top = qMax(0, (height() - total) / 2);
++        if (DistroMotion::movement()) {
++            top += qRound((1.0 - shown) * 8);
++        }
++
++        if (drawing) {
++            const QRectF disc((width() - circle) / 2.0, top, circle, circle);
++            painter.setPen(Qt::NoPen);
++            painter.setBrush(DistroColors::control(palette()));
++            painter.drawEllipse(disc);
++            QPixmap picture = QIcon::fromTheme(m_iconName).pixmap(QSize(40, 40), devicePixelRatioF());
++            QPainter tint(&picture);
++            tint.setCompositionMode(QPainter::CompositionMode_SourceIn);
++            tint.fillRect(picture.rect(), DistroColors::accent(0.95));
++            tint.end();
++            painter.drawPixmap(QRectF(disc.center() - QPointF(20, 20), QSizeF(40, 40)), picture, QRectF(picture.rect()));
++            top += circle + 16;
++        }
++        painter.setFont(titleFont);
++        painter.setPen(palette().color(QPalette::WindowText));
++        painter.drawText(QRect(0, top, width(), titleBounds.height()), flags, text());
++        if (!m_hint.isEmpty()) {
++            painter.setFont(QApplication::font());
++            painter.setPen(DistroColors::secondaryText(palette()));
++            painter.drawText(QRect(0, top + titleBounds.height() + 6, width(), hintBounds.height()), flags, m_hint);
++        }
++    }
++
++private:
++    QString m_iconName;
++    QString m_hint;
++    QVariantAnimation m_fade;
++};
++
++#endif
+diff --git a/src/distro/distromotion.h b/src/distro/distromotion.h
+new file mode 100644
+index 0000000..c6a77c2
+--- /dev/null
++++ b/src/distro/distromotion.h
+@@ -0,0 +1,62 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROMOTION_H
++#define DISTROMOTION_H
++
++#include <KConfigGroup>
++#include <KConfigWatcher>
++#include <KSharedConfig>
++
++#include <QApplication>
++#include <QStyle>
++
++/**
++ * The animation level of the desktop (Settings > Appearance): Full plays
++ * everything, Reduced shortens it and moves nothing, Minimal plays nothing.
++ * The same rules as Motion and Tokens of the design package.
++ */
++namespace DistroMotion
++{
++enum Level {
++    Full,
++    Reduced,
++    Minimal
++};
++
++inline Level level()
++{
++    // The watcher reads the file again when Settings changes it.
++    static const KConfigWatcher::Ptr watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("@DISTRO_ID@rc")));
++    const QString value = watcher->config()->group(QStringLiteral("Appearance")).readEntry("AnimationLevel", QStringLiteral("Full"));
++    if (value == QLatin1String("Minimal")) {
++        return Minimal;
++    }
++    return value == QLatin1String("Reduced") ? Reduced : Full;
++}
++
++/** The length of an animation of @p full milliseconds at the current level; 0 means none. */
++inline int duration(int full)
++{
++    if (QApplication::style()->styleHint(QStyle::SH_Widget_Animation_Duration) == 0) {
++        return 0;
++    }
++    switch (level()) {
++    case Minimal:
++        return 0;
++    case Reduced:
++        return full * 6 / 10;
++    default:
++        return full;
++    }
++}
++
++/** Whether things may move or slide, and not only fade. */
++inline bool movement()
++{
++    return level() == Full;
++}
++}
++
++#endif
+diff --git a/src/distro/distrostyle.cpp b/src/distro/distrostyle.cpp
+new file mode 100644
+index 0000000..389235c
+--- /dev/null
++++ b/src/distro/distrostyle.cpp
+@@ -0,0 +1,329 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "distrostyle.h"
++
++#include "distrocolors.h"
++#include "distromotion.h"
++
++#include <KUrlNavigator>
++
++#include <QAbstractScrollArea>
++#include <QAction>
++#include <QPainter>
++#include <QPainterPath>
++#include <QScrollBar>
++#include <QStyleOption>
++#include <QToolBar>
++#include <QToolButton>
++#include <QVariantAnimation>
++
++namespace
++{
++void fillRounded(QPainter *painter, const QRectF &rect, qreal radius, const QColor &fill, const QColor &line = QColor())
++{
++    painter->save();
++    painter->setRenderHint(QPainter::Antialiasing);
++    painter->setPen(line.isValid() ? QPen(line, 1) : QPen(Qt::NoPen));
++    painter->setBrush(fill);
++    painter->drawRoundedRect(line.isValid() ? rect.adjusted(0.5, 0.5, -0.5, -0.5) : rect, radius, radius);
++    painter->restore();
++}
++
++/** Whether @p widget is what the items of a view are painted on. */
++bool isItemView(const QWidget *widget)
++{
++    return widget && widget->parentWidget() && widget->parentWidget()->inherits("KItemListContainerViewport");
++}
++
++bool isToolBarButton(const QWidget *widget)
++{
++    return qobject_cast<const QToolButton *>(widget) && qobject_cast<const QToolBar *>(widget->parentWidget());
++}
++
++/** The share of the hover fill a toolbar button shows now; the fade runs only while it changes. */
++qreal hoverShare(QWidget *button, bool hovered)
++{
++    auto *fade = button->findChild<QVariantAnimation *>(QStringLiteral("distroHover"), Qt::FindDirectChildrenOnly);
++    if (!fade) {
++        if (!hovered) {
++            return 0.0;
++        }
++        fade = new QVariantAnimation(button);
++        fade->setObjectName(QStringLiteral("distroHover"));
++        QObject::connect(fade, &QVariantAnimation::valueChanged, button, qOverload<>(&QWidget::update));
++    }
++    const qreal target = hovered ? 1.0 : 0.0;
++    const QVariant stored = fade->property("target");
++    if (!stored.isValid() || stored.toReal() != target) {
++        const qreal from = stored.isValid() ? (fade->state() == QAbstractAnimation::Running ? fade->currentValue().toReal() : stored.toReal()) : 0.0;
++        fade->setProperty("target", target);
++        fade->stop();
++        const int length = DistroMotion::duration(140);
++        if (length == 0) {
++            return target;
++        }
++        fade->setDuration(length);
++        fade->setStartValue(from);
++        fade->setEndValue(target);
++        fade->start();
++        return from;
++    }
++    return fade->state() == QAbstractAnimation::Running ? fade->currentValue().toReal() : target;
++}
++}
++
++DistroStyle::DistroStyle(const QString &baseName)
++    : QProxyStyle(baseName)
++{
++    setObjectName(baseName);
++}
++
++void DistroStyle::install()
++{
++    if (!qobject_cast<DistroStyle *>(QApplication::style())) {
++        QApplication::setStyle(new DistroStyle(QApplication::style()->name()));
++    }
++}
++
++int DistroStyle::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWidget *widget) const
++{
++    switch (metric) {
++    case PM_DockWidgetSeparatorExtent:
++        return 5;
++    case PM_ToolBarFrameWidth:
++        return 0;
++    case PM_ToolBarItemMargin:
++        return 8;
++    case PM_ToolBarItemSpacing:
++        return 8;
++    default:
++        return QProxyStyle::pixelMetric(metric, option, widget);
++    }
++}
++
++void DistroStyle::drawViewItem(const QStyleOptionViewItem *option, QPainter *painter, const QWidget *viewport) const
++{
++    QRectF rect = QRectF(option->rect).adjusted(1, 1, -1, -1);
++    // A whole row of the details view keeps clear of the window's edges.
++    const bool row = viewport && rect.width() > viewport->width() * 0.9;
++    if (row) {
++        // The same edges as the striped rows under it.
++        rect = QRectF(8, rect.top(), qMax(rect.right(), qreal(viewport->width())) - 16, rect.height());
++    }
++    const qreal radius = row ? 7 : qMin(9.0, rect.height() / 2);
++    const QPalette &palette = option->palette;
++    if (option->state & State_Selected) {
++        const bool active = option->state & State_Active;
++        const bool dark = DistroColors::dark(palette);
++        fillRounded(painter, rect, radius, active ? DistroColors::accent(dark ? 0.42 : 0.28) : DistroColors::pressed(palette));
++    } else if (option->state & State_MouseOver) {
++        fillRounded(painter, rect, radius, DistroColors::hover(palette));
++    }
++}
++
++void DistroStyle::drawPlace(const QStyleOption *option, QPainter *painter, QWidget *viewport) const
++{
++    const QRectF rect = QRectF(option->rect).adjusted(0, 1, 0, -1);
++    const QPalette palette = QApplication::palette();
++    if (!(option->state & State_Selected)) {
++        if (option->state & State_MouseOver) {
++            fillRounded(painter, rect, 8, DistroColors::hover(palette));
++        }
++        return;
++    }
++    // One highlight for the whole sidebar: when the selected place changes
++    // it glides there. Scrolling or resizing only moves it along.
++    auto *glide = viewport->findChild<QVariantAnimation *>(QStringLiteral("distroGlide"), Qt::FindDirectChildrenOnly);
++    if (!glide) {
++        glide = new QVariantAnimation(viewport);
++        glide->setObjectName(QStringLiteral("distroGlide"));
++        glide->setEasingCurve(QEasingCurve::OutCubic);
++        connect(glide, &QVariantAnimation::valueChanged, viewport, qOverload<>(&QWidget::update));
++    }
++    const auto *area = qobject_cast<QAbstractScrollArea *>(viewport->parentWidget());
++    const int scroll = area ? area->verticalScrollBar()->value() : 0;
++    const QRectF target = glide->property("target").toRectF();
++    if (target != rect) {
++        const QRectF from = glide->state() == QAbstractAnimation::Running ? glide->currentValue().toRectF() : target;
++        const bool glides = target.isValid() && glide->property("scroll").toInt() == scroll && target.width() == rect.width() && DistroMotion::movement()
++            && DistroMotion::duration(220) > 0;
++        glide->stop();
++        glide->setProperty("target", rect);
++        if (glides) {
++            glide->setDuration(DistroMotion::duration(220));
++            glide->setStartValue(from);
++            glide->setEndValue(rect);
++            glide->start();
++        }
++    }
++    glide->setProperty("scroll", scroll);
++    const QRectF now = glide->state() == QAbstractAnimation::Running ? glide->currentValue().toRectF() : rect;
++    fillRounded(painter, now, 8, DistroColors::accent(DistroColors::dark(palette) ? 0.26 : 0.20));
++}
++
++void DistroStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const
++{
++    if (element == PE_PanelItemViewItem) {
++        if (isItemView(widget)) {
++            if (const auto *item = qstyleoption_cast<const QStyleOptionViewItem *>(option)) {
++                drawViewItem(item, painter, widget);
++                return;
++            }
++        }
++        // The sidebar's delegate asks without naming its widget.
++        auto *viewport = painter->device()->devType() == QInternal::Widget ? static_cast<QWidget *>(painter->device()) : nullptr;
++        if (viewport && viewport->parentWidget() && viewport->parentWidget()->inherits("PlacesPanel")) {
++            drawPlace(option, painter, viewport);
++            return;
++        }
++    }
++    if (element == PE_FrameFocusRect && isItemView(widget)) {
++        // A selected item shows itself; the focus alone gets a rounded ring.
++        if (!(option->state & State_Selected)) {
++            fillRounded(painter, QRectF(option->rect), qMin(9.0, option->rect.height() / 2.0), Qt::transparent, DistroColors::accent(0.8));
++        }
++        return;
++    }
++    if (element == PE_IndicatorDockWidgetResizeHandle) {
++        // One hairline beside the sidebar, on the views' own ground.
++        painter->fillRect(option->rect, option->palette.color(QPalette::Base));
++        painter->fillRect(QRect(option->rect.left(), option->rect.top(), 1, option->rect.height()), DistroColors::separator(option->palette));
++        return;
++    }
++    if (element == PE_FrameTabBarBase && widget && widget->inherits("DolphinTabBar")) {
++        return;
++    }
++    QProxyStyle::drawPrimitive(element, option, painter, widget);
++}
++
++void DistroStyle::drawToolBar(const QStyleOption *option, QPainter *painter, const QWidget *widget) const
++{
++    const auto *toolBar = static_cast<const QToolBar *>(widget);
++    const QPalette &palette = option->palette;
++    const QColor line = DistroColors::veil(palette, 0.06, 0.05);
++
++    // Neighbouring buttons share a capsule; the location field has its own.
++    QRect group;
++    const auto close = [&] {
++        if (!group.isEmpty()) {
++            const QRectF capsule(group.left(), group.center().y() - 16, group.width(), 34);
++            fillRounded(painter, capsule, 17, DistroColors::control(palette), line);
++        }
++        group = QRect();
++    };
++    const auto actions = toolBar->actions();
++    for (QAction *action : actions) {
++        QWidget *child = toolBar->widgetForAction(action);
++        if (!child || !child->isVisible()) {
++            continue;
++        }
++        if (qobject_cast<QToolButton *>(child)) {
++            if (action->objectName() == QLatin1String("view_mode")) {
++                close();
++            }
++            group = group.united(child->geometry());
++            if (action->objectName() == QLatin1String("view_mode")) {
++                close();
++            }
++            continue;
++        }
++        close();
++        const auto navigators = child->findChildren<KUrlNavigator *>();
++        for (const KUrlNavigator *navigator : navigators) {
++            if (navigator->isVisible()) {
++                const QRect field(navigator->mapTo(toolBar, QPoint(0, 0)), navigator->size());
++                const int height = qMin(field.height(), 34);
++                const QRectF capsule(field.left(), field.top() + (field.height() - height) / 2.0, field.width(), height);
++                fillRounded(painter, capsule, height / 2.0, DistroColors::control(palette), line);
++            }
++        }
++    }
++    close();
++    painter->fillRect(QRect(0, toolBar->height() - 1, toolBar->width(), 1), DistroColors::separator(palette));
++}
++
++void DistroStyle::drawControl(ControlElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const
++{
++    if (element == CE_ToolBar && widget && widget->objectName() == QLatin1String("mainToolBar")) {
++        drawToolBar(option, painter, widget);
++        return;
++    }
++    if (element == CE_Header && isItemView(widget)) {
++        // The column titles sit on the view's own ground over one hairline.
++        const auto *header = qstyleoption_cast<const QStyleOptionHeader *>(option);
++        if (!header) {
++            return;
++        }
++        const QRect rect = header->rect;
++        painter->fillRect(rect, header->palette.color(QPalette::Base));
++        painter->fillRect(QRect(rect.left(), rect.bottom(), rect.width(), 1), DistroColors::separator(header->palette));
++        if (header->text.isEmpty()) {
++            return;
++        }
++        if (header->state & State_MouseOver) {
++            fillRounded(painter, QRectF(rect).adjusted(2, 3, -3, -4), 6, DistroColors::hover(header->palette));
++        }
++        painter->fillRect(QRect(rect.right(), rect.top() + 7, 1, rect.height() - 14), DistroColors::separator(header->palette));
++        QStyleOptionHeader label = *header;
++        label.rect = rect.adjusted(8, 0, -8, 0);
++        label.palette.setColor(QPalette::ButtonText, DistroColors::secondaryText(header->palette));
++        if (header->sortIndicator != QStyleOptionHeader::None) {
++            QStyleOption arrow = *header;
++            arrow.rect = QRect(label.rect.right() - 9, rect.center().y() - 4, 9, 9);
++            proxy()->drawPrimitive(header->sortIndicator == QStyleOptionHeader::SortDown ? PE_IndicatorArrowDown : PE_IndicatorArrowUp, &arrow, painter, widget);
++            label.rect.adjust(0, 0, -14, 0);
++        }
++        proxy()->drawControl(CE_HeaderLabel, &label, painter, widget);
++        return;
++    }
++    if (element == CE_TabBarTabShape && widget && widget->inherits("DolphinTabBar")) {
++        const QRectF rect = QRectF(option->rect).adjusted(3, 3, -3, -3);
++        if (option->state & State_Selected) {
++            fillRounded(painter, rect, rect.height() / 2, DistroColors::pressed(option->palette));
++        } else {
++            fillRounded(painter,
++                        rect,
++                        rect.height() / 2,
++                        option->state & State_MouseOver ? DistroColors::hover(option->palette) : DistroColors::veil(option->palette, 0.03, 0.02));
++        }
++        return;
++    }
++    QProxyStyle::drawControl(element, option, painter, widget);
++}
++
++void DistroStyle::drawComplexControl(ComplexControl control, const QStyleOptionComplex *option, QPainter *painter, const QWidget *widget) const
++{
++    const auto *button = qstyleoption_cast<const QStyleOptionToolButton *>(option);
++    if (control != CC_ToolButton || !button || !isToolBarButton(widget)) {
++        QProxyStyle::drawComplexControl(control, option, painter, widget);
++        return;
++    }
++    const bool enabled = button->state & State_Enabled;
++    const bool down = enabled && (button->state & (State_Sunken | State_On));
++    const qreal hover = hoverShare(const_cast<QWidget *>(widget), enabled && (button->state & State_MouseOver));
++    const QRectF rect = QRectF(button->rect).adjusted(1, 0, -1, 0);
++    const QRectF fill(rect.left(), rect.center().y() - qMin(rect.height(), 30.0) / 2, rect.width(), qMin(rect.height(), 30.0));
++    if (down) {
++        fillRounded(painter, fill, fill.height() / 2, DistroColors::pressed(button->palette));
++    } else if (hover > 0) {
++        QColor color = DistroColors::hover(button->palette);
++        color.setAlphaF(color.alphaF() * hover);
++        fillRounded(painter, fill, fill.height() / 2, color);
++    }
++    if (button->state & State_HasFocus && button->state & State_KeyboardFocusChange) {
++        fillRounded(painter, fill, fill.height() / 2, Qt::transparent, DistroColors::accent(1.0));
++    }
++    QStyleOptionToolButton label = *button;
++    label.state &= ~(State_MouseOver | State_Sunken | State_On);
++    if (button->features & QStyleOptionToolButton::MenuButtonPopup) {
++        label.rect = subControlRect(CC_ToolButton, button, SC_ToolButton, widget);
++        QStyleOption arrow = *button;
++        arrow.rect = subControlRect(CC_ToolButton, button, SC_ToolButtonMenu, widget).adjusted(2, 2, -2, -2);
++        proxy()->drawPrimitive(PE_IndicatorArrowDown, &arrow, painter, widget);
++    }
++    proxy()->drawControl(CE_ToolButtonLabel, &label, painter, widget);
++}
++
++#include "moc_distrostyle.cpp"
+diff --git a/src/distro/distrostyle.h b/src/distro/distrostyle.h
+new file mode 100644
+index 0000000..2bc37a5
+--- /dev/null
++++ b/src/distro/distrostyle.h
+@@ -0,0 +1,38 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROSTYLE_H
++#define DISTROSTYLE_H
++
++#include <QProxyStyle>
++
++class QStyleOptionViewItem;
++
++/**
++ * What Files draws its own way on top of the desktop's widget style: the
++ * toolbar's capsules and its location field, the rounded selections of the
++ * views and of the sidebar (whose highlight glides from place to place) and
++ * the tabs. Everything else is the desktop's style.
++ */
++class DistroStyle : public QProxyStyle
++{
++    Q_OBJECT
++public:
++    explicit DistroStyle(const QString &baseName);
++
++    /** Puts this style over the application's one, if it is not there yet. */
++    static void install();
++
++    int pixelMetric(PixelMetric metric, const QStyleOption *option, const QWidget *widget) const override;
++    void drawPrimitive(PrimitiveElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override;
++    void drawControl(ControlElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override;
++    void drawComplexControl(ComplexControl control, const QStyleOptionComplex *option, QPainter *painter, const QWidget *widget) const override;
++
++private:
++    void drawViewItem(const QStyleOptionViewItem *option, QPainter *painter, const QWidget *viewport) const;
++    void drawPlace(const QStyleOption *option, QPainter *painter, QWidget *viewport) const;
++    void drawToolBar(const QStyleOption *option, QPainter *painter, const QWidget *toolBar) const;
++};
++
++#endif
+diff --git a/src/distro/distrotintedicon.h b/src/distro/distrotintedicon.h
+new file mode 100644
+index 0000000..ca0cbe7
+--- /dev/null
++++ b/src/distro/distrotintedicon.h
+@@ -0,0 +1,68 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROTINTEDICON_H
++#define DISTROTINTEDICON_H
++
++#include "distrocolors.h"
++
++#include <QIcon>
++#include <QIconEngine>
++#include <QPainter>
++
++/** A one-colour icon drawn in the accent colour, for the sidebar's places. */
++class DistroTintEngine : public QIconEngine
++{
++public:
++    explicit DistroTintEngine(const QIcon &source)
++        : m_source(source)
++    {
++    }
++
++    QPixmap scaledPixmap(const QSize &size, QIcon::Mode mode, QIcon::State state, qreal scale) override
++    {
++        const QColor color = DistroColors::accent(mode == QIcon::Disabled ? 0.4 : 1.0);
++        if (!m_last.isNull() && m_size == size && m_scale == scale && m_color == color && m_state == state) {
++            return m_last;
++        }
++        QPixmap picture = m_source.pixmap(size / scale, scale, QIcon::Normal, state);
++        QPainter painter(&picture);
++        painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
++        painter.fillRect(QRect(QPoint(0, 0), picture.size()), color);
++        painter.end();
++        m_size = size;
++        m_scale = scale;
++        m_color = color;
++        m_state = state;
++        m_last = picture;
++        return picture;
++    }
++
++    QPixmap pixmap(const QSize &size, QIcon::Mode mode, QIcon::State state) override
++    {
++        return scaledPixmap(size, mode, state, 1.0);
++    }
++
++    void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override
++    {
++        const qreal scale = painter->device()->devicePixelRatioF();
++        painter->drawPixmap(rect, scaledPixmap(rect.size() * scale, mode, state, scale));
++    }
++
++    QIconEngine *clone() const override
++    {
++        return new DistroTintEngine(m_source);
++    }
++
++private:
++    QIcon m_source;
++    // The last picture drawn: the sidebar asks for the same one on every paint.
++    QPixmap m_last;
++    QSize m_size;
++    qreal m_scale = 0;
++    QColor m_color;
++    QIcon::State m_state = QIcon::Off;
++};
++
++#endif
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+index 28f5072..268efd4 100644
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -9,6 +9,7 @@
+ #include "dolphinmainwindow.h"
+ 
+ #include "admin/workerintegration.h"
++#include "distro/distrostyle.h"
+ #include "dolphin_generalsettings.h"
+ #include "dolphinbookmarkhandler.h"
+ #include "dolphincontextmenu.h"
+@@ -838,7 +839,19 @@ bool DolphinMainWindow::eventFilter(QObject *watched, QEvent *event)
+ void DolphinMainWindow::changeEvent(QEvent *event)
+ {
+     KXmlGuiWindow::changeEvent(event);
++    if (event->type() == QEvent::StyleChange) {
++        // The desktop's theme changed and put its style back.
++        QTimer::singleShot(0, qApp, &DistroStyle::install);
++    }
+     if (event->type() == QEvent::PaletteChange) {
++        if (m_placesPanel) {
++            QPalette sidebarPalette = m_placesPanel->palette();
++            for (const auto group : {QPalette::Active, QPalette::Inactive}) {
++                sidebarPalette.setColor(group, QPalette::HighlightedText, palette().color(group, QPalette::Text));
++                sidebarPalette.setColor(group, QPalette::Text, palette().color(group, QPalette::Text));
++            }
++            m_placesPanel->setPalette(sidebarPalette);
++        }
+         updateSidebarGlass();
+     }
+ }
+@@ -2279,6 +2292,8 @@ void DolphinMainWindow::setupActions()
+ 
+     m_splitViewAction = actionCollection()->add<KActionMenu>(QStringLiteral("split_view"));
+     m_splitViewMenuAction = actionCollection()->addAction(QStringLiteral("split_view_menu"));
++    // In the toolbar its picture is enough.
++    m_splitViewAction->setPriority(QAction::LowPriority);
+ 
+     m_splitViewAction->setWhatsThis(xi18nc("@info:whatsthis split",
+                                            "<para>This presents "
+@@ -2730,6 +2745,10 @@ void DolphinMainWindow::setupDockWidgets()
+     {
+         QPalette sidebarPalette = m_placesPanel->palette();
+         sidebarPalette.setColor(QPalette::Base, Qt::transparent);
++        // The selected place keeps the normal text: its highlight is a tint.
++        for (const auto group : {QPalette::Active, QPalette::Inactive}) {
++            sidebarPalette.setColor(group, QPalette::HighlightedText, sidebarPalette.color(group, QPalette::Text));
++        }
+         m_placesPanel->setPalette(sidebarPalette);
+         QFont sidebarFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
+         sidebarFont.setPointSizeF(font().pointSizeF());
+diff --git a/src/dolphinplacesmodelsingleton.cpp b/src/dolphinplacesmodelsingleton.cpp
+index b734a7e..084ff55 100644
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "dolphinplacesmodelsingleton.h"
++#include "distro/distrotintedicon.h"
+ #include "trash/dolphintrash.h"
+ #include "views/draganddrophelper.h"
+ 
+@@ -297,15 +298,31 @@ QVariant DolphinPlacesModel::data(const QModelIndex &index, int role) const
+             }
+         }
+         break;
+-    case Qt::DecorationRole:
++    case Qt::DecorationRole: {
++        // The places' own pictures are drawn in the accent colour; devices
++        // and disks keep theirs.
++        QString name = KFilePlacesModel::data(index, KFilePlacesModel::IconNameRole).toString();
+         if (isTrash(index)) {
+-            if (m_isEmpty) {
+-                return QIcon::fromTheme(QStringLiteral("user-trash"));
+-            } else {
+-                return QIcon::fromTheme(QStringLiteral("user-trash-full"));
++            name = m_isEmpty ? QStringLiteral("user-trash") : QStringLiteral("user-trash-full");
++        }
++        if (!name.isEmpty() && !isDriveGroup(KFilePlacesModel::groupType(index))) {
++            const QString symbolic = name.endsWith(QLatin1String("-symbolic")) ? name : name + QLatin1String("-symbolic");
++            if (QIcon::hasThemeIcon(symbolic)) {
++                // One icon per picture, so that its tinted drawing is kept.
++                // Never destroyed: pictures must not outlive the application's end.
++                static auto *tinted = new QHash<QString, QIcon>;
++                QIcon &icon = (*tinted)[symbolic];
++                if (icon.isNull()) {
++                    icon = QIcon(new DistroTintEngine(QIcon::fromTheme(symbolic)));
++                }
++                return icon;
+             }
+         }
++        if (isTrash(index)) {
++            return QIcon::fromTheme(name);
++        }
+         break;
++    }
+     case KFilePlacesModel::GroupRole: {
+         const auto groupType = KFilePlacesModel::groupType(index);
+         // When panels are unlocked, avoid a double "Places" heading,
+diff --git a/src/dolphinurlnavigator.cpp b/src/dolphinurlnavigator.cpp
+index 10a8fe5..78379fd 100644
+--- a/src/dolphinurlnavigator.cpp
++++ b/src/dolphinurlnavigator.cpp
+@@ -72,6 +72,9 @@ DolphinUrlNavigator::DolphinUrlNavigator(QWidget *parent)
+ DolphinUrlNavigator::DolphinUrlNavigator(const QUrl &url, QWidget *parent)
+     : KUrlNavigator(DolphinPlacesModelSingleton::instance().placesModel(), url, parent)
+ {
++    // Inside the toolbar's rounded location field.
++    setContentsMargins(10, 1, 8, 1);
++    setMinimumHeight(34);
+     const GeneralSettings *settings = GeneralSettings::self();
+     setUrlEditable(settings->editableUrl());
+     setShowFullPath(settings->showFullPath());
+diff --git a/src/kitemviews/kitemlistview.cpp b/src/kitemviews/kitemlistview.cpp
+index 2c08328..a797d50 100644
+--- a/src/kitemviews/kitemlistview.cpp
++++ b/src/kitemviews/kitemlistview.cpp
+@@ -1560,6 +1560,9 @@ void KItemListView::slotSelectionChanged(const KItemSet &current, const KItemSet
+         KItemListWidget *widget = it.value();
+         const bool isSelected(current.contains(index));
+         widget->setSelected(isSelected);
++        if (isSelected && !previous.contains(index)) {
++            widget->fadeInSelection();
++        }
+ 
+ #ifndef QT_NO_ACCESSIBILITY
+         if (!QAccessible::isActive()) {
+diff --git a/src/kitemviews/kitemlistwidget.cpp b/src/kitemviews/kitemlistwidget.cpp
+index cf2c395..8845f38 100644
+--- a/src/kitemviews/kitemlistwidget.cpp
++++ b/src/kitemviews/kitemlistwidget.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "kitemlistwidget.h"
+ 
++#include "distro/distromotion.h"
+ #include "kitemlistview.h"
+ #include "private/kitemlistselectiontoggle.h"
+ 
+@@ -18,6 +19,7 @@
+ #include <QPainter>
+ #include <QPropertyAnimation>
+ #include <QStyleOption>
++#include <QVariantAnimation>
+ 
+ KItemListWidgetInformant::KItemListWidgetInformant()
+ {
+@@ -67,6 +69,12 @@ void KItemListWidget::setIndex(int index)
+         m_selectionToggle = nullptr;
+ 
+         m_hoverOpacity = 0;
++        if (m_hoverFade) {
++            m_hoverFade->stop();
++        }
++        if (m_selectionFade) {
++            m_selectionFade->stop();
++        }
+ 
+         clearHoverCache();
+ 
+@@ -103,7 +111,8 @@ void KItemListWidget::paint(QPainter *painter, const QStyleOptionGraphicsItem *o
+ {
+     Q_UNUSED(option)
+ 
+-    if (m_alternateBackground) {
++    // A selected row has one colour: the stripe stays out from under it.
++    if (m_alternateBackground && !m_selected) {
+         QColor backgroundColor = m_styleOption.palette.color(QPalette::AlternateBase);
+         if (!widget->hasFocus()) {
+             QColor baseColor = m_styleOption.palette.color(QPalette::Base);
+@@ -117,12 +126,22 @@ void KItemListWidget::paint(QPainter *painter, const QStyleOptionGraphicsItem *o
+         }
+ 
+         const QRectF backgroundRect(0, 0, size().width(), size().height());
+-        painter->fillRect(backgroundRect, backgroundColor);
++        painter->save();
++        painter->setRenderHint(QPainter::Antialiasing);
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(backgroundColor);
++        painter->drawRoundedRect(backgroundRect.adjusted(8, 1, -8, -1), 7, 7);
++        painter->restore();
+     }
+ 
+     if (m_selected && m_editedRole.isEmpty()) {
+         const QStyle::State activeState(isActiveWindow() && widget->hasFocus() ? QStyle::State_Active : 0);
++        const qreal before = painter->opacity();
++        if (m_selectionFade && m_selectionFade->state() == QAbstractAnimation::Running) {
++            painter->setOpacity(before * m_selectionFade->currentValue().toReal());
++        }
+         drawItemStyleOption(painter, widget, activeState | QStyle::State_Enabled | QStyle::State_Selected | QStyle::State_Item);
++        painter->setOpacity(before);
+     }
+ 
+     if (m_current && m_focusFrameVisible && m_editedRole.isEmpty()) {
+@@ -234,6 +253,25 @@ const KItemListStyleOption &KItemListWidget::styleOption() const
+     return m_styleOption;
+ }
+ 
++void KItemListWidget::fadeInSelection()
++{
++    const int length = DistroMotion::duration(130);
++    if (length == 0) {
++        return;
++    }
++    if (!m_selectionFade) {
++        m_selectionFade = new QVariantAnimation(this);
++        connect(m_selectionFade, &QVariantAnimation::valueChanged, this, [this] {
++            update();
++        });
++    }
++    m_selectionFade->stop();
++    m_selectionFade->setDuration(length);
++    m_selectionFade->setStartValue(0.15);
++    m_selectionFade->setEndValue(1.0);
++    m_selectionFade->start();
++}
++
+ void KItemListWidget::setSelected(bool selected)
+ {
+     if (m_selected != selected) {
+@@ -283,8 +321,27 @@ void KItemListWidget::setHovered(bool hovered)
+ 
+     m_hoverSequenceIndex = 0;
+ 
++    if (m_hoverFade) {
++        m_hoverFade->stop();
++    }
++
+     if (hovered) {
+-        setHoverOpacity(1.0);
++        const int length = DistroMotion::duration(110);
++        if (length > 0) {
++            if (!m_hoverFade) {
++                m_hoverFade = new QVariantAnimation(this);
++                connect(m_hoverFade, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
++                    setHoverOpacity(value.toReal());
++                });
++            }
++            setHoverOpacity(0.0);
++            m_hoverFade->setDuration(length);
++            m_hoverFade->setStartValue(0.0);
++            m_hoverFade->setEndValue(1.0);
++            m_hoverFade->start();
++        } else {
++            setHoverOpacity(1.0);
++        }
+ 
+         if (m_enabledSelectionToggle && !(QApplication::mouseButtons() & Qt::LeftButton)) {
+             initializeSelectionToggle();
+diff --git a/src/kitemviews/kitemlistwidget.h b/src/kitemviews/kitemlistwidget.h
+index 4aa493f..f57891a 100644
+--- a/src/kitemviews/kitemlistwidget.h
++++ b/src/kitemviews/kitemlistwidget.h
+@@ -20,6 +20,7 @@
+ class KItemListSelectionToggle;
+ class KItemListView;
+ class QPropertyAnimation;
++class QVariantAnimation;
+ 
+ /**
+  * @brief Provides generic information for all KItemListWidgets
+@@ -91,6 +92,8 @@ public:
+     // TODO: Hides QGraphicsItem::setSelected()/isSelected(). Replace
+     // this by using the default mechanism.
+     void setSelected(bool selected);
++    /** The selection of a newly selected item fades in. */
++    void fadeInSelection();
+     bool isSelected() const;
+ 
+     void setCurrent(bool current);
+@@ -273,6 +276,8 @@ private:
+     QBitArray m_siblingsInfo;
+ 
+     qreal m_hoverOpacity;
++    QVariantAnimation *m_hoverFade = nullptr;
++    QVariantAnimation *m_selectionFade = nullptr;
+     mutable QPixmap *m_hoverCache;
+ 
+     int m_hoverSequenceIndex;
+diff --git a/src/kitemviews/kstandarditemlistwidget.cpp b/src/kitemviews/kstandarditemlistwidget.cpp
+index c132152..aaf08d0 100644
+--- a/src/kitemviews/kstandarditemlistwidget.cpp
++++ b/src/kitemviews/kstandarditemlistwidget.cpp
+@@ -6,6 +6,8 @@
+ 
+ #include "kstandarditemlistwidget.h"
+ 
++#include "distro/distrocolors.h"
++
+ #include "../filenamewrap.h"
+ #include "kfileitemlistview.h"
+ #include "private/kfileitemclipboard.h"
+@@ -342,6 +344,21 @@ void KStandardItemListWidget::paint(QPainter *painter, const QStyleOptionGraphic
+ 
+     KItemListWidget::paint(painter, option, widget);
+ 
++    // In the grid the name takes the accent (the style) and the picture
++    // stands on a quiet rounded ground.
++    if (m_layout == IconsLayout && (isSelected() || hoverOpacity() > 0.0)) {
++        const qreal iconSize = styleOption().iconSize;
++        const QRectF ground = QRectF((size().width() - iconSize) / 2.0, styleOption().padding, iconSize, iconSize).adjusted(-7, -5, 7, 2);
++        QColor color = DistroColors::veil(styleOption().palette, 0.09, 0.065);
++        color.setAlphaF(color.alphaF() * (isSelected() ? 1.0 : 0.7 * hoverOpacity()));
++        painter->save();
++        painter->setRenderHint(QPainter::Antialiasing);
++        painter->setPen(Qt::NoPen);
++        painter->setBrush(color);
++        painter->drawRoundedRect(ground, 10, 10);
++        painter->restore();
++    }
++
+     if (!m_expansionArea.isEmpty()) {
+         drawSiblingsInformation(painter);
+     }
+@@ -739,7 +756,7 @@ void KStandardItemListWidget::setTextColor(const QColor &color)
+ 
+ QColor KStandardItemListWidget::textColor(const QWidget &widget) const
+ {
+-    if (!isSelected()) {
++    {
+         if (m_isHidden) {
+             return m_additionalInfoTextColor;
+         } else if (m_customTextColor.isValid()) {
+@@ -748,7 +765,8 @@ QColor KStandardItemListWidget::textColor(const QWidget &widget) const
+     }
+ 
+     const QPalette::ColorGroup group = isActiveWindow() && widget.hasFocus() ? QPalette::Active : QPalette::Inactive;
+-    const QPalette::ColorRole role = isSelected() ? QPalette::HighlightedText : normalTextColorRole();
++    // The selection is a tint under the normal text, not a bar of full colour.
++    const QPalette::ColorRole role = normalTextColorRole();
+     return styleOption().palette.color(group, role);
+ }
+ 
+@@ -1126,7 +1144,7 @@ void KStandardItemListWidget::updatePixmapCache()
+             const bool hasFocus = scene()->views()[0]->parentWidget()->hasFocus();
+             m_pixmap = pixmapForIcon(iconName,
+                                      QSize(maxIconWidth, maxIconHeight),
+-                                     m_layout != IconsLayout && isActiveWindow() && isSelected() && hasFocus ? QIcon::Selected : QIcon::Normal);
++                                     QIcon::Normal);
+ 
+         } else {
+             if (m_pixmap.width() / m_pixmap.devicePixelRatio() != maxIconWidth || m_pixmap.height() / m_pixmap.devicePixelRatio() != maxIconHeight) {
+@@ -1149,16 +1167,6 @@ void KStandardItemListWidget::updatePixmapCache()
+             KIconEffect::semiTransparent(m_pixmap);
+         }
+ 
+-        if (m_layout == IconsLayout && isSelected()) {
+-            const QColor color = palette().brush(QPalette::Normal, QPalette::Highlight).color();
+-            QImage image = m_pixmap.toImage();
+-            if (image.isNull()) {
+-                m_hoverPixmap = QPixmap();
+-                return;
+-            }
+-            KIconEffect::colorize(image, color, 0.8f);
+-            m_pixmap = QPixmap::fromImage(image);
+-        }
+     }
+ 
+     int scaledIconSize = 0;
+@@ -1535,7 +1543,7 @@ void KStandardItemListWidget::updateAdditionalInfoTextColor()
+     const bool hasFocus = scene()->views()[0]->parentWidget()->hasFocus();
+     if (m_customTextColor.isValid()) {
+         c1 = m_customTextColor;
+-    } else if (isSelected() && hasFocus && (m_layout != DetailsLayout || m_highlightEntireRow)) {
++    } else if (isSelected() && hasFocus && m_customTextColor.isValid()) {
+         // The detail text color needs to match the main text (HighlightedText) for the same level
+         // of readability. We short circuit early here to avoid interpolating with another color.
+         m_additionalInfoTextColor = styleOption().palette.color(QPalette::HighlightedText);
+diff --git a/src/main.cpp b/src/main.cpp
+index b18d438..02de5e7 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -10,6 +10,7 @@
+ #include "config-dolphin.h"
+ #include "dbusinterface.h"
+ #include "dolphin_generalsettings.h"
++#include "distro/distrostyle.h"
+ #include "dolphin_version.h"
+ #include "dolphindebug.h"
+ #include "dolphinmainwindow.h"
+@@ -89,6 +90,9 @@ int main(int argc, char **argv)
+ #endif
+ #endif
+ 
++    // What Files draws its own way, over the desktop's widget style.
++    DistroStyle::install();
++
+     KLocalizedString::setApplicationDomain(dolphinTranslationDomain);
+ 
+     // The application is @DISTRO_BRAND@ Files: its name in window titles and
+diff --git a/src/panels/places/placespanel.cpp b/src/panels/places/placespanel.cpp
+index 0e98cd0..c7e3889 100644
+--- a/src/panels/places/placespanel.cpp
++++ b/src/panels/places/placespanel.cpp
+@@ -65,6 +65,10 @@ PlacesPanel::PlacesPanel(QWidget *parent)
+     // The shared usage line under the places (item 8): the delegate's own
+     // line is hidden in DolphinPlacesModel::data().
+     m_usageBar = new DriveUsageBar(viewport());
++    // The places keep clear of the sidebar's edges, so that their rounded
++    // highlight does too; the style draws it from the row's rectangle.
++    setViewportMargins(9, 4, 9, 0);
++    viewport()->setAttribute(Qt::WA_Hover);
+ 
+     connect(this, &PlacesPanel::iconSizeChanged, this, [](const QSize &newSize) {
+         int iconSize = qMin(newSize.width(), newSize.height());
+diff --git a/src/statusbar/dolphinstatusbar.cpp b/src/statusbar/dolphinstatusbar.cpp
+index f81120a..e40b6a1 100644
+--- a/src/statusbar/dolphinstatusbar.cpp
++++ b/src/statusbar/dolphinstatusbar.cpp
+@@ -4,6 +4,7 @@
+  * SPDX-License-Identifier: GPL-2.0-or-later
+  */
+ 
++#include "distro/distrocolors.h"
+ #include "dolphinstatusbar.h"
+ 
+ #include "dolphin_generalsettings.h"
+@@ -118,11 +119,11 @@ DolphinStatusBar::DolphinStatusBar(QWidget *parent)
+     m_label->setFixedHeight(contentHeight);
+     m_label->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+ 
+-    m_zoomSlider->setMaximumWidth(fontMetrics.averageCharWidth() * 15);
++    m_zoomSlider->setFixedWidth(fontMetrics.averageCharWidth() * 14);
+ 
+     m_spaceInfo->setFixedHeight(contentHeight);
+     m_spaceInfo->setMaximumWidth(fontMetrics.averageCharWidth() * 25);
+-    m_spaceInfo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
++    m_spaceInfo->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Fixed);
+ 
+     m_progressBar->setFixedHeight(zoomSliderHeight);
+     m_progressBar->setMaximumWidth(fontMetrics.averageCharWidth() * 20);
+@@ -131,9 +132,15 @@ DolphinStatusBar::DolphinStatusBar(QWidget *parent)
+     updateContentsMargins();
+     m_topLayout->setSpacing(4);
+     m_topLayout->addWidget(m_label, 1);
+-    m_topLayout->addWidget(m_zoomLabel);
+-    m_topLayout->addWidget(m_zoomSlider, 1);
+-    m_topLayout->addWidget(m_spaceInfo, 1);
++    // No "Zoom:" beside the slider: the slider says it itself.
++    m_zoomLabel->setMaximumWidth(0);
++    m_zoomSlider->setToolTip(i18n("Zoom"));
++    QPalette quiet = m_label->palette();
++    quiet.setColor(QPalette::WindowText, DistroColors::secondaryText(palette()));
++    m_label->setPalette(quiet);
++    contentsContainer->setContentsMargins(10, 2, 6, 2);
++    m_topLayout->addWidget(m_zoomSlider);
++    m_topLayout->addWidget(m_spaceInfo);
+     m_topLayout->addWidget(m_stopButton);
+     m_topLayout->addWidget(m_progressTextLabel);
+     m_topLayout->addWidget(m_progressBar);
+@@ -459,7 +466,7 @@ void DolphinStatusBar::paintEvent(QPaintEvent *paintEvent)
+     }
+     // Draw regular statusbar.
+     else {
+-        style()->drawPrimitive(QStyle::PE_PanelStatusBar, &opt, &p, this);
++        p.fillRect(QRect(0, 0, width(), 1), DistroColors::separator(palette()));
+     }
+ }
+ 
+diff --git a/src/statusbar/statusbarspaceinfo.cpp b/src/statusbar/statusbarspaceinfo.cpp
+index 874e8b5..bfbfbd7 100644
+--- a/src/statusbar/statusbarspaceinfo.cpp
++++ b/src/statusbar/statusbarspaceinfo.cpp
+@@ -52,7 +52,8 @@ StatusBarSpaceInfo::StatusBarSpaceInfo(QWidget *parent)
+     // gives a layout several pixels), which left the "free" text button six pixels high: the bar stood
+     // alone and unlabelled at the right of the status bar.
+     layout->setContentsMargins(2, 0, 0, 0);
+-    layout->addWidget(m_capacityBar);
++    // The free space in words; the sidebar already draws the drive's line.
++    m_capacityBar->hide();
+     layout->addWidget(m_textInfoButton);
+ }
+ 
+diff --git a/src/views/dolphinitemlistview.cpp b/src/views/dolphinitemlistview.cpp
+index 55adeb6..1af767e 100644
+--- a/src/views/dolphinitemlistview.cpp
++++ b/src/views/dolphinitemlistview.cpp
+@@ -199,7 +199,8 @@ void DolphinItemListView::updateGridSize()
+     }
+     KItemListStyleOption option = styleOption();
+ 
+-    const int padding = 2;
++    // Room around each item for its rounded selection.
++    const int padding = itemLayout() == KFileItemListView::IconsLayout ? 6 : 4;
+     int horizontalMargin = 0;
+     int verticalMargin = 0;
+ 
+@@ -224,8 +225,8 @@ void DolphinItemListView::updateGridSize()
+ 
+         itemHeight = padding * 3 + iconSize + option.fontMetrics.lineSpacing();
+ 
+-        horizontalMargin = 4;
+-        verticalMargin = 8;
++        horizontalMargin = 10;
++        verticalMargin = 12;
+         maxTextLines = IconsModeSettings::maximumTextLines();
+         break;
+     }
+diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
+index fe99bbd..693b18d 100644
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -10,6 +10,8 @@
+ #include "../sizeformat.h"
+ #include "dolphin_detailsmodesettings.h"
+ #include "dolphin_generalsettings.h"
++#include "distro/distroemptystate.h"
++#include "distro/distromotion.h"
+ #include "dolphinitemlistview.h"
+ #include "dolphinnewfilemenuobserver.h"
+ #include "draganddrophelper.h"
+@@ -64,6 +66,7 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QDropEvent>
++#include <QFileInfo>
+ #include <QGraphicsOpacityEffect>
+ #include <QGraphicsSceneDragDropEvent>
+ #include <QLabel>
+@@ -137,6 +140,20 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+     m_view->setEnlargeSmallPreviews(GeneralSettings::enlargeSmallPreviews());
+ 
+     m_container = new KItemListContainer(controller, this);
++    m_container->setFrameShape(QFrame::NoFrame);
++
++    // A folder (or another view mode) arrives: it fades in, and slides a
++    // little from the side one goes to. Only the view's opacity and place
++    // change, for the length of the animation.
++    m_arrival.setStartValue(0.0);
++    m_arrival.setEndValue(1.0);
++    m_arrival.setEasingCurve(QEasingCurve::OutCubic);
++    connect(&m_arrival, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
++        showArrival(value.toReal());
++    });
++    m_arrivalTimeout.setSingleShot(true);
++    m_arrivalTimeout.setInterval(90);
++    connect(&m_arrivalTimeout, &QTimer::timeout, this, &DolphinView::startArrival);
+     m_container->installEventFilter(this);
+ #ifndef QT_NO_ACCESSIBILITY
+     m_view->setAccessibleParentsObject(m_container);
+@@ -157,20 +174,9 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+     // Show some placeholder text for empty folders
+     // This is made using a heavily-modified QLabel rather than a KTitleWidget
+     // because KTitleWidget can't be told to turn off mouse-selectable text
+-    m_placeholderLabel = new QLabel(this);
++    m_placeholderLabel = new DistroEmptyState(this);
+     // Don't consume mouse events
+     m_placeholderLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+-
+-    QFont placeholderLabelFont;
+-    // To match the size of a level 2 Heading/KTitleWidget
+-    placeholderLabelFont.setPointSize(qRound(placeholderLabelFont.pointSize() * 1.3));
+-    m_placeholderLabel->setFont(placeholderLabelFont);
+-    m_placeholderLabel->setWordWrap(true);
+-    m_placeholderLabel->setAlignment(Qt::AlignCenter);
+-    // Match opacity of QML placeholder label component
+-    auto *effect = new QGraphicsOpacityEffect(m_placeholderLabel);
+-    effect->setOpacity(0.5);
+-    m_placeholderLabel->setGraphicsEffect(effect);
+     // Set initial text and visibility
+     updatePlaceholderLabel();
+ 
+@@ -303,6 +309,9 @@ void DolphinView::setViewMode(Mode mode)
+         // from there, to prevent that changing the view mode fails if the
+         // .directory file is not writable (see bug 318534).
+         applyViewProperties(props);
++
++        prepareArrival(m_url, m_url);
++        startArrival();
+     }
+ }
+ 
+@@ -792,11 +801,54 @@ QList<QAction *> DolphinView::versionControlActions(const KFileItemList &items)
+     return actions;
+ }
+ 
++void DolphinView::prepareArrival(const QUrl &from, const QUrl &to)
++{
++    m_arrival.stop();
++    m_arrivalTimeout.stop();
++    if (!isVisible() || DistroMotion::duration(220) == 0) {
++        m_arrivalPending = false;
++        showArrival(1.0);
++        return;
++    }
++    m_arrivalSide = to.isParentOf(from) ? -1 : (from.isParentOf(to) ? 1 : 0);
++    m_arrivalPending = true;
++    showArrival(0.0);
++    // It starts when the folder is listed, or soon after for a slow one.
++    m_arrivalTimeout.start();
++}
++
++void DolphinView::startArrival()
++{
++    if (!m_arrivalPending) {
++        return;
++    }
++    m_arrivalPending = false;
++    m_arrivalTimeout.stop();
++    const int length = DistroMotion::duration(220);
++    if (length == 0) {
++        showArrival(1.0);
++        return;
++    }
++    m_arrival.setDuration(length);
++    m_arrival.start();
++}
++
++void DolphinView::showArrival(qreal share)
++{
++    m_view->setOpacity(share);
++    QPointF offset;
++    if (DistroMotion::movement() && share < 1.0) {
++        offset = m_arrivalSide == 0 ? QPointF(0, (1.0 - share) * 10) : QPointF((1.0 - share) * 22 * m_arrivalSide, 0);
++    }
++    m_view->setTransform(QTransform::fromTranslate(offset.x(), offset.y()));
++}
++
+ void DolphinView::setUrl(const QUrl &url)
+ {
+     if (url == m_url) {
+         return;
+     }
++    prepareArrival(m_url, url);
+ 
+     clearSelection();
+ 
+@@ -2042,6 +2094,7 @@ void DolphinView::slotDirectoryLoadingStarted()
+ 
+ void DolphinView::slotDirectoryLoadingCompleted()
+ {
++    startArrival();
+     m_loadingState = LoadingState::Completed;
+ 
+     // Update the view-state. This has to be done asynchronously
+@@ -2467,6 +2520,7 @@ void DolphinView::slotSwipeUp()
+ 
+ void DolphinView::showLoadingPlaceholder()
+ {
++    m_placeholderLabel->setDetails(QString(), QString());
+     m_placeholderLabel->setText(i18n("Loading…"));
+     m_placeholderLabel->setVisible(true);
+ #ifndef QT_NO_ACCESSIBILITY
+@@ -2527,6 +2581,25 @@ void DolphinView::updatePlaceholderLabel()
+         m_placeholderLabel->setText(i18n("Folder is empty"));
+     }
+ 
++    // A drawing for what is empty, and what one can do about it.
++    QString drawing = QStringLiteral("folder-symbolic");
++    QString hint;
++    if (m_loadingState == LoadingState::Canceled) {
++        drawing = QStringLiteral("process-stop-symbolic");
++    } else if (!nameFilter().isEmpty()) {
++        drawing = QStringLiteral("edit-find-symbolic");
++        hint = i18nd("@DISTRO_ID@-files", "Try other words, or close the filter.");
++    } else if (m_url.scheme() == QLatin1String("baloosearch") || m_url.scheme() == QLatin1String("filenamesearch")) {
++        drawing = QStringLiteral("edit-find-symbolic");
++        hint = i18nd("@DISTRO_ID@-files", "Try other words, or search in more places.");
++    } else if (m_url.scheme() == QLatin1String("trash") && m_url.path() == QLatin1String("/")) {
++        drawing = QStringLiteral("user-trash-symbolic");
++        hint = i18nd("@DISTRO_ID@-files", "Files you move here stay until you empty the Trash.");
++    } else if (m_url.isLocalFile() && QFileInfo(m_url.toLocalFile()).isWritable()) {
++        hint = i18nd("@DISTRO_ID@-files", "Drag files here, or right-click to create something new.");
++    }
++    m_placeholderLabel->setDetails(drawing, hint);
++
+     m_placeholderLabel->setVisible(true);
+ #ifndef QT_NO_ACCESSIBILITY
+     if (QAccessible::isActive()) {
+diff --git a/src/views/dolphinview.h b/src/views/dolphinview.h
+index 9054dbf..34bb2e2 100644
+--- a/src/views/dolphinview.h
++++ b/src/views/dolphinview.h
+@@ -20,7 +20,9 @@
+ 
+ #include <QMimeData>
+ #include <QPointer>
++#include <QTimer>
+ #include <QUrl>
++#include <QVariantAnimation>
+ #include <QWidget>
+ 
+ class QVariantAnimation;
+@@ -38,6 +40,7 @@ class ToolTipManager;
+ class VersionControlObserver;
+ class ViewProperties;
+ class QLabel;
++class DistroEmptyState;
+ class QGraphicsSceneDragDropEvent;
+ class QHelpEvent;
+ class QProxyStyle;
+@@ -1003,7 +1006,16 @@ private:
+ 
+     QTimer *m_twoClicksRenamingTimer;
+     QUrl m_twoClicksRenamingItemUrl;
+-    QLabel *m_placeholderLabel;
++    DistroEmptyState *m_placeholderLabel;
++
++    /** The arrival of a folder: see the constructor. */
++    void prepareArrival(const QUrl &from, const QUrl &to);
++    void startArrival();
++    void showArrival(qreal share);
++    QVariantAnimation m_arrival;
++    QTimer m_arrivalTimeout;
++    int m_arrivalSide = 0;
++    bool m_arrivalPending = false;
+     QTimer *m_showLoadingPlaceholderTimer;
+ 
+     /// The information roleIndex of the list column header currently hovered

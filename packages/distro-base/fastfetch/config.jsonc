@@ -1,0 +1,52 @@
+// System-wide fastfetch configuration of @DISTRO_NAME@.
+// Users can override it with ~/.config/fastfetch/config.jsonc.
+// Colours use ANSI truecolor sequences: fastfetch 2.40 does not accept hex.
+//
+// No value crosses the box's right border, so every line also fits the
+// terminal's default window. The box is 42 columns; after a key and the
+// separator, 27 are left for a value inside it. Values that come from the
+// computer are cut there with an ellipsis ({name:-26} keeps 26 characters and
+// adds the ellipsis), and carry no core count, clock speed or file system.
+// tests/fastfetch/check-width.py checks it.
+{
+  "logo": {
+    "type": "file",
+    "source": "/usr/share/@DISTRO_ID@/fastfetch/logo.txt",
+    "color": { "1": "38;2;47;174;133" },
+    "padding": { "top": 2, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;47;174;133", "title": "38;2;143;214;180" },
+    // One decimal: "999.9 GiB / 999.9 GiB (99%)" stays inside the box.
+    "size": { "ndigits": 1 }
+  },
+  "modules": [
+    "title",
+    "break",
+    { "type": "custom", "format": "┌─────────────── Hardware ───────────────┐" },
+    { "type": "host",    "key": "  Computer ", "format": "{name:-26}" },
+    { "type": "cpu",     "key": "  Processor", "format": "{name:-26}" },
+    // The name alone: a vendor fastfetch has no short name for comes with
+    // its full legal name.
+    { "type": "gpu",     "key": "  Graphics ", "format": "{name:-26}" },
+    { "type": "memory",  "key": "  Memory   " },
+    { "type": "disk",    "key": "  Disk     ", "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})" },
+    { "type": "display", "key": "  Display  ", "format": "{width}x{height} @ {refresh-rate} Hz" },
+    { "type": "custom", "format": "├─────────────── Software ───────────────┤" },
+    { "type": "os",       "key": "  System   ", "format": "{pretty-name:-26}" },
+    { "type": "kernel",   "key": "  Kernel   ", "format": "{sysname} {release:-19}" },
+    // The desktop is the @DISTRO_BRAND@ Shell on KWin; fastfetch's own
+    // detection would report the KDE Plasma session it starts from. A
+    // command, not a custom module: fastfetch 2.40 gives a custom module's
+    // key to the next custom module, the box's closing line.
+    { "type": "command",  "key": "  Desktop  ", "text": "echo @DISTRO_BRAND@ Shell" },
+    { "type": "packages", "key": "  Packages " },
+    { "type": "shell",    "key": "  Shell    ", "format": "{pretty-name:-15} {version:-9}" },
+    { "type": "terminal", "key": "  Terminal ", "format": "{pretty-name:-15} {version:-9}" },
+    { "type": "uptime",   "key": "  Uptime   " },
+    { "type": "custom", "format": "└────────────────────────────────────────┘" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

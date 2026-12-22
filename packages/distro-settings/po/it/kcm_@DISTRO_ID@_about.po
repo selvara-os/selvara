@@ -1,0 +1,235 @@
+# Italian translation of kcm_@DISTRO_ID@_about.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_about\n"
+"PO-Revision-Date: 2026-11-12 03:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info processor model and its thread count"
+msgid "%2 (%1 thread)"
+msgid_plural "%2 (%1 threads)"
+msgstr[0] "%2 (%1 thread)"
+msgstr[1] "%2 (%1 thread)"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgctxt "@info session type, e.g. Wayland, on the shell's name"
+msgid "%1 on %2"
+msgstr "%1 su %2"
+
+msgctxt "@info kernel name, version and architecture"
+msgid "Linux %1 (%2)"
+msgstr "Linux %1 (%2)"
+
+msgctxt "@label"
+msgid "Processor"
+msgstr "Processore"
+
+msgctxt "@label"
+msgid "Memory"
+msgstr "Memoria"
+
+msgctxt "@label"
+msgid "Graphics"
+msgstr "Grafica"
+
+msgctxt "@label"
+msgid "Environment"
+msgstr "Ambiente"
+
+msgctxt "@label"
+msgid "Linux version"
+msgstr "Versione di Linux"
+
+msgctxt "@info license of a package whose copyright file is not machine-readable"
+msgid "See the copyright file"
+msgstr "Vedi il file del copyright"
+
+msgctxt "@info separator between license names"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Dispositivo sconosciuto (%1)"
+
+msgid "%1 logo"
+msgstr "Logo di %1"
+
+msgctxt "@info"
+msgid "Version %1"
+msgstr "Versione %1"
+
+msgctxt "@info update channel"
+msgid "@DISTRO_CHANNEL_NAME@"
+msgstr "@DISTRO_CHANNEL_NAME@"
+
+msgctxt "@info"
+msgid "A development version for testing. Not for daily use or important data."
+msgstr "Una versione di sviluppo per i test. Non per l'uso quotidiano né per dati importanti."
+
+msgctxt "@label"
+msgid "Display system"
+msgstr "Sistema grafico"
+
+msgctxt "@info"
+msgid "The modern mode, or the compatibility mode for older graphics."
+msgstr "La modalità moderna, o la modalità compatibilità per le schede grafiche più vecchie."
+
+msgctxt "@action:button"
+msgid "Learn More"
+msgstr "Scopri di più"
+
+msgctxt "@info"
+msgid "Built on Debian and KDE technologies."
+msgstr "Basato su Debian e sulle tecnologie KDE."
+
+msgctxt "@action:button"
+msgid "Acknowledgements && Licenses"
+msgstr "Riconoscimenti e licenze"
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Mostra"
+
+msgctxt "@action:button"
+msgid "Website"
+msgstr "Sito web"
+
+msgctxt "@action:button"
+msgid "Report a Problem"
+msgstr "Segnala un problema"
+
+msgctxt "@title"
+msgid "Acknowledgements & Licenses"
+msgstr "Riconoscimenti e licenze"
+
+msgctxt "@info"
+msgid "%1 is built on Debian GNU/Linux and on KDE technologies, together with thousands of other free and open source projects. Thank you to everyone who makes them."
+msgstr "%1 è basato su Debian GNU/Linux e sulle tecnologie KDE, insieme a migliaia di altri progetti liberi e open source. Grazie a tutte le persone che li realizzano."
+
+msgctxt "@info"
+msgid "Every component keeps its own license. This list is generated from the software installed on this computer; select one to read its full copyright and license file. The components of %1 itself are licensed under the GNU General Public License, version 3 or later."
+msgstr "Ogni componente mantiene la propria licenza. Questo elenco è generato dal software installato su questo computer; selezionane uno per leggere il file completo di copyright e licenza. I componenti di %1 sono distribuiti con la GNU General Public License, versione 3 o successiva."
+
+msgctxt "@info:placeholder"
+msgid "Search software"
+msgstr "Cerca software"
+
+msgctxt "@info accessible name"
+msgid "Search software"
+msgstr "Cerca software"
+
+msgctxt "@info accessible name"
+msgid "Installed software and its licenses"
+msgstr "Software installato e relative licenze"
+
+msgctxt "@info accessible description of a package row"
+msgid "%1, version %2, license %3"
+msgstr "%1, versione %2, licenza %3"
+
+msgctxt "@info"
+msgid "Reading the installed software…"
+msgstr "Lettura del software installato…"
+
+msgctxt "@info"
+msgid "No software matches the search"
+msgstr "Nessun software corrisponde alla ricerca"
+
+msgctxt "@action:button"
+msgid "More Info…"
+msgstr "Altre informazioni…"
+
+msgctxt "@title"
+msgid "More Info"
+msgstr "Altre informazioni"
+
+msgctxt "@info"
+msgid "A version for testing. Not for daily use or important data."
+msgstr "Una versione di prova. Non per l'uso quotidiano né per dati importanti."
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Sito web"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@label"
+msgid "Report a problem"
+msgstr "Segnala un problema"
+
+msgctxt "@info"
+msgid "Opens the project's page for problems in your browser."
+msgstr "Apre nel browser la pagina del progetto per i problemi."
+
+msgctxt "@action:button opens the Welcome app again"
+msgid "Replay Welcome"
+msgstr "Rivedi Benvenuto"
+
+msgctxt "@title:group"
+msgid "Wallpapers of the Forests folder"
+msgstr "Sfondi della cartella Foreste"
+
+msgctxt "@info photo credit: wallpaper name, photographer"
+msgid "%1: photo by %2 on Unsplash"
+msgstr "%1: foto di %2 su Unsplash"
+
+msgctxt "@info"
+msgid "Serial numbers, network addresses, the computer's name, user names and Wi-Fi names are removed. Nothing is sent: you choose whether to share the file."
+msgstr "Numeri di serie, indirizzi di rete, il nome del computer, i nomi utente e i nomi delle reti Wi-Fi vengono tolti. Non viene inviato nulla: decidi tu se condividere il file."
+
+msgctxt "@label"
+msgid "Hardware report"
+msgstr "Rapporto sull'hardware"
+
+msgctxt "@info"
+msgid "One file with what this computer is made of, the drivers it uses and recent problems, to attach to a problem report."
+msgstr "Un solo file con i componenti di questo computer, i driver che usa e i problemi recenti, da allegare a una segnalazione."
+
+msgctxt "@action:button"
+msgid "Creating…"
+msgstr "Creazione in corso…"
+
+msgctxt "@action:button"
+msgid "Create Hardware Report"
+msgstr "Crea rapporto sull'hardware"
+
+msgctxt "@info"
+msgid "Collecting the details of this computer. This takes up to a minute."
+msgstr "Raccolta dei dettagli di questo computer. Serve fino a un minuto."
+
+msgctxt "@info accessible name"
+msgid "Creating the hardware report"
+msgstr "Creazione del rapporto sull'hardware"
+
+msgctxt "@info %1 is a file name"
+msgid "Saved in your home folder as “%1”. Read it before you share it."
+msgstr "Salvato nella cartella Home come “%1”. Leggilo prima di condividerlo."
+
+msgctxt "@action:button"
+msgid "Show in Files"
+msgstr "Mostra in File"
+
+msgctxt "@info"
+msgid "The tool that writes the report is missing on this computer. Install the latest updates in Software Update, then try again."
+msgstr "Su questo computer manca lo strumento che scrive il rapporto. Installa gli ultimi aggiornamenti da Aggiornamento software, poi riprova."
+
+msgctxt "@info"
+msgid "The report was not saved because it still contained personal details that could not be removed. Nothing was sent."
+msgstr "Il rapporto non è stato salvato perché conteneva ancora dati personali che non è stato possibile togliere. Non è stato inviato nulla."
+
+msgctxt "@info"
+msgid "The report could not be created. Make sure there is free space in your home folder, then try again."
+msgstr "Non è stato possibile creare il rapporto. Controlla che ci sia spazio libero nella cartella Home, poi riprova."

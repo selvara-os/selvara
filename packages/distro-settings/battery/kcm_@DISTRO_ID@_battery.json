@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Energy saver and what happens when the lid closes",
+        "Description[de]": "Energiesparmodus und was beim Zuklappen passiert",
+        "Description[es]": "Ahorro de energía y qué ocurre al cerrar la tapa",
+        "Description[fr]": "Économie d'énergie et ce qui se passe à la fermeture du couvercle",
+        "Description[it]": "Risparmio energetico e cosa succede quando chiudi il coperchio",
+        "Description[nl]": "Energiebesparing en wat er gebeurt als je de klep sluit",
+        "Icon": "battery-good",
+        "Name": "Battery",
+        "Name[de]": "Akku",
+        "Name[es]": "Batería",
+        "Name[fr]": "Batterie",
+        "Name[it]": "Batteria",
+        "Name[nl]": "Batterij"
+    },
+    "X-KDE-Keywords": "battery,energy,energy saver,power,lid,low power,dim,graphics",
+    "X-KDE-Keywords[it]": "batteria,energia,risparmio energetico,alimentazione,coperchio,basso consumo,luminosità,grafica",
+    "X-KDE-System-Settings-Parent-Category": "hardware",
+    "X-KDE-Weight": 40
+}

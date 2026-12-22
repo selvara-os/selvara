@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+Name[it]=Editor di testo
+Name[fr]=Éditeur de texte
+Name[de]=Texteditor
+Name[es]=Editor de texto
+Name[nl]=Teksteditor
+GenericName=@DISTRO_BRAND@ Text Editor
+GenericName[it]=@DISTRO_BRAND@ Editor di testo
+GenericName[fr]=@DISTRO_BRAND@ Éditeur de texte
+GenericName[de]=@DISTRO_BRAND@ Texteditor
+GenericName[es]=@DISTRO_BRAND@ Editor de texto
+GenericName[nl]=@DISTRO_BRAND@ Teksteditor
+Comment=Write notes, text and code; saved as you type
+Comment[it]=Scrivi note, testi e codice; salvati mentre scrivi
+Comment[fr]=Écrivez notes, textes et code ; enregistrés pendant la frappe
+Comment[de]=Notizen, Texte und Code schreiben; beim Tippen gespeichert
+Comment[es]=Escribe notas, textos y código; se guardan mientras escribes
+Comment[nl]=Notities, tekst en code schrijven; opgeslagen terwijl je typt
+Exec=@DISTRO_ID@-text-editor %U
+Icon=@DISTRO_ID@-text-editor
+Categories=Qt;KDE;Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/x-csrc;text/x-c++src;text/x-python;text/x-shellscript;application/json;application/xml;text/html;text/css;application/javascript;text/x-log;
+Keywords=text;editor;notes;code;markdown;
+Keywords[it]=testo;editor;note;codice;markdown;
+StartupNotify=true

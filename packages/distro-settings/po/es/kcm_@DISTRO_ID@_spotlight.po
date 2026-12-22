@@ -1,0 +1,103 @@
+# Spanish translation of kcm_@DISTRO_ID@_spotlight.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_spotlight\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "<b>@DISTRO_NAME@ collects nothing, but the provider you choose receives everything you type in Ask mode.</b> Your questions go straight from this computer to %1 with your API key, under that provider's terms and privacy policy. Relevant built-in SelvaraOS help notes may also be sent with some questions. Ask is off until you turn it on here."
+msgstr "<b>@DISTRO_NAME@ no recopila nada, pero el proveedor que elijas recibe todo lo que escribas en el modo Preguntar.</b> Tus preguntas van directamente de este ordenador a %1 con tu clave de API, según las condiciones y la política de privacidad de ese proveedor. También pueden enviarse notas de ayuda integradas de SelvaraOS con algunas preguntas. Preguntar está desactivado hasta que lo actives aquí."
+
+msgctxt "@title:group"
+msgid "Ask"
+msgstr "Preguntar"
+
+msgctxt "@info"
+msgid "Hosted providers need an API key; local loopback servers do not."
+msgstr "Los proveedores alojados necesitan una clave API; los servidores locales de bucle invertido no."
+
+msgctxt "@info"
+msgid "<b>@DISTRO_NAME@ collects nothing.</b> Questions go only to the local server at %1; no API key is sent. Relevant built-in SelvaraOS help notes may also be sent with some questions. Ask is off until you turn it on here."
+msgstr "<b>@DISTRO_NAME@ no recopila nada.</b> Las preguntas solo se envían al servidor local en %1; no se envía ninguna clave API. También pueden enviarse notas de ayuda integradas de SelvaraOS con algunas preguntas. Preguntar permanece desactivado hasta que lo actives aquí."
+
+msgctxt "@option:check"
+msgid "Ask from Search"
+msgstr "Preguntar desde Buscar"
+
+msgctxt "@info"
+msgid "Ctrl+4 in Search, or Command+4 with the macOS shortcut scheme."
+msgstr "Ctrl+4 en Buscar, o Comando+4 con el esquema de atajos de macOS."
+
+msgctxt "@title:group"
+msgid "Provider"
+msgstr "Proveedor"
+
+msgctxt "@label:listbox"
+msgid "Request format"
+msgstr "Formato de la solicitud"
+
+msgctxt "@info"
+msgid "Choose the request format supported by your provider."
+msgstr "Elige el formato de solicitud compatible con tu proveedor."
+
+msgctxt "@item:inlistbox request format"
+msgid "Anthropic Messages"
+msgstr "Anthropic Messages"
+
+msgctxt "@item:inlistbox request format"
+msgid "OpenAI-compatible"
+msgstr "Compatible con OpenAI"
+
+msgctxt "@item:inlistbox request format"
+msgid "Gemini Interactions"
+msgstr "Gemini Interactions"
+
+msgctxt "@item:inlistbox request format"
+msgid "DeepSeek Chat Completions"
+msgstr "Completaciones de chat de DeepSeek"
+
+msgctxt "@label:textbox"
+msgid "Address"
+msgstr "Dirección"
+
+msgctxt "@label:textbox"
+msgid "Model"
+msgstr "Modelo"
+
+msgctxt "@title:group"
+msgid "API key"
+msgstr "Clave de API"
+
+msgctxt "@info"
+msgid "The wallet could not be opened, so the key cannot be stored."
+msgstr "No se ha podido abrir la cartera, así que no se puede guardar la clave."
+
+msgctxt "@info"
+msgid "Kept in your wallet, never shown again and never written to a log."
+msgstr "Se guarda en tu cartera, no se vuelve a mostrar y nunca se escribe en un registro."
+
+msgctxt "@label:textbox"
+msgid "Key"
+msgstr "Clave"
+
+msgctxt "@action:button"
+msgid "Store"
+msgstr "Guardar"
+
+msgctxt "@info"
+msgid "A key is stored."
+msgstr "Hay una clave guardada."
+
+msgctxt "@action:button"
+msgid "Remove Key"
+msgstr "Quitar clave"

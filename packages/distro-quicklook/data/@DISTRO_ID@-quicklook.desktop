@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Quick Look
+Name[it]=Anteprima rapida
+Name[fr]=Coup d'œil
+Name[de]=Schnellansicht
+Name[es]=Vista rápida
+Name[nl]=Snelle weergave
+Exec=@DISTRO_ID@-quicklook %f
+Icon=@DISTRO_ID@-preview
+NoDisplay=true
+Categories=Qt;KDE;Utility;

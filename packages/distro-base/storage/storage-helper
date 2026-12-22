@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Settings > Storage: what the page needs permission for.
+#
+# Usage: storage-helper smart NAME               the health data of a drive,
+#                                                NAME a disk such as sda
+#        storage-helper apps-remove deb NAME     remove an app installed
+#                                                for all users
+#        storage-helper apps-remove flatpak ID   remove an app installed for
+#                                                all users from a source
+#
+# Run through pkexec, as root. Every action takes plain names only, checked
+# below, so nothing here can reach a path or an option by itself.
+#
+# Exit status: the status of the program that did the work, 2 for a use the
+# page never sends, 100 when that program is not installed.
+set -euo pipefail
+export LC_ALL=C
+
+usage() {
+    printf 'usage: storage-helper smart NAME | apps-remove deb NAME | apps-remove flatpak ID\n' >&2
+    exit 2
+}
+
+[[ $# -ge 1 ]] || usage
+action="$1"
+shift
+
+case "$action" in
+smart)
+    [[ $# -eq 1 ]] || usage
+    name="$1"
+    # A plain disk name, never a path or an option.
+    [[ $name =~ ^[a-z0-9]+$ ]] || usage
+    [[ -e /sys/block/$name && -b /dev/$name ]] || usage
+    command -v smartctl >/dev/null 2>&1 || exit 100
+    exec smartctl --health --attributes -- "/dev/$name"
+    ;;
+apps-remove)
+    [[ $# -eq 2 ]] || usage
+    kind="$1"
+    id="$2"
+    case "$kind" in
+    deb)
+        # A plain program name: never an option, never a path.
+        [[ $id =~ ^[a-z0-9][a-z0-9+.-]+$ ]] || usage
+        command -v apt-get >/dev/null 2>&1 || exit 100
+        export DEBIAN_FRONTEND=noninteractive
+        exec apt-get --yes remove "$id"
+        ;;
+    flatpak)
+        # An app id as the source writes it: org.example.App.
+        [[ $id =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || usage
+        command -v flatpak >/dev/null 2>&1 || exit 100
+        # The app and the files it kept; the shared parts it needs stay.
+        exec flatpak uninstall --assumeyes --noninteractive --delete-data --no-related --system "$id"
+        ;;
+    *) usage ;;
+    esac
+    ;;
+*) usage ;;
+esac

@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+FONTDIR := debian/@DISTRO_ID@-fonts/usr/share/fonts/truetype/@DISTRO_ID@-geist
+WEIGHTS := Light Regular Medium SemiBold Bold
+
+%:
+	dh $@
+
+# fonts/ holds the static TrueType files of Geist release 1.9.2, committed
+# in the source tree: nothing is downloaded at build time (ADR-0330). Only
+# the two text families are shipped, unmodified; the serif and pixel
+# families are not used by the system.
+override_dh_auto_build:
+
+override_dh_auto_install:
+	install -d $(FONTDIR)
+	for family in Geist GeistMono; do \
+	  for weight in $(WEIGHTS); do \
+	    for style in "" Italic; do \
+	      name=$$family-$$weight$$style; \
+	      [ "$$weight$$style" = Regular ] && name=$$family-Regular; \
+	      [ "$$weight$$style" = RegularItalic ] && name=$$family-Italic; \
+	      install -m 644 "fonts/$$name.ttf" $(FONTDIR)/; \
+	    done; \
+	  done; \
+	done

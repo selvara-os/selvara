@@ -1,0 +1,98 @@
+# Italian translation of kcm_@DISTRO_ID@_accessibility.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_accessibility\n"
+"PO-Revision-Date: 2026-11-12 12:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info key name"
+msgid "Control"
+msgstr "Control"
+
+msgctxt "@info key name"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "@title:group"
+msgid "Vision"
+msgstr "Vista"
+
+msgctxt "@option:check"
+msgid "Screen reader"
+msgstr "Lettore di schermo"
+
+msgctxt "@info"
+msgid "Reads aloud what is on the screen (Orca)."
+msgstr "Legge ad alta voce quello che è sullo schermo (Orca)."
+
+msgctxt "@info"
+msgid "The Orca screen reader is not installed."
+msgstr "Il lettore di schermo Orca non è installato."
+
+msgctxt "@option:check"
+msgid "Zoom"
+msgstr "Zoom"
+
+msgctxt "@info %1 is a key name"
+msgid "%1 and + zooms in, %1 and − zooms out, %1 and 0 goes back."
+msgstr "%1 e + ingrandisce, %1 e − riduce, %1 e 0 torna normale."
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Riduci trasparenza"
+
+msgctxt "@info"
+msgid "Solid backgrounds instead of glass."
+msgstr "Sfondi pieni invece del vetro."
+
+msgctxt "@title:group"
+msgid "Motion"
+msgstr "Movimento"
+
+msgctxt "@option:check"
+msgid "Reduce motion"
+msgstr "Riduci movimento"
+
+msgctxt "@info"
+msgid "No animations anywhere in the system."
+msgstr "Nessuna animazione in tutto il sistema."
+
+msgctxt "@title:group"
+msgid "Hearing"
+msgstr "Udito"
+
+msgctxt "@option:check"
+msgid "Flash the screen for alerts"
+msgstr "Lampeggia lo schermo per gli avvisi"
+
+msgctxt "@info"
+msgid "When an application sounds the alert."
+msgstr "Quando un'applicazione emette l'avviso sonoro."
+
+msgctxt "@title:group"
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgctxt "@option:check"
+msgid "Sticky keys"
+msgstr "Tasti permanenti"
+
+msgctxt "@info"
+msgid "Press modifier keys one after the other instead of together."
+msgstr "Premi i tasti modificatori uno dopo l'altro invece che insieme."
+
+msgctxt "@option:check"
+msgid "Bounce keys"
+msgstr "Filtro ripetizioni"
+
+msgctxt "@info"
+msgid "Ignore a key pressed again within half a second."
+msgstr "Ignora un tasto premuto di nuovo entro mezzo secondo."

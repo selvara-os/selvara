@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+# The KWin the effect is built against; the package depends on exactly it.
+KWIN_VERSION := $(shell dpkg-query -W -f='$${Version}' kwin-dev)
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release
+
+override_dh_gencontrol:
+	dh_gencontrol -- -Vkwin:Version=$(KWIN_VERSION)

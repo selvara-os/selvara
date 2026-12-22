@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.@DISTRO_ID@.Groves.Sleep
+Exec=@SLEEP_EXECUTABLE@
+SystemdService=@DISTRO_ID@-groves-sleep.service

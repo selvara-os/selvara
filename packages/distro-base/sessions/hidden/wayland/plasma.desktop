@@ -1,0 +1,9 @@
+[Desktop Entry]
+# Hides Plasma's own Wayland session at the login screen while
+# @DISTRO_ID@-base is installed (ADR-0833): SDDM reads the first file of a
+# name along its SessionDir list, and 20-@DISTRO_ID@-sessions.conf puts this
+# folder first. Plasma's file stays in place, so the session comes back
+# when the package is removed.
+Type=Application
+Name=Hidden session
+Hidden=true

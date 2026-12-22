@@ -1,0 +1,18 @@
+.TH @DISTRO_ID@-SHELL 1 "2026-11-11" "@DISTRO_NAME@ @DISTRO_VERSION@" "@DISTRO_NAME@"
+.SH NAME
+@DISTRO_ID@-shell \- desktop shell of @DISTRO_NAME@
+.SH SYNOPSIS
+.B @DISTRO_ID@-shell
+.SH DESCRIPTION
+.B @DISTRO_ID@-shell
+draws the @DISTRO_NAME@ desktop shell surfaces, such as the dock, as
+layer-shell surfaces on the KWin Wayland compositor. It replaces plasmashell
+in the @DISTRO_NAME@ session and is started by the systemd user unit
+.BR @DISTRO_ID@-shell.service ;
+it is not meant to be run by hand.
+.SH FILES
+.TP
+.I ~/.config/@DISTRO_ID@-shellrc
+Shell settings, such as the applications pinned to the dock.
+.SH SEE ALSO
+.BR kwin_wayland (1)

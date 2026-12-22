@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Marita Kavelashvili"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-valle",
+        "Name": "Valle"
+    }
+}

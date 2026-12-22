@@ -1,0 +1,99 @@
+# German translation of kcm_@DISTRO_ID@_accessibility.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_accessibility\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info key name"
+msgid "Control"
+msgstr "Ctrl"
+
+msgctxt "@info key name"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "@title:group"
+msgid "Vision"
+msgstr "Sehen"
+
+msgctxt "@option:check"
+msgid "Screen reader"
+msgstr "Bildschirmleser"
+
+msgctxt "@info"
+msgid "Reads aloud what is on the screen (Orca)."
+msgstr "Liest vor, was auf dem Bildschirm steht (Orca)."
+
+msgctxt "@info"
+msgid "The Orca screen reader is not installed."
+msgstr "Der Bildschirmleser Orca ist nicht installiert."
+
+msgctxt "@option:check"
+msgid "Zoom"
+msgstr "Zoom"
+
+msgctxt "@info %1 is a key name"
+msgid "%1 and + zooms in, %1 and − zooms out, %1 and 0 goes back."
+msgstr "%1 und + vergrößert, %1 und − verkleinert, %1 und 0 setzt zurück."
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Transparenz reduzieren"
+
+msgctxt "@info"
+msgid "Solid backgrounds instead of glass."
+msgstr "Deckende Hintergründe statt Glas."
+
+msgctxt "@title:group"
+msgid "Motion"
+msgstr "Bewegung"
+
+msgctxt "@option:check"
+msgid "Reduce motion"
+msgstr "Bewegung reduzieren"
+
+msgctxt "@info"
+msgid "No animations anywhere in the system."
+msgstr "Keine Animationen im ganzen System."
+
+msgctxt "@title:group"
+msgid "Hearing"
+msgstr "Hören"
+
+msgctxt "@option:check"
+msgid "Flash the screen for alerts"
+msgstr "Bildschirm bei Hinweisen aufblitzen lassen"
+
+msgctxt "@info"
+msgid "When an application sounds the alert."
+msgstr "Wenn eine Anwendung den Hinweiston ausgibt."
+
+msgctxt "@title:group"
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgctxt "@option:check"
+msgid "Sticky keys"
+msgstr "Einrastfunktion"
+
+msgctxt "@info"
+msgid "Press modifier keys one after the other instead of together."
+msgstr "Zusatztasten nacheinander statt gleichzeitig drücken."
+
+msgctxt "@option:check"
+msgid "Bounce keys"
+msgstr "Wiederholungsfilter"
+
+msgctxt "@info"
+msgid "Ignore a key pressed again within half a second."
+msgstr "Ignoriert eine Taste, die innerhalb einer halben Sekunde erneut gedrückt wird."

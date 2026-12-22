@@ -1,0 +1,33 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs in the new system during installation, before the boot loader (ADR-0940).
+# The image holds one kernel, Debian's newer one; Debian's 6.12 kernel and its
+# headers, kept as packages in the image (0170-kernel-fallback hook), are
+# installed here, so that the boot menu has both and a computer whose drivers
+# need 6.12 can start it. Never fails the installation: without the fallback
+# the computer still starts on the newer kernel.
+set -u
+
+libexec=/usr/libexec/@DISTRO_ID@
+dir=/usr/lib/@DISTRO_ID@/kernel-fallback
+
+note() {
+    if [ -x "${libexec}/drivers-log" ]; then
+        "${libexec}/drivers-log" installer "$*"
+    else
+        echo "$*"
+    fi
+}
+
+[ -d "${dir}" ] || { note "kernel-fallback: no folder, nothing to install"; exit 0; }
+set -- "${dir}"/*.deb
+[ -e "$1" ] || { note "kernel-fallback: no packages"; rm -rf "${dir}"; exit 0; }
+
+if DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install "$@"; then
+    note "kernel-fallback: installed $(find /boot -maxdepth 1 -name 'vmlinuz-6.12.*' -printf '%f ' 2>/dev/null)"
+else
+    note "kernel-fallback: not installed (apt failed); the boot menu has only the newer kernel"
+fi
+rm -rf "${dir}"
+exit 0

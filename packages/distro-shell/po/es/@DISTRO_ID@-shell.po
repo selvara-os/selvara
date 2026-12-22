@@ -1,0 +1,1800 @@
+# Spanish translation of the @DISTRO_NAME@ shell.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-shell\n"
+"PO-Revision-Date: 2026-11-26 18:15+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info:whatsthis"
+msgid "Pinned and running applications"
+msgstr "Aplicaciones fijadas y abiertas"
+
+msgctxt "@info:whatsthis state of a dock item"
+msgid "Running"
+msgstr "Abierta"
+
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@title:window"
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgctxt "@action:inmenu"
+msgid "New Window"
+msgstr "Nueva ventana"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Salir"
+
+msgctxt "@action:button"
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+msgctxt "@action:button"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@action:button"
+msgid "Battery"
+msgstr "Batería"
+
+msgctxt "@action:button"
+msgid "Control Center"
+msgstr "Centro de control"
+
+msgctxt "@info:whatsthis"
+msgid "Opens the notification history"
+msgstr "Abre el historial de notificaciones"
+
+msgctxt "@info:status"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "@info:status"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "@info:status network"
+msgid "Not connected"
+msgstr "No conectado"
+
+msgctxt "@info:status network"
+msgid "Wired network"
+msgstr "Red por cable"
+
+msgctxt "@info:status"
+msgid "One device connected"
+msgid_plural "%1 devices connected"
+msgstr[0] "Un dispositivo conectado"
+msgstr[1] "%1 dispositivos conectados"
+
+msgctxt "@info:status network, %1 is the network name"
+msgid "Wi-Fi: %1"
+msgstr "Wi-Fi: %1"
+
+msgctxt "@info:status battery"
+msgid "Battery %1%, charging"
+msgstr "Batería %1 %, cargando"
+
+msgctxt "@info:status battery"
+msgid "Battery %1%, plugged in"
+msgstr "Batería %1 %, conectada"
+
+msgctxt "@info:status battery"
+msgid "Battery %1%"
+msgstr "Batería %1 %"
+
+msgctxt "@info:status battery percentage"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@title:window"
+msgid "Control Center"
+msgstr "Centro de control"
+
+msgctxt "@action:button"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@info:status"
+msgid "Not available"
+msgstr "No disponible"
+
+msgctxt "@action:button"
+msgid "Airplane Mode"
+msgstr "Modo avión"
+
+msgctxt "@action:button"
+msgid "Do Not Disturb"
+msgstr "No molestar"
+
+msgctxt "@action:button"
+msgid "Dark Mode"
+msgstr "Modo oscuro"
+
+msgctxt "@label:slider"
+msgid "Display"
+msgstr "Pantalla"
+
+msgctxt "@label:slider"
+msgid "Sound"
+msgstr "Sonido"
+
+msgctxt "@action:button"
+msgid "Previous"
+msgstr "Anterior"
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Pausa"
+
+msgctxt "@action:button"
+msgid "Play"
+msgstr "Reproducir"
+
+msgctxt "@action:button"
+msgid "Next"
+msgstr "Siguiente"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "@title:window"
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgctxt "@title:window"
+msgid "Notification History"
+msgstr "Historial de notificaciones"
+
+msgctxt "@title"
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgctxt "@action:button"
+msgid "Clear All"
+msgstr "Borrar todo"
+
+msgctxt "@info"
+msgid "No notifications"
+msgstr "No hay notificaciones"
+
+msgctxt "@item:inlistbox application category"
+msgid "Accessories"
+msgstr "Accesorios"
+
+msgctxt "@item:inlistbox application category"
+msgid "Development"
+msgstr "Desarrollo"
+
+msgctxt "@item:inlistbox application category"
+msgid "Education"
+msgstr "Educación"
+
+msgctxt "@item:inlistbox application category"
+msgid "Games"
+msgstr "Juegos"
+
+msgctxt "@item:inlistbox application category"
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgctxt "@item:inlistbox application category"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "@item:inlistbox application category"
+msgid "Multimedia"
+msgstr "Multimedia"
+
+msgctxt "@item:inlistbox application category"
+msgid "Office"
+msgstr "Oficina"
+
+msgctxt "@item:inlistbox application category"
+msgid "Science"
+msgstr "Ciencia"
+
+msgctxt "@item:inlistbox application category"
+msgid "Settings"
+msgstr "Ajustes"
+
+msgctxt "@item:inlistbox application category"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@item:inlistbox all application categories"
+msgid "All"
+msgstr "Todas"
+
+msgctxt "@title"
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgctxt "@title"
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgctxt "@title:window"
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgctxt "@info:placeholder"
+msgid "Search applications"
+msgstr "Buscar aplicaciones"
+
+msgctxt "@info:placeholder"
+msgid "Search anything"
+msgstr "Buscar cualquier cosa"
+
+msgctxt "@info"
+msgid "No results"
+msgstr "Sin resultados"
+
+msgctxt "@title"
+msgid "Results"
+msgstr "Resultados"
+
+msgctxt "@title:window"
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+msgctxt "@info:placeholder"
+msgid "Search clipboard"
+msgstr "Buscar en el portapapeles"
+
+msgctxt "@info"
+msgid "Nothing copied yet"
+msgstr "Aún no has copiado nada"
+
+msgctxt "@title"
+msgid "Clipboard history"
+msgstr "Historial del portapapeles"
+
+msgctxt "@action:button"
+msgid "Pin"
+msgstr "Fijar"
+
+msgctxt "@action:button"
+msgid "Unpin"
+msgstr "Dejar de fijar"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@action:button"
+msgid "Show Preview"
+msgstr "Mostrar vista previa"
+
+msgctxt "@action:button"
+msgid "Hide Preview"
+msgstr "Ocultar vista previa"
+
+msgctxt "@info:whatsthis"
+msgid "Deletes the whole history from disk (Ctrl+Shift+Delete)"
+msgstr "Elimina todo el historial del disco (Ctrl+Shift+Delete)"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Active application: %1"
+msgstr "Aplicación activa: %1"
+
+msgctxt "@action:inmenu"
+msgid "Sleep"
+msgstr "Suspender"
+
+msgctxt "@action:inmenu"
+msgid "Restart…"
+msgstr "Reiniciar…"
+
+msgctxt "@action:inmenu"
+msgid "Shut Down…"
+msgstr "Apagar…"
+
+msgctxt "@action:inmenu"
+msgid "Lock Screen"
+msgstr "Bloquear pantalla"
+
+msgctxt "@action:inmenu"
+msgid "Log Out…"
+msgstr "Cerrar sesión…"
+
+msgctxt "@title"
+msgid "Restart now?"
+msgstr "¿Reiniciar ahora?"
+
+msgctxt "@title"
+msgid "Shut down now?"
+msgstr "¿Apagar ahora?"
+
+msgctxt "@title"
+msgid "Log out now?"
+msgstr "¿Cerrar sesión ahora?"
+
+msgctxt "@info"
+msgid "Open applications will be closed. Unsaved work may be lost."
+msgstr ""
+"Las aplicaciones abiertas se cerrarán. Puede que se pierda el trabajo sin "
+"guardar."
+
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgctxt "@action:button"
+msgid "Shut Down"
+msgstr "Apagar"
+
+msgctxt "@action:button"
+msgid "Log Out"
+msgstr "Cerrar sesión"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "@title"
+msgid "Force Quit Applications"
+msgstr "Forzar la salida de aplicaciones"
+
+msgctxt "@info"
+msgid ""
+"If an application is not responding, select it and choose Force Quit. "
+"Unsaved changes in it will be lost."
+msgstr ""
+"Si una aplicación no responde, selecciónala y elige Forzar salida. Se "
+"perderán los cambios sin guardar."
+
+msgctxt "@info accessible name"
+msgid "Running applications"
+msgstr "Aplicaciones abiertas"
+
+msgctxt "@action:button"
+msgid "Force Quit"
+msgstr "Forzar salida"
+
+msgctxt "@title the activity pill at the top centre of the screen"
+msgid "Island"
+msgstr "Island"
+
+msgctxt "@info:status file transfer in progress"
+msgid "Transferring"
+msgstr "Transfiriendo"
+
+msgctxt "@info:status percentage"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@info:status"
+msgid "A microphone is in use"
+msgstr "Se está usando un micrófono"
+
+msgctxt "@info:status"
+msgid "A camera is in use"
+msgstr "Se está usando una cámara"
+
+msgctxt "@action global shortcut"
+msgid "Increase Volume"
+msgstr "Subir el volumen"
+
+msgctxt "@action global shortcut"
+msgid "Decrease Volume"
+msgstr "Bajar el volumen"
+
+msgctxt "@action global shortcut"
+msgid "Increase Volume by 1%"
+msgstr "Subir el volumen un 1 %"
+
+msgctxt "@action global shortcut"
+msgid "Decrease Volume by 1%"
+msgstr "Bajar el volumen un 1 %"
+
+msgctxt "@action global shortcut"
+msgid "Mute"
+msgstr "Silenciar"
+
+msgctxt "@action global shortcut"
+msgid "Increase Microphone Volume"
+msgstr "Subir el volumen del micrófono"
+
+msgctxt "@action global shortcut"
+msgid "Decrease Microphone Volume"
+msgstr "Bajar el volumen del micrófono"
+
+msgctxt "@action global shortcut"
+msgid "Mute Microphone"
+msgstr "Silenciar el micrófono"
+
+msgctxt "@title global shortcut component"
+msgid "Audio Volume"
+msgstr "Volumen de audio"
+
+msgctxt "@info:status"
+msgid "Microphone muted"
+msgstr "Micrófono silenciado"
+
+msgctxt "@info:status"
+msgid "Microphone on"
+msgstr "Micrófono activado"
+
+msgctxt "@info:status"
+msgid "Touchpad on"
+msgstr "Panel táctil activado"
+
+msgctxt "@info:status"
+msgid "Touchpad off"
+msgstr "Panel táctil desactivado"
+
+msgctxt "@info:status"
+msgid "Wi-Fi on"
+msgstr "Wi-Fi activado"
+
+msgctxt "@info:status"
+msgid "Wi-Fi off"
+msgstr "Wi-Fi desactivado"
+
+msgctxt "@info:status"
+msgid "Bluetooth on"
+msgstr "Bluetooth activado"
+
+msgctxt "@info:status"
+msgid "Bluetooth off"
+msgstr "Bluetooth desactivado"
+
+msgctxt "@info:status"
+msgid "Mobile network on"
+msgstr "Red móvil activada"
+
+msgctxt "@info:status"
+msgid "Mobile network off"
+msgstr "Red móvil desactivada"
+
+msgctxt "@info:status"
+msgid "On-screen keyboard on"
+msgstr "Teclado en pantalla activado"
+
+msgctxt "@info:status"
+msgid "On-screen keyboard off"
+msgstr "Teclado en pantalla desactivado"
+
+msgctxt "@info:status"
+msgid "Sleep and screen locking blocked"
+msgstr "Suspensión y bloqueo de pantalla impedidos"
+
+msgctxt "@info:status"
+msgid "Sleep and screen locking allowed"
+msgstr "Suspensión y bloqueo de pantalla permitidos"
+
+msgctxt "@info:status power profile"
+msgid "Power Save"
+msgstr "Ahorro de energía"
+
+msgctxt "@info:status power profile"
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgctxt "@info:status power profile"
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgctxt "@info:status file transfers in progress"
+msgid "%1 transfer"
+msgid_plural "%1 transfers"
+msgstr[0] "%1 transferencia"
+msgstr[1] "%1 transferencias"
+
+msgctxt "@info:status CPU load not known yet"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Processor load"
+msgstr "Carga del procesador"
+
+msgctxt "@info:status"
+msgid "%1 percent"
+msgstr "%1 por ciento"
+
+msgctxt "@info:status memory use not known yet"
+msgid "RAM"
+msgstr "RAM"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Memory use"
+msgstr "Uso de memoria"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "@info:status"
+msgid "%1 degrees Celsius"
+msgstr "%1 grados Celsius"
+
+msgctxt "@info:placeholder"
+msgid "Ask anything"
+msgstr "Pregunta lo que quieras"
+
+msgctxt "@info:placeholder"
+msgid "Search or Ask"
+msgstr "Buscar o preguntar"
+
+msgctxt "@info %1 is the provider's host name"
+msgid ""
+"Ask sends what you type here to %1, the provider you set up in Settings. "
+"@DISTRO_NAME@ collects nothing, but the provider receives every question you "
+"ask."
+msgstr ""
+"Preguntar envía lo que escribes aquí a %1, el proveedor que configuraste en "
+"Ajustes. @DISTRO_NAME@ no recopila nada, pero el proveedor recibe cada "
+"pregunta que haces."
+
+msgctxt "@action:button"
+msgid "I Understand"
+msgstr "Entendido"
+
+msgctxt "@info:whatsthis"
+msgid "Answer"
+msgstr "Respuesta"
+
+msgctxt "@info error"
+msgid "The wallet that holds the API key could not be opened."
+msgstr "No se ha podido abrir la cartera que guarda la clave API."
+
+msgctxt "@info error"
+msgid "The provider declined to answer this question."
+msgstr "El proveedor se ha negado a responder a esta pregunta."
+
+msgctxt "@info error, %1 is the reason"
+msgid "The question could not be sent: %1"
+msgstr "No se ha podido enviar la pregunta: %1"
+
+msgctxt "@info error"
+msgid "No API key is set. Add one in Settings > Search."
+msgstr "No hay ninguna clave API. Añade una en Ajustes > Buscar."
+
+msgctxt "@title launcher folder"
+msgid "Utilities"
+msgstr "Utilidades"
+
+msgctxt "@title new launcher folder"
+msgid "Folder"
+msgstr "Carpeta"
+
+msgctxt "@info:status battery"
+msgid "Charging"
+msgstr "Cargando"
+
+msgctxt "@info:status battery"
+msgid "Plugged in"
+msgstr "Enchufado"
+
+msgctxt "@info:status battery"
+msgid "On battery"
+msgstr "Con batería"
+
+msgctxt "@title:window"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@action:inmenu"
+msgid "Bluetooth Settings…"
+msgstr "Ajustes de Bluetooth…"
+
+msgctxt "@title:group"
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgctxt "@info:status"
+msgid "Disconnecting…"
+msgstr "Desconectando…"
+
+msgctxt "@info:status"
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgctxt "@info:status"
+msgid "Connected"
+msgstr "Conectado"
+
+msgctxt "@info:status battery level of a device"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@info:status"
+msgid "No Bluetooth adapter was found."
+msgstr "No se ha encontrado ningún adaptador Bluetooth."
+
+msgctxt "@info:status"
+msgid "Bluetooth is off."
+msgstr "El Bluetooth está desactivado."
+
+msgctxt "@info:status"
+msgid "No devices yet. Pair one in Bluetooth Settings."
+msgstr "Aún no hay dispositivos. Vincula uno en Ajustes de Bluetooth."
+
+msgctxt "@info the display system of the session"
+msgid "Environment: X11 on @DISTRO_BRAND@ Shell"
+msgstr "Entorno: X11 en @DISTRO_BRAND@ Shell"
+
+msgctxt "@info the display system of the session"
+msgid "Environment: Wayland on @DISTRO_BRAND@ Shell"
+msgstr "Entorno: Wayland en @DISTRO_BRAND@ Shell"
+
+msgctxt "@info:placeholder"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@info:whatsthis"
+msgid "Search applications"
+msgstr "Buscar aplicaciones"
+
+msgctxt "@info:whatsthis"
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgctxt "@info:whatsthis"
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+msgctxt "@action:button %1 is a page number"
+msgid "Page %1"
+msgstr "Página %1"
+
+msgctxt "@info:whatsthis"
+msgid "Folder name"
+msgstr "Nombre de la carpeta"
+
+msgctxt "@info:whatsthis %1 is a folder name"
+msgid "Folder %1"
+msgstr "Carpeta %1"
+
+msgctxt "@title:window"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@title:window"
+msgid "Network"
+msgstr "Red"
+
+msgctxt "@action:inmenu"
+msgid "Wi-Fi Settings…"
+msgstr "Ajustes de Wi-Fi…"
+
+msgctxt "@action:inmenu"
+msgid "Network Settings…"
+msgstr "Ajustes de red…"
+
+msgctxt "@title:group"
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgctxt "@title:group"
+msgid "Known Network"
+msgid_plural "Known Networks"
+msgstr[0] "Red conocida"
+msgstr[1] "Redes conocidas"
+
+msgctxt "@title:group"
+msgid "Other Networks"
+msgstr "Otras redes"
+
+msgctxt "@info:status"
+msgid "Looking for networks…"
+msgstr "Buscando redes…"
+
+msgctxt "@info:status"
+msgid "No other networks found"
+msgstr "No se han encontrado otras redes"
+
+msgctxt "@info:status"
+msgid "Wi-Fi is off."
+msgstr "El Wi-Fi está desactivado."
+
+msgctxt "@info:status %1 is the system's reason"
+msgid "Could not connect: %1"
+msgstr "No se ha podido conectar: %1"
+
+msgctxt "@info:status"
+msgid "Connecting"
+msgstr "Conectando"
+
+msgctxt "@info:status"
+msgid "Secured with a password"
+msgstr "Protegida con contraseña"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Contraseña"
+
+msgctxt "@label:textbox %1 is a network name"
+msgid "Password for %1"
+msgstr "Contraseña de %1"
+
+msgctxt "@action:button"
+msgid "Join"
+msgstr "Conectar"
+
+msgctxt "@title:window"
+msgid "Sound"
+msgstr "Sonido"
+
+msgctxt "@action:inmenu"
+msgid "Sound Settings…"
+msgstr "Ajustes de sonido…"
+
+msgctxt "@label:slider"
+msgid "Volume"
+msgstr "Volumen"
+
+msgctxt "@title:group sound devices"
+msgid "Output"
+msgstr "Salida"
+
+msgctxt "@info:status"
+msgid "No sound output was found."
+msgstr "No se ha encontrado ninguna salida de sonido."
+
+msgctxt "@item search mode"
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgctxt "@item search mode"
+msgid "Files"
+msgstr "Archivos"
+
+msgctxt "@item search mode"
+msgid "Actions"
+msgstr "Acciones"
+
+msgctxt "@item search mode"
+msgid "Ask"
+msgstr "Preguntar"
+
+msgctxt "@title:window"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@info:whatsthis"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@title:group search results"
+msgid "Settings"
+msgstr "Ajustes"
+
+msgctxt "@info:status"
+msgid "Muted"
+msgstr "Silenciado"
+
+msgctxt "@info:status volume"
+msgid "Volume %1%"
+msgstr "Volumen %1 %"
+
+msgctxt "@action global shortcut"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@info:status network"
+msgid "Wi-Fi: not connected"
+msgstr "Wi-Fi: no conectado"
+
+msgctxt "@info:status network"
+msgid "Wi-Fi: off"
+msgstr "Wi-Fi: desactivado"
+
+msgctxt "@info:status battery"
+msgid "Fully charged"
+msgstr "Carga completa"
+
+msgctxt "@info:status hours and minutes"
+msgid "%1 h %2 min"
+msgstr "%1 h %2 min"
+
+msgctxt "@info:status minutes"
+msgid "%1 min"
+msgstr "%1 min"
+
+msgctxt "@info:status battery, %1 is a duration"
+msgid "%1 until full"
+msgstr "%1 para la carga completa"
+
+msgctxt "@info:status battery, %1 is a duration"
+msgid "%1 remaining"
+msgstr "%1 restantes"
+
+msgctxt "@label the user's home folder on the desktop"
+msgid "Home"
+msgstr "Carpeta personal"
+
+msgctxt "@label on the desktop"
+msgid "Trash"
+msgstr "Papelera"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgctxt "@info:status the timer of the island ended"
+msgid "Time is up"
+msgstr "Se acabó el tiempo"
+
+msgctxt "@info:status"
+msgid "One update"
+msgid_plural "%1 updates"
+msgstr[0] "Una actualización"
+msgstr[1] "%1 actualizaciones"
+
+msgctxt "@title:tab the island's first tab"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@title:tab files kept in the island"
+msgid "Files"
+msgstr "Archivos"
+
+msgctxt "@action:button"
+msgid "One update"
+msgid_plural "%1 updates"
+msgstr[0] "Una actualización"
+msgstr[1] "%1 actualizaciones"
+
+msgctxt "@info:status no calendar events today"
+msgid "Nothing for today"
+msgstr "Nada para hoy"
+
+msgctxt "@info an event that lasts the whole day"
+msgid "All day"
+msgstr "Todo el día"
+
+msgctxt "@action:button"
+msgid "Timer"
+msgstr "Temporizador"
+
+msgctxt "@action:button start a timer"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minuto"
+msgstr[1] "%1 minutos"
+
+msgctxt "@title the application sending the notification"
+msgid "Software Update"
+msgstr "Actualización de software"
+
+msgctxt "@title notification"
+msgid "Updates are available"
+msgstr "Hay actualizaciones disponibles"
+
+msgctxt "@info notification"
+msgid "One update is ready to install when you choose."
+msgid_plural "%1 updates are ready to install when you choose."
+msgstr[0] "Una actualización está lista para instalarse cuando quieras."
+msgstr[1] "%1 actualizaciones están listas para instalarse cuando quieras."
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Mostrar"
+
+msgctxt "@title the applications that match the search"
+msgid "Matching Applications"
+msgstr "Aplicaciones coincidentes"
+
+msgctxt "@title:group search results from the app store"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@action:button put the stopwatch back to zero"
+msgid "Reset"
+msgstr "Restablecer"
+
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Detener"
+
+msgctxt "@title the source of a notification"
+msgid "Windows apps"
+msgstr "Apps de Windows"
+
+msgctxt "@title notification"
+msgid "Running Windows app"
+msgstr "App de Windows en ejecución"
+
+msgctxt "@info:shell"
+msgid "The Windows program to open"
+msgstr "El programa de Windows que abrir"
+
+msgctxt "@title:window"
+msgid "Windows App"
+msgstr "App de Windows"
+
+msgctxt "@title"
+msgid "Getting ready for Windows apps…"
+msgstr "Preparando las apps de Windows…"
+
+msgctxt "@title"
+msgid "This is a Windows app. Open it?"
+msgstr "Esta es una app de Windows. ¿Abrirla?"
+
+msgctxt "@info"
+msgid "This happens once and takes a moment."
+msgstr "Esto ocurre una sola vez y tarda un momento."
+
+msgctxt "@info %1 is a file name"
+msgid ""
+"“%1” was made for Windows. Many Windows apps work on @DISTRO_NAME@, some do "
+"not work as they should."
+msgstr ""
+"“%1” se hizo para Windows. Muchas apps de Windows funcionan en "
+"@DISTRO_NAME@, algunas no funcionan como deberían."
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@title"
+msgid "This app has a version made for @DISTRO_NAME@"
+msgstr "Esta aplicación tiene una versión hecha para @DISTRO_NAME@"
+
+msgctxt "@info %1 is a file name, %2 an app name"
+msgid ""
+"“%1” was made for Windows. %2 also has a version made for @DISTRO_NAME@, and "
+"the Store keeps it up to date."
+msgstr ""
+"«%1» se hizo para Windows. %2 también tiene una versión hecha para "
+"@DISTRO_NAME@, y la Store la mantiene actualizada."
+
+msgctxt "@option:check"
+msgid "Don't ask again for this app"
+msgstr "No volver a preguntar para esta aplicación"
+
+msgctxt "@action:button"
+msgid "Install the @DISTRO_NAME@ version"
+msgstr "Instalar la versión para @DISTRO_NAME@"
+
+msgctxt "@action:button"
+msgid "Use the Windows version anyway"
+msgstr "Usar la versión de Windows de todos modos"
+
+msgctxt "@info:shell"
+msgid ""
+"Say whether the program has a version made for @DISTRO_NAME@, and open "
+"nothing"
+msgstr ""
+"Indica si el programa tiene una versión hecha para @DISTRO_NAME@, sin abrir "
+"nada"
+
+msgctxt "@info:status"
+msgid "The screen is being shared"
+msgstr "Se está compartiendo la pantalla"
+
+msgctxt "@action:button"
+msgid "Night Light"
+msgstr "Luz nocturna"
+
+msgctxt "@title notification, %1 is the system's name, %2 its version"
+msgid "%1 was updated to %2"
+msgstr "%1 se ha actualizado a %2"
+
+msgctxt "@title notification"
+msgid "The update couldn't be installed"
+msgstr "No se ha podido instalar la actualización"
+
+msgctxt "@info notification"
+msgid "Your computer wasn't changed. We'll try again later."
+msgstr "Tu ordenador no ha cambiado. Lo volveremos a intentar más tarde."
+
+msgctxt "@info notification"
+msgid "We'll try again later."
+msgstr "Lo volveremos a intentar más tarde."
+
+msgctxt "@action:inmenu"
+msgid "Show"
+msgstr "Mostrar"
+
+msgctxt "@action:inmenu"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "@info:whatsthis state of a dock item"
+msgid "Minimized window"
+msgstr "Ventana minimizada"
+
+msgctxt "@action:inmenu"
+msgid "Open with Dedicated Graphics"
+msgstr "Abrir con la gráfica dedicada"
+
+msgctxt "@info:status shown when no application is open"
+msgid "No applications are open"
+msgstr "No hay aplicaciones abiertas"
+
+msgctxt "@info:placeholder the launcher finds applications only"
+msgid "Search apps"
+msgstr "Buscar apps"
+
+msgctxt "@title:group search results that run a typed command"
+msgid "Run a Command"
+msgstr "Ejecutar un comando"
+
+msgctxt "@action:inmenu submenu of a dock icon"
+msgid "Options"
+msgstr "Opciones"
+
+msgctxt "@action:inmenu"
+msgid "Open at Login"
+msgstr "Abrir al iniciar sesión"
+
+msgctxt "@action:inmenu"
+msgid "Show in Files"
+msgstr "Mostrar en Archivos"
+
+msgctxt "@action global shortcut"
+msgid "Open the Actions Menu"
+msgstr "Abrir el menú de acciones"
+
+msgctxt "@title global shortcut component"
+msgid "Actions"
+msgstr "Acciones"
+
+msgctxt "@title:window accessible name"
+msgid "Actions Menu"
+msgstr "Menú de acciones"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Actions menu"
+msgstr "Menú de acciones"
+
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 archivo"
+msgstr[1] "%1 archivos"
+
+msgctxt "@info:whatsthis state of a dock item"
+msgid "Sound is muted"
+msgstr "El sonido está silenciado"
+
+msgctxt "@info:whatsthis state of a dock item"
+msgid "Playing sound"
+msgstr "Reproduciendo sonido"
+
+msgctxt "@info:whatsthis accessible name of the volume of one application"
+msgid "Volume of %1"
+msgstr "Volumen de %1"
+
+msgctxt "@info:whatsthis percent of the volume"
+msgid "%1 percent"
+msgstr "%1 por ciento"
+
+msgctxt "@label:slider the volume of one application"
+msgid "Volume"
+msgstr "Volumen"
+
+msgctxt "@action:inmenu switch that silences one application"
+msgid "Mute"
+msgstr "Silenciar"
+
+msgctxt "@item:inmenu the application's sound follows the main output"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt ""
+"@action:inmenu submenu of a dock icon, where the application's sound goes"
+msgid "Output"
+msgstr "Salida"
+
+# Restart into another system (ADR-0481).
+msgctxt "@action:inmenu %1 is another operating system, e.g. Windows"
+msgid "Restart into %1…"
+msgstr "Reiniciar en %1…"
+
+msgctxt "@title %1 is another operating system, e.g. Windows"
+msgid "Restart into %1 now?"
+msgstr "¿Reiniciar en %1 ahora?"
+
+msgctxt "@info %1 is another operating system, e.g. Windows"
+msgid ""
+"%1 could not be chosen for the next start. To start it, restart the computer "
+"and choose %1 in the menu the computer shows while it starts."
+msgstr ""
+"No se ha podido elegir %1 para el próximo inicio. Para iniciarlo, reinicia "
+"el ordenador y elige %1 en el menú que muestra mientras se inicia."
+
+msgctxt "@info %1 is another operating system, e.g. Windows"
+msgid ""
+"The computer starts %1 once. The time after, it starts as usual. Open "
+"applications will be closed. Unsaved work may be lost."
+msgstr ""
+"El ordenador inicia %1 una vez. La vez siguiente se inicia como siempre. Las "
+"aplicaciones abiertas se cerrarán. Puede que se pierda el trabajo sin "
+"guardar."
+
+msgctxt "@action search result %1 is another operating system, e.g. Windows"
+msgid "Restart into %1"
+msgstr "Reiniciar en %1"
+
+msgctxt "@title:group search results"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@action global shortcut"
+msgid "Screenshot Options"
+msgstr "Opciones de captura de pantalla"
+
+msgctxt "@title global shortcut component"
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+msgctxt "@title:window"
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+msgctxt "@action:button"
+msgid "Area"
+msgstr "Área"
+
+msgctxt "@action:button"
+msgid "Window"
+msgstr "Ventana"
+
+msgctxt "@action:button"
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Copiar"
+
+msgctxt "@action:button the picture is on the clipboard"
+msgid "Copied"
+msgstr "Copiada"
+
+msgctxt "@info"
+msgid "Screenshot preview"
+msgstr "Vista previa de la captura"
+
+msgctxt "@action:button"
+msgid "Get Bottles, made for Windows apps"
+msgstr "Obtener Bottles, hecho para aplicaciones de Windows"
+
+msgid "Super key on its own"
+msgstr "Tecla Super sola"
+
+msgctxt "@title:window accessible name"
+msgid "Application Menu"
+msgstr "Menú de la aplicación"
+
+msgctxt "@title:window of a notification that says pasting did not work"
+msgid "Paste did not work"
+msgstr "No se ha podido pegar"
+
+msgctxt "@info"
+msgid "The copied files could not be read. Copy them again, then paste."
+msgstr "No se han podido leer los archivos copiados. Cópialos de nuevo y luego pega."
+
+msgctxt "@info"
+msgid "This cannot be pasted on the desktop. Copy the files inside it instead."
+msgstr "Esto no se puede pegar en el escritorio. Copia en su lugar los archivos que contiene."
+
+msgctxt "@info %1 is a folder's name"
+msgid "“%1” holds the Desktop folder, so it cannot be pasted into it. Choose another folder to copy."
+msgstr "«%1» contiene la carpeta del escritorio, así que no se puede pegar dentro de ella. Elige otra carpeta para copiar."
+
+msgctxt "@info %1 is a file's name, %2 is what went wrong"
+msgid "“%1” could not be pasted on the desktop. Check that the original is still there and that the disk has free space. %2"
+msgstr "No se ha podido pegar «%1» en el escritorio. Comprueba que el original sigue ahí y que hay espacio libre en el disco. %2"
+
+msgctxt "@item the name a new folder gets"
+msgid "New Folder"
+msgstr "Carpeta nueva"
+
+msgctxt "@title:window of a notification that says nothing was made"
+msgid "Nothing was created"
+msgstr "No se ha creado nada"
+
+msgctxt "@info"
+msgid "The folder could not be made. Check that the disk has free space and that you may change the Desktop folder."
+msgstr "No se ha podido crear la carpeta. Comprueba que hay espacio libre en el disco y que puedes modificar la carpeta del escritorio."
+
+msgctxt "@item the name a new text file gets, without its ending"
+msgid "New Text File"
+msgstr "Archivo de texto nuevo"
+
+msgctxt "@info"
+msgid "The text file could not be made. Check that the disk has free space and that you may change the Desktop folder."
+msgstr "No se ha podido crear el archivo de texto. Comprueba que hay espacio libre en el disco y que puedes modificar la carpeta del escritorio."
+
+msgctxt "@title:window of a notification that says a new text file did not open"
+msgid "The file did not open"
+msgstr "El archivo no se ha abierto"
+
+msgctxt "@info %1 is what went wrong"
+msgid "The new text file is on the desktop. Open it with another application from Files. %1"
+msgstr "El nuevo archivo de texto está en el escritorio. Ábrelo desde Archivos con otra aplicación. %1"
+
+msgctxt "@title:window of a notification that says the terminal did not start"
+msgid "The terminal did not open"
+msgstr "El terminal no se ha abierto"
+
+msgctxt "@info %1 is what went wrong"
+msgid "Try again, or open the terminal from the list of applications. %1"
+msgstr "Inténtalo de nuevo o abre el terminal desde la lista de aplicaciones. %1"
+
+msgctxt "@info"
+msgid "The Desktop folder is not there and could not be made. Check that the disk has free space."
+msgstr "La carpeta del escritorio no existe y no se ha podido crear. Comprueba que hay espacio libre en el disco."
+
+msgctxt "@action:inmenu gives a file its old name again"
+msgid "Undo Rename"
+msgstr "Deshacer el cambio de nombre"
+
+msgctxt "@info a new name for a file that cannot be used"
+msgid "A name cannot be empty. Type a name."
+msgstr "El nombre no puede estar vacío. Escribe un nombre."
+
+msgctxt "@info a new name for a file that cannot be used"
+msgid "A name cannot contain “/”. Choose a name without it."
+msgstr "El nombre no puede contener «/». Elige un nombre sin ese carácter."
+
+msgctxt "@info a new name for a file that cannot be used"
+msgid "A name that starts with a dot hides the item. Choose a name that does not start with a dot."
+msgstr "Un nombre que empieza por un punto oculta el elemento. Elige un nombre que no empiece por un punto."
+
+msgctxt "@title:window of a notification, %1 is a file name"
+msgid "“%1” was not renamed"
+msgstr "No se ha cambiado el nombre de «%1»"
+
+msgctxt "@info %1 is a file name"
+msgid "There is already an item called “%1” here. Choose another name."
+msgstr "Aquí ya hay un elemento llamado «%1». Elige otro nombre."
+
+msgctxt "@title:window of a notification"
+msgid "The Trash was not emptied"
+msgstr "La papelera no se ha vaciado"
+
+msgctxt "@info why something could not be done with a file"
+msgid "There is already an item with this name there. Rename one of them and try again."
+msgstr "Allí ya hay un elemento con este nombre. Cambia el nombre de uno de los dos e inténtalo de nuevo."
+
+msgctxt "@info why something could not be done with a file"
+msgid "You are not allowed to change this item or its folder. Check who may change it in its properties in Files."
+msgstr "No tienes permiso para modificar este elemento o su carpeta. Comprueba en sus propiedades, en Archivos, quién puede modificarlo."
+
+msgctxt "@info why something could not be done with a file"
+msgid "The disk is full. Free some space and try again."
+msgstr "El disco está lleno. Libera espacio e inténtalo de nuevo."
+
+msgctxt "@info why something could not be done with a file"
+msgid "The item is no longer there. It may have been moved or deleted."
+msgstr "El elemento ya no está. Puede que se haya movido o eliminado."
+
+msgctxt "@title:window of a notification, %1 is the name of an icon"
+msgid "“%1” could not be opened"
+msgstr "No se ha podido abrir «%1»"
+
+msgctxt "@info a link whose target is gone"
+msgid "What it leads to is no longer there. Move this icon to the Trash, or put the original back."
+msgstr "Aquello a lo que lleva ya no está. Mueve este icono a la papelera o vuelve a colocar el original en su sitio."
+
+msgctxt "@info an application could not be added to the desktop"
+msgid "This app could not be added to the desktop. It may have been removed: search for it again."
+msgstr "No se ha podido añadir esta aplicación al escritorio. Puede que se haya eliminado: búscala de nuevo."
+
+msgctxt "@info a file that is not on this computer could not be added to the desktop"
+msgid "Only files and folders on this computer can be added to the desktop. Save a copy on this computer, then add that."
+msgstr "Solo se pueden añadir al escritorio archivos y carpetas de este ordenador. Guarda una copia en este ordenador y luego añádela."
+
+msgctxt "@info a file could not be added to the desktop, %1 is its name"
+msgid "“%1” could not be added to the desktop. It may have been moved or deleted: search for it again."
+msgstr "No se ha podido añadir «%1» al escritorio. Puede que se haya movido o eliminado: búscalo de nuevo."
+
+msgctxt "@info something could not be added to the desktop, %1 is its name"
+msgid "“%1” could not be added to the desktop. Check that you can save files in your Desktop folder, then try again."
+msgstr "No se ha podido añadir «%1» al escritorio. Comprueba que puedes guardar archivos en la carpeta del escritorio e inténtalo de nuevo."
+
+msgctxt "@title:window of the notification after Add to Desktop"
+msgid "Added to Desktop"
+msgstr "Añadido al escritorio"
+
+msgctxt "@info after Add to Desktop, %1 is the name of an application, file or folder"
+msgid "“%1” is now on your desktop."
+msgstr "«%1» ya está en tu escritorio."
+
+msgctxt "@title:window of the notification when Add to Desktop finds it there"
+msgid "Already on the Desktop"
+msgstr "Ya está en el escritorio"
+
+msgctxt "@info %1 is the name of an application, file or folder"
+msgid "“%1” is already on your desktop."
+msgstr "«%1» ya estaba en tu escritorio."
+
+msgctxt "@title:window of a notification that says Add to Desktop did not work"
+msgid "Not added to the desktop"
+msgstr "No se ha añadido al escritorio"
+
+msgctxt "@title the application sending the notification"
+msgid "Timer"
+msgstr "Temporizador"
+
+msgctxt "@title notification"
+msgid "Time is up"
+msgstr "Se acabó el tiempo"
+
+msgctxt "@info notification"
+msgid "Your 1-minute timer has ended."
+msgid_plural "Your %1-minute timer has ended."
+msgstr[0] "Tu temporizador de 1 minuto ha terminado."
+msgstr[1] "Tu temporizador de %1 minutos ha terminado."
+
+msgctxt "@info notification"
+msgid "Your timer has ended."
+msgstr "Tu temporizador ha terminado."
+
+msgctxt "@info the name the power settings show for what keeps the computer awake"
+msgid "Activity Island"
+msgstr "Isla de actividades"
+
+msgctxt "@info why the computer does not go to sleep"
+msgid "Keep Awake is on"
+msgstr "Mantener activo está activado"
+
+msgctxt "@action:inmenu puts a link to an application or file on the desktop"
+msgid "Add to Desktop"
+msgstr "Añadir al escritorio"
+
+msgctxt "@action:button"
+msgid "Tiled Windows"
+msgstr "Ventanas en mosaico"
+
+msgctxt "@action:button a countdown"
+msgid "Timer"
+msgstr "Temporizador"
+
+msgctxt "@action:button the computer does not sleep on its own"
+msgid "Keep Awake"
+msgstr "Mantener activo"
+
+msgctxt "@info:status Keep Awake could not be turned on"
+msgid "Did not work. Try again."
+msgstr "No ha funcionado. Inténtalo de nuevo."
+
+msgctxt "@title:group"
+msgid "Timer length"
+msgstr "Duración del temporizador"
+
+msgctxt "@action:button a timer's length in minutes"
+msgid "%1 min"
+msgstr "%1 min"
+
+msgctxt "@action:button accessible name"
+msgid "Start a timer of %1 minute"
+msgid_plural "Start a timer of %1 minutes"
+msgstr[0] "Iniciar un temporizador de %1 minuto"
+msgstr[1] "Iniciar un temporizador de %1 minutos"
+
+msgctxt "@info accessible name of the field an icon of the desktop is renamed in"
+msgid "New name"
+msgstr "Nombre nuevo"
+
+msgctxt "@action:inmenu"
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgctxt "@info:shortcut the F2 key"
+msgid "F2"
+msgstr "F2"
+
+msgctxt "@action:inmenu opens a question before the Trash is emptied"
+msgid "Empty Trash…"
+msgstr "Vaciar la papelera…"
+
+msgctxt "@action:inmenu"
+msgid "Move to Trash"
+msgstr "Mover a la papelera"
+
+msgctxt "@info:shortcut the Delete key"
+msgid "Del"
+msgstr "Supr"
+
+msgctxt "@info:whatsthis accessible description"
+msgid "Use the arrow keys to go from icon to icon. Press the Menu key or Shift+F10 for a menu."
+msgstr "Usa las teclas de flecha para pasar de un icono a otro. Pulsa la tecla Menú o Mayús+F10 para ver un menú."
+
+msgctxt "@title:window of a notification"
+msgid "The application did not start"
+msgstr "La aplicación no se ha iniciado"
+
+msgctxt "@info why an application did not start"
+msgid "It may have been removed. Install it again from the Store, or move this icon to the Trash."
+msgstr "Puede que se haya eliminado. Instálala de nuevo desde la Store o mueve este icono a la papelera."
+
+msgctxt "@info:whatsthis accessible description of a menu row with more choices"
+msgid "Opens a submenu"
+msgstr "Abre un submenú"
+
+msgctxt "@action:inmenu submenu: how the desktop looks"
+msgid "View"
+msgstr "Vista"
+
+msgctxt "@action:inmenu submenu: make something new on the desktop"
+msgid "New"
+msgstr "Nuevo"
+
+msgctxt "@action:inmenu paste the copied files on the desktop"
+msgid "Paste"
+msgstr "Pegar"
+
+msgctxt "@info keyboard shortcut of Paste with the macOS shortcut scheme"
+msgid "Command+V"
+msgstr "Comando+V"
+
+msgctxt "@info keyboard shortcut of Paste"
+msgid "Ctrl+V"
+msgstr "Ctrl+V"
+
+msgctxt "@action:inmenu a terminal in the Desktop folder"
+msgid "Open Terminal Here"
+msgstr "Abrir un terminal aquí"
+
+msgctxt "@action:inmenu opens the list of widgets"
+msgid "Add Widget…"
+msgstr "Añadir widget…"
+
+msgctxt "@action:inmenu opens Settings"
+msgid "Change Wallpaper…"
+msgstr "Cambiar el fondo de pantalla…"
+
+msgctxt "@action:inmenu opens Settings"
+msgid "Display Settings…"
+msgstr "Ajustes de pantalla…"
+
+msgctxt "@action:inmenu submenu: the order of the desktop's icons"
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgctxt "@action:inmenu submenu: how large the desktop's icons are"
+msgid "Icon size"
+msgstr "Tamaño de los iconos"
+
+msgctxt "@option:check in the desktop's menu"
+msgid "Show desktop icons"
+msgstr "Mostrar los iconos del escritorio"
+
+msgctxt "@action:inmenu submenu: the places shown among the desktop's icons"
+msgid "Show on desktop"
+msgstr "Mostrar en el escritorio"
+
+msgctxt "@option:radio sort the desktop's icons by"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@option:radio sort the desktop's icons by"
+msgid "Date modified"
+msgstr "Fecha de modificación"
+
+msgctxt "@option:radio sort the desktop's icons by"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@option:radio sort the desktop's icons by"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@option:radio size of the desktop's icons"
+msgid "Small"
+msgstr "Pequeños"
+
+msgctxt "@option:radio size of the desktop's icons"
+msgid "Medium"
+msgstr "Medianos"
+
+msgctxt "@option:radio size of the desktop's icons"
+msgid "Large"
+msgstr "Grandes"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Trash"
+msgstr "Papelera"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Home folder"
+msgstr "Carpeta personal"
+
+msgctxt "@option:check shown on the desktop: disks and USB drives"
+msgid "Drives"
+msgstr "Unidades"
+
+msgctxt "@action:inmenu make a new folder"
+msgid "Folder"
+msgstr "Carpeta"
+
+msgctxt "@action:inmenu make a new text file"
+msgid "Text File"
+msgstr "Archivo de texto"
+
+msgctxt "@title"
+msgid "Empty the Trash?"
+msgstr "¿Vaciar la papelera?"
+
+msgctxt "@info"
+msgid "Everything in the Trash is deleted for good. This cannot be undone."
+msgstr "Todo lo que hay en la papelera se elimina para siempre. Esta acción no se puede deshacer."
+
+msgctxt "@action:button"
+msgid "Empty Trash"
+msgstr "Vaciar la papelera"
+
+msgctxt "@title:window accessible name"
+msgid "File Menu"
+msgstr "Menú del archivo"
+
+msgctxt "@info:whatsthis accessible description"
+msgid "Press the Menu key or Shift+F10 to open the menu of the desktop or of a widget."
+msgstr "Pulsa la tecla Menú o Mayús+F10 para abrir el menú del escritorio o de un widget."
+
+msgctxt "@title the list of widgets to add"
+msgid "Add Widget"
+msgstr "Añadir widget"
+
+msgctxt "@title a copy or move of several files, %2 is the folder they go to"
+msgid "%1 file to %2"
+msgid_plural "%1 files to %2"
+msgstr[0] "%1 archivo a %2"
+msgstr[1] "%1 archivos a %2"
+
+msgctxt "@info:status a transfer of files"
+msgid "Copying"
+msgstr "Copiando"
+
+msgctxt "@info:status a transfer of an application that does not say what it is"
+msgid "In progress"
+msgstr "En curso"
+
+msgctxt "@info:status a low battery"
+msgid "Connect the charger"
+msgstr "Conecte el cargador"
+
+#, no-c-format
+msgctxt "@info:status a battery that started charging"
+msgid "Charging · %1%"
+msgstr "Cargando · %1%"
+
+msgctxt "@info:status %1 is an application"
+msgid "%1 is using your microphone"
+msgstr "%1 está usando el micrófono"
+
+msgctxt "@info:status %1 is an application"
+msgid "%1 is using your camera"
+msgstr "%1 está usando la cámara"
+
+msgctxt "@info:accessibility %1 time recorded"
+msgid "Recording the screen, %1"
+msgstr "Grabando la pantalla, %1"
+
+msgctxt "@info:accessibility"
+msgid "Recording the screen"
+msgstr "Grabando la pantalla"
+
+msgctxt "@title the screen is being recorded"
+msgid "Recording"
+msgstr "Grabando"
+
+msgctxt "@title what is being shared"
+msgid "Screen"
+msgstr "Pantalla"
+
+msgctxt "@title what is in use"
+msgid "Camera"
+msgstr "Cámara"
+
+msgctxt "@info:status"
+msgid "Camera in use"
+msgstr "Cámara en uso"
+
+msgctxt "@info:status"
+msgid "Being shared"
+msgstr "Compartiéndose"
+
+msgctxt "@action:button"
+msgid "Stop Recording"
+msgstr "Detener grabación"
+
+msgctxt "@title the popover of the live activities"
+msgid "Activities"
+msgstr "Actividades"
+
+msgctxt "@title"
+msgid "Screen sharing"
+msgstr "Compartir pantalla"
+
+msgctxt "@action:button opens the menu that ends screen sharing"
+msgid "Stop Sharing…"
+msgstr "Dejar de compartir…"
+
+msgctxt "@title"
+msgid "Screen recording"
+msgstr "Grabación de pantalla"
+
+msgctxt "@action:button"
+msgid "Turn Off Energy Saver"
+msgstr "Desactivar ahorro de energía"
+
+msgctxt "@action:button"
+msgid "Turn On Energy Saver"
+msgstr "Activar ahorro de energía"
+
+msgctxt "@item a media player without a name of its own"
+msgid "Media player"
+msgstr "Reproductor multimedia"
+
+#, no-c-format
+msgctxt "@info:status approximate battery level of a device, %1 is a percentage"
+msgid "~%1%"
+msgstr "~%1%"
+
+msgctxt "@info:accessibility %1 time played, %2 length"
+msgid "%1 of %2"
+msgstr "%1 de %2"
+
+msgctxt "@title widget name"
+msgid "Audio Visualizer"
+msgstr "Visualizador de audio"
+
+msgctxt "@info:whatsthis accessible description"
+msgid "Bars that move with the sound this computer plays."
+msgstr "Barras que se mueven con el sonido que reproduce este equipo."
+
+msgctxt "@action:inmenu submenu: the side of the screen the desktop's icons start from"
+msgid "Align"
+msgstr "Alinear"
+
+msgctxt "@option:radio align the desktop's icons"
+msgid "Left"
+msgstr "Izquierda"
+
+msgctxt "@option:radio align the desktop's icons"
+msgid "Right"
+msgstr "Derecha"
+
+msgctxt "@title:window"
+msgid "Screen Recording"
+msgstr "Grabación de pantalla"
+
+msgctxt "@title the application sending the notification"
+msgid "Screen Recording"
+msgstr "Grabación de pantalla"
+
+msgctxt "@title the application recording from the microphone"
+msgid "Screen Recording"
+msgstr "Grabación de pantalla"
+
+msgctxt "@option:radio what the capture bar does"
+msgid "Screenshot"
+msgstr "Captura"
+
+msgctxt "@option:radio what the capture bar does"
+msgid "Record"
+msgstr "Grabar"
+
+msgctxt "@info:accessibility"
+msgid "Screenshot or recording"
+msgstr "Captura o grabación"
+
+msgctxt "@info:accessibility %1 what is recorded: area, window or full screen"
+msgid "Record: %1"
+msgstr "Grabar: %1"
+
+msgctxt "@option:check record what the computer plays"
+msgid "System audio"
+msgstr "Audio del sistema"
+
+msgctxt "@option:check record the microphone"
+msgid "Microphone"
+msgstr "Micrófono"
+
+msgctxt "@info"
+msgid "No microphone was found."
+msgstr "No se ha encontrado ningún micrófono."
+
+msgctxt "@info"
+msgid "Your microphone is muted."
+msgstr "El micrófono está silenciado."
+
+msgctxt "@title notification"
+msgid "The screen wasn't recorded"
+msgstr "No se ha grabado la pantalla"
+
+msgctxt "@info notification"
+msgid "The Videos folder could not be used. Check that the disk has free space, then try again."
+msgstr "No se ha podido usar la carpeta Vídeos. Comprueba que haya espacio libre en el disco y vuelve a intentarlo."
+
+msgctxt "@info notification"
+msgid "Something went wrong while recording. Check that the disk has free space, then try again."
+msgstr "Algo ha fallado durante la grabación. Comprueba que haya espacio libre en el disco y vuelve a intentarlo."
+
+msgctxt "@title notification"
+msgid "Sound isn't being recorded"
+msgstr "No se está grabando el sonido"
+
+msgctxt "@info notification"
+msgid "The picture is still being recorded. Stop, check Sound in Settings, then record again."
+msgstr "La imagen se sigue grabando. Detén la grabación, revisa Sonido en Preferencias y vuelve a grabar."
+
+msgctxt "@title notification"
+msgid "Screen recording saved"
+msgstr "Grabación de pantalla guardada"
+
+msgctxt "@info notification, %1 is the file name"
+msgid "%1 is in Videos, in Screencasts."
+msgstr "%1 está en Vídeos, en Screencasts."
+
+msgctxt "@info notification, %1 is the file name"
+msgid "%1 is in Videos, in Screencasts. Some or all of the sound is missing."
+msgstr "%1 está en Vídeos, en Screencasts. Falta todo el sonido o una parte."
+
+msgctxt "@action:button"
+msgid "Show in Files"
+msgstr "Mostrar en Archivos"
+
+msgctxt "@action:button"
+msgid "Show Wi-Fi networks"
+msgstr "Mostrar redes Wi-Fi"
+
+msgctxt "@info temperature in degrees Celsius"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "@info:whatsthis accessible name, %1 is a temperature"
+msgid "Temperature, %1"
+msgstr "Temperatura, %1"
+
+msgctxt "@action global shortcut"
+msgid "Show Live Activities"
+msgstr "Mostrar actividades en curso"
+
+msgctxt "@title:window"
+msgid "Taskbar"
+msgstr "Barra de tareas"
+
+msgctxt "@info:whatsthis accessible name of the taskbar's applications"
+msgid "Applications on the taskbar"
+msgstr "Aplicaciones en la barra de tareas"
+
+msgctxt "@info:status CPU load in the taskbar"
+msgid "CPU %1%"
+msgstr "CPU %1%"
+
+msgctxt "@info:status memory use in the taskbar"
+msgid "RAM %1%"
+msgstr "RAM %1%"
+
+msgctxt "@info:status temperature in degrees Celsius in the taskbar"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "@title:group the players that have something to play"
+msgid "Player"
+msgstr "Reproductor"
+
+msgctxt "@action:button the player's list of tracks"
+msgid "Hide Queue"
+msgstr "Ocultar la cola"
+
+msgctxt "@action:button the player's list of tracks"
+msgid "Show Queue"
+msgstr "Mostrar la cola"
+
+msgctxt "@action global shortcut, %1 is a number from 1 to 9"
+msgid "Open or show application %1 of the taskbar"
+msgstr "Abrir o mostrar la aplicación %1 de la barra de tareas"

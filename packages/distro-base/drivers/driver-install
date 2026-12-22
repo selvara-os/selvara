@@ -1,0 +1,779 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage (as root, through pkexec): driver-install nvidia | nvidia-newer | nvidia-595 | nvidia-470 | wl
+#        (in the installer)        driver-install --from-medium nvidia-470
+#        (in the installer)        driver-install --at-install nvidia|nvidia-newer|wl
+#        (as root)                 driver-install complete
+#        (as any user)             driver-install missing
+#        (as root)                 driver-install apps-graphics
+# Installs a graphics driver the user asked for in Settings > System
+# Drivers or from the first-login offer (ADR-0209), with a connection:
+#   nvidia      NVIDIA's current driver from Debian (Maxwell and newer),
+#               Wayland with kernel modesetting, suspend that keeps video
+#               memory;
+#   nvidia-newer  for cards Debian's driver does not know yet (GeForce RTX
+#               50 and other Blackwell cards, listed in nvidia-newer.ids):
+#               NVIDIA's own driver for Debian 13 with open kernel
+#               modules, from NVIDIA's repository, added for this computer
+#               only (its keyring package checked against a known SHA256);
+#   nvidia-595  for Turing and newer cards: NVIDIA's 595 Open driver,
+#               pinned to that branch and installed only with a verified
+#               system Ring and a safe APT simulation;
+#   nvidia-470  the 470 driver for Kepler cards (Debian's package from
+#               unstable, ADR-0258); these cards start in the X11 session;
+#   wl          Broadcom's Wi-Fi driver (broadcom-sta-dkms) for the adapters
+#               only it supports (wl.ids, wifi-driver).
+# A driver that does not build for Debian's newer kernel keeps the computer
+# on kernel 6.12 for as long as it is installed (kernel-policy, ADR-0940):
+# before anything is installed the computer is held on 6.12 and the newer
+# kernel's headers are removed, so no module is built for it; the hold ends
+# by itself when the driver goes. `kernel-policy family KIND` says which
+# drivers this is (the table in kernel-needs).
+# With --from-medium the installer installs the 470 driver on a Kepler
+# computer from the installation medium, without a connection (ADR-0310):
+# no package list refresh, no initramfs (the installer makes it next), and
+# on any failure everything is removed again so the computer keeps the
+# free driver.
+# With --at-install the installer installs the newest driver for the card
+# by itself, from the internet: nvidia-newer (Turing and newer) or nvidia
+# (Maxwell to Volta). No Ring can be made inside the installer; instead the
+# change is simulated first, and on any failure (download, simulation,
+# module build, missing part) every package it added is removed again.
+# NVIDIA's repository is held to the branch of its newest driver with
+# NVIDIA's own pinning package for that branch.
+# The modules are built here and signed with this computer's own key;
+# with Secure Boot on, the key is approved once at the next restart
+# (driver-key). Restart afterwards; until then the computer does not go to
+# sleep, because the new driver is not running yet and could not wake the
+# screen (Nightly 2, P0-2). Each step is logged (drivers-log).
+#
+# NVIDIA's current driver (Debian's 550, or NVIDIA's own) needs more than
+# the packages nvidia-driver depends on: Wayland needs its GBM backend
+# (libnvidia-egl-gbm1, and libnvidia-allocator1, which holds
+# gbm/nvidia-drm_gbm.so), apps need OpenGL ES and Vulkan. Debian lists
+# these only as recommendations, which @DISTRO_NAME@ does not install
+# (ADR-0209, amended for Nightly 2). Without the GBM backend KWin falls back
+# to software rendering: the desktop lags or crashes.
+#   missing   prints the parts of the desktop driver set that are not
+#             installed (nothing when the set is complete or no current
+#             NVIDIA driver is installed), and exits 1 when the GBM backend
+#             does not resolve to a file;
+#   complete  installs them (computers that installed the driver before
+#             Nightly 2; graphics-boot and graphics-check start it).
+#
+# Apps from Flathub need the GL extension of the same NVIDIA version
+# (apps-graphics): an install of a driver here adds it for the version of
+# the module it has just built, and graphics-check offers it at login when
+# the loaded driver's extension is missing (after a driver update):
+#   apps-graphics  installs the missing extensions into the system's app
+#             installation, from the internet (graphics-check starts it).
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+libexec=/usr/libexec/@DISTRO_ID@
+
+# The parts of NVIDIA's current driver the desktop needs beyond
+# nvidia-driver's dependencies: nvidia-driver-libs' recommendations, without
+# the 32-bit libraries (no i386 architecture is set up), NVENC (it brings
+# CUDA) and nvidia-settings and nvidia-persistenced (an X11 tool and a
+# compute daemon). Those of the same source as the driver are installed in
+# the installed driver's version.
+desktop_parts="libnvidia-egl-gbm1 libnvidia-allocator1 libgles-nvidia1 libgles-nvidia2 libnvidia-cfg1 nvidia-vulkan-icd libopengl0"
+same_version="libnvidia-allocator1 libgles-nvidia1 libgles-nvidia2 libnvidia-cfg1 nvidia-vulkan-icd"
+
+is_installed() {
+    [ "$(dpkg-query -W -f='${db:Status-Abbrev}' "$1" 2>/dev/null)" = "ii " ]
+}
+
+# The GBM backend Wayland loads: the alternatives link must reach a file.
+gbm_backend() {
+    case "$(dpkg --print-architecture)" in
+        amd64) echo /usr/lib/x86_64-linux-gnu/gbm/nvidia-drm_gbm.so ;;
+        arm64) echo /usr/lib/aarch64-linux-gnu/gbm/nvidia-drm_gbm.so ;;
+    esac
+}
+
+gbm_ok() {
+    backend="$(gbm_backend)"
+    [ -z "${backend}" ] || [ -e "${backend}" ]
+}
+
+# The missing parts, one per line ("package" or "package=version"), when
+# NVIDIA's current driver is installed; nothing otherwise.
+missing_parts() {
+    is_installed nvidia-driver-libs || return 0
+    version="$(dpkg-query -W -f='${Version}' nvidia-driver-libs)"
+    for part in ${desktop_parts}; do
+        is_installed "${part}" && continue
+        case " ${same_version} " in
+            *" ${part} "*) echo "${part}=${version}" ;;
+            *) echo "${part}" ;;
+        esac
+    done
+}
+
+if [ "${1:-}" = missing ]; then
+    missing_parts
+    if is_installed nvidia-driver-libs && ! gbm_ok; then
+        exit 1
+    fi
+    exit 0
+fi
+
+[ "$(id -u)" = 0 ] || { echo "run through pkexec" >&2; exit 1; }
+
+note() {
+    "${libexec}/drivers-log" driver-install "$*"
+}
+
+nvidia_candidate() {
+    package="$1"
+    prefix="$2"
+    policy="$(apt-cache policy "${package}")"
+    candidate="$(printf '%s\n' "${policy}" | sed -n 's/^  Candidate: //p')"
+    case "${candidate}" in
+        "${prefix}"*) ;;
+        *) return 1 ;;
+    esac
+    source="$(printf '%s\n' "${policy}" | awk -v wanted="${candidate}" '
+        $1 == "***" && $2 == wanted { selected=1; next }
+        selected && $1 ~ /^[0-9]+$/ && $2 ~ /^https?:/ { print $2; exit }
+        $1 == wanted && $2 ~ /^[0-9]+$/ { selected=1; next }
+        selected && ($1 == "***" || ($1 !~ /^[0-9]+$/ && $2 ~ /^[0-9]+$/)) { exit }
+    ')"
+    case "${source}" in
+        https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64|https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/) ;;
+        *) return 1 ;;
+    esac
+    printf '%s\n' "${candidate}"
+}
+
+# Until the next restart: no sleep, no suspend on closing the lid. The lock
+# lives in a transient service (gone at restart), and a file in /run that
+# the polkit rule of @DISTRO_ID@-base reads, so the lock cannot be
+# overridden from the session either.
+block_sleep() {
+    [ -d /run/systemd/system ] || return 0
+    mkdir -p /run/@DISTRO_ID@
+    : > /run/@DISTRO_ID@/driver-restart
+    lang="$(sed -n 's/^LANG=["]\{0,1\}\([^"._]*\).*/\1/p' /etc/default/locale 2>/dev/null | tail -n1)"
+    case "${lang}" in
+        it) why="Riavvia per completare l'installazione del driver grafico" ;;
+        fr) why="Redémarrez pour terminer l'installation du pilote graphique" ;;
+        de) why="Starte neu, um die Installation des Grafiktreibers abzuschließen" ;;
+        es) why="Reinicia para terminar de instalar el controlador gráfico" ;;
+        nl) why="Start opnieuw op om het installeren van het grafische stuurprogramma te voltooien" ;;
+        *) why="Restart to finish installing the graphics driver" ;;
+    esac
+    systemctl stop @DISTRO_ID@-driver-restart.service >/dev/null 2>&1 || true
+    if systemd-run --quiet --unit=@DISTRO_ID@-driver-restart \
+            --description="No sleep until the restart that starts the graphics driver" \
+            systemd-inhibit --what=sleep:handle-lid-switch --mode=block \
+            --who="@DISTRO_NAME@" --why="${why}" sleep infinity; then
+        note "${kind}: sleep is blocked until the restart"
+    else
+        note "${kind}: sleep could not be blocked"
+    fi
+}
+
+# The login screen starts the Wayland session again (it may have been set
+# to X11 as the emergency fallback while the driver was incomplete).
+wayland_again() {
+    if [ -x "${libexec}/graphics-session" ]; then
+        "${libexec}/graphics-session" wayland "NVIDIA's driver is complete" || true
+    fi
+}
+
+# Checks the GBM backend after an installation; a missing one is an error.
+check_gbm() {
+    if gbm_ok; then
+        note "${kind}: GBM backend $(readlink -e "$(gbm_backend)" 2>/dev/null || gbm_backend)"
+        return 0
+    fi
+    note "${kind}: the GBM backend $(gbm_backend) does not resolve to a file; Wayland would run without acceleration"
+    return 1
+}
+
+if [ "${1:-}" = complete ]; then
+    kind=complete
+    parts="$(missing_parts | tr '\n' ' ')"
+    if [ -z "${parts% }" ]; then
+        if ! is_installed nvidia-driver-libs; then
+            echo "no current NVIDIA driver is installed"
+            exit 0
+        fi
+        check_gbm
+        echo "complete"
+        exit 0
+    fi
+    note "complete: installing ${parts% } for the installed NVIDIA driver"
+    # Started during an update (graphics-boot restarts with it), this waits
+    # until the update is done.
+    lock="-o DPkg::Lock::Timeout=600"
+    # shellcheck disable=SC2086
+    if ! apt-get ${lock} install -y --no-install-recommends ${parts}; then
+        # The package lists may be older than the archive.
+        apt-get ${lock} update || true
+        # shellcheck disable=SC2086
+        apt-get ${lock} install -y --no-install-recommends ${parts}
+    fi
+    check_gbm
+    wayland_again
+    note "complete: installed; the desktop uses them after a restart"
+    echo "installed; restart the computer"
+    exit 0
+fi
+
+if [ "${1:-}" = apps-graphics ]; then
+    kind=apps-graphics
+    note "apps-graphics: installing $("${libexec}/apps-graphics" missing | cut -d' ' -f2 | tr '\n' ' ')"
+    if "${libexec}/apps-graphics" install; then
+        note "apps-graphics: installed"
+        exit 0
+    fi
+    note "apps-graphics: not all of them could be installed"
+    exit 1
+fi
+
+# The apps' part of the driver (apps-graphics), for the version of the
+# module dkms has just built; the module is loaded only after the restart.
+# A failure does not undo the driver: graphics-check offers it again.
+apps_graphics() {
+    built="$(dkms status 2>/dev/null | sed -n 's|^nvidia[^/]*/\([0-9][0-9.]*\)[,:].*installed.*|\1|p' | head -n1)"
+    [ -n "${built}" ] || return 0
+    wanted="$("${libexec}/apps-graphics" missing "${built}" | cut -d' ' -f2 | tr '\n' ' ')"
+    [ -n "${wanted}" ] || return 0
+    note "${kind}: installing the graphics part for apps: ${wanted}"
+    if "${libexec}/apps-graphics" install "${built}"; then
+        note "${kind}: graphics part for apps installed"
+    else
+        note "${kind}: the graphics part for apps could not be installed; offered again at login"
+    fi
+}
+
+installed_packages() {
+    dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' | awk '$1 == "ii" { print $2 }' | sort
+}
+
+# --at-install: removes every package the failed attempt added, and the
+# files written for it, so the new system keeps the free driver.
+undo_at_install() {
+    status=$?
+    trap - EXIT
+    [ "${status}" = 0 ] && return 0
+    note "${kind}: failed (exit ${status}), removing it again; the free driver stays"
+    dpkg --configure -a >/dev/null 2>&1 || true
+    added="$(installed_packages | comm -13 "${before}" - | tr '\n' ' ')"
+    if [ -n "${added}" ]; then
+        # shellcheck disable=SC2086
+        apt-get -y purge ${added} >/dev/null 2>&1 || dpkg --purge --force-depends ${added} >/dev/null 2>&1 \
+            || note "${kind}: some parts could not be removed: ${added}"
+    fi
+    rm -f /etc/apt/preferences.d/@DISTRO_ID@-nvidia /etc/modprobe.d/@DISTRO_ID@-nvidia.conf \
+        /etc/udev/rules.d/80-@DISTRO_ID@-nvidia-pm.rules "${before}"
+    # undo_at_install is defined before kernel_release: the hold ends here too.
+    if [ -x "${libexec}/kernel-policy" ]; then
+        "${libexec}/kernel-policy" release driver-install || true
+    fi
+    exit "${status}"
+}
+
+# nvidia-595 in a session (ADR-0949): a failed change never schedules a
+# going back by itself. It undoes what the transaction left, and says so
+# honestly. Before anything is changed the state is saved: the packages with
+# their versions, the holds, and the configuration files the change writes
+# (a driver that was already there keeps its own). On failure:
+#   - only the packages the change itself added (the plan's, the pin and the
+#     keyring) are purged, and only if apt's simulation shows that nothing
+#     else would go with them; other packages are never touched;
+#   - the packages it removed or changed are put back at their old versions;
+#   - the files are put back, or removed where there were none; the kernel
+#     hold goes.
+# Then everything saved is compared with what is there. Only when it is all
+# the same, dpkg's audit is empty and apt's check passes, the exit status is
+# 10, "your computer is as it was". Otherwise the ring taken before is
+# offered as a way back (rings offer, the trusted call: the pkexec
+# environment is cleared for it) and the exit status is 11; nothing is
+# scheduled, the person decides and confirms in a screen.
+config_595="/etc/apt/preferences.d/@DISTRO_ID@-nvidia /etc/modprobe.d/@DISTRO_ID@-nvidia.conf /etc/udev/rules.d/80-@DISTRO_ID@-nvidia-pm.rules"
+
+installed_versions() {
+    dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package} ${Version}\n' | awk '$1 == "ii" { print $2 " " $3 }' | sort
+}
+
+# save_595 DIR: the state to compare with and return to.
+save_595() {
+    save_dir="$1"
+    installed_versions > "${save_dir}/versions"
+    cut -d' ' -f1 "${save_dir}/versions" > "${save_dir}/names"
+    apt-mark showhold 2>/dev/null | sort > "${save_dir}/holds" || true
+    : > "${save_dir}/ours"
+    printf '%s\n' cuda-keyring nvidia-driver-pinning-595 >> "${save_dir}/ours"
+    mkdir -p "${save_dir}/files"
+    index=0
+    for file in ${config_595}; do
+        index=$((index + 1))
+        if [ -e "${file}" ]; then cp -p "${file}" "${save_dir}/files/${index}"; fi
+    done
+}
+
+undo_595() {
+    status=$?
+    trap - EXIT
+    [ "${status}" -ne 0 ] || exit 0
+    set +e
+    problems=""
+    note "nvidia-595: failed (exit ${status}); undoing it"
+    dpkg --configure -a >/dev/null 2>&1
+    now="$(mktemp)"
+    installed_versions > "${now}"
+    cut -d' ' -f1 "${now}" > "${now}.names"
+    sort -u "${save_dir}/ours" > "${save_dir}/ours.sorted"
+    added="$(comm -13 "${save_dir}/names" "${now}.names")"
+    mine="$(printf '%s\n' "${added}" | comm -12 - "${save_dir}/ours.sorted" | tr '\n' ' ')"
+    foreign="$(printf '%s\n' "${added}" | comm -23 - "${save_dir}/ours.sorted" | tr '\n' ' ')"
+    [ -z "${foreign% }" ] || { note "nvidia-595: packages that are not the change's are left alone: ${foreign}"; problems="${problems} foreign"; }
+    if [ -n "${mine% }" ]; then
+        # shellcheck disable=SC2086
+        others="$(apt-get -s purge ${mine} 2>/dev/null | awk '$1 == "Remv" { print $2 }' | sort -u | comm -23 - "${save_dir}/ours.sorted" | tr '\n' ' ')"
+        if [ -n "${others% }" ]; then
+            note "nvidia-595: purging would also remove other packages (${others}); nothing was purged"
+            problems="${problems} dependencies"
+        else
+            # shellcheck disable=SC2086
+            apt-get -y purge ${mine} >/dev/null 2>&1 || { note "nvidia-595: the change's packages could not be purged: ${mine}"; problems="${problems} purge"; }
+        fi
+    fi
+    # What the change removed or changed goes back, at the old version.
+    installed_versions > "${now}"
+    back="$(comm -23 "${save_dir}/versions" "${now}" | awk '{ print $1 "=" $2 }' | tr '\n' ' ')"
+    if [ -n "${back% }" ]; then
+        # shellcheck disable=SC2086
+        apt-get -y install --no-install-recommends --allow-downgrades ${back} >/dev/null 2>&1 \
+            || { note "nvidia-595: these could not be put back: ${back}"; problems="${problems} reinstall"; }
+    fi
+    index=0
+    for file in ${config_595}; do
+        index=$((index + 1))
+        if [ -e "${save_dir}/files/${index}" ]; then
+            cp -p "${save_dir}/files/${index}" "${file}" 2>/dev/null
+            cmp -s "${save_dir}/files/${index}" "${file}" || { note "nvidia-595: ${file} could not be restored"; problems="${problems} files"; }
+        else
+            rm -f "${file}"
+        fi
+    done
+    if [ -x "${libexec}/kernel-policy" ]; then
+        "${libexec}/kernel-policy" release driver-install || true
+    fi
+    # Everything saved is compared with what is there now.
+    installed_versions > "${now}"
+    cmp -s "${save_dir}/versions" "${now}" || { note "nvidia-595: the packages differ from before: $(diff "${save_dir}/versions" "${now}" | tr '\n' ' ')"; problems="${problems} versions"; }
+    apt-mark showhold 2>/dev/null | sort > "${now}"
+    cmp -s "${save_dir}/holds" "${now}" || { note "nvidia-595: the held packages differ from before"; problems="${problems} holds"; }
+    audit="$(dpkg --audit 2>&1)"
+    [ -z "${audit}" ] || { note "nvidia-595: dpkg reports: ${audit}"; problems="${problems} audit"; }
+    apt-get check >/dev/null 2>&1 || { note "nvidia-595: apt reports broken packages"; problems="${problems} check"; }
+    rm -f "${now}" "${now}.names"
+    if [ -z "${problems}" ]; then
+        rm -rf "${save_dir}"
+        note "nvidia-595: undone; the computer is as it was"
+        echo "the driver could not be installed; the computer is as it was" >&2
+        exit 10
+    fi
+    note "nvidia-595: could not be undone completely:${problems}"
+    if env -u PKEXEC_UID "${libexec}/rings" offer "${RINGS_TAKEN}"; then
+        note "nvidia-595: the ring ${RINGS_TAKEN} is offered as a way back (not scheduled)"
+    else
+        note "nvidia-595: the way back could not be offered; Settings > System Drivers > Go back still works"
+    fi
+    rm -rf "${save_dir}"
+    echo "the driver could not be installed and the computer could not be put back as it was" >&2
+    exit 11
+}
+
+medium=0
+at_install=0
+if [ "${1:-}" = --from-medium ]; then
+    medium=1
+    shift
+elif [ "${1:-}" = --at-install ]; then
+    at_install=1
+    shift
+fi
+if [ "${at_install}" = 1 ]; then
+    kind="${1:-}"
+    case "${kind}" in
+        nvidia|nvidia-newer|wl) ;;
+        *) echo "usage: driver-install --at-install nvidia|nvidia-newer|wl" >&2; exit 2 ;;
+    esac
+    before="$(mktemp)"
+    installed_packages > "${before}"
+    trap undo_at_install EXIT
+    trap 'exit 124' HUP INT TERM
+fi
+
+kind="${1:-}"
+case "${medium}${at_install}:${kind}" in
+    00:nvidia|00:nvidia-newer|00:nvidia-595|00:nvidia-470|00:wl)
+        if [ "${kind}" = nvidia-595 ]; then
+            "${libexec}/rings" index || { echo "could not check saved system copies; nothing was changed" >&2; exit 6; }
+            ring_status_file=/run/@DISTRO_ID@/rings/status
+            if [ -r "${ring_status_file}" ] && grep -q '^supported=1$' "${ring_status_file}" \
+                && ! grep -q '^pending=$' "${ring_status_file}"; then
+                echo "a system return is already scheduled; cancel or finish it first" >&2
+                exit 9
+            fi
+        fi
+        # A ring of the system before anything here changes it (ADR-0465).
+        # The ring is taken explicitly and a failure stops the install:
+        # nothing is changed without a way back. Exit status 3 means the
+        # system has no rings (not Btrfs, the live session): the install
+        # goes on. RINGS_TAKEN keeps apt's hook from making a second ring.
+        if [ -x "${libexec}/rings" ]; then
+            ring_status=0
+            ring_name="$(env -u PKEXEC_UID "${libexec}/rings" take driver "${kind}")" || ring_status=$?
+            case "${ring_status}" in
+                0)
+                    note "${kind}: made the ring ${ring_name}"
+                    RINGS_TAKEN="${ring_name}"
+                    export RINGS_TAKEN
+                    if [ "${kind}" = nvidia-595 ]; then
+                        save_595 "$(mktemp -d)"
+                        trap undo_595 EXIT
+                    fi
+                    ;;
+                3)
+                    if [ "${kind}" = nvidia-595 ]; then
+                        note "${kind}: Rings are required for this migration; nothing was changed"
+                        echo "a verified system Ring is required; nothing was changed" >&2
+                        exit 6
+                    fi
+                    note "${kind}: no rings on this system, installing without one"
+                    ;;
+                *)
+                    note "${kind}: could not make a ring (exit ${ring_status}); nothing was changed"
+                    echo "could not make a ring; nothing was changed" >&2
+                    exit 6
+                    ;;
+            esac
+        fi
+        ;;
+esac
+case "${kind}" in
+    nvidia)
+        packages="nvidia-driver firmware-nvidia-gsp nvidia-suspend-common nvidia-kernel-dkms ${desktop_parts} linux-headers-amd64"
+        ;;
+    nvidia-newer|nvidia-595)
+        [ "${medium}" = 0 ] || { echo "only nvidia-470 is on the installation medium" >&2; exit 2; }
+        [ "$(dpkg --print-architecture)" = amd64 ] || { echo "this NVIDIA repository path is supported only on Debian 13 amd64" >&2; exit 2; }
+        keyring=cuda-keyring_1.1-1_all.deb
+        keyring_sha256=d0d4ef986a44400f9db33c600ef33a985175e7cc63d805a10e1839c7a1e78f5f
+        work="$(mktemp -d)"
+        curl -fsSL -o "${work}/${keyring}" "https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/${keyring}"
+        echo "${keyring_sha256}  ${work}/${keyring}" | sha256sum -c --quiet
+        dpkg -i "${work}/${keyring}"
+        rm -rf "${work}"
+        # Only NVIDIA's driver comes from there, never anything else.
+        cat > /etc/apt/preferences.d/@DISTRO_ID@-nvidia <<PREF
+Package: *
+Pin: origin developer.download.nvidia.com
+Pin-Priority: 1
+
+Package: /nvidia|^libcuda|^libnv|^libxnvctrl|^libcudadebugger|^libegl-nvidia|^libgl1-nvidia|^libgles-nvidia|^libglx-nvidia/
+Pin: origin developer.download.nvidia.com
+Pin-Priority: 600
+PREF
+        if [ "${kind}" = nvidia-595 ]; then
+            apt-get update
+            pin_candidate="$(nvidia_candidate nvidia-driver-pinning-595 595-)" || {
+                note "${kind}: NVIDIA's official 595 pin package is not the selected candidate"
+                echo "the official NVIDIA 595 pin package is unavailable; nothing was installed" >&2
+                exit 1
+            }
+            apt-get install -y --no-install-recommends nvidia-driver-pinning-595
+            installed_pin="$(dpkg-query -W -f='${Version}' nvidia-driver-pinning-595)"
+            case "${installed_pin}" in 595-*) ;; *) echo "the 595 pin package did not install; nothing was installed" >&2; exit 1 ;; esac
+            apt-get update
+            candidate="$(nvidia_candidate nvidia-open 595.)" || {
+                note "${kind}: NVIDIA's official 595 Open driver is not the selected candidate"
+                echo "NVIDIA's official 595 Open driver is unavailable; nothing was installed" >&2
+                exit 1
+            }
+            note "${kind}: selected NVIDIA open driver candidate ${candidate}"
+            packages="nvidia-open nvidia-driver-libs linux-headers-amd64"
+        else
+            # NVIDIA's newest driver there, held to its branch by NVIDIA's
+            # pinning package (without it Debian's tested versions win and
+            # the newest driver does not resolve).
+            apt-get update
+            newest="$(nvidia_candidate nvidia-open "")" || {
+                note "${kind}: NVIDIA's repository offers no open driver"
+                echo "NVIDIA's driver is unavailable; nothing was installed" >&2
+                exit 1
+            }
+            branch="${newest%%.*}"
+            case "${branch}" in
+                ""|*[!0-9]*) echo "unexpected driver version ${newest}; nothing was installed" >&2; exit 1 ;;
+            esac
+            apt-get install -y --no-install-recommends "nvidia-driver-pinning-${branch}"
+            note "${kind}: selected NVIDIA open driver candidate ${newest}, branch ${branch}"
+            packages="nvidia-open nvidia-driver-libs linux-headers-amd64"
+        fi
+        ;;
+    nvidia-470)
+        # The driver, its kernel module, nvidia-smi, the settings library
+        # and Vulkan; the build container shows these resolve on Debian 13
+        # with the packages the installation medium carries.
+        packages="nvidia-tesla-470-driver nvidia-tesla-470-kernel-dkms nvidia-tesla-470-smi libnvidia-tesla-470-cfg1 nvidia-tesla-470-vulkan-icd linux-headers-amd64"
+        ;;
+    wl)
+        [ "${medium}" = 0 ] || { echo "only nvidia-470 is on the installation medium" >&2; exit 2; }
+        [ "$(dpkg --print-architecture)" = amd64 ] || { echo "Broadcom's Wi-Fi driver is for amd64 only" >&2; exit 2; }
+        packages="broadcom-sta-dkms linux-headers-amd64"
+        ;;
+    *)
+        echo "usage: driver-install [--from-medium] nvidia|nvidia-newer|nvidia-595|nvidia-470|wl" >&2
+        exit 2
+        ;;
+esac
+[ "${medium}" = 0 ] || [ "${kind}" = nvidia-470 ] || { echo "only nvidia-470 is on the installation medium" >&2; exit 2; }
+
+# The kernel hold (ADR-0940): a driver that does not build for Debian's newer
+# kernel is installed only on kernel 6.12, which the computer starts by
+# default for as long as the driver is installed.
+kernel_hold=0
+kernel_release() {
+    [ "${kernel_hold}" = 1 ] || return 0
+    kernel_hold=0
+    "${libexec}/kernel-policy" release driver-install || true
+}
+
+# What the installer removes again when a step fails.
+undo() {
+    status=$?
+    trap - EXIT
+    [ "${status}" = 0 ] && return 0
+    note "${kind}: failed (exit ${status}), removing it again; the free driver stays"
+    # shellcheck disable=SC2086
+    apt-get -y purge ${packages%linux-headers-amd64} >/dev/null 2>&1 || true
+    apt-get -y autoremove --purge >/dev/null 2>&1 || true
+    kernel_release
+    rm -f /etc/modprobe.d/@DISTRO_ID@-nvidia.conf /etc/X11/xorg.conf.d/20-@DISTRO_ID@-nvidia.conf \
+        /etc/@DISTRO_ID@/x11-reason /var/lib/sddm/state.conf
+    exit "${status}"
+}
+[ "${medium}" = 1 ] && trap undo EXIT
+
+# Kernel 6.12 for a driver that does not build for the newer one, before any
+# package is installed (ADR-0940). The newer kernel's headers go first: dkms
+# builds a module for every kernel that has headers, and a failed build
+# leaves the package half configured.
+if [ -x "${libexec}/kernel-policy" ] && [ "$("${libexec}/kernel-policy" family "${kind}")" != any ]; then
+    note "${kind}: needs kernel 6.12, holding the computer on it"
+    if ! "${libexec}/kernel-policy" hold driver-install; then
+        note "${kind}: kernel 6.12 is not available; nothing was installed"
+        echo "the driver needs the older system core, which is missing; nothing was installed" >&2
+        exit 1
+    fi
+    kernel_hold=1
+    # (nvidia-595 keeps its own trap, which releases the hold too.)
+    if [ "${medium}" = 0 ] && [ "${at_install}" = 0 ] && [ "${kind}" != nvidia-595 ]; then
+        trap kernel_release EXIT
+    fi
+    "${libexec}/kernel-policy" clean-headers
+fi
+
+note "${kind}: installing ${packages}$( [ "${medium}" = 1 ] && echo ' from the installation medium')"
+# One unreachable source (for example a channel whose repository is not
+# published) must not stop the driver, which comes from Debian.
+if [ "${medium}" = 0 ] && ! apt-get update; then
+    note "${kind}: some package sources could not be refreshed; installing from the others"
+fi
+if [ "${kind}" = nvidia-595 ]; then
+    # shellcheck disable=SC2086
+    plan="$(apt-get -s install -y --no-install-recommends ${packages})"
+    unexpected_removals="$(printf '%s\n' "${plan}" | awk '$1 == "Remv" && $2 != "nvidia-kernel-dkms" { print $2 }')"
+    if [ -n "${unexpected_removals}" ]; then
+        note "${kind}: APT would remove unexpected packages: $(printf '%s' "${unexpected_removals}" | tr '\n' ' ')"
+        echo "the planned driver change would remove other packages; nothing was installed" >&2
+        exit 1
+    fi
+    if ! printf '%s\n' "${plan}" | grep -q '^Inst nvidia-kernel-open-dkms'; then
+        note "${kind}: APT plan does not install the NVIDIA open kernel module; nothing was installed"
+        echo "the planned change does not install the NVIDIA open kernel module" >&2
+        exit 1
+    fi
+    # What this change installs is what it may undo.
+    printf '%s\n' "${plan}" | awk '$1 == "Inst" { print $2 }' >> "${save_dir}/ours"
+    note "${kind}: the simulated APT plan removes only the conflicting Debian NVIDIA kernel module"
+fi
+if [ "${at_install}" = 1 ]; then
+    # The meta package of the headers would be the newer kernel's or, held on
+    # 6.12, Debian's (not on the medium): the headers are named instead.
+    [ "${kernel_hold}" = 0 ] || packages="$(printf '%s' "${packages}" | sed 's/ linux-headers-amd64$//')"
+    # Headers for every system in the new installation, so each gets a module.
+    for image in /boot/vmlinuz-*; do
+        [ -e "${image}" ] || continue
+        # Only the kernels the driver builds for (ADR-0940).
+        [ "${kernel_hold}" = 0 ] || case "${image#/boot/vmlinuz-}" in 6.12.*) ;; *) continue ;; esac
+        packages="${packages} linux-headers-${image#/boot/vmlinuz-}"
+    done
+    # shellcheck disable=SC2086
+    plan="$(apt-get -s install -y --no-install-recommends ${packages})"
+    removals="$(printf '%s\n' "${plan}" | awk '$1 == "Remv" { print $2 }' | tr '\n' ' ')"
+    if [ -n "${removals}" ]; then
+        note "${kind}: APT would remove ${removals}; nothing was installed"
+        exit 1
+    fi
+    module=nvidia-kernel-dkms
+    [ "${kind}" = nvidia-newer ] && module=nvidia-kernel-open-dkms
+    [ "${kind}" = wl ] && module=broadcom-sta-dkms
+    if ! printf '%s\n' "${plan}" | grep -q "^Inst ${module} "; then
+        note "${kind}: the plan does not install ${module}; nothing was installed"
+        exit 1
+    fi
+    # Everything is downloaded first, with a time limit.
+    # shellcheck disable=SC2086
+    timeout 1500 apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 \
+        install -y --download-only --no-install-recommends ${packages}
+fi
+# shellcheck disable=SC2086
+apt-get install -y --no-install-recommends ${packages}
+if [ "${at_install}" = 1 ]; then
+    parts="$(missing_parts | tr '\n' ' ')"
+    if [ -n "${parts% }" ]; then
+        # shellcheck disable=SC2086
+        apt-get install -y --no-install-recommends ${parts}
+    fi
+fi
+
+if [ "${kind}" = wl ]; then
+    # broadcom-sta-dkms blacklists every in-kernel Broadcom driver; the
+    # computer keeps them and wifi-driver loads wl only for the adapters that
+    # need it, so the blacklist is set aside (ADR-0208).
+    conf=/etc/modprobe.d/broadcom-sta-dkms.conf
+    if [ -e "${conf}" ]; then
+        dpkg-divert --package @DISTRO_ID@-base --divert "${conf}.@DISTRO_ID@-disabled" --rename "${conf}"
+    fi
+    built=0
+    for image in /boot/vmlinuz-6.12.*; do
+        [ -e "${image}" ] || continue
+        release="${image#/boot/vmlinuz-}"
+        dkms status 2>/dev/null | grep -E "^broadcom-sta/[^,]+, ${release}, [^:]+: installed" >/dev/null \
+            || { note "wl: the module was not built for ${release}"; exit 1; }
+        built=1
+    done
+    [ "${built}" = 1 ] || { note "wl: no 6.12 kernel to build for"; exit 1; }
+    note "wl: installed; dkms: $(dkms status 2>/dev/null | grep -E '^broadcom-sta' | tr '\n' ' ')"
+    kernel_release
+    trap - EXIT
+    [ "${at_install}" = 1 ] && rm -f "${before}"
+    echo "installed; restart the computer"
+    exit 0
+fi
+
+if [ "${kind}" = nvidia-470 ]; then
+    # Debian's 470 packages name the module files nvidia-tesla-470*; their
+    # options are keyed by those names. Kernel modesetting for the X11
+    # session's synchronised page flips. No PreserveVideoMemoryAllocations:
+    # it needs NVIDIA's suspend services, which the 470 packages lack.
+    cat > /etc/modprobe.d/@DISTRO_ID@-nvidia.conf <<CONF
+# Written by driver-install (ADR-0209, ADR-0310): kernel modesetting for a
+# smooth desktop without tearing.
+options nvidia-tesla-470-drm modeset=1
+CONF
+else
+    cat > /etc/modprobe.d/@DISTRO_ID@-nvidia.conf <<CONF
+# Written by driver-install (ADR-0209): kernel modesetting for a smooth
+# desktop without tearing, video memory kept across suspend.
+options nvidia-drm modeset=1 fbdev=1
+options nvidia NVreg_PreserveVideoMemoryAllocations=1 NVreg_DynamicPowerManagement=0x02
+CONF
+    for unit in nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service; do
+        systemctl enable "${unit}" 2>/dev/null || true
+    done
+    # The card powers off while no app uses it on laptops with two graphics
+    # cards (ADR-0312): runtime power management of its display function,
+    # as chapter 22H of NVIDIA's README sets it up (Turing and newer; on
+    # Ampere and newer the driver turns it on by itself). The kernel is
+    # newer than 5.5, so the audio and USB functions need no removal rule.
+    cat > /etc/udev/rules.d/80-@DISTRO_ID@-nvidia-pm.rules <<RULES
+# Written by driver-install (ADR-0312).
+ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", TEST=="power/control", ATTR{power/control}="auto"
+ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="auto"
+ACTION=="unbind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="unbind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="on"
+RULES
+fi
+
+if [ "${kind}" = nvidia-470 ]; then
+    # The 470 driver has no Wayland support worth using: the login screen
+    # starts the X11 session of the same shell (ADR-0209).
+    # NVIDIA's full composition pipeline: no tearing on X11 (ADR-0251). In
+    # an OutputClass, so it applies only when NVIDIA's X driver runs; the
+    # free driver keeps 20-@DISTRO_ID@-tearfree.conf.
+    mkdir -p /etc/X11/xorg.conf.d
+    cat > /etc/X11/xorg.conf.d/20-@DISTRO_ID@-nvidia.conf <<CONF
+# Written by driver-install (ADR-0251, ADR-0310).
+Section "OutputClass"
+    Identifier "@DISTRO_NAME@ NVIDIA"
+    MatchDriver "nvidia-drm"
+    Driver "nvidia"
+    Option "ForceFullCompositionPipeline" "on"
+    Option "AllowIndirectGLXProtocol" "off"
+    Option "TripleBuffer" "on"
+EndSection
+CONF
+    mkdir -p /etc/@DISTRO_ID@
+    eval "$("${libexec}/gpu-detect")"
+    # mode: discrete (the NVIDIA card runs the screen) or hybrid (the
+    # integrated card runs it, chosen apps run on the NVIDIA card through
+    # PRIME render offload, which the 470 driver offers only on X11,
+    # ADR-0311).
+    printf 'gpu=%s\nkind=driver\nmode=%s\n' "${GPU_NAME:-NVIDIA}" "${GPU_MODE:-discrete}" > /etc/@DISTRO_ID@/x11-reason
+    mkdir -p /var/lib/sddm
+    cat > /var/lib/sddm/state.conf <<CONF
+[Last]
+Session=/usr/share/xsessions/@DISTRO_ID@-x11.desktop
+CONF
+    chown sddm:sddm /var/lib/sddm/state.conf 2>/dev/null || true
+    note "${kind}: the login screen starts the X11 session (${GPU_NAME:-NVIDIA}, ${GPU_MODE:-discrete})"
+fi
+
+dkms_state="$(dkms status 2>/dev/null | grep -E '^nvidia' | tr '\n' ' ')"
+note "${kind}: installed; dkms: ${dkms_state:-no module}"
+if [ "${medium}" = 1 ]; then
+    case "${dkms_state}" in
+        *": installed"*) ;;
+        *) note "${kind}: the kernel module was not built"; exit 1 ;;
+    esac
+elif [ "${at_install}" = 1 ]; then
+    # The installer makes the initramfs next. Every installed system needs
+    # its module, and the desktop its whole driver set.
+    for image in /boot/vmlinuz-*; do
+        [ -e "${image}" ] || { note "${kind}: no installed system found to check"; exit 1; }
+        release="${image#/boot/vmlinuz-}"
+        [ "${kernel_hold}" = 0 ] || case "${release}" in 6.12.*) ;; *) continue ;; esac
+        dkms status 2>/dev/null | grep -E "^nvidia[^/]*/[^,]+, ${release}, [^:]+: installed" >/dev/null \
+            || { note "${kind}: the module was not built for ${release}"; exit 1; }
+    done
+    left="$(missing_parts | tr '\n' ' ')"
+    [ -z "${left% }" ] || { note "${kind}: parts are missing: ${left}"; exit 1; }
+    check_gbm
+    rm -f "${before}"
+else
+    update-initramfs -u
+    case "${kind}" in
+        nvidia|nvidia-newer)
+            check_gbm
+            wayland_again
+            ;;
+    esac
+    block_sleep
+    apps_graphics
+fi
+kernel_release
+trap - EXIT
+rm -f /var/lib/@DISTRO_ID@/driver-failure
+echo "installed; restart the computer"

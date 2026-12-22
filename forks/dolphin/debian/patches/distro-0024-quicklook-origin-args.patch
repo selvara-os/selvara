@@ -1,0 +1,22 @@
+Description: Tell Quick Look where the selected icon is on the screen, so the
+ panel grows out of it and shrinks back into it.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-22
+---
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -1373,6 +1373,13 @@
+     QStringList arguments{QStringLiteral("--list-from-stdin")};
+     if (view->viewMode() == DolphinView::DetailsView) {
+         arguments << QStringLiteral("--vertical");
++    }
++    // Where the icon is on the screen: Quick Look grows out of it and goes
++    // back into it (item 12). An empty rectangle fades in place instead.
++    const QRect origin = view->selectedItemScreenRect();
++    if (origin.isValid()) {
++        arguments << QStringLiteral("--origin")
++                  << QStringLiteral("%1,%2,%3,%4").arg(origin.x()).arg(origin.y()).arg(origin.width()).arg(origin.height());
+     }
+     arguments << url.toLocalFile();
+ 

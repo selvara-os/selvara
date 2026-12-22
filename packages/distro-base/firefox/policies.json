@@ -1,0 +1,48 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "FirefoxHome": {
+      "Pocket": false,
+      "Stories": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
+      "SponsoredTopSites": false,
+      "Weather": false,
+      "Locked": false
+    },
+    "FirefoxSuggest": {
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false,
+      "OnlineEnabled": false,
+      "Locked": false
+    },
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "MoreFromMozilla": false,
+      "Locked": false
+    },
+    "CaptivePortal": false,
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": false
+    },
+    "NetworkPrediction": false,
+    "Preferences": {
+      "media.ffmpeg.vaapi.enabled": {
+        "Value": true,
+        "Status": "default"
+      },
+      "dom.push.connection.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "network.connectivity-service.enabled": {
+        "Value": false,
+        "Status": "default"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+#!/bin/sh
+# Calamares job (ADR-0182): installs the boot loader packages that match
+# the firmware (GRUB for UEFI with the signed shim for Secure Boot, or GRUB
+# for BIOS) and, when the system disk is encrypted, the tools that unlock
+# it at boot, from the live medium (sources-media). Adapted from
+# calamares-bootloader-config (calamares-settings-debian, Jonathan Carter,
+# ISC).
+set -eu
+
+target="$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g')"
+export DEBIAN_FRONTEND=noninteractive
+install() { chroot "${target}" apt-get -y install "$@"; }
+
+if mount | grep -q "^/dev/mapper/luks.* on ${target} "; then
+    echo "UMASK=0077" > "${target}/etc/initramfs-tools/conf.d/initramfs-permissions"
+    install cryptsetup-initramfs keyutils
+    # GRUB opens the encrypted system itself (ADR-0411). grub-install and
+    # grub-mkconfig read only /etc/default/grub.d/*.cfg, and Calamares'
+    # grubcfg writes its GRUB_ENABLE_CRYPTODISK into grub.d/00calamares,
+    # which they never read; so the setting is written here.
+    mkdir -p "${target}/etc/default/grub.d"
+    printf '%s\n' "# Written by the installer: the system is encrypted and GRUB opens it." \
+        "GRUB_ENABLE_CRYPTODISK=y" > "${target}/etc/default/grub.d/@DISTRO_ID@-encrypted.cfg"
+fi
+
+if [ -d /sys/firmware/efi/efivars ]; then
+    # The boot entries, their order and the removable media path as they are
+    # now, before any package of the boot loader can change them, so that
+    # the boot loader job leaves the other boot managers first (ADR-0320).
+    /usr/share/@DISTRO_ID@/installer/boot-entries save "${target}"
+    # The packages' own scripts neither change the boot entries nor write
+    # the removable media path while they are installed; bootloader-finish
+    # sets the values that later updates follow.
+    printf '%s\n' "grub-efi-amd64 grub2/update_nvram boolean false" \
+        "grub-efi-amd64 grub2/force_efi_extra_removable boolean false" \
+        "grub-efi-arm64 grub2/update_nvram boolean false" \
+        "grub-efi-arm64 grub2/force_efi_extra_removable boolean false" \
+        | chroot "${target}" debconf-set-selections
+    # With Secure Boot on and a DKMS module in the image (Broadcom Wi-Fi),
+    # shim asks whether to turn Secure Boot validation off; the answer is
+    # no: this computer's own driver key is approved instead (ADR-0208).
+    # Unanswered, the question makes the installation fail.
+    echo "shim-signed-common shim/disable_secureboot boolean false" | chroot "${target}" debconf-set-selections
+    echo "shim-signed-common shim/enable_secureboot boolean false" | chroot "${target}" debconf-set-selections
+    case "$(dpkg --print-architecture)" in
+        amd64) install grub-efi-amd64 grub-efi-amd64-signed shim-signed ;;
+        arm64) install grub-efi-arm64 grub-efi-arm64-signed shim-signed ;;
+    esac
+else
+    install grub-pc
+fi
+
+# The GRUB scripts that @DISTRO_ID@-base replaces (10_linux, which names the
+# boot entries, and 30_uefi-firmware) arrive now, after @DISTRO_ID@-base
+# diverted them in the image; dpkg does not divert configuration files, so
+# Debian's scripts are moved where the diversions point (ADR-0198).
+for script in 10_linux 30_uefi-firmware; do
+    for file in "${target}/etc/grub.d/${script}.dpkg-new" "${target}/etc/grub.d/${script}"; do
+        if [ -f "${file}" ]; then
+            mv "${file}" "${target}/usr/share/@DISTRO_ID@/grub/${script}.debian"
+        fi
+    done
+done

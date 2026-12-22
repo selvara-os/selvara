@@ -1,0 +1,14 @@
+#! /bin/sh
+# Installed by @DISTRO_ID@-base (ADR-0170): the firmware entry of the boot
+# menu as "Firmware settings". Debian's /etc/grub.d/30_uefi-firmware is
+# diverted to /usr/share/@DISTRO_ID@/grub/30_uefi-firmware.debian and run
+# with grub-mkconfig's environment; only the entry's title changes, to the
+# system's language (ADR-0321).
+set -e
+
+debian=/usr/share/@DISTRO_ID@/grub/30_uefi-firmware.debian
+[ -x "$debian" ] || exit 0
+# shellcheck source=../l10n
+. /usr/share/@DISTRO_ID@/grub/l10n
+title="$(grub_text firmware)"
+LC_ALL=C "$debian" "$@" | sed "s/menuentry 'UEFI Firmware Settings'/menuentry '${title}'/"

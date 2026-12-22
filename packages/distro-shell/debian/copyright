@@ -1,0 +1,49 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: @DISTRO_ID@-shell
+
+Files: *
+Copyright: 2026 @DISTRO_MAINTAINER@
+License: GPL-3+
+
+Files: data/agent-brand/opencode-logo-transparent-*.svg
+Copyright: Anomaly
+License: OpenCode brand guidelines
+ See https://opencode.ai/brand and https://opencode.ai/press.
+ Source: https://opencode.ai/brand/files/opencode-logo-transparent-light.svg
+     https://opencode.ai/brand/files/opencode-logo-transparent-dark.svg
+ The OpenCode name and logo are trademarks of Anomaly. The SVGs are kept
+ unmodified and identify the corresponding provider. Trademarks belong
+ to their respective owners. No affiliation or endorsement is implied.
+
+Files: data/protocols/wlr-data-control-unstable-v1.xml
+Copyright: 2018 Simon Ser
+ 2019 Ivan Molodetskikh
+License: wlr-protocols
+
+License: wlr-protocols
+ Permission to use, copy, modify, distribute, and sell this software and
+ its documentation for any purpose is hereby granted without fee, provided
+ that the above copyright notice appear in all copies and that both that
+ copyright notice and this permission notice appear in supporting
+ documentation, and that the name of the copyright holders not be used in
+ advertising or publicity pertaining to distribution of the software
+ without specific, written prior permission. The copyright holders make no
+ representations about the suitability of this software for any purpose.
+ It is provided "as is" without express or implied warranty.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

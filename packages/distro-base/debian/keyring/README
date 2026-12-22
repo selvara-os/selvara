@@ -1,0 +1,3 @@
+build/scripts/build-packages.sh copies the public key of the development
+archive signing key into this directory at build time. The key itself is
+generated outside the repository (see docs/decisions.md, ADR-0104).

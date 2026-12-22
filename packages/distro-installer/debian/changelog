@@ -1,0 +1,5 @@
+@DISTRO_ID@-installer (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: Calamares settings and branding of the live ISO.
+
+ -- @DISTRO_MAINTAINER@  Thu, 12 Nov 2026 05:50:00 +0100

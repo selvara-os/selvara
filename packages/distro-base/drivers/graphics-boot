@@ -1,0 +1,182 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs at every boot before the login screen (ADR-0310). On a computer with
+# NVIDIA's driver installed (driver-install), it makes sure the driver is
+# loaded, and logs one line about the graphics card and its driver. When
+# NVIDIA's module cannot load (Secure Boot is waiting for this computer's
+# driver key to be approved, or the module was not built for this kernel),
+# the free driver is loaded instead, which the NVIDIA packages keep from
+# loading on its own: the computer always reaches the login screen with
+# graphics acceleration, and the reduced effects of graphics-check apply
+# until NVIDIA's driver works. The state goes to /run/@DISTRO_ID@/graphics:
+# "nvidia", "free-driver-key" (key not approved yet), "free-driver-module"
+# (no module for this kernel), "free-driver" (another error), or nothing.
+# The login screen's default session follows the hardware (ADR-0310): the
+# X11 session while NVIDIA's 470 driver runs a Kepler card (alone or next to
+# the integrated card), the Wayland session otherwise. It is set again only
+# when that answer changes, for example after the BIOS graphics mode was
+# switched, so a session picked by hand stays while the hardware is the
+# same. An emergency fallback to X11 (graphics-session) ends here as soon
+# as the graphics changed since it was set.
+# When NVIDIA's current driver is installed without the parts the desktop
+# needs (computers that installed it before Nightly 2, ADR-0209), they are
+# installed before the login screen appears (@DISTRO_ID@-driver-complete,
+# which waits for the network; without one, graphics-check offers it in the
+# session).
+set -u
+
+libexec=/usr/libexec/@DISTRO_ID@
+state=/run/@DISTRO_ID@/graphics
+mkdir -p /run/@DISTRO_ID@
+: > "${state}"
+
+note() {
+    "${libexec}/drivers-log" boot "$*"
+}
+
+session() {
+    # session x11|wayland REASON: the login screen's default, when the
+    # answer differs from the last one given.
+    "${libexec}/graphics-session" "$1" "$2"
+}
+
+"${libexec}/graphics-session" check
+# Started from the boot menu's "(basic graphics)" entry (nomodeset,
+# ADR-0570). The kernel loads no graphics driver, so there is no DRM device:
+# KWin's Wayland session and the login screen's Wayland compositor cannot
+# run (Debian's kernel has no simpledrm, and nomodeset is why the normal
+# start showed nothing). Only the firmware's framebuffer (/dev/fb0, efifb)
+# is left, which Xorg draws on with its fbdev driver. So for this start
+# SDDM runs its login screen on X11 and the default session is the X11
+# compatibility session; both are undone at the next normal start.
+# graphics-check says what this mode is.
+basic_conf=/etc/sddm.conf.d/99-@DISTRO_ID@-basic-graphics.conf
+basic_mark=/var/lib/@DISTRO_ID@/graphics-basic
+# Automatic login (Nightly 3, item 17): its session is in /etc/sddm.conf,
+# which SDDM reads after /etc/sddm.conf.d, so the drop-in above cannot
+# change it. With the Wayland session there, the automatic login failed and
+# the start with Safe Graphics ended at the login screen. For this start
+# the automatic login uses the X11 session; the session it had is kept in
+# autologin_mark and put back at the next normal start.
+autologin_conf=/etc/sddm.conf
+autologin_mark=/var/lib/@DISTRO_ID@/graphics-basic-autologin
+x11_session=@DISTRO_ID@-x11.desktop
+
+autologin_session() {
+    [ -r "${autologin_conf}" ] || return 0
+    awk '/^[[:space:]]*\[/ { inside = ($0 ~ /^[[:space:]]*\[Autologin\][[:space:]]*$/) }
+        inside && /^[[:space:]]*Session[[:space:]]*=/ { sub(/^[^=]*=[[:space:]]*/, ""); print; exit }' "${autologin_conf}"
+}
+
+# autologin_set SESSION: the Session line of [Autologin] in /etc/sddm.conf.
+autologin_set() {
+    tmp="${autologin_conf}.@DISTRO_ID@-new"
+    awk -v value="$1" '/^[[:space:]]*\[/ { inside = ($0 ~ /^[[:space:]]*\[Autologin\][[:space:]]*$/) }
+        inside && /^[[:space:]]*Session[[:space:]]*=/ { print "Session=" value; next }
+        { print }' "${autologin_conf}" > "${tmp}" || { rm -f "${tmp}"; return 1; }
+    chmod --reference="${autologin_conf}" "${tmp}" 2>/dev/null || chmod 0644 "${tmp}"
+    mv "${tmp}" "${autologin_conf}"
+}
+
+autologin_x11() {
+    current="$(autologin_session)"
+    [ -n "${current}" ] && [ "${current}" != "${x11_session}" ] || return 0
+    [ -e "/usr/share/xsessions/${x11_session}" ] || return 0
+    [ -e "${autologin_mark}" ] || printf '%s\n' "${current}" > "${autologin_mark}"
+    autologin_set "${x11_session}" && note "automatic login uses the X11 session for this start (it was ${current})"
+}
+
+autologin_restore() {
+    [ -e "${autologin_mark}" ] || return 0
+    before="$(head -n 1 "${autologin_mark}")"
+    if [ -n "${before}" ] && [ "$(autologin_session)" = "${x11_session}" ]; then
+        autologin_set "${before}" && note "automatic login uses ${before} again"
+    fi
+    rm -f "${autologin_mark}"
+}
+
+if grep -qw nomodeset /proc/cmdline 2>/dev/null; then
+    echo basic > "${state}"
+    mkdir -p /etc/sddm.conf.d /var/lib/@DISTRO_ID@
+    printf '%s\n' "# Written at each start with basic graphics, removed at the next normal start." \
+        "[General]" "DisplayServer=x11" > "${basic_conf}"
+    : > "${basic_mark}"
+    autologin_x11
+    # SDDM rewrites the login screen's default at every login, so the
+    # last answer recorded by graphics-session may be stale: set it again.
+    rm -f /var/lib/@DISTRO_ID@/graphics-session
+    session x11 "started with basic graphics (nomodeset): no graphics device, only the framebuffer"
+    note "started with basic graphics (nomodeset): no graphics driver is loaded; the login screen and the session use X11 on the framebuffer"
+    exit 0
+elif [ -e "${basic_mark}" ] || [ -e "${autologin_mark}" ]; then
+    rm -f "${basic_conf}" "${basic_mark}"
+    autologin_restore
+    rm -f /var/lib/@DISTRO_ID@/graphics-session
+    session wayland "normal start again after basic graphics"
+    note "normal start again after basic graphics"
+fi
+# Not while an offline update installs (/system-update): it would bring up
+# the network there, and the package manager is busy.
+if [ ! -e /system-update ] && [ -n "$("${libexec}/driver-install" missing 2>/dev/null)" ]; then
+    note "parts of NVIDIA's driver are missing: $("${libexec}/driver-install" missing 2>/dev/null | tr '\n' ' ')"
+    systemctl start --no-block @DISTRO_ID@-driver-complete.service
+fi
+
+eval "$("${libexec}/gpu-detect")"
+kernel="$(uname -r)"
+nvidia470=0
+grep -qs 'nvidia-tesla-470' /etc/modprobe.d/@DISTRO_ID@-nvidia.conf && nvidia470=1
+# In a virtual machine with the test override (gpu-detect) the steps below
+# run as on that card, so a test sees them; the module cannot load there.
+if [ -z "${GPU_ID}" ]; then
+    # No NVIDIA card visible: the integrated-only BIOS mode, or a computer
+    # without one. An installed 470 driver simply stays unused.
+    [ "${nvidia470}" = 1 ] && session wayland "no NVIDIA card visible (${GPU_BOOT_ID:-no card} starts the computer)"
+    exit 0
+fi
+if [ ! -e /etc/modprobe.d/@DISTRO_ID@-nvidia.conf ]; then
+    note "${GPU_ID} ${GPU_NAME} (${GPU_MODE}): driver ${GPU_DRIVER}, kernel ${kernel}"
+    exit 0
+fi
+
+if [ ! -d /sys/module/nvidia ]; then
+    # Loads nvidia, nvidia-modeset and nvidia-drm (the packages' modprobe
+    # rules map these names to the installed driver's modules).
+    error="$(modprobe nvidia-drm 2>&1)"
+fi
+if [ -d /sys/module/nvidia ]; then
+    echo nvidia > "${state}"
+    note "${GPU_ID} ${GPU_NAME} (${GPU_MODE}): NVIDIA $(cat /sys/module/nvidia/version 2>/dev/null) loaded, kernel ${kernel}"
+    [ "${nvidia470}" = 1 ] && session x11 "NVIDIA's 470 driver runs the ${GPU_NAME} (${GPU_MODE})"
+    exit 0
+fi
+
+case "${error:-}" in
+    *"Key was rejected"*|*"Required key not available"*)
+        kind=free-driver-key
+        why="Secure Boot refuses it until this computer's driver key is approved" ;;
+    *"not found"*)
+        kind=free-driver-module
+        why="its module was not built for kernel ${kernel}" ;;
+    *)
+        kind=free-driver
+        why="$(echo "${error:-unknown error}" | tr '\n' ' ' | cut -c1-200)" ;;
+esac
+echo "${kind}" > "${state}"
+if [ "${nvidia470}" = 1 ]; then
+    if [ "${GPU_TEST}" = 1 ]; then
+        # The test override: no module can drive the card a virtual machine
+        # only pretends to have, so the session is chosen as on that card
+        # with its driver running, and a test sees that session.
+        session x11 "test override, as if NVIDIA's 470 driver ran the ${GPU_NAME} (${GPU_MODE})"
+    else
+        session wayland "NVIDIA's 470 driver did not load (${kind})"
+    fi
+fi
+if modprobe nouveau 2>/dev/null; then
+    note "${GPU_ID} ${GPU_NAME}: NVIDIA driver not loaded (${why}); free driver loaded instead"
+else
+    note "${GPU_ID} ${GPU_NAME}: NVIDIA driver not loaded (${why}); the free driver did not load either"
+fi
+exit 0

@@ -1,0 +1,12 @@
+{
+  "installedLabel": "Canopy Beta 1 Nightly 2.2.1",
+  "candidateLabel": "Canopy Beta 1 Nightly 3",
+  "entries": [
+    {"name": "selvara-base", "arch": "all", "source": "selvara-base", "installed": "0.1.0~beta1+n202611211700", "candidate": "0.1.0~beta1+n202611281000", "origin": "selvara", "size": 61440},
+    {"name": "selvara-shell", "arch": "amd64", "source": "selvara-shell", "installed": "0.1.0~beta1+n202611211700", "candidate": "0.1.0~beta1+n202611281000", "origin": "selvara", "size": 9000000},
+    {"name": "kwin-wayland", "arch": "amd64", "source": "kwin", "installed": "4:6.3.6-1+deb13u1", "candidate": "4:6.3.6-1+deb13u2", "origin": "selvara", "size": 2100000},
+    {"name": "curl", "arch": "amd64", "source": "curl", "installed": "8.14.1-2", "candidate": "8.14.1-2+deb13u1", "origin": "debian-security", "size": 260000},
+    {"name": "libc6", "arch": "i386", "source": "glibc", "installed": "2.41-12", "candidate": "2.41-12+deb13u1", "origin": "debian-security", "size": 2800000},
+    {"name": "freedownloadmanager", "arch": "amd64", "source": "", "installed": "6.19", "candidate": "6.20", "origin": "other", "size": 90000000}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-system;",
+    "KPlugin": {
+        "Description": "Points in time the system can go back to",
+        "Description[de]": "Zeitpunkte, zu denen das System zurückkehren kann",
+        "Description[es]": "Momentos a los que el sistema puede volver",
+        "Description[fr]": "Des moments auxquels le système peut revenir",
+        "Description[it]": "Momenti a cui il sistema può tornare",
+        "Description[nl]": "Momenten waarnaar het systeem kan teruggaan",
+        "Icon": "@DISTRO_ID@-rings",
+        "Name": "Rings",
+        "Name[de]": "Ringe",
+        "Name[es]": "Anillos",
+        "Name[fr]": "Anneaux",
+        "Name[it]": "Anelli",
+        "Name[nl]": "Ringen"
+    },
+    "X-KDE-Keywords": "rings,restore,go back,undo,update,backup,history,system",
+    "X-KDE-Keywords[it]": "anelli,ripristina,torna indietro,annulla,aggiornamento,backup,cronologia,sistema",
+    "X-KDE-System-Settings-Parent-Category": "system",
+    "X-KDE-Weight": 45
+}

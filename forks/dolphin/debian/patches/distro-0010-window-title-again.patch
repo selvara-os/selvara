@@ -1,0 +1,23 @@
+Description: Clear the application display name again in the main window:
+ KXmlGuiWindow puts it back, so every title still ended with the
+ application name.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -144,6 +144,13 @@ DolphinMainWindow::DolphinMainWindow()
+ 
+     Q_INIT_RESOURCE(dolphin);
+ 
++    // @DISTRO_BRAND@ Files: a window's title is its folder's name alone.
++    // KXmlGuiWindow's constructor has just put the application's display name
++    // back (it sets the about data again), and Qt adds that name to every
++    // title, so it is cleared once more here (main() does it too, for
++    // dialogs that open before the first window).
++    QGuiApplication::setApplicationDisplayName(QString());
++
+     new MainWindowAdaptor(this);
+ 
+ #ifndef Q_OS_WIN

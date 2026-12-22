@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Mountains and a sun</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58A6F0"/><stop offset="1" stop-color="#1C5BA8"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="352" cy="150" r="38" fill="#FFE08A" fill-opacity="0.95"/><path d="M60 410 L216 170 L336 350 L392 270 L452 410 Z" fill="#FFFFFF" fill-opacity="0.55"/><path d="M110 410 L250 196 L390 410 Z" fill="#FFFFFF" fill-opacity="0.95"/><path d="M250 196 L288 256 L262 244 L250 266 L234 242 L212 254 Z" fill="#CFE6FB" fill-opacity="1"/>
+</svg>

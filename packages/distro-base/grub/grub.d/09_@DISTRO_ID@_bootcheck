@@ -1,0 +1,77 @@
+#! /bin/sh
+# Installed by @DISTRO_ID@-base (ADR-0570): the boot menu appears by itself
+# after a start that did not reach the desktop, so that someone whose screen
+# stayed blank can find the "(Safe Graphics)" entry without knowing a
+# hidden key. Debian's own mechanism (recordfail) is off in Debian
+# (quick_boot=0) and could not write to Btrfs anyway.
+#
+# On UEFI, GRUB keeps one variable, boot_pending, in a GRUB environment
+# block on the EFI system partition (FAT, which GRUB can write):
+#   - every start of this menu sets boot_pending=1 before the system starts;
+#   - @DISTRO_ID@-boot-ok.service sets it back to 0 as soon as a user's
+#     desktop has shown its first picture, and at a clean shutdown or
+#     restart from the login screen or a session (not the power button);
+#   - a start that finds boot_pending=1 shows the menu for 10 seconds with the
+#     Safe Graphics entry already selected (Nightly 3): the last start did not
+#     reach the desktop, so the start that always does is the suggestion.
+#     A start chosen once with grub-reboot keeps its entry.
+#     Another key press picks any other entry; left alone, Safe Graphics
+#     starts after the countdown. It reaches the desktop, and the next start
+#     is the normal one again (graphics-boot, boot-ok).
+# With the menu hidden (ADR-0164) nothing else changes.
+#
+# A computer started with BIOS has no EFI system partition, and GRUB cannot
+# write on Btrfs (its Btrfs driver gives save_env no block list; tried in
+# the VM, ADR-0841). There the system sets the flag itself:
+# @DISTRO_ID@-boot-ok.service writes boot_pending=1 to /boot/grub/grubenv
+# early in every start and 0 once the desktop shows, and GRUB only reads it
+# (00_header loads that file). A start that fails before the system gets
+# that far (the kernel itself) is not caught there; Shift or Esc still
+# show the menu.
+set -e
+
+if [ ! -d /sys/firmware/efi ]; then
+    # Only for the system on its main subvolume: a ring started from the
+    # menu has /boot/grub of its own; boot-ok leaves it alone there.
+    cat <<GRUBCFG
+# A start that did not reach the desktop shows the menu (ADR-0570, ADR-0841).
+if [ "\${boot_pending}" = 1 ]; then
+  if [ "\${boot_once}" != true ]; then
+    set timeout_style=menu
+    set timeout=10
+    set default="@DISTRO_ID@-basic-graphics"
+  fi
+fi
+GRUBCFG
+    exit 0
+fi
+command -v grub-probe >/dev/null 2>&1 || exit 0
+esp=/boot/efi
+mountpoint -q "${esp}" 2>/dev/null || exit 0
+envfile="${esp}/EFI/@DISTRO_ID@/grubenv"
+[ -d "${esp}/EFI/@DISTRO_ID@" ] || exit 0
+uuid="$(grub-probe --target=fs_uuid "${esp}" 2>/dev/null)" || exit 0
+[ -n "${uuid}" ] || exit 0
+[ -e "${envfile}" ] || grub-editenv "${envfile}" create || exit 0
+grub-editenv "${envfile}" list 2>/dev/null | grep -q '^boot_pending=' || grub-editenv "${envfile}" set boot_pending=0 || exit 0
+
+cat <<GRUBCFG
+# A start that did not reach the desktop shows the menu (ADR-0570).
+insmod part_gpt
+insmod fat
+search --no-floppy --fs-uuid --set=@DISTRO_ID@_esp ${uuid}
+if [ -n "\${@DISTRO_ID@_esp}" ]; then
+  load_env -f (\${@DISTRO_ID@_esp})/EFI/@DISTRO_ID@/grubenv boot_pending
+  # A start chosen once with grub-reboot (00_header set boot_once) keeps
+  # that choice; the menu still comes after it if it fails.
+  if [ "\${boot_pending}" = 1 ]; then
+    if [ "\${boot_once}" != true ]; then
+      set timeout_style=menu
+      set timeout=10
+      set default="@DISTRO_ID@-basic-graphics"
+    fi
+  fi
+  set boot_pending=1
+  save_env -f (\${@DISTRO_ID@_esp})/EFI/@DISTRO_ID@/grubenv boot_pending
+fi
+GRUBCFG

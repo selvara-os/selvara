@@ -1,0 +1,47 @@
+# Dutch translation of Panorama for @DISTRO_NAME@.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-panorama\n"
+"PO-Revision-Date: 2026-11-15 16:10+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@action global shortcut"
+msgid "Open or close Panorama"
+msgstr "Panorama openen of sluiten"
+
+msgctxt "@info:whatsthis accessible name of the overview"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@info"
+msgid "No windows on this desktop"
+msgstr "Geen vensters op dit bureaublad"
+
+msgctxt "@info:whatsthis"
+msgid "Opens this window. Drag it onto a desktop at the top to move it there."
+msgstr "Opent dit venster. Sleep het naar een bureaublad bovenaan om het daarheen te verplaatsen."
+
+msgctxt "@info:whatsthis"
+msgid "The desktop you are on"
+msgstr "Het bureaublad waarop je bent"
+
+msgctxt "@info:whatsthis"
+msgid "Go to this desktop"
+msgstr "Naar dit bureaublad gaan"
+
+msgctxt "@action:button"
+msgid "Remove this desktop"
+msgstr "Dit bureaublad verwijderen"
+
+msgctxt "@action:button"
+msgid "Add a desktop"
+msgstr "Een bureaublad toevoegen"

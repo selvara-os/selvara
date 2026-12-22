@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+# The global Flatpak setting of the postinst goes with the package.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    global=/var/lib/flatpak/overrides/global
+    if [ -f "${global}" ]; then
+        sed -i -e '/^unset-environment=/s/QT_QPA_GENERIC_PLUGINS;//' \
+            -e '/^unset-environment=$/d' \
+            -e '/^QT_QPA_GENERIC_PLUGINS=$/d' "${global}"
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

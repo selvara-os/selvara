@@ -1,0 +1,295 @@
+# French translation of @DISTRO_ID@-preview.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-preview\n"
+"PO-Revision-Date: 2026-11-13 02:31+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Preview"
+msgstr "@DISTRO_BRAND@ Aperçu"
+
+msgctxt "@info"
+msgid "View and edit images and PDFs"
+msgstr "Voir et modifier images et PDF"
+
+msgctxt "@info:shell"
+msgid "Image or PDF to open"
+msgstr "Image ou PDF à ouvrir"
+
+msgctxt "@info"
+msgid "This PDF could not be opened. It may be damaged or protected by a password."
+msgstr "Ce PDF n'a pas pu être ouvert. Il est peut-être endommagé ou protégé par un mot de passe."
+
+msgctxt "@info"
+msgid "This file no longer exists."
+msgstr "Ce fichier n'existe plus."
+
+msgctxt "@info"
+msgid "This image could not be opened. It may be damaged or in a format that is not supported."
+msgstr "Cette image n'a pas pu être ouverte. Elle est peut-être endommagée ou dans un format non pris en charge."
+
+msgctxt "@info"
+msgid "The changes could not be saved: this folder cannot be written to."
+msgstr "Les modifications n'ont pas pu être enregistrées : impossible d'écrire dans ce dossier."
+
+msgctxt "@info"
+msgid "The changes could not be saved."
+msgstr "Les modifications n'ont pas pu être enregistrées."
+
+msgctxt "@info"
+msgid "The image could not be exported in this format."
+msgstr "L'image n'a pas pu être exportée dans ce format."
+
+msgctxt "@info"
+msgid "This PDF could not be added. It may be damaged or protected by a password."
+msgstr "Ce PDF n'a pas pu être ajouté. Il est peut-être endommagé ou protégé par un mot de passe."
+
+msgctxt "@info"
+msgid "The pages could not be put together. The file was not changed."
+msgstr "Les pages n'ont pas pu être assemblées. Le fichier n'a pas été modifié."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "@action:button"
+msgid "Crop"
+msgstr "Recadrer"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Fichier"
+
+msgctxt "@action:inmenu"
+msgid "Open…"
+msgstr "Ouvrir…"
+
+msgctxt "@action:inmenu"
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "@action:inmenu"
+msgid "Export…"
+msgstr "Exporter…"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Quitter"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Affichage"
+
+msgctxt "@action:inmenu"
+msgid "Fit to Window"
+msgstr "Ajuster à la fenêtre"
+
+msgctxt "@action:inmenu"
+msgid "Pages"
+msgstr "Pages"
+
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Réglages…"
+
+msgctxt "@info:tooltip"
+msgid "Previous file"
+msgstr "Fichier précédent"
+
+msgctxt "@info:tooltip"
+msgid "Next file"
+msgstr "Fichier suivant"
+
+msgctxt "@info file 3 of 12"
+msgid "%1 of %2"
+msgstr "%1 sur %2"
+
+msgctxt "@info:tooltip"
+msgid "Rotate left"
+msgstr "Faire pivoter à gauche"
+
+msgctxt "@info:tooltip"
+msgid "Rotate right"
+msgstr "Faire pivoter à droite"
+
+msgctxt "@info:tooltip"
+msgid "Crop"
+msgstr "Recadrer"
+
+msgctxt "@info:tooltip"
+msgid "Resize"
+msgstr "Redimensionner"
+
+msgctxt "@info:tooltip"
+msgid "Pages"
+msgstr "Pages"
+
+msgctxt "@info:tooltip"
+msgid "Highlight"
+msgstr "Surligner"
+
+msgctxt "@info:tooltip"
+msgid "Add text"
+msgstr "Ajouter du texte"
+
+msgctxt "@info:tooltip"
+msgid "Sign"
+msgstr "Signer"
+
+msgctxt "@info:tooltip"
+msgid "Add the pages of another PDF"
+msgstr "Ajouter les pages d'un autre PDF"
+
+msgctxt "@info:tooltip"
+msgid "Export"
+msgstr "Exporter"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "@info"
+msgid "Drag over the part to keep, then choose Crop. Esc cancels."
+msgstr "Faites glisser sur la partie à garder, puis choisissez Recadrer. Échap annule."
+
+msgctxt "@info"
+msgid "Drag over the text to highlight. Esc stops."
+msgstr "Faites glisser sur le texte à surligner. Échap arrête."
+
+msgctxt "@info"
+msgid "Click where the text goes. Esc stops."
+msgstr "Cliquez à l'endroit du texte. Échap arrête."
+
+msgctxt "@info"
+msgid "Drag where the signature goes. Esc stops."
+msgstr "Faites glisser à l'endroit de la signature. Échap arrête."
+
+msgctxt "@item:inlistbox"
+msgid "Images and PDFs (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tiff *.tif *.heic *.avif *.pdf)"
+msgstr "Images et PDF (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tiff *.tif *.heic *.avif *.pdf)"
+
+msgctxt "@item:inlistbox"
+msgid "PDF documents (*.pdf)"
+msgstr "Documents PDF (*.pdf)"
+
+msgctxt "@title:window"
+msgid "Preview Settings"
+msgstr "Réglages d'Aperçu"
+
+msgctxt "@option:check"
+msgid "Show pictures at their real size when they fit"
+msgstr "Afficher les images à leur taille réelle quand elles tiennent"
+
+msgctxt "@info:whatsthis"
+msgid "Pages"
+msgstr "Pages"
+
+msgctxt "@action:inmenu"
+msgid "Rotate"
+msgstr "Faire pivoter"
+
+msgctxt "@action:inmenu"
+msgid "Remove Page"
+msgstr "Supprimer la page"
+
+msgctxt "@info page number"
+msgid "Page %1"
+msgstr "Page %1"
+
+msgctxt "@info:placeholder"
+msgid "Type the text"
+msgstr "Saisissez le texte"
+
+msgctxt "@info:whatsthis"
+msgid "Text to add"
+msgstr "Texte à ajouter"
+
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "@info"
+msgid "Open an image or a PDF to see it here."
+msgstr "Ouvrez une image ou un PDF pour le voir ici."
+
+msgctxt "@action:button"
+msgid "Open…"
+msgstr "Ouvrir…"
+
+msgctxt "@title:window"
+msgid "Resize"
+msgstr "Redimensionner"
+
+msgctxt "@label:spinbox"
+msgid "Width:"
+msgstr "Largeur :"
+
+msgctxt "@label:spinbox"
+msgid "Width"
+msgstr "Largeur"
+
+msgctxt "@label:spinbox"
+msgid "Height:"
+msgstr "Hauteur :"
+
+msgctxt "@label:spinbox"
+msgid "Height"
+msgstr "Hauteur"
+
+msgctxt "@option:check"
+msgid "Keep proportions"
+msgstr "Conserver les proportions"
+
+msgctxt "@title:window"
+msgid "Signature"
+msgstr "Signature"
+
+msgctxt "@info"
+msgid "Sign in the box below."
+msgstr "Signez dans le cadre ci-dessous."
+
+msgctxt "@info:whatsthis"
+msgid "Signature area"
+msgstr "Zone de signature"
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Effacer"
+
+msgctxt "@action:button"
+msgid "Place on Page"
+msgstr "Placer sur la page"
+
+msgctxt "@info:whatsthis a page of the PDF"
+msgid "Page %1"
+msgstr "Page %1"
+
+msgctxt "@info:shell"
+msgid "Close with the space bar, as opened from Files"
+msgstr "Se ferme avec la barre d'espace, comme ouvert depuis Fichiers"
+
+msgctxt "@info:tooltip"
+msgid "Zoom out"
+msgstr "Zoom arrière"
+
+msgctxt "@info:tooltip"
+msgid "Zoom in"
+msgstr "Zoom avant"
+
+msgctxt "@action:inmenu"
+msgid "Zoom In"
+msgstr "Zoom avant"
+
+msgctxt "@action:inmenu"
+msgid "Zoom Out"
+msgstr "Zoom arrière"

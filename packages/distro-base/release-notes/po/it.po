@@ -1,0 +1,78 @@
+# Italian translation of the release notes.
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-release-notes\n"
+"PO-Revision-Date: 2026-11-23 16:45+0100\n"
+"Last-Translator: Davide\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "SelvaraOS Canopy Beta 1"
+msgstr "SelvaraOS Canopy Beta 1"
+
+msgid "Canopy Beta 1 is the first public beta: almost finished, but tested less than a final release. Keep a copy of your important files. It makes going back to an earlier state safer, and says plainly what is not in it yet."
+msgstr "Canopy Beta 1 è la prima beta pubblica: quasi finita, ma provata meno di una versione definitiva. Conserva una copia dei tuoi file importanti. Rende più sicuro tornare a uno stato precedente e dice chiaramente cosa non c'è ancora."
+
+msgid "A calm, finished-looking desktop"
+msgstr "Un desktop calmo e curato"
+
+msgid "A top bar or a taskbar, a dock, a launcher and Search that finds apps, files, settings and quick sums from one field. One look everywhere: the Geist typeface, glass panels, one accent colour of your choice, light and dark."
+msgstr "Una barra in alto o una barra delle applicazioni, un dock, un launcher e una Ricerca che trova app, file, impostazioni e piccoli calcoli da un solo campo. Un unico stile ovunque: il carattere Geist, pannelli di vetro, un colore di accento a tua scelta, chiaro e scuro."
+
+msgid "The Activity Island and your files on the desktop"
+msgstr "L'Isola delle attività e i tuoi file sulla scrivania"
+
+msgid "The bar shows what is going on: music, timers, downloads, updates, and a dot when the camera, the microphone or screen sharing is in use. Files and folders from your Desktop folder appear on the desktop, with a full right-click menu."
+msgstr "La barra mostra cosa sta succedendo: musica, timer, download, aggiornamenti e un puntino quando la fotocamera, il microfono o la condivisione dello schermo sono in uso. I file e le cartelle della tua cartella Scrivania compaiono sul desktop, con un menu completo del tasto destro."
+
+msgid "One store, updates that never surprise you"
+msgstr "Un solo negozio, aggiornamenti senza sorprese"
+
+msgid "Apps from Flathub and Debian in one list, installed and removed without a terminal. System updates install when you choose, with a copy of the system (a Ring) made first; apps update without a restart."
+msgstr "App da Flathub e Debian in un solo elenco, installate e rimosse senza terminale. Gli aggiornamenti di sistema si installano quando scegli tu, dopo aver fatto una copia del sistema (un Anello); le app si aggiornano senza riavvio."
+
+msgid "Going back never happens by surprise"
+msgstr "Tornare indietro non succede mai a sorpresa"
+
+msgid "Going back to a Ring now always asks first, names the Ring and its date and says what will be lost, with Cancel as the answer Enter gives. A request to go back is only carried out at the next shutdown of the same start, within a day, and a notice with a Cancel button stays on screen while it waits. If a driver change fails, the computer is put back as it was, and a way back is only offered, never started for you."
+msgstr "Tornare a un Anello ora chiede sempre conferma, indica l'Anello e la sua data e dice cosa andrà perso, con Annulla come risposta del tasto Invio. Una richiesta di tornare indietro si esegue solo allo spegnimento successivo dello stesso avvio, entro un giorno, e finché aspetta resta sullo schermo un avviso con il pulsante Annulla. Se la modifica di un driver non riesce, il computer torna com'era, e un modo per tornare indietro viene solo proposto, mai avviato al posto tuo."
+
+msgid "Windows programs and your own installers"
+msgstr "Programmi Windows e installatori tuoi"
+
+msgid "Double-click a Windows program and SelvaraOS asks whether to open it. Installing an app from a file now keeps its warning when only the name and version match, keeps a separate backup of the version you had, and tells you if the app could not be opened."
+msgstr "Fai doppio clic su un programma Windows e SelvaraOS chiede se aprirlo. Installare un'app da un file ora mantiene l'avviso quando coincidono solo nome e versione, conserva una copia a parte della versione che avevi e ti dice se l'app non si è potuta aprire."
+
+msgid "Not in this beta"
+msgstr "Cosa non c'è in questa beta"
+
+msgid "Selvara Music, the new Welcome, the new installer and the second version of window tiling are not in this beta: they come later. The installer and Welcome you get now work, but they are the earlier versions. Touch screens work, but there is no on-screen keyboard yet."
+msgstr "Selvara Music, il nuovo Welcome, il nuovo installatore e la seconda versione dell'affiancamento delle finestre non sono in questa beta: arrivano più avanti. L'installatore e Welcome che trovi ora funzionano, ma sono le versioni precedenti. Gli schermi touch funzionano, ma non c'è ancora la tastiera su schermo."
+
+msgid "Rings and drivers"
+msgstr "Anelli e driver"
+
+msgid "A failed graphics driver change no longer leaves a request to go back that waits for a later shutdown"
+msgstr "Una modifica del driver grafico non riuscita non lascia più una richiesta di tornare indietro che aspetta uno spegnimento successivo"
+
+msgid "Uninstalling the Selvara desktop gives the original File dialog entry back"
+msgstr "Disinstallando il desktop Selvara torna la voce originale della finestra dei file"
+
+msgid "Go back to a Ring from the Rings app: read the question, press Enter (nothing happens), then Cancel"
+msgstr "Torna a un Anello dall'app Anelli: leggi la domanda, premi Invio (non succede nulla), poi Annulla"
+
+msgid "Settings > System Drivers: look at the Go back question"
+msgstr "Impostazioni > Driver di sistema: guarda la domanda di Torna indietro"
+
+msgid "Install an app from a file you downloaded and update it"
+msgstr "Installa un'app da un file che hai scaricato e aggiornala"
+
+msgid "Put your computer to sleep and wake it"
+msgstr "Metti il computer in stop e riattivalo"
+

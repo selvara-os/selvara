@@ -1,0 +1,919 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Rings (ADR-0464 to ADR-0467): the system's rings, as root.
+#
+# Usage: rings take KIND [NOTE]   a ring now (through pkexec: KIND manual)
+#        rings auto KIND [DETAIL] a ring before a system change, for the apt
+#                                 hook (apps); every skip is logged with its
+#                                 reason, and exit status 1 means the ring
+#                                 could not be made: the change must not go on
+#        rings index              the session's view in /run/@DISTRO_ID@/rings,
+#                                 the boot menu's list, the space check
+#        rings refresh-later      index in the background (apt's Post-Invoke)
+#        rings open NAME          the ring read-only for copying files out;
+#                                 prints where it is
+#        rings close NAME|--all
+#        rings delete NAME        never the ring before the last update
+#        rings schedule NAME SOURCE
+#                                 go back to NAME at the next shutdown; SOURCE
+#                                 names the screen that asked (app, settings,
+#                                 drivers, recovery, driver-failure, cli); a
+#                                 call that names none is refused
+#        rings offer NAME         (root only, from driver-install) a driver
+#                                 change failed and could not be cleaned:
+#                                 NAME is offered as a way back; nothing is
+#                                 scheduled. Only an offered ring can be
+#                                 scheduled with the source driver-failure
+#        rings cancel             do not go back
+#        rings announce           at shutdown: say on the screen that the
+#                                 system is going back (before apply)
+#        rings apply              the going back, at shutdown; refuses a
+#                                 request older than a day or made before this
+#                                 start (ADR-0949)
+#        rings set automatic on|off | limit N | free PERCENT
+#
+# Exit status: 0 done, 1 failed, 2 usage, 3 rings are not possible on this
+# system, 4 refused (the protected ring, a ring in use), 5 no such ring.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+umask 022
+
+# shellcheck source=rings.sh
+. /usr/lib/@DISTRO_ID@/rings.sh
+
+RUN=/run/@DISTRO_ID@/rings
+VIEW="${RUN}/view"
+CONF="${RINGS_SNAPSHOTS}/rings.conf"
+MARKER="${RINGS_SNAPSHOTS}/rings.restore"
+# The marker is "Key=value" lines: Ring, Source, Time (seconds), Boot (the
+# start it was made in), Uid. A request is honoured only at the shutdown
+# of the start that made it and within a day (ADR-0949).
+BOOT_ID=/proc/sys/kernel/random/boot_id
+MARKER_MAX_AGE=86400
+SOURCES="app settings drivers recovery driver-failure cli"
+# Every request, refusal and going back, with who asked: the evidence the
+# journal does not keep for a call through pkexec. /var/log is its own
+# subvolume: going back does not take it back too.
+LOG_FILE=/var/log/@DISTRO_ID@-rings.log
+# A failed driver change that could not be cleaned: the ring it was made
+# from is offered as a way back (Ring, Time). It schedules nothing.
+OFFER="${RINGS_STATE_DIR}/driver-failure"
+OFFER_MAX_AGE=604800
+RESULT="${RINGS_STATE_DIR}/rings-result"
+STAMPS="${RINGS_STATE_DIR}/rings-initramfs"
+GRUB_LIST="@DISTRO_ID@-rings.cfg"
+INDEX_UNIT="@DISTRO_ID@-rings-index.service"
+# A ring for apps is skipped when another ring is younger than this.
+COALESCE_SECONDS=600
+# Rings in the boot menu, newest first.
+BOOT_ENTRIES=20
+
+die() {
+    rings_log "$2"
+    exit "$1"
+}
+
+from_pkexec() {
+    [[ -n "${PKEXEC_UID:-}" ]]
+}
+
+need_root() {
+    [[ "$(id -u)" == 0 ]] || die 1 "run as root or through pkexec"
+}
+
+need_layout() {
+    rings_layout || die 3 "rings need the installed system's layout (${RINGS_REASON})"
+}
+
+# Commands that mount the top level of the file system run again in a
+# private mount namespace: nobody else sees that mount, and it goes away
+# with the process.
+private() {
+    if [[ -z "${RINGS_PRIVATE:-}" ]]; then
+        RINGS_PRIVATE=1 exec unshare --mount --propagation private "$0" "$@"
+    fi
+}
+
+valid_or_die() {
+    rings_valid_name "$1" || die 2 "not a ring name: $1"
+    [[ -d "${RINGS_SNAPSHOTS}/$1" ]] || die 5 "no ring $1"
+}
+
+conf_get() {
+    local key="$1" default="$2" value=""
+    if [[ -r "${CONF}" ]]; then
+        value="$(sed -n "s/^${key}=//p" "${CONF}" | tail -n 1)"
+    fi
+    case "${key}:${value}" in
+        automatic:on|automatic:off) ;;
+        limit:[0-9]|limit:[0-9][0-9]|limit:100) (( value >= 1 )) || value="${default}" ;;
+        free:[0-9]|free:[0-9][0-9]) (( value >= 1 && value <= 50 )) || value="${default}" ;;
+        *) value="${default}" ;;
+    esac
+    printf '%s\n' "${value}"
+}
+
+automatic() { conf_get automatic on; }
+limit() { conf_get limit 10; }
+free_share() { conf_get free 10; }
+
+# meta NAME KEY: a field of NAME.ring; the update snapshots of ADR-0380
+# have none and are known by their names.
+meta() {
+    local name="$1" key="$2" file="${RINGS_SNAPSHOTS}/$1.ring" value=""
+    if [[ -r "${file}" ]]; then
+        value="$(sed -n "s/^${key}=//p" "${file}" | tail -n 1)"
+    fi
+    if [[ -z "${value}" ]]; then
+        case "${key}" in
+            kind) [[ "${name}" == update-* ]] && value=update || value=manual ;;
+            time)
+                local stamp="${name#*-}"
+                value="$(date -d "${stamp:0:4}-${stamp:4:2}-${stamp:6:2} ${stamp:9:2}:${stamp:11:2}:${stamp:13:2}" +%s 2>/dev/null || echo 0)"
+                ;;
+        esac
+    fi
+    printf '%s\n' "${value}"
+}
+
+# The rings, oldest first: "TIME NAME" lines.
+ring_list() {
+    local name
+    [[ -d "${RINGS_SNAPSHOTS}" ]] || return 0
+    while IFS= read -r name; do
+        rings_valid_name "${name}" || continue
+        printf '%s %s\n' "$(meta "${name}" time)" "${name}"
+    done < <(find "${RINGS_SNAPSHOTS}" -mindepth 1 -maxdepth 1 -type d -printf '%f\n') | sort -n -k1,1 -k2,2
+}
+
+# The ring made before the last update: never deleted.
+protected_ring() {
+    local time name last=""
+    while read -r time name; do
+        [[ "$(meta "${name}" kind)" == update ]] && last="${name}"
+    done < <(ring_list)
+    printf '%s\n' "${last}"
+}
+
+# valid_source WORD: exactly one of the known sources (not several, not a
+# part of the list).
+valid_source() {
+    local known
+    for known in ${SOURCES}; do
+        [[ "$1" == "${known}" ]] && return 0
+    done
+    return 1
+}
+
+# marker_get KEY: a field of the marker.
+marker_get() {
+    [[ -r "${MARKER}" ]] || return 0
+    sed -n "s/^$1=//p" "${MARKER}" | head -n 1
+}
+
+# The ring offered after a driver change that could not be cleaned, while
+# the offer is fresh and the ring exists.
+offer_ring() {
+    local name time
+    [[ -r "${OFFER}" ]] || return 0
+    name="$(sed -n 's/^Ring=//p' "${OFFER}" | head -n 1)"
+    time="$(sed -n 's/^Time=//p' "${OFFER}" | head -n 1)"
+    [[ "${time}" =~ ^[0-9]+$ ]] && (( $(date +%s) - time <= OFFER_MAX_AGE )) || return 0
+    rings_valid_name "${name}" && [[ -d "${RINGS_SNAPSHOTS}/${name}" ]] || return 0
+    printf '%s\n' "${name}"
+}
+
+# The ring the marker names (also a request that will be refused), or
+# nothing. A marker of an older version holds the name alone.
+marker_ring() {
+    local name=""
+    [[ -r "${MARKER}" ]] || return 0
+    name="$(marker_get Ring)"
+    [[ -n "${name}" ]] || name="$(head -n 1 "${MARKER}" | grep -v = || true)"
+    if rings_valid_name "${name}"; then printf '%s\n' "${name}"; fi
+}
+
+# marker_problem: why the request cannot be honoured, as one word, or
+# nothing when it can: it has no record of when and in which start it was
+# made (an older version, or a file written by hand), it names no known
+# source, it is older than a day or from the future, or it was made before
+# this start. Such a request is refused, not carried out later.
+marker_problem() {
+    local time boot source now current
+    time="$(marker_get Time)"
+    boot="$(marker_get Boot)"
+    source="$(marker_get Source)"
+    now="$(date +%s)"
+    current="$(cat "${BOOT_ID}" 2>/dev/null || true)"
+    if [[ ! "${time}" =~ ^[0-9]+$ || -z "${boot}" ]]; then
+        echo no-record
+    elif ! valid_source "${source}"; then
+        echo unknown-source
+    elif (( time > now + 300 )); then
+        echo from-the-future
+    elif (( now - time > MARKER_MAX_AGE )); then
+        echo too-old
+    elif [[ -z "${current}" || "${boot}" != "${current}" ]]; then
+        echo other-start
+    fi
+}
+
+# The ring the system goes back to at the next shutdown: only a request
+# that will be honoured.
+pending_ring() {
+    if [[ -z "$(marker_problem)" ]]; then marker_ring; fi
+}
+
+# record TEXT: the line in the journal (standard error) and in the log.
+record() {
+    rings_log "$*"
+    printf '%s %s\n' "$(date '+%F %T')" "$*" >> "${LOG_FILE}" 2>/dev/null || true
+}
+
+# Who is behind this call: the names of the processes above it.
+caller_chain() {
+    local pid="${PPID}" chain="" i comm
+    for i in 1 2 3 4; do
+        [[ "${pid}" =~ ^[0-9]+$ ]] && (( pid > 1 )) || break
+        comm="$(cat "/proc/${pid}/comm" 2>/dev/null || true)"
+        chain="${chain:+${chain} < }${comm:-?}"
+        pid="$(sed -n 's/^PPid:[[:space:]]*//p' "/proc/${pid}/status" 2>/dev/null)"
+    done
+    printf '%s\n' "${chain}"
+}
+
+# end_request RESULT REASON: the request is over without a going back: it
+# is removed and the next session is told (rings-result).
+end_request() {
+    local result="$1" reason="$2" ring source requested
+    ring="$(marker_ring)"
+    source="$(marker_get Source)"
+    requested="$(marker_get Time)"
+    install -d -m 0755 "${RINGS_STATE_DIR}" 2>/dev/null || true
+    if printf 'Result=%s\nRing=%s\nReason=%s\nSource=%s\nRequested=%s\nTime=%s\n' "${result}" "${ring}" "${reason}" "${source:-unknown}" \
+        "${requested:-0}" "$(date +%s)" > "${RESULT}.new" 2>/dev/null; then
+        chmod 0644 "${RESULT}.new"
+        mv "${RESULT}.new" "${RESULT}"
+    fi
+    rm -f "${MARKER}"
+}
+
+# The newest kernel of a system tree whose initramfs can start a ring:
+# prints its version.
+bootable_kernel() {
+    local root="$1" version series="" kernel_series="${1}/etc/@DISTRO_ID@/kernel-series"
+    # A computer kept on a kernel series (kernel-policy, ADR-0940) starts that
+    # series in a ring too: its drivers do not build for the newer one.
+    [[ -r "${kernel_series}" ]] && series="$(head -n 1 "${kernel_series}" | tr -cd '0-9.')"
+    version="$(find "${root}/boot" -maxdepth 1 -name "vmlinuz-${series:+${series}.}*" -printf '%f\n' 2>/dev/null | sed 's/^vmlinuz-//' | sort -V | tail -n 1)"
+    [[ -n "${version}" && -e "${root}/boot/initrd.img-${version}" && -e "${root}${STAMPS}/${version}" ]] || return 1
+    printf '%s\n' "${version}"
+}
+
+# changes OLD NEW: what changed from the system tree OLD to NEW, as data
+# for the session (the app writes the sentences). Tab-separated lines:
+#   updated PACKAGE OLD NEW | added PACKAGE VERSION | removed PACKAGE VERSION
+#   app-added|app-removed DESKTOP-ID LANGUAGE NAME   (LANGUAGE empty: default)
+#   flatpak-added|flatpak-removed ID LANGUAGE NAME
+#   setting-changed|setting-added|setting-removed PATH   (under /etc)
+changes() {
+    local old="$1" new="$2" line kind package
+    awk -F': ' -v OFS='\t' '
+        function flush() {
+            if (p != "" && s) { key = p ":" a; if (f == 1) o[key] = v; else n[key] = v }
+            p = ""; a = ""; v = ""; s = 0
+        }
+        FNR == 1 { flush(); f++ }
+        /^Package: / { flush(); p = $2 }
+        /^Architecture: / { a = $2 }
+        /^Version: / { v = $2 }
+        /^Status: / { s = ($2 ~ / installed$/) }
+        END {
+            flush()
+            for (k in n) {
+                split(k, part, ":")
+                if (!(k in o)) print "added", part[1], n[k]
+                else if (o[k] != n[k]) print "updated", part[1], o[k], n[k]
+            }
+            for (k in o) if (!(k in n)) { split(k, part, ":"); print "removed", part[1], o[k] }
+        }
+    ' "${old}/var/lib/dpkg/status" "${new}/var/lib/dpkg/status" 2>/dev/null | sort > "${WORK}/packages" || true
+    cat "${WORK}/packages"
+
+    # The apps among the packages added or removed: their launcher entries.
+    while IFS=$'\t' read -r kind package _; do
+        case "${kind}" in
+            added) app_names app-added "${new}" "${package}" ;;
+            removed) app_names app-removed "${old}" "${package}" ;;
+        esac
+    done < "${WORK}/packages"
+
+    flatpaks "${old}" > "${WORK}/flatpak-old"
+    flatpaks "${new}" > "${WORK}/flatpak-new"
+    comm -13 "${WORK}/flatpak-old" "${WORK}/flatpak-new" | while IFS= read -r line; do
+        flatpak_names flatpak-added "${new}" "${line}"
+    done || true
+    comm -23 "${WORK}/flatpak-old" "${WORK}/flatpak-new" | while IFS= read -r line; do
+        flatpak_names flatpak-removed "${old}" "${line}"
+    done || true
+
+    # System settings: the files under /etc that differ.
+    diff -rq --no-dereference "${old}/etc" "${new}/etc" 2>/dev/null | head -n 300 | while IFS= read -r line; do
+        case "${line}" in
+            "Only in ${old}/etc"*)
+                line="${line#"Only in ${old}"}"
+                printf 'setting-removed\t%s/%s\n' "${line%%: *}" "${line#*: }"
+                ;;
+            "Only in ${new}/etc"*)
+                line="${line#"Only in ${new}"}"
+                printf 'setting-added\t%s/%s\n' "${line%%: *}" "${line#*: }"
+                ;;
+            "Files ${old}/etc/"*" and ${new}/etc/"*" differ")
+                line="${line#"Files ${old}"}"
+                printf 'setting-changed\t%s\n' "${line%% and "${new}"/etc/*}"
+                ;;
+            "File ${old}/etc/"*)
+                line="${line#"File ${old}"}"
+                printf 'setting-changed\t%s\n' "${line%% is a *}"
+                ;;
+        esac
+    done || true
+    # diff says 1 when the trees differ: that is not a failure here.
+    return 0
+}
+
+# desktop_names KIND ID FILE: the launcher names of a desktop file, in the
+# default language and in ours.
+desktop_names() {
+    local kind="$1" id="$2" file="$3"
+    [[ -r "${file}" ]] || return 0
+    awk -v OFS='\t' -v kind="${kind}" -v id="${id}" '
+        /^\[/ { inside = ($0 == "[Desktop Entry]") ; next }
+        !inside { next }
+        /^(NoDisplay|Hidden)=true/ { hidden = 1 }
+        /^Name(\[(it|fr|de|es|nl)\])?=/ {
+            key = $0; sub(/=.*/, "", key); value = $0; sub(/^[^=]*=/, "", value)
+            lang = key; sub(/^Name\[?/, "", lang); sub(/\]$/, "", lang)
+            names[lang] = value
+        }
+        END { if (!hidden && ("" in names)) for (l in names) print kind, id, l, names[l] }
+    ' "${file}"
+}
+
+app_names() {
+    local kind="$1" root="$2" package="$3" list path
+    for list in "${root}/var/lib/dpkg/info/${package}.list" "${root}/var/lib/dpkg/info/${package}:"*.list; do
+        [[ -r "${list}" ]] || continue
+        while IFS= read -r path; do
+            desktop_names "${kind}" "${path##*/}" "${root}${path}"
+        done < <(grep -E '^/usr/share/applications/[^/]+\.desktop$' "${list}" || true)
+    done
+}
+
+flatpaks() {
+    find "$1/var/lib/flatpak/app" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | sort || true
+}
+
+flatpak_names() {
+    local kind="$1" root="$2" id="$3" file
+    file="${root}/var/lib/flatpak/exports/share/applications/${id}.desktop"
+    if [[ -r "${file}" ]]; then
+        desktop_names "${kind}" "${id}" "${file}"
+    else
+        printf '%s\t%s\t\t%s\n' "${kind}" "${id}" "${id}"
+    fi
+}
+
+# write_file PATH: stdin to PATH, readable by everyone, replaced at once.
+write_file() {
+    cat > "$1.new"
+    chmod 0644 "$1.new"
+    mv "$1.new" "$1"
+}
+
+title_quote() {
+    printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+}
+
+# The boot menu's list of rings, in the real system's /boot/grub (also
+# when the computer runs from a ring), read by the line that
+# /etc/grub.d/15_@DISTRO_ID@_rings puts in grub.cfg.
+write_grub() {
+    local top="$1" root cfg name time version cmdline count=0 default
+    root="${top}/${RINGS_ROOT_SV}"
+    cfg="${root}/boot/grub/${GRUB_LIST}"
+    [[ -d "${root}/boot/grub" ]] || return 0
+    # GRUB reads paths from the default subvolume; ours is the top level.
+    default="$(btrfs subvolume get-default "${top}" 2>/dev/null || true)"
+    if [[ "${default}" != "ID 5 "* ]]; then
+        rm -f "${cfg}"
+        return 0
+    fi
+    # shellcheck disable=SC1090,SC1091
+    cmdline="$(set +eu; . "${root}/etc/default/grub" 2>/dev/null
+        for file in "${root}"/etc/default/grub.d/*.cfg; do [ -r "${file}" ] && . "${file}"; done
+        printf '%s %s' "${GRUB_CMDLINE_LINUX:-}" "${GRUB_CMDLINE_LINUX_DEFAULT:-}")"
+    # shellcheck source=../grub/l10n
+    . /usr/share/@DISTRO_ID@/grub/l10n
+    {
+        echo "# Written by /usr/libexec/@DISTRO_ID@/rings (ADR-0466) at every change of the rings."
+        echo "submenu $(title_quote "$(grub_text rings)") --id '@DISTRO_ID@-rings' {"
+        while read -r time name; do
+            (( count < BOOT_ENTRIES )) || break
+            version="$(bootable_kernel "${RINGS_SNAPSHOTS}/${name}")" || continue
+            count=$((count + 1))
+            cat <<EOF
+	menuentry $(title_quote "$(date -d "@${time}" '+%Y-%m-%d %H:%M'), $(grub_text "ring-$(meta "${name}" kind)")") --class @DISTRO_ID@ --id '@DISTRO_ID@-ring-${name}' {
+		if [ x\$feature_all_video_module = xy ]; then insmod all_video; fi
+		set gfxpayload=keep
+		insmod gzio
+		insmod part_gpt
+		insmod part_msdos
+		insmod btrfs
+		search --no-floppy --fs-uuid --set=root ${RINGS_UUID}
+		linux /${RINGS_SNAP_SV}/${name}/boot/vmlinuz-${version} ${cmdline} root=UUID=${RINGS_UUID} ro rootflags=subvol=/${RINGS_SNAP_SV}/${name} @DISTRO_ID@.ring=${name}
+		initrd /${RINGS_SNAP_SV}/${name}/boot/initrd.img-${version}
+	}
+EOF
+        done < <(ring_list | sort -rn -k1,1)
+        echo "}"
+    } > "${cfg}.new"
+    if (( count > 0 )); then
+        mv "${cfg}.new" "${cfg}"
+    else
+        rm -f "${cfg}.new" "${cfg}"
+    fi
+}
+
+cmd_index() {
+    local time name next kind cache count=0 protected pending booted attention=none
+    local avail size share oldest=""
+    install -d -m 0755 "${RUN}" "${RUN}/changes"
+    booted="$(rings_booted)"
+    if ! rings_layout; then
+        printf 'supported=0\nreason=%s\nbooted=%s\n' "${RINGS_REASON}" "${booted}" | write_file "${RUN}/status"
+        : | write_file "${RUN}/list"
+        return 0
+    fi
+    private index
+    WORK="$(mktemp -d)"
+    trap 'rm -rf "${WORK}"; rings_umount_top' EXIT
+    protected="$(protected_ring)"
+    pending="$(pending_ring)"
+    ring_list > "${WORK}/rings"
+
+    # The list, oldest first: name, time, kind, protected, bootable, the
+    # ring it is the way back from, the note.
+    count="$(wc -l < "${WORK}/rings")"
+    oldest="$(head -n 1 "${WORK}/rings" | cut -d' ' -f2)"
+    while read -r time name; do
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "${name}" "${time}" "$(meta "${name}" kind)" \
+            "$([[ "${name}" == "${protected}" ]] && echo 1 || echo 0)" \
+            "$(bootable_kernel "${RINGS_SNAPSHOTS}/${name}" >/dev/null && echo 1 || echo 0)" \
+            "$(meta "${name}" from)" "$(meta "${name}" note | tr '\t' ' ')"
+    done < "${WORK}/rings" | write_file "${RUN}/list"
+
+    # What changed after each ring: up to the next ring (kept beside the
+    # ring, since neither changes), or up to now for the newest.
+    mapfile -t names < <(awk '{print $2}' "${WORK}/rings")
+    for i in "${!names[@]}"; do
+        name="${names[i]}"
+        next="${names[i + 1]:-}"
+        cache="${RINGS_SNAPSHOTS}/${name}.changes"
+        if [[ -n "${next}" ]]; then
+            if [[ "$(head -n 1 "${cache}" 2>/dev/null)" != "against	${next}" ]]; then
+                { printf 'against\t%s\n' "${next}"; changes "${RINGS_SNAPSHOTS}/${name}" "${RINGS_SNAPSHOTS}/${next}"; } > "${cache}.new"
+                chmod 0600 "${cache}.new"
+                mv "${cache}.new" "${cache}"
+            fi
+            write_file "${RUN}/changes/${name}" < "${cache}"
+        else
+            { printf 'against\tnow\n'; changes "${RINGS_SNAPSHOTS}/${name}" /; } | write_file "${RUN}/changes/${name}"
+        fi
+    done
+    # Changes of rings that are gone.
+    for file in "${RUN}"/changes/*; do
+        [[ -e "${file}" ]] || continue
+        [[ -d "${RINGS_SNAPSHOTS}/${file##*/}" ]] || rm -f "${file}"
+    done
+    for file in "${RINGS_SNAPSHOTS}"/*.changes "${RINGS_SNAPSHOTS}"/*.ring; do
+        [[ -e "${file}" ]] || continue
+        name="${file##*/}"
+        name="${name%.*}"
+        [[ -d "${RINGS_SNAPSHOTS}/${name}" ]] || rm -f "${file}"
+    done
+
+    # The space check (ADR-0467): more rings than the limit, or less free
+    # space than the share of the disk. Nothing is deleted here.
+    read -r avail size < <(df --output=avail,size -B1 "${RINGS_SNAPSHOTS}" | tail -n 1)
+    share="$(free_share)"
+    if (( count > 0 && avail * 100 < size * share )); then
+        attention=space
+    elif (( count > $(limit) )); then
+        attention=count
+    fi
+
+    {
+        printf 'supported=1\nautomatic=%s\nlimit=%s\nfree=%s\n' "$(automatic)" "$(limit)" "${share}"
+        printf 'count=%s\noldest=%s\nprotected=%s\npending=%s\nbooted=%s\n' "${count}" "${oldest}" "${protected}" "${pending}" "${booted}"
+        printf 'available=%s\nsize=%s\nattention=%s\n' "${avail}" "${size}" "${attention}"
+        # Who asked for the going back and when; a request that would be
+        # refused is not pending, but is named (stale).
+        if [[ -n "$(offer_ring)" ]]; then
+            printf 'offer=%s\noffer_time=%s\n' "$(offer_ring)" "$(sed -n 's/^Time=//p' "${OFFER}" | head -n 1)"
+        fi
+        if [[ -n "${pending}" ]]; then
+            printf 'pending_source=%s\npending_time=%s\n' "$(marker_get Source)" "$(marker_get Time)"
+        elif [[ -n "$(marker_ring)" ]]; then
+            printf 'stale=%s\nstale_reason=%s\n' "$(marker_ring)" "$(marker_problem)"
+        fi
+        if [[ -r "${RESULT}" ]]; then
+            sed -n 's/^Result=/result_kind=/p; s/^Ring=/result_ring=/p; s/^WayBack=/result_wayback=/p; s/^Time=/result_time=/p; s/^Reason=/result_reason=/p; s/^Source=/result_source=/p' "${RESULT}"
+        fi
+    } | write_file "${RUN}/status"
+
+    rings_mount_top && write_grub "${RINGS_TOP}"
+    rings_umount_top
+}
+
+index_later() {
+    if [[ -d /run/systemd/system ]] && systemctl --no-block start "${INDEX_UNIT}" 2>/dev/null; then
+        return 0
+    fi
+    "$0" index >/dev/null 2>&1 || true
+}
+
+cmd_take() {
+    local kind="${1:-}" note="${2:-}" name
+    case "${kind}" in
+        manual|update|apps|driver) ;;
+        *) die 2 "usage: rings take manual|update|apps|driver [NOTE]" ;;
+    esac
+    if from_pkexec && [[ "${kind}" != manual ]]; then
+        die 4 "only manual rings are made on request"
+    fi
+    need_layout
+    private take "$@"
+    rings_mount_top || die 1 "could not reach the rings"
+    if ! name="$(rings_take "${RINGS_TOP}" "${kind}" "${note}" "")"; then
+        rings_umount_top
+        die 1 "could not make a ring"
+    fi
+    rings_umount_top
+    printf '%s\n' "${name}"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+# Whether unattended-upgrades runs this apt: its rings are update rings.
+unattended() {
+    local pid="${PPID}" i
+    for i in 1 2 3 4 5 6 7 8; do
+        [[ "${pid}" =~ ^[0-9]+$ ]] && (( pid > 1 )) || return 1
+        if tr '\0' ' ' < "/proc/${pid}/cmdline" 2>/dev/null | grep -q 'unattended-upgrade'; then
+            return 0
+        fi
+        pid="$(sed -n 's/^PPid:[[:space:]]*//p' "/proc/${pid}/status" 2>/dev/null)"
+    done
+    return 1
+}
+
+# Whether NAME is a ring that really exists: a subvolume (inode 256) in the
+# snapshot subvolume.
+ring_exists() {
+    local name="$1"
+    rings_valid_name "${name}" || return 1
+    [[ -d "${RINGS_SNAPSHOTS}/${name}" ]] || return 1
+    [[ "$(stat -c %i "${RINGS_SNAPSHOTS}/${name}" 2>/dev/null)" == 256 ]]
+}
+
+# A ring was expected and could not be made: the change stops here. apt
+# aborts before dpkg runs when its Pre-Invoke hook fails.
+auto_failed() {
+    rings_log "could not make a ring: $1"
+    printf '%s\n' "Nothing was changed: a ring could not be made before the update ($1)." \
+        "Free some disk space and try again, or turn off automatic rings in Settings > Rings to update without one." >&2
+    exit 1
+}
+
+cmd_auto() {
+    local kind="${1:-}" detail="${2:-}" newest time taken=""
+    case "${kind}" in
+        apps|driver) ;;
+        *) die 2 "usage: rings auto apps|driver [DETAIL]" ;;
+    esac
+    need_root
+    if ! rings_layout; then
+        rings_log "no ring before this change: rings are not possible on this system (${RINGS_REASON})"
+        exit 0
+    fi
+    if [[ "$(automatic)" != on ]]; then
+        rings_log "no ring before this change: automatic rings are off"
+        exit 0
+    fi
+    # The going back has started at shutdown: nothing more.
+    if [[ -n "$(pending_ring)" ]]; then
+        rings_log "no ring before this change: going back to $(pending_ring) at shutdown"
+        exit 0
+    fi
+    # The caller already made the ring of this change: RINGS_TAKEN in the
+    # environment (driver-install), or the marker offline-update leaves
+    # while it installs an update (PackageKit's apt does not inherit its
+    # environment).
+    taken="${RINGS_TAKEN:-}"
+    if [[ -z "${taken}" && -r "${RINGS_TAKEN_FILE}" ]]; then
+        taken="$(head -n 1 "${RINGS_TAKEN_FILE}")"
+    fi
+    if [[ -n "${taken}" ]]; then
+        if ring_exists "${taken}"; then
+            rings_log "no new ring before this change: ${taken} was made for it"
+            exit 0
+        fi
+        rings_log "the ring ${taken} named for this change does not exist: making one"
+    fi
+    if [[ "${kind}" == apps ]]; then
+        if unattended; then
+            kind=update
+        else
+            read -r time newest < <(ring_list | tail -n 1) || true
+            if [[ "${time:-}" =~ ^[0-9]+$ ]] && ring_exists "${newest:-}" \
+                && (( $(date +%s) - time < COALESCE_SECONDS )); then
+                rings_log "no new ring before this change: ${newest} is younger than $((COALESCE_SECONDS / 60)) minutes"
+                exit 0
+            fi
+        fi
+    fi
+    private auto "${kind}" "${detail}"
+    auto_failed "the private mount namespace could not be made"
+}
+
+# The part of auto that runs in the private namespace. The layout is read
+# again: nothing of it crosses the exec.
+cmd_auto_private() {
+    local kind="$1" detail="${2:-}" name
+    case "${kind}" in
+        apps|update|driver) ;;
+        *) die 2 "usage: rings auto apps|driver [DETAIL]" ;;
+    esac
+    rings_layout || auto_failed "the system's layout could not be read (${RINGS_REASON})"
+    rings_mount_top || auto_failed "the disk could not be reached"
+    if ! name="$(rings_take "${RINGS_TOP}" "${kind}" "${detail}" "")"; then
+        rings_umount_top
+        auto_failed "the disk refused the snapshot"
+    fi
+    rings_umount_top
+    rings_log "made the ring ${name} (${kind})"
+    index_later
+    exit 0
+}
+
+cmd_open() {
+    local name="${1:-}" dir
+    need_layout
+    valid_or_die "${name}"
+    dir="${VIEW}/${name}"
+    install -d -m 0755 "${RUN}" "${VIEW}"
+    install -d -m 0755 "${dir}"
+    if ! mountpoint -q "${dir}"; then
+        mount --bind "${RINGS_SNAPSHOTS}/${name}" "${dir}" || die 1 "could not open the ring"
+        if ! mount -o remount,bind,ro,nosuid,nodev,noexec "${dir}"; then
+            umount "${dir}"
+            die 1 "could not open the ring read-only"
+        fi
+    fi
+    printf '%s\n' "${dir}"
+}
+
+cmd_close() {
+    local name="${1:-}" dir
+    if [[ "${name}" == --all ]]; then
+        for dir in "${VIEW}"/*; do
+            [[ -d "${dir}" ]] || continue
+            umount "${dir}" 2>/dev/null || umount -l "${dir}" 2>/dev/null || true
+            rmdir "${dir}" 2>/dev/null || true
+        done
+        return 0
+    fi
+    rings_valid_name "${name}" || die 2 "not a ring name: ${name}"
+    dir="${VIEW}/${name}"
+    [[ -d "${dir}" ]] || return 0
+    if mountpoint -q "${dir}"; then
+        umount "${dir}" || umount -l "${dir}" || die 1 "could not close the ring"
+    fi
+    rmdir "${dir}" 2>/dev/null || true
+}
+
+cmd_delete() {
+    local name="${1:-}"
+    need_layout
+    valid_or_die "${name}"
+    [[ "${name}" != "$(protected_ring)" ]] || die 4 "the ring made before the last update is always kept"
+    [[ "${name}" != "$(marker_ring)" ]] || die 4 "the system goes back to this ring at the next shutdown"
+    [[ "${name}" != "$(rings_booted)" ]] || die 4 "the computer is running from this ring"
+    cmd_close "${name}"
+    btrfs subvolume delete "${RINGS_SNAPSHOTS}/${name}" >/dev/null || die 1 "could not delete the ring"
+    rm -f "${RINGS_SNAPSHOTS}/${name}.ring" "${RINGS_SNAPSHOTS}/${name}.changes"
+    rings_log "deleted the ring ${name}"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+cmd_schedule() {
+    local name="${1:-}" source="${2:-}" tty=no
+    need_layout
+    valid_or_die "${name}"
+    # A request that does not say who asked is never written: nothing
+    # may go back to a ring by a call that cannot be traced.
+    if ! valid_source "${source}"; then
+        die 2 "usage: rings schedule NAME SOURCE (SOURCE is one of: ${SOURCES})"
+    fi
+    # driver-failure is the explicit offer after a failed driver change:
+    # nothing else may use it.
+    if [[ "${source}" == driver-failure && "$(offer_ring)" != "${name}" ]]; then
+        die 2 "no offer of the ring ${name}: driver-failure is only for the ring a failed driver change offered"
+    fi
+    [[ -t 0 ]] && tty=yes
+    printf 'Ring=%s\nSource=%s\nTime=%s\nBoot=%s\nUid=%s\nTty=%s\n' "${name}" "${source}" "$(date +%s)" "$(cat "${BOOT_ID}" 2>/dev/null)" \
+        "${PKEXEC_UID:-$(id -u)}" "${tty}" > "${MARKER}.new"
+    chmod 0600 "${MARKER}.new"
+    mv "${MARKER}.new" "${MARKER}"
+    record "the system goes back to the ring ${name} at the next shutdown (asked by ${source}, user ${PKEXEC_UID:-$(id -u)}, tty ${tty}, from $(caller_chain))"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+cmd_offer() {
+    local name="${1:-}"
+    from_pkexec && die 4 "offering a way back is for the driver installer"
+    need_layout
+    valid_or_die "${name}"
+    install -d -m 0755 "${RINGS_STATE_DIR}"
+    printf 'Ring=%s\nTime=%s\n' "${name}" "$(date +%s)" > "${OFFER}.new"
+    chmod 0644 "${OFFER}.new"
+    mv "${OFFER}.new" "${OFFER}"
+    record "offered the ring ${name} as a way back after a driver change that could not be cleaned (nothing is scheduled)"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+cmd_cancel() {
+    if [[ -e "${MARKER}" ]]; then
+        record "the request to go back to the ring $(marker_ring) was cancelled (from $(caller_chain))"
+    fi
+    rm -f "${MARKER}"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+# Whether the computer is shutting down: the units also stop when their
+# package is removed, and then the system keeps running.
+shutting_down() {
+    [[ -n "${RINGS_PRIVATE:-}" || "$(systemctl is-system-running 2>/dev/null || true)" == stopping ]]
+}
+
+# At shutdown, before apply: when a request will be honoured, the shutdown
+# screen (Plymouth) and the console say so in plain words.
+cmd_announce() {
+    local name time text lang=en value
+    from_pkexec && die 4 "announcing runs at shutdown"
+    name="$(marker_ring)"
+    [[ -n "${name}" ]] || return 0
+    shutting_down || return 0
+    [[ -z "$(marker_problem)" ]] || return 0
+    rings_layout || return 0
+    time="$(date -d "@$(meta "${name}" time)" '+%Y-%m-%d %H:%M' 2>/dev/null || echo "${name}")"
+    if [[ -r /etc/default/locale ]]; then
+        value="$(sed -n 's/^[[:space:]]*LANG=["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' /etc/default/locale | tail -n 1)"
+        case "${value}" in it*) lang=it ;; esac
+    fi
+    if [[ "${lang}" == it ]]; then
+        text="Il sistema torna a come era il ${time}. Non spegnere il computer."
+    else
+        text="The system is going back to how it was on ${time}. Don't turn off your computer."
+    fi
+    # Plymouth starts with the shutdown: wait for it a few seconds.
+    if command -v plymouth >/dev/null 2>&1; then
+        for _ in $(seq 1 20); do
+            plymouth --ping 2>/dev/null && break
+            sleep 0.25
+        done
+        plymouth display-message --text="@DISTRO_ID@-restore:${text}" 2>/dev/null || true
+    fi
+    printf '\n%s\n' "${text}" > /dev/console 2>/dev/null || true
+    record "announced the going back to ${name} on the shutdown screen"
+}
+
+# At shutdown, after the session has ended (ADR-0465): a ring of the
+# system as it is now (the way back), then the system subvolume becomes a
+# copy of the ring. Only a request that is fresh and from this start
+# (ADR-0949); any other is refused, removed, and told at the next login.
+cmd_apply() {
+    local name way root problem source requested
+    from_pkexec && die 4 "the going back runs at shutdown"
+    name="$(marker_ring)"
+    if [[ -z "${name}" ]]; then
+        if [[ -e "${MARKER}" ]]; then
+            shutting_down && { record "removed a request that names no ring"; rm -f "${MARKER}"; }
+        fi
+        return 0
+    fi
+    # Only while the computer shuts down.
+    if ! shutting_down; then
+        rings_log "not going back to ${name} now: only at shutdown"
+        return 0
+    fi
+    source="$(marker_get Source)"
+    requested="$(marker_get Time)"
+    problem="$(marker_problem)"
+    if [[ -n "${problem}" ]]; then
+        record "REFUSED going back to ${name}: ${problem} (asked by ${source:-unknown} at ${requested:-unknown}; now $(date +%s))"
+        end_request refused "${problem}"
+        return 0
+    fi
+    if ! rings_layout; then
+        rings_log "not going back to ${name}: ${RINGS_REASON}"
+        return 0
+    fi
+    private apply
+    if [[ ! -d "${RINGS_SNAPSHOTS}/${name}" ]]; then
+        record "the ring ${name} is gone; not going back"
+        end_request refused gone
+        return 0
+    fi
+    if ! rings_mount_top; then
+        end_request failed disk
+        die 1 "could not reach the rings; the system stays as it is"
+    fi
+    trap 'rings_umount_top' EXIT
+    record "going back to ${name} (asked by ${source} at ${requested})"
+    if ! way="$(rings_take "${RINGS_TOP}" way-back "" "${name}")"; then
+        end_request failed way-back
+        die 1 "could not make the way back; the system stays as it is"
+    fi
+    if ! rings_replace_root "${RINGS_TOP}" "${name}"; then
+        end_request failed replace
+        die 1 "could not go back to ${name}; the system stays as it is (the ring ${way} was made)"
+    fi
+    root="${RINGS_TOP}/${RINGS_ROOT_SV}"
+    install -d -m 0755 "${root}${RINGS_STATE_DIR}"
+    printf 'Result=went-back\nRing=%s\nWayBack=%s\nSource=%s\nRequested=%s\nTime=%s\n' "${name}" "${way}" "${source}" "${requested}" "$(date +%s)" > "${root}${RESULT}"
+    chmod 0644 "${root}${RESULT}"
+    rm -f "${MARKER}"
+    # The new system's boot menu lists the way back at once, in case it
+    # does not start.
+    write_grub "${RINGS_TOP}" || true
+    sync -f "${root}"
+    record "went back to the ring ${name}; the way back is the ring ${way}"
+}
+
+cmd_set() {
+    local key="${1:-}" value="${2:-}"
+    need_layout
+    case "${key}:${value}" in
+        automatic:on|automatic:off) ;;
+        limit:*)
+            if ! [[ "${value}" =~ ^[0-9]+$ ]] || (( value < 1 || value > 100 )); then die 2 "limit: 1 to 100"; fi
+            ;;
+        free:*)
+            if ! [[ "${value}" =~ ^[0-9]+$ ]] || (( value < 1 || value > 50 )); then die 2 "free: 1 to 50"; fi
+            ;;
+        *) die 2 "usage: rings set automatic on|off | limit N | free PERCENT" ;;
+    esac
+    {
+        if [[ -r "${CONF}" ]]; then
+            grep -v "^${key}=" "${CONF}" || true
+        fi
+        printf '%s=%s\n' "${key}" "${value}"
+    } > "${CONF}.new"
+    chmod 0600 "${CONF}.new"
+    mv "${CONF}.new" "${CONF}"
+    "$0" index >/dev/null 2>&1 || true
+}
+
+command="${1:-}"
+(( $# > 0 )) && shift
+case "${command}" in
+    take) need_root; cmd_take "$@" ;;
+    auto)
+        if [[ -n "${RINGS_PRIVATE:-}" ]]; then
+            cmd_auto_private "$@"
+        fi
+        cmd_auto "$@"
+        ;;
+    index) need_root; cmd_index ;;
+    refresh-later)
+        # Never from a chroot (the installer's target) or the live session.
+        need_root
+        rings_layout || exit 0
+        index_later
+        ;;
+    open) need_root; cmd_open "$@" ;;
+    close) need_root; cmd_close "$@" ;;
+    delete) need_root; cmd_delete "$@" ;;
+    schedule) need_root; cmd_schedule "$@" ;;
+    offer) need_root; cmd_offer "$@" ;;
+    cancel) need_root; cmd_cancel ;;
+    announce) need_root; cmd_announce ;;
+    apply) need_root; cmd_apply ;;
+    set) need_root; cmd_set "$@" ;;
+    *)
+        sed -n '/^# Usage/,/^#$/s/^# \{0,1\}//p' "$0" >&2
+        exit 2
+        ;;
+esac

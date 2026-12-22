@@ -1,0 +1,9 @@
+[Sound Theme]
+Name=@DISTRO_NAME@
+Name[it]=@DISTRO_NAME@
+Comment=The original sounds of @DISTRO_NAME@
+Comment[it]=I suoni originali di @DISTRO_NAME@
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

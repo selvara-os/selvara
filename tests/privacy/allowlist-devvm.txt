@@ -1,0 +1,7 @@
+# Outbound traffic the dev VM may start without the user asking
+# (docs/brief.md section 7, item 6). Format: PROTO HOST PORT, see analyze.py.
+
+# Address configuration: DHCPv4 and DHCPv6.
+udp 255.255.255.255 67
+udp 10.0.2.2 67
+udp ff02::1:2 547

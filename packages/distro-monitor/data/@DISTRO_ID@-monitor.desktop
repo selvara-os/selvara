@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Activity Monitor
+Name[it]=Monitoraggio attività
+Name[fr]=Moniteur d’activité
+Name[de]=Aktivitätsanzeige
+Name[es]=Monitor de actividad
+Name[nl]=Activiteitenweergave
+GenericName=@DISTRO_BRAND@ Activity Monitor
+GenericName[it]=@DISTRO_BRAND@ Monitoraggio attività
+GenericName[fr]=@DISTRO_BRAND@ Moniteur d’activité
+GenericName[de]=@DISTRO_BRAND@ Aktivitätsanzeige
+GenericName[es]=@DISTRO_BRAND@ Monitor de actividad
+GenericName[nl]=@DISTRO_BRAND@ Activiteitenweergave
+Comment=See what is running and close apps that stopped responding
+Comment[it]=Guarda cosa è in esecuzione e chiudi le app bloccate
+Comment[fr]=Voir ce qui fonctionne et fermer les applications bloquées
+Comment[de]=Laufendes ansehen und hängende Apps beenden
+Comment[es]=Mira qué está en marcha y cierra las apps que no responden
+Comment[nl]=Zie wat er draait en sluit vastgelopen apps
+Exec=@DISTRO_ID@-monitor
+Icon=@DISTRO_ID@-monitor
+Categories=Qt;KDE;System;Monitor;
+Keywords=task;manager;process;processes;cpu;memory;monitor;activity;end task;
+Keywords[it]=gestione;attività;processi;cpu;memoria;monitor;termina;
+StartupNotify=true
+X-KDE-Shortcuts=Ctrl+Shift+Esc,Meta+Esc

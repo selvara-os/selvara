@@ -1,0 +1,40 @@
+#!/bin/sh
+# Starts the installer from the live session (ADR-0182). Calamares runs as
+# root through sudo (the live user's, without a password) on the session's
+# X server (Xwayland), so root is
+# allowed on it for that time. live-build's /etc/fstab describes the live
+# system and confuses the partitioning, so it is set aside meanwhile.
+# sudo clears the environment: the session's language and the KDE
+# platform theme (dark colours, our fonts) are passed on explicitly, so the
+# installer speaks the session's language and looks like the rest of the
+# system (ADR-0204). The installer is always dark, whatever root's own
+# settings: its configuration directories start with the dark colour
+# scheme of @DISTRO_ID@-artwork, so every Calamares widget, dialog and QML
+# page gets the dark palette (ADR-0267).
+# Adapted from calamares-install-debian (calamares-settings-debian,
+# Jonathan Carter, ISC).
+set -u
+
+sudo mv /etc/fstab /etc/fstab.live 2>/dev/null
+xhost +si:localuser:root >/dev/null
+# The installer's own pages keep the User and Apps choices here
+# (ADR-0257); QML reads and writes local files only when allowed.
+sudo install -d -m 0700 /tmp/@DISTRO_ID@-installer
+sudo env \
+    DISPLAY="${DISPLAY:-:0}" \
+    XAUTHORITY="${XAUTHORITY:-}" \
+    LANG="${LANG:-C.UTF-8}" \
+    LANGUAGE="${LANGUAGE:-}" \
+    LC_ALL="${LC_ALL:-}" \
+    QT_QPA_PLATFORM=xcb \
+    QT_QPA_PLATFORMTHEME=kde \
+    KDE_FULL_SESSION=true \
+    XDG_CURRENT_DESKTOP=KDE \
+    XDG_CONFIG_DIRS=/usr/share/@DISTRO_ID@/dark-xdg:/etc/xdg \
+    QML_XHR_ALLOW_FILE_READ=1 \
+    QML_XHR_ALLOW_FILE_WRITE=1 \
+    calamares
+status=$?
+xhost -si:localuser:root >/dev/null
+sudo mv /etc/fstab.live /etc/fstab 2>/dev/null
+exit "${status}"

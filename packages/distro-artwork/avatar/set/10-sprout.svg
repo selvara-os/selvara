@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>A sprout</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D3A2"/><stop offset="1" stop-color="#1F7F60"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<path d="M256 440 L256 250" fill="none" stroke="#FFFFFF" stroke-opacity="1.0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 270 C256 190 316 144 396 150 C400 232 346 282 256 270 Z" fill="#FFFFFF" fill-opacity="0.95"/><path d="M256 322 C256 262 206 232 140 238 C136 306 182 346 256 322 Z" fill="#FFFFFF" fill-opacity="0.75"/><path d="M170 440 L342 440" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

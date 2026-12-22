@@ -1,0 +1,10 @@
+{
+  "installedLabel": "Canopy Beta 1 Nightly 2.2.1",
+  "candidateLabel": "",
+  "entries": [
+    {"name": "libssl3t64", "arch": "amd64", "source": "openssl", "installed": "3.5.1-1+deb13u1", "candidate": "3.5.1-1+deb13u2", "origin": "debian-security", "size": 2330000},
+    {"name": "libssl3t64", "arch": "i386", "source": "openssl", "installed": "3.5.1-1+deb13u1", "candidate": "3.5.1-1+deb13u2", "origin": "debian-security", "size": 2400000},
+    {"name": "openssl", "arch": "amd64", "source": "openssl", "installed": "3.5.1-1+deb13u1", "candidate": "3.5.1-1+deb13u2", "origin": "debian-security", "size": 1450000},
+    {"name": "curl", "arch": "amd64", "source": "curl", "installed": "8.14.1-2", "candidate": "8.14.1-2+deb13u1", "origin": "debian-security", "size": 260000}
+  ]
+}

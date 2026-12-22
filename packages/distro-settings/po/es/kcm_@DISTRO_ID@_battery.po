@@ -1,0 +1,200 @@
+# Spanish translation of kcm_@DISTRO_ID@_battery.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_battery\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Dispositivo desconocido (%1)"
+
+msgctxt "@info"
+msgid "This computer has no battery. These settings apply when it runs on a battery."
+msgstr "Este ordenador no tiene batería. Estos ajustes se aplican cuando funciona con batería."
+
+msgctxt "@option:check"
+msgid "Energy saver"
+msgstr "Ahorro de energía"
+
+msgctxt "@info"
+msgid "Makes the battery last longer. It only acts when the computer is not plugged in."
+msgstr "Hace que la batería dure más. Solo actúa cuando el ordenador no está enchufado."
+
+msgctxt "@title:group"
+msgid "What Energy saver does"
+msgstr "Qué hace el ahorro de energía"
+
+msgctxt "@info"
+msgid "Dims the screen a little while on battery."
+msgstr "Baja un poco el brillo de la pantalla con batería."
+
+msgctxt "@info"
+msgid "Lets the processor work more calmly, so it uses less power and stays cooler."
+msgstr "Hace que el procesador trabaje con más calma, así gasta menos energía y se calienta menos."
+
+msgctxt "@title:group"
+msgid "Always"
+msgstr "Siempre"
+
+msgctxt "@info"
+msgid "More choices, such as when the screen turns off, are on the Power page."
+msgstr "Más opciones, como cuándo se apaga la pantalla, están en la página Energía."
+
+msgctxt "@info"
+msgid "The second graphics card turns off when no app needs it, and turns on again when one does."
+msgstr "La segunda tarjeta gráfica se apaga cuando ninguna app la necesita y se vuelve a encender cuando alguna la necesita."
+
+msgctxt "@option:check"
+msgid "Sleep when the lid closes"
+msgstr "Suspender al cerrar la tapa"
+
+msgctxt "@info"
+msgid "Unless an external display is connected: then the computer keeps working on it."
+msgstr "Salvo si hay una pantalla externa conectada: entonces el ordenador sigue funcionando en ella."
+
+msgctxt "@info %1 is a percentage between 1 and 100"
+msgid "Your battery holds %1% of its original charge"
+msgstr "Tu batería conserva el %1 % de su carga original"
+
+msgctxt "@title battery health rating"
+msgid "Excellent"
+msgstr "Excelente"
+
+msgctxt "@title battery health rating"
+msgid "Good"
+msgstr "Buena"
+
+msgctxt "@title battery health rating"
+msgid "Fair"
+msgstr "Aceptable"
+
+msgctxt "@title battery health rating"
+msgid "Weak"
+msgstr "Débil"
+
+msgctxt "@info"
+msgid "It lasts about as long as when it was new."
+msgstr "Dura casi lo mismo que cuando era nueva."
+
+msgctxt "@info"
+msgid "It lasts a little less than when it was new."
+msgstr "Dura un poco menos que cuando era nueva."
+
+msgctxt "@info"
+msgid "It lasts clearly less than when it was new. Keep the charger at hand."
+msgstr "Dura claramente menos que cuando era nueva. Ten el cargador a mano."
+
+msgctxt "@info"
+msgid "It lasts much less than when it was new. Think about replacing it."
+msgstr "Dura mucho menos que cuando era nueva. Piensa en sustituirla."
+
+msgid "It has been through about %1 full charge."
+msgid_plural "It has been through about %1 full charges."
+msgstr[0] "Ha pasado por unas %1 carga completa."
+msgstr[1] "Ha pasado por unas %1 cargas completas."
+
+msgctxt "@info"
+msgid "This computer has no battery, so there is nothing to limit."
+msgstr "Este equipo no tiene batería, así que no hay nada que limitar."
+
+msgctxt "@info"
+msgid "This computer does not let the system limit how full the battery charges. Some makers only allow it from the setup screen that opens when the computer starts."
+msgstr "Este equipo no permite que el sistema limite hasta dónde se carga la batería. Algunos fabricantes solo lo permiten desde la pantalla de configuración que se abre al encender el equipo."
+
+msgctxt "@info %1 is a percentage"
+msgid "This computer can only stop charging at %1%, so no other level can be chosen."
+msgstr "Este equipo solo puede detener la carga al %1 %, así que no se puede elegir otro nivel."
+
+msgctxt "@info"
+msgid "Nothing was changed: the permission was not given."
+msgstr "No se cambió nada: no se dio el permiso."
+
+msgctxt "@info"
+msgid "This computer does not accept that level."
+msgstr "Este equipo no acepta ese nivel."
+
+msgctxt "@info"
+msgid "The limit could not be changed. Try again, and if it keeps failing, restart the computer."
+msgstr "No se pudo cambiar el límite. Inténtalo de nuevo y, si sigue fallando, reinicia el equipo."
+
+msgctxt "@info"
+msgid "The battery now charges all the way to full."
+msgstr "Ahora la batería se carga hasta el máximo."
+
+msgctxt "@info %1 is a percentage"
+msgid "This computer stops charging at %1%, the nearest level it knows."
+msgstr "Este equipo detiene la carga al %1 %, el nivel más cercano que conoce."
+
+msgctxt "@info %1 is a percentage"
+msgid "The battery now stops charging at %1%."
+msgstr "Ahora la batería deja de cargarse al %1 %."
+
+msgctxt "@info how much energy an app used today"
+msgid "A lot"
+msgstr "Mucha"
+
+msgctxt "@info how much energy an app used today"
+msgid "Some"
+msgstr "Algo"
+
+msgctxt "@info how much energy an app used today"
+msgid "A little"
+msgstr "Poca"
+
+msgctxt "@title:group"
+msgid "Battery health"
+msgstr "Salud de la batería"
+
+msgctxt "@title:group"
+msgid "Charge limit"
+msgstr "Límite de carga"
+
+msgctxt "@info"
+msgid "Stopping before full makes the battery wear more slowly, but it lasts less on one charge. Some computers apply a higher limit only after the charger is unplugged and plugged in again."
+msgstr "Detener la carga antes de llegar al máximo hace que la batería se desgaste más despacio, pero dura menos con cada carga. Algunos equipos aplican un límite más alto solo después de desconectar y volver a conectar el cargador."
+
+msgctxt "@label"
+msgid "Stop charging at"
+msgstr "Detener la carga al"
+
+msgctxt "@info"
+msgid "Off by default: the battery charges all the way to full."
+msgstr "Desactivado de serie: la batería se carga hasta el máximo."
+
+msgctxt "@option:radio percentage of charge"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@option:radio no limit"
+msgid "Off"
+msgstr "Ninguno"
+
+msgctxt "@title:group"
+msgid "Used the most energy today"
+msgstr "Lo que más energía usó hoy"
+
+msgctxt "@info"
+msgid "Based on how much each app made the processor work since midnight. The screen and the graphics chip are not counted."
+msgstr "Según cuánto hizo trabajar cada app al procesador desde medianoche. La pantalla y el chip gráfico no se cuentan."
+
+msgctxt "@info"
+msgid "No app has used much energy today."
+msgstr "Hoy ninguna app ha usado mucha energía."
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Reducir transparencia"
+
+msgctxt "@info"
+msgid "Lagging, or want the battery to last longer? Solid surfaces instead of see-through glass ask less of the graphics card."
+msgstr "¿Va lento, o quieres que la batería dure más? Las superficies sólidas en lugar del cristal transparente exigen menos a la tarjeta gráfica."

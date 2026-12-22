@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: graphics-network ROOT
+# Runs on the installation medium: leaves its name servers in the new
+# system's temporary files, for the graphics driver step that runs inside it
+# (graphics-driver). Never fails the installation.
+set -u
+
+root="${1:-}"
+[ -n "${root}" ] && [ -s /etc/resolv.conf ] || exit 0
+mkdir -p "${root}/run/@DISTRO_ID@-installer"
+cp -L /etc/resolv.conf "${root}/run/@DISTRO_ID@-installer/resolv.conf" || true
+exit 0

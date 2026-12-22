@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# The notice of the rings in the session (ADR-0467).
+override_dh_installsystemduser:
+	dh_installsystemduser --name=@DISTRO_ID@-rings-notice

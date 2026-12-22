@@ -1,0 +1,401 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The recovery menu (Nightly 3, item 21b): what the boot menu's "Recovery"
+# entry starts. Debian's recovery entry asks for the root password, which
+# this system does not have (the account is locked), so it ended in "Give
+# root password for maintenance" with no way on. This runs as root from
+# @DISTRO_ID@-recovery.service on the console, without a password: whoever
+# can choose a boot entry can already edit it, and on an encrypted disk the
+# passphrase was asked for before this point.
+#
+# It does only what a person can follow: go back to a Ring, start the
+# desktop with Safe Graphics, check and repair the disk, repair the
+# installed software with what is on the computer, restart, turn off, and a
+# command line for experts, opened only after the password of a user who
+# may change the system (a member of the sudo group; root has no password).
+# Every text is in the system's language (English or Italian) and in plain
+# words. A choice always leads back here or restarts: there is no dead end.
+#
+# It also replaces the login prompts of rescue.service and emergency.service
+# (drop-ins in /usr/lib/systemd/system), which ask for the root password:
+# "recovery-menu emergency" says first that the computer could not start
+# normally.
+set -u
+
+STATE=/run/@DISTRO_ID@
+RINGS=/usr/libexec/@DISTRO_ID@/rings
+ENVFILE=/boot/efi/EFI/@DISTRO_ID@/grubenv
+LOGFILE=/var/log/@DISTRO_ID@-recovery.log
+MODE="${1:-recovery}"
+
+lang=en
+if [[ -r /etc/default/locale ]]; then
+    value="$(sed -n 's/^[[:space:]]*LANG=["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' /etc/default/locale | tail -n 1)"
+    case "${value}" in it*) lang=it ;; esac
+fi
+export LANG="${value:-C.UTF-8}"
+# A console that does not know the language's characters shows plain text.
+if ! locale -a 2>/dev/null | grep -qixF "${LANG/UTF-8/utf8}"; then
+    export LANG=C.UTF-8
+fi
+
+# The console's width, for lines that break between words.
+columns="$(stty size 2>/dev/null | cut -d' ' -f2)"
+[[ "${columns}" =~ ^[0-9]+$ ]] && (( columns >= 40 )) || columns=80
+
+# text KEY: the words of KEY in the system's language, broken into lines
+# between words.
+text() {
+    text_raw "$1" | fold -s -w "${columns}"
+}
+
+text_raw() {
+    case "${lang}:$1" in
+        it:title) echo "Ripristino" ;;
+        *:title) echo "Recovery" ;;
+        it:intro) echo "Questo è il menu di ripristino. Non è stato cambiato nulla. Scrivi il numero di una voce e premi Invio." ;;
+        *:intro) echo "This is the recovery menu. Nothing has been changed. Type the number of a choice and press Enter." ;;
+        it:emergency) echo "Il computer non è riuscito ad avviarsi normalmente." ;;
+        *:emergency) echo "The computer could not start normally." ;;
+        it:m1) echo "Torna a un Anello (uno stato salvato del sistema)" ;;
+        *:m1) echo "Go back to a Ring (a saved state of the system)" ;;
+        it:m2) echo "Avvia il desktop con la Grafica sicura" ;;
+        *:m2) echo "Start the desktop with Safe Graphics" ;;
+        it:m3) echo "Controlla e ripara il disco" ;;
+        *:m3) echo "Check and repair the disk" ;;
+        it:m4) echo "Ripara il software installato" ;;
+        *:m4) echo "Repair the installed software" ;;
+        it:m5) echo "Riga di comando per esperti (chiede la tua password)" ;;
+        *:m5) echo "Command line for experts (asks for your password)" ;;
+        it:m6) echo "Riavvia il computer" ;;
+        *:m6) echo "Restart the computer" ;;
+        it:m7) echo "Spegni il computer" ;;
+        *:m7) echo "Turn off the computer" ;;
+        it:prompt) echo "Scelta" ;;
+        *:prompt) echo "Choice" ;;
+        it:invalid) echo "Questa scelta non esiste. Scrivi un numero della lista." ;;
+        *:invalid) echo "That choice does not exist. Type a number from the list." ;;
+        it:enter) echo "Premi Invio per tornare al menu." ;;
+        *:enter) echo "Press Enter to go back to the menu." ;;
+        it:yes) echo "s" ;;
+        *:yes) echo "y" ;;
+        it:yesno) echo "[s/N]" ;;
+        *:yesno) echo "[y/N]" ;;
+        it:none) echo "Non ci sono Anelli su questo sistema, quindi non si può tornare indietro. Il sistema deve essere stato installato con Btrfs." ;;
+        *:none) echo "There are no Rings on this system, so there is nothing to go back to. The system has to be installed on Btrfs for that." ;;
+        it:rings-head) echo "Gli Anelli disponibili, dal più recente (i tuoi file personali non cambiano):" ;;
+        *:rings-head) echo "The Rings you can go back to, newest first (your personal files do not change):" ;;
+        it:rings-ask) echo "Scrivi il numero dell'Anello, o premi Invio per annullare" ;;
+        *:rings-ask) echo "Type the number of the Ring, or press Enter to cancel" ;;
+        it:rings-sure) echo "Il sistema tornerà a com'era allora: programmi e impostazioni del sistema cambiano, i tuoi file no. Prima viene creato un Anello di quello che c'è adesso, così puoi tornare indietro anche da qui. Continuare?" ;;
+        *:rings-sure) echo "The system will return to how it was then: programs and system settings change, your files do not. A Ring of what is there now is made first, so you can undo this. Continue?" ;;
+        it:rings-fail) echo "Non è stato possibile prepararlo. Il sistema non è stato cambiato." ;;
+        *:rings-fail) echo "This could not be prepared. The system has not been changed." ;;
+        it:rings-ok) echo "Pronto. Il computer si riavvia e torna a quell'Anello." ;;
+        *:rings-ok) echo "Ready. The computer restarts and goes back to that Ring." ;;
+        it:kind-update) echo "prima di un aggiornamento" ;;
+        *:kind-update) echo "before an update" ;;
+        it:kind-apps) echo "prima di installare o rimuovere app" ;;
+        *:kind-apps) echo "before installing or removing apps" ;;
+        it:kind-driver) echo "prima di installare un driver" ;;
+        *:kind-driver) echo "before installing a driver" ;;
+        it:kind-manual) echo "creato da te" ;;
+        *:kind-manual) echo "made by you" ;;
+        it:kind-way-back) echo "prima di tornare indietro" ;;
+        *:kind-way-back) echo "before going back" ;;
+        it:repair-run) echo "Controllo il software installato, con quello che c'è già sul computer (senza Internet)..." ;;
+        *:repair-run) echo "Checking the installed software with what is already on the computer (no internet)..." ;;
+        it:repair-ok) echo "Fatto: il software installato è in ordine." ;;
+        *:repair-ok) echo "Done: the installed software is in order." ;;
+        it:repair-fail) echo "Non tutto si è potuto riparare qui, perché mancano file che servono Internet. Avvia il sistema normalmente (o con la Grafica sicura), collegati a Internet e apri Aggiornamenti software." ;;
+        *:repair-fail) echo "Not everything could be repaired here, because some files need the internet. Start the system normally (or with Safe Graphics), connect to the internet and open Software Update." ;;
+        it:gfx-start) echo "Avvio il desktop con la Grafica sicura: lo schermo è semplice e più lento, ma funziona con ogni scheda grafica..." ;;
+        *:gfx-start) echo "Starting the desktop with Safe Graphics: the screen is plain and slower, but it works with every graphics card..." ;;
+        it:gfx-fail) echo "Il desktop non è potuto partire da qui. Riavvia, tieni premuto Maiusc mentre il computer parte, e scegli \"Grafica sicura\"." ;;
+        *:gfx-fail) echo "The desktop could not be started from here. Restart, hold Shift while the computer starts, and choose \"Safe Graphics\"." ;;
+        it:disk-run) echo "Controllo il disco. Può volerci qualche minuto: non spegnere il computer..." ;;
+        *:disk-run) echo "Checking the disk. This can take a few minutes: do not turn off the computer..." ;;
+        it:disk-ok) echo "Fatto: il disco è in ordine." ;;
+        *:disk-ok) echo "Done: the disk is in order." ;;
+        it:disk-fixed) echo "Fatto: c'erano errori sul disco e sono stati riparati." ;;
+        *:disk-fixed) echo "Done: there were errors on the disk and they have been repaired." ;;
+        it:disk-damaged) echo "Alcune parti del disco sono danneggiate e non si possono riparare. Copia subito i tuoi file su un altro disco: il disco potrebbe guastarsi." ;;
+        *:disk-damaged) echo "Some parts of the disk are damaged and cannot be repaired. Copy your files to another disk now: the disk may be failing." ;;
+        it:disk-fail) echo "Non è stato possibile controllare il disco da qui." ;;
+        *:disk-fail) echo "The disk could not be checked from here." ;;
+        it:disk-details) echo "I dettagli sono in" ;;
+        *:disk-details) echo "The details are in" ;;
+        it:admin-none) echo "Su questo computer non c'è nessun utente che può modificare il sistema, quindi la riga di comando non si può aprire." ;;
+        *:admin-none) echo "No user on this computer may change the system, so the command line cannot be opened." ;;
+        it:admin-pick) echo "Chi sei? Scrivi il numero, o premi Invio per annullare" ;;
+        *:admin-pick) echo "Who are you? Type the number, or press Enter to cancel" ;;
+        it:admin-password) echo "Password di" ;;
+        *:admin-password) echo "Password for" ;;
+        it:admin-wrong) echo "La password non è giusta." ;;
+        *:admin-wrong) echo "That password is not right." ;;
+        it:admin-gave-up) echo "Password sbagliata tre volte. Torno al menu." ;;
+        *:admin-gave-up) echo "Wrong password three times. Going back to the menu." ;;
+        it:adv-warn) echo "ATTENZIONE: la riga di comando dà pieno accesso al sistema. Un comando sbagliato può danneggiarlo. Usala solo se sai cosa stai facendo." ;;
+        *:adv-warn) echo "WARNING: the command line gives full access to the system. A wrong command can damage it. Use it only if you know what you are doing." ;;
+        it:adv-start) echo "Scrivi \"exit\" per tornare al menu." ;;
+        *:adv-start) echo "Type \"exit\" to come back to the menu." ;;
+        it:restarting) echo "Il computer si riavvia..." ;;
+        *:restarting) echo "The computer is restarting..." ;;
+        it:poweroff) echo "Il computer si spegne..." ;;
+        *:poweroff) echo "The computer is turning off..." ;;
+    esac
+}
+
+bold() { printf '\033[1m%s\033[0m\n' "$*"; }
+
+# ask_yes TEXT: true when the answer is the language's "yes".
+ask_yes() {
+    local answer
+    printf '\n%s %s ' "$1" "$(text yesno)"
+    read -r answer || return 1
+    [[ "${answer,,}" == "$(text yes)" ]]
+}
+
+wait_enter() {
+    printf '\n%s ' "$(text enter)"
+    read -r _ || true
+}
+
+# A start that ends by choice is not a failed start for the boot menu.
+clear_failed_start() {
+    if [[ -e "${ENVFILE}" ]] && command -v grub-editenv >/dev/null 2>&1; then
+        grub-editenv "${ENVFILE}" set boot_pending=0 >/dev/null 2>&1 || true
+    fi
+}
+
+restart_computer() {
+    clear_failed_start
+    text restarting
+    exec systemctl --no-block reboot
+}
+
+power_off() {
+    clear_failed_start
+    text poweroff
+    exec systemctl --no-block poweroff
+}
+
+kind_text() {
+    case "$1" in
+        update|apps|driver|manual|way-back) text "kind-$1" ;;
+        *) echo "$1" ;;
+    esac
+}
+
+go_back_to_ring() {
+    local list="${STATE}/rings/list" names=() name when kind count=0 pick
+    if [[ ! -x "${RINGS}" ]] || ! "${RINGS}" index >/dev/null 2>&1 || [[ ! -s "${list}" ]]; then
+        echo; text none
+        wait_enter
+        return
+    fi
+    echo; text rings-head; echo
+    # The list is oldest first: name, time, kind, protected, bootable, from, note.
+    while IFS=$'\t' read -r name when kind _; do
+        names=("${name}" "${names[@]}")
+        whens["${name}"]="${when}"
+        kinds["${name}"]="${kind}"
+    done < "${list}"
+    for name in "${names[@]}"; do
+        count=$((count + 1))
+        (( count <= 9 )) || break
+        printf '  %d) %s, %s\n' "${count}" "$(date -d "@${whens[${name}]}" '+%x %H:%M' 2>/dev/null || echo "${whens[${name}]}")" \
+            "$(kind_text "${kinds[${name}]}")"
+    done
+    printf '\n%s: ' "$(text rings-ask)"
+    read -r pick || return
+    [[ "${pick}" =~ ^[1-9]$ ]] && (( pick <= count )) || return
+    name="${names[$((pick - 1))]}"
+    printf '\n  %s, %s\n' "$(date -d "@${whens[${name}]}" '+%x %H:%M' 2>/dev/null || echo "${whens[${name}]}")" "$(kind_text "${kinds[${name}]}")"
+    ask_yes "$(text rings-sure)" || return
+    if "${RINGS}" schedule "${name}" recovery >/dev/null 2>&1 && systemctl start @DISTRO_ID@-rings-restore.service >/dev/null 2>&1; then
+        echo; text rings-ok
+        sleep 3
+        restart_computer
+    fi
+    "${RINGS}" cancel >/dev/null 2>&1
+    echo; text rings-fail
+    wait_enter
+}
+declare -A whens kinds
+
+repair_software() {
+    echo; text repair-run; echo
+    export DEBIAN_FRONTEND=noninteractive
+    echo "== $(date '+%F %T') software repair" >> "${LOGFILE}"
+    if { dpkg --configure -a && apt-get --no-download --fix-broken --yes install && apt-get check; } >> "${LOGFILE}" 2>&1; then
+        echo "result: ok" >> "${LOGFILE}"
+        echo; text repair-ok
+    else
+        echo "result: fail" >> "${LOGFILE}"
+        echo; text repair-fail
+        printf '%s %s\n' "$(text disk-details)" "${LOGFILE}"
+    fi
+    wait_enter
+}
+
+# This start already uses the firmware's framebuffer (the recovery entry
+# has nomodeset), so the desktop it starts is the Safe Graphics one. The
+# failed-start flag stays set until the session has run for a while
+# (@DISTRO_ID@-boot-ok), as after the boot menu's Safe Graphics entry.
+safe_graphics_now() {
+    echo
+    if grep -qw nomodeset /proc/cmdline 2>/dev/null \
+        && systemctl --no-block isolate graphical.target >/dev/null 2>&1; then
+        text gfx-start
+        # The isolate stops this menu; wait for it rather than draw the
+        # menu over the starting desktop.
+        sleep 60
+        return
+    fi
+    text gfx-fail
+    wait_enter
+}
+
+# check_disk: the system's Btrfs file system is read in full and every
+# checksum verified (scrub, while mounted: it repairs from the second copy
+# that the metadata has); the EFI system partition is unmounted, checked and
+# repaired (fsck.fat), and mounted again.
+check_disk() {
+    local fstype rc=0 result=ok esp_dev output
+    echo; text disk-run; echo
+    {
+        echo "== $(date '+%F %T') disk check"
+        findmnt -no SOURCE,FSTYPE /
+    } >> "${LOGFILE}" 2>&1
+    fstype="$(findmnt -no FSTYPE / 2>/dev/null)"
+    if [[ "${fstype}" == btrfs ]]; then
+        output="$(btrfs scrub start -B / 2>&1)" || rc=$?
+        printf '%s\n' "${output}" >> "${LOGFILE}"
+        # "Error summary: no errors found", or the errors and how many of
+        # them were corrected.
+        case "${rc}" in
+            0) grep -q 'no errors found' <<< "${output}" || result=fixed ;;
+            3) result=damaged ;;
+            *) result=fail ;;
+        esac
+    else
+        echo "the system's file system is ${fstype:-unknown}: not checked while in use" >> "${LOGFILE}"
+        result=fail
+    fi
+    if mountpoint -q /boot/efi 2>/dev/null; then
+        esp_dev="$(findmnt -no SOURCE /boot/efi)"
+        if umount /boot/efi >> "${LOGFILE}" 2>&1; then
+            rc=0
+            fsck.fat -a -w "${esp_dev}" >> "${LOGFILE}" 2>&1 || rc=$?
+            case "${rc}" in
+                0) ;;
+                1) [[ "${result}" == ok ]] && result=fixed ;;
+                *) [[ "${result}" == damaged ]] || result=fail ;;
+            esac
+            mount /boot/efi >> "${LOGFILE}" 2>&1 || mount "${esp_dev}" /boot/efi >> "${LOGFILE}" 2>&1 || true
+        fi
+    fi
+    echo "result: ${result}" >> "${LOGFILE}"
+    echo; text "disk-${result}"
+    [[ "${result}" == ok ]] || printf '%s %s\n' "$(text disk-details)" "${LOGFILE}"
+    wait_enter
+}
+
+# The users who may change the system: the members of the sudo group.
+admins() {
+    local members user
+    members="$(getent group sudo 2>/dev/null | cut -d: -f4)"
+    for user in ${members//,/ }; do
+        id -u "${user}" >/dev/null 2>&1 && echo "${user}"
+    done
+}
+
+# check_password USER: the user's own password, checked by pam_unix's
+# helper run as that user (it reads the password up to a NUL from a pipe,
+# and checks only the password of the user who runs it). Not sudo: a
+# "NOPASSWD" rule would let any password through.
+check_password() {
+    local user="$1" password
+    printf '%s %s: ' "$(text admin-password)" "${user}"
+    IFS= read -rs password || return 1
+    echo
+    [[ -n "${password}" ]] || return 1
+    printf '%s\0' "${password}" | runuser -u "${user}" -- /usr/sbin/unix_chkpwd "${user}" nonull >/dev/null 2>&1
+}
+
+advanced_shell() {
+    local users=() user pick tries
+    mapfile -t users < <(admins)
+    echo
+    if (( ${#users[@]} == 0 )); then
+        text admin-none
+        wait_enter
+        return
+    fi
+    text adv-warn
+    echo
+    user="${users[0]}"
+    if (( ${#users[@]} > 1 )); then
+        for pick in "${!users[@]}"; do
+            (( pick < 9 )) && printf '  %d) %s\n' "$((pick + 1))" "${users[pick]}"
+        done
+        printf '\n%s: ' "$(text admin-pick)"
+        read -r pick || return
+        [[ "${pick}" =~ ^[1-9]$ ]] && (( pick <= ${#users[@]} )) || return
+        user="${users[pick - 1]}"
+    fi
+    for tries in 1 2 3; do
+        if check_password "${user}"; then
+            echo "== $(date '+%F %T') command line opened after the password of ${user}" >> "${LOGFILE}"
+            echo; text adv-start; echo
+            HOME=/root /bin/bash --login
+            return
+        fi
+        echo "== $(date '+%F %T') password not accepted for ${user}" >> "${LOGFILE}"
+        (( tries < 3 )) && text admin-wrong
+    done
+    echo "== $(date '+%F %T') command line refused: wrong password for ${user}" >> "${LOGFILE}"
+    text admin-gave-up
+    sleep 3
+}
+
+main() {
+    local choice failures=0
+    echo "== $(date '+%F %T') menu started (${MODE})" >> "${LOGFILE}" 2>/dev/null
+    # Only the kernel's errors on the console: its notices (the disk check
+    # prints some) would be drawn over the menu.
+    dmesg --console-level err 2>/dev/null || true
+    while :; do
+        clear
+        bold "$(text title)"
+        echo
+        [[ "${MODE}" != emergency ]] || text emergency
+        text intro
+        echo
+        printf '  1) %s\n  2) %s\n  3) %s\n  4) %s\n  5) %s\n  6) %s\n  7) %s\n\n' \
+            "$(text m1)" "$(text m2)" "$(text m3)" "$(text m4)" "$(text m5)" "$(text m6)" "$(text m7)"
+        printf '%s: ' "$(text prompt)"
+        if ! read -r choice; then
+            # No console to read from: wait, and give up rather than spin.
+            failures=$((failures + 1))
+            (( failures < 10 )) || exit 1
+            sleep 3
+            continue
+        fi
+        failures=0
+        case "${choice}" in
+            1) go_back_to_ring ;;
+            2) safe_graphics_now ;;
+            3) check_disk ;;
+            4) repair_software ;;
+            5) advanced_shell ;;
+            6) restart_computer ;;
+            7) power_off ;;
+            *) echo; text invalid; sleep 2 ;;
+        esac
+    done
+}
+
+main

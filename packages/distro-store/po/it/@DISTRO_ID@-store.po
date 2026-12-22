@@ -1,0 +1,922 @@
+# Italian translation of @DISTRO_ID@-store.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-store\n"
+"PO-Revision-Date: 2026-11-14 04:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title app category"
+msgid "Productivity"
+msgstr "Produttività"
+
+msgctxt "@title app category"
+msgid "Graphics & Photos"
+msgstr "Grafica e foto"
+
+msgctxt "@title app category"
+msgid "Music & Video"
+msgstr "Musica e video"
+
+msgctxt "@title app category"
+msgid "Games"
+msgstr "Giochi"
+
+msgctxt "@title app category"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "@title app category"
+msgid "Learning & Science"
+msgstr "Studio e scienza"
+
+msgctxt "@title app category"
+msgid "Developer Tools"
+msgstr "Strumenti per sviluppatori"
+
+msgctxt "@title app category"
+msgid "Utilities"
+msgstr "Utilità"
+
+msgctxt "@info licence of an app"
+msgid "Proprietary"
+msgstr "Proprietaria"
+
+msgctxt "@info separator between licence names"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info licence of an app, %1 the licence names"
+msgid "Free software: %1"
+msgstr "Software libero: %1"
+
+msgctxt "@info"
+msgid "Apps from Flathub cannot be shown: the app service of this computer did not answer."
+msgstr "Le app di Flathub non si possono mostrare: il servizio delle app di questo computer non ha risposto."
+
+msgctxt "@info"
+msgid "Apps from Debian cannot be shown right now. Restart this computer, then open the Store again."
+msgstr "Per ora non si possono mostrare le app di Debian. Riavvia questo computer, poi apri di nuovo lo Store."
+
+msgctxt "@info"
+msgid "Whether apps from Debian are installed could not be read. Open the Store again to retry."
+msgstr "Non è stato possibile sapere quali app di Debian sono installate. Riapri lo Store per riprovare."
+
+msgctxt "@info %1 is a source of apps"
+msgid "Apps from %1 appear when this computer is connected to the internet."
+msgstr "Le app di %1 compaiono quando questo computer è connesso a internet."
+
+msgctxt "@info %1 is a source of apps"
+msgid "This computer is offline: the apps from %1 are shown as they were last time."
+msgstr "Questo computer non è connesso: le app di %1 sono mostrate come l'ultima volta."
+
+msgctxt "@info %1 is a source of apps"
+msgid "%1 could not be reached. Its apps are shown as they were last time; open the Store again later."
+msgstr "%1 non è raggiungibile. Le sue app sono mostrate come l'ultima volta; riapri lo Store più tardi."
+
+msgctxt "@info"
+msgid "Debian could not be reached. Its apps are shown as they were last time."
+msgstr "Debian non è raggiungibile. Le sue app sono mostrate come l'ultima volta."
+
+msgctxt "@info"
+msgid "This computer is offline: the apps from Debian are shown as they were last time."
+msgstr "Questo computer non è connesso: le app di Debian sono mostrate come l'ultima volta."
+
+msgctxt "@info"
+msgid "This app is not in the Store's list."
+msgstr "Questa app non è nell'elenco dello Store."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet. Connect it, then try again."
+msgstr "Questo computer non è connesso a internet. Collegalo, poi riprova."
+
+msgctxt "@info"
+msgid "The source of the apps could not be reached. Try again in a few minutes."
+msgstr "La fonte delle app non è raggiungibile. Riprova tra qualche minuto."
+
+msgctxt "@info %1 is a source of apps"
+msgid "%1 could not be reached. Try again in a few minutes."
+msgstr "%1 non è raggiungibile. Riprova tra qualche minuto."
+
+msgctxt "@info"
+msgid "There is not enough free space on this computer. Remove some files or apps, then try again."
+msgstr "Non c'è abbastanza spazio libero su questo computer. Elimina qualche file o app, poi riprova."
+
+msgctxt "@info"
+msgid "Nothing was changed: the password was not entered, or this account may not install apps."
+msgstr "Non è cambiato nulla: la password non è stata inserita, oppure questo account non può installare app."
+
+msgctxt "@info %1 is an app, %2 a source of apps"
+msgid "%1 is no longer offered by %2."
+msgstr "%1 non è più offerta da %2."
+
+msgctxt "@info"
+msgid "Another installation or update is running. Try again when it has finished."
+msgstr "È in corso un'altra installazione o un altro aggiornamento. Riprova quando ha finito."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is needed by other apps or by the system, so it stays."
+msgstr "%1 serve ad altre app o al sistema, quindi resta."
+
+msgctxt "@info %1 is an app"
+msgid "%1 needs something that is not available right now."
+msgstr "%1 ha bisogno di qualcosa che ora non è disponibile."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is installed."
+msgstr "%1 è installata."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is removed."
+msgstr "%1 è stata rimossa."
+
+msgctxt "@info %1 is an app"
+msgid "%1 is up to date."
+msgstr "%1 è aggiornata."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be opened."
+msgstr "Non è stato possibile aprire %1."
+
+msgctxt "@info %1 is an app"
+msgid "%1 has no window to open."
+msgstr "%1 non ha una finestra da aprire."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet, so updates of apps from Flathub cannot be checked."
+msgstr "Questo computer non è connesso a internet, quindi non si possono cercare gli aggiornamenti delle app di Flathub."
+
+msgctxt "@info"
+msgid "Flathub could not be reached, so its updates are not listed. Try again in a few minutes."
+msgstr "Flathub non è raggiungibile, quindi i suoi aggiornamenti non sono elencati. Riprova tra qualche minuto."
+
+msgctxt "@info"
+msgid "System updates cannot be listed while another installation is running."
+msgstr "Gli aggiornamenti di sistema non si possono elencare mentre è in corso un'altra installazione."
+
+msgctxt "@info"
+msgid "Your apps are up to date. They use the new version the next time they open."
+msgstr "Le tue app sono aggiornate. Usano la nuova versione la prossima volta che si aprono."
+
+msgctxt "@info"
+msgid "The system is up to date."
+msgstr "Il sistema è aggiornato."
+
+msgctxt "@info %1 the reason"
+msgid "The system updates could not be installed: %1"
+msgstr "Non è stato possibile installare gli aggiornamenti di sistema: %1"
+
+msgctxt "@title the application's full name"
+msgid "@DISTRO_BRAND@ Store"
+msgstr "@DISTRO_BRAND@ Store"
+
+msgctxt "@info"
+msgid "Find, install and update apps"
+msgstr "Trova, installa e aggiorna le app"
+
+msgctxt "@info:shell"
+msgid "Show the updates"
+msgstr "Mostra gli aggiornamenti"
+
+msgctxt "@info:shell"
+msgid "The app to show, as appstream://ID"
+msgstr "L'app da mostrare, come appstream://ID"
+
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Aggiorna"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Installa"
+
+msgctxt "@action:button accessible name, %1 the action, %2 the app"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "@info progress, %1 percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info"
+msgid "Removing…"
+msgstr "Rimozione…"
+
+msgctxt "@info"
+msgid "Updating…"
+msgstr "Aggiornamento…"
+
+msgctxt "@info"
+msgid "Installing…"
+msgstr "Installazione…"
+
+msgctxt "@info size of an installed app"
+msgid "%1 on disk"
+msgstr "%1 su disco"
+
+msgctxt "@info size of an app, %1 to download, %2 on disk"
+msgid "%1 to download, %2 on disk"
+msgstr "%1 da scaricare, %2 su disco"
+
+msgctxt "@info the size is being asked for"
+msgid "Checking…"
+msgstr "Verifica…"
+
+msgctxt "@info the size needs the internet"
+msgid "Known when online"
+msgstr "Disponibile quando sei online"
+
+msgctxt "@action:button back to the previous page"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "@action:button accessible name, %1 the app"
+msgid "Install %1"
+msgstr "Installa %1"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgctxt "@action:button accessible name, %1 the app"
+msgid "Remove %1"
+msgstr "Rimuovi %1"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Removing %1… %2%"
+msgstr "Rimozione di %1… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Removing %1…"
+msgstr "Rimozione di %1…"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Updating %1… %2%"
+msgstr "Aggiornamento di %1… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Updating %1…"
+msgstr "Aggiornamento di %1…"
+
+msgctxt "@info, %1 the app, %2 percent"
+msgid "Installing %1… %2%"
+msgstr "Installazione di %1… %2%"
+
+msgctxt "@info, %1 the app"
+msgid "Installing %1…"
+msgstr "Installazione di %1…"
+
+msgctxt "@action:button stop installing"
+msgid "Cancel"
+msgstr "Interrompi"
+
+msgctxt "@title section of an app page"
+msgid "Information"
+msgstr "Informazioni"
+
+msgctxt "@label where an app comes from"
+msgid "Source"
+msgstr "Provenienza"
+
+msgctxt "@label"
+msgid "Licence"
+msgstr "Licenza"
+
+msgctxt "@info the licence of an app is not given"
+msgid "Not stated by the developer"
+msgstr "Non indicata dallo sviluppatore"
+
+msgctxt "@label"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Versione"
+
+msgctxt "@info versions, %1 the installed one, %2 the new one"
+msgid "%1, %2 available"
+msgstr "%1, disponibile la %2"
+
+msgctxt "@label who makes an app"
+msgid "Developer"
+msgstr "Sviluppatore"
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Sito web"
+
+msgctxt "@title:window, %1 the app"
+msgid "Remove %1?"
+msgstr "Rimuovere %1?"
+
+msgctxt "@info"
+msgid "The app is removed from this computer. Your own files made with it stay where they are."
+msgstr "L'app viene rimossa da questo computer. I file che hai creato con essa restano dove sono."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@title page"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "@info"
+msgid "Apps from Flathub, Debian and @DISTRO_NAME@, all in one place."
+msgstr "Le app di Flathub, Debian e @DISTRO_NAME@, tutte in un posto."
+
+msgctxt "@info"
+msgid "Getting the newest list of apps…"
+msgstr "Recupero dell'elenco più recente delle app…"
+
+msgctxt "@info"
+msgid "Reading the list of apps…"
+msgstr "Lettura dell'elenco delle app…"
+
+msgctxt "@info"
+msgid "No apps to show yet"
+msgstr "Ancora nessuna app da mostrare"
+
+msgctxt "@info"
+msgid "The list of apps could not be fetched. Open the Store again in a few minutes."
+msgstr "Non è stato possibile scaricare l'elenco delle app. Riapri lo Store tra qualche minuto."
+
+msgctxt "@info"
+msgid "The list of apps arrives once this computer is connected to the internet."
+msgstr "L'elenco delle app arriva quando questo computer è connesso a internet."
+
+msgctxt "@title section of the home page"
+msgid "Selected apps"
+msgstr "App selezionate"
+
+msgctxt "@title section of the home page"
+msgid "Popular on Flathub"
+msgstr "Popolari su Flathub"
+
+msgctxt "@title section of the home page"
+msgid "Categories"
+msgstr "Categorie"
+
+msgctxt "@title search results, %1 the text searched"
+msgid "Results for “%1”"
+msgstr "Risultati per «%1»"
+
+msgctxt "@info, %1 the text searched"
+msgid "No apps match “%1”."
+msgstr "Nessuna app corrisponde a «%1»."
+
+msgctxt "@info"
+msgid "No apps installed yet"
+msgstr "Ancora nessuna app installata"
+
+msgctxt "@info"
+msgid "No apps in this category yet"
+msgstr "Ancora nessuna app in questa categoria"
+
+msgctxt "@info"
+msgid "More apps appear when this computer is connected to the internet."
+msgstr "Altre app compaiono quando questo computer è connesso a internet."
+
+msgctxt "@info"
+msgid "Apps you install from the Store appear here."
+msgstr "Le app che installi dallo Store compaiono qui."
+
+msgctxt "@title:window"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Cerca app"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Search apps"
+msgstr "Cerca app"
+
+msgctxt "@title sidebar entry"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "@title sidebar entry"
+msgid "Installed"
+msgstr "Installate"
+
+msgctxt "@title sidebar entry"
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgctxt "@title sidebar section"
+msgid "Categories"
+msgstr "Categorie"
+
+msgctxt "@title page"
+msgid "Installed"
+msgstr "Installate"
+
+msgctxt "@info accessible progress, %1 percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info accessible progress of unknown length"
+msgid "Working"
+msgstr "In corso"
+
+msgctxt "@info"
+msgid "Pictures of this app appear when this computer is connected to the internet."
+msgstr "Le immagini di questa app compaiono quando questo computer è connesso a internet."
+
+msgctxt "@info"
+msgid "This picture could not be loaded."
+msgstr "Non è stato possibile caricare questa immagine."
+
+msgctxt "@info accessible name of a sidebar entry with a count, %1 the name, %2 the count"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@title page"
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgctxt "@action:button look for updates again"
+msgid "Check again"
+msgstr "Controlla di nuovo"
+
+msgctxt "@info"
+msgid "Looking for updates…"
+msgstr "Ricerca degli aggiornamenti…"
+
+msgctxt "@info"
+msgid "Everything is up to date"
+msgstr "È tutto aggiornato"
+
+msgctxt "@info"
+msgid "The Store looks for updates each time it opens."
+msgstr "Lo Store cerca gli aggiornamenti ogni volta che si apre."
+
+msgctxt "@title section of the updates page"
+msgid "Apps"
+msgstr "App"
+
+msgctxt "@info"
+msgid "No restart needed: an open app takes the new version the next time it opens."
+msgstr "Non serve riavviare: un'app aperta usa la nuova versione la prossima volta che si apre."
+
+msgctxt "@action:button"
+msgid "Update All"
+msgstr "Aggiorna tutto"
+
+msgctxt "@info, %1 a version"
+msgid "Version %1"
+msgstr "Versione %1"
+
+msgctxt "@info"
+msgid "One update of parts that apps share"
+msgid_plural "%1 updates of parts that apps share"
+msgstr[0] "Un aggiornamento di parti condivise dalle app"
+msgstr[1] "%1 aggiornamenti di parti condivise dalle app"
+
+msgctxt "@title section of the updates page"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@info"
+msgid "One update for @DISTRO_NAME@ and the apps from Debian."
+msgid_plural "%1 updates for @DISTRO_NAME@ and the apps from Debian."
+msgstr[0] "Un aggiornamento per @DISTRO_NAME@ e le app di Debian."
+msgstr[1] "%1 aggiornamenti per @DISTRO_NAME@ e le app di Debian."
+
+msgctxt "@info, %1 percent"
+msgid "Installing the updates… %1%"
+msgstr "Installazione degli aggiornamenti… %1%"
+
+msgctxt "@info"
+msgid "Installing the updates…"
+msgstr "Installazione degli aggiornamenti…"
+
+msgctxt "@action:button"
+msgid "Show details"
+msgstr "Mostra dettagli"
+
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "Nascondi dettagli"
+
+msgctxt "@action:button"
+msgid "Open Software Update"
+msgstr "Apri Aggiornamento software"
+
+msgctxt "@info"
+msgid "They install when the computer restarts, with no apps open."
+msgstr "Si installano al riavvio del computer, senza app aperte."
+
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be installed. Try again in a few minutes."
+msgstr "Non è stato possibile installare %1. Riprova tra qualche minuto."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be removed. Try again in a few minutes."
+msgstr "Non è stato possibile rimuovere %1. Riprova tra qualche minuto."
+
+msgctxt "@info %1 is an app"
+msgid "%1 could not be updated. Try again in a few minutes."
+msgstr "Non è stato possibile aggiornare %1. Riprova tra qualche minuto."
+
+msgctxt "@info %1 is a source of apps"
+msgid "The list of apps from %1 could not be updated. The apps you have still work. Open the Store again later."
+msgstr "Non è stato possibile aggiornare l’elenco delle app da %1. Le app che hai continuano a funzionare. Riapri lo Store più tardi."
+
+msgctxt "@info"
+msgid "Some apps could not be updated. Try again in a few minutes."
+msgstr "Non è stato possibile aggiornare alcune app. Riprova tra qualche minuto."
+
+msgctxt "@info"
+msgid "System updates could not be listed. Try again in a few minutes."
+msgstr "Non è stato possibile elencare gli aggiornamenti del sistema. Riprova tra qualche minuto."
+
+msgctxt "@info"
+msgid "The list of apps from Debian could not be updated. The apps you have still work. Open the Store again later."
+msgstr "Non è stato possibile aggiornare l’elenco delle app da Debian. Le app che hai continuano a funzionare. Riapri lo Store più tardi."
+
+msgctxt "@info"
+msgid "Updates of apps from Flathub could not be checked. Try again in a few minutes."
+msgstr "Non è stato possibile cercare gli aggiornamenti delle app da Flathub. Riprova tra qualche minuto."
+
+
+msgctxt "@info where an app comes from"
+msgid "A file you opened"
+msgstr "Un file che hai aperto"
+
+msgctxt "@info:shell"
+msgid "Search for an app"
+msgstr "Cerca un’app"
+
+msgctxt "@info %1 a number of files, %2 a size"
+msgid "%1 files, %2 once opened"
+msgstr "%1 file, %2 una volta aperto"
+
+msgctxt "@info"
+msgid "This is an app that is ready to run."
+msgstr "Questa è un’app pronta all’uso."
+
+msgctxt "@info"
+msgid "This is the source code of an app: the instructions a programmer writes, which must be turned into an app before it can run."
+msgstr "Questo è il codice sorgente di un’app: le istruzioni scritte da un programmatore, che vanno trasformate in un’app prima di poterla usare."
+
+msgctxt "@info"
+msgid "This is a compressed folder of files."
+msgstr "Questa è una cartella compressa di file."
+
+msgctxt "@info %1 a number of files, %2 a size"
+msgid "Adds %1 files, about %2"
+msgstr "Aggiunge %1 file, circa %2"
+
+msgctxt "@info"
+msgid "Adds an app to the menu"
+msgstr "Aggiunge un’app al menu"
+
+msgctxt "@info"
+msgid "Runs its own setup steps while it installs"
+msgstr "Esegue passaggi di preparazione propri durante l’installazione"
+
+msgctxt "@info %1 a kind of processor"
+msgid "This file was made for another kind of computer (%1), so it cannot be installed here."
+msgstr "Questo file è fatto per un altro tipo di computer (%1), quindi non si può installare qui."
+
+msgctxt "@info"
+msgid "This app comes in a single file and runs from where it is kept."
+msgstr "Questa app è un unico file e si avvia da dove si trova."
+
+msgctxt "@info %1 a size"
+msgid "%1 in one file"
+msgstr "%1 in un solo file"
+
+msgctxt "@info"
+msgid "This opens an app that runs in a protected space, so it can only reach the files you let it reach."
+msgstr "Questo apre un’app che funziona in uno spazio protetto, quindi può raggiungere solo i file che le consenti."
+
+msgctxt "@info %1 a web address"
+msgid "Downloaded from %1"
+msgstr "Scaricata da %1"
+
+msgctxt "@info"
+msgid "This is an app that runs in a protected space, so it can only reach the files you let it reach."
+msgstr "Questa è un’app che funziona in uno spazio protetto, quindi può raggiungere solo i file che le consenti."
+
+msgctxt "@info"
+msgid "This file was made for other kinds of Linux (Fedora, openSUSE and similar). It cannot be installed on this computer."
+msgstr "Questo file è fatto per altri tipi di Linux (Fedora, openSUSE e simili). Non si può installare su questo computer."
+
+msgctxt "@action:button"
+msgid "Show the files"
+msgstr "Mostra i file"
+
+msgctxt "@info %1 a version number"
+msgid "Version %1"
+msgstr "Versione %1"
+
+msgctxt "@action:button"
+msgid "Extract here"
+msgstr "Estrai qui"
+
+msgctxt "@action:button run an app without installing it"
+msgid "Just run"
+msgstr "Avvia e basta"
+
+msgctxt "@action:button %1 an app's name"
+msgid "Look for %1 in the Store"
+msgstr "Cerca %1 nello Store"
+
+msgctxt "@title"
+msgid "This file cannot be opened here"
+msgstr "Questo file non si può aprire qui"
+
+msgctxt "@info %1 a file name"
+msgid "“%1” is not an app or a file this computer knows how to install."
+msgstr "“%1” non è un’app né un file che questo computer sa installare."
+
+msgctxt "@info"
+msgid "Install apps like this only from people you trust. Once it runs, an app can read and change your files."
+msgstr "Installa app come questa solo da persone di cui ti fidi. Una volta avviata, un’app può leggere e modificare i tuoi file."
+
+msgctxt "@info"
+msgid "This is the same app that your computer's own sources offer"
+msgstr "È la stessa app offerta dalle fonti del tuo computer"
+
+msgctxt "@info"
+msgid "This app does not come from a source your computer knows. Install it only if you trust the person who gave it to you: once installed, it can read and change your files and settings."
+msgstr "Questa app non viene da una fonte che il tuo computer conosce. Installala solo se ti fidi di chi te l’ha data: una volta installata, può leggere e modificare i tuoi file e le tue impostazioni."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be installed."
+msgstr "Non è stato possibile installare %1."
+
+msgctxt "@info %1 an app"
+msgid "%1 is installed."
+msgstr "%1 è installata."
+
+msgctxt "@info"
+msgid "Apps like this need a small part that is not on this computer yet, and it could not be installed."
+msgstr "Le app come questa hanno bisogno di una piccola componente che non è ancora su questo computer, e non è stato possibile installarla."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be copied to your Applications folder."
+msgstr "Non è stato possibile copiare %1 nella cartella Applicazioni."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be added to the menu."
+msgstr "Non è stato possibile aggiungere %1 al menu."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be unpacked."
+msgstr "Non è stato possibile estrarre %1."
+
+msgctxt "@info"
+msgid "The files could not be unpacked."
+msgstr "Non è stato possibile estrarre i file."
+
+msgctxt "@info %1 a folder name"
+msgid "The files are in the folder “%1”."
+msgstr "I file sono nella cartella “%1”."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be started."
+msgstr "Non è stato possibile avviare %1."
+
+msgctxt "@info"
+msgid "This computer is not connected to the internet, or the source could not be reached. Connect it, then try again."
+msgstr "Questo computer non è connesso a internet, oppure la fonte non è raggiungibile. Collegalo e riprova."
+
+msgctxt "@info"
+msgid "Stopped. Nothing was changed."
+msgstr "Fermato. Non è cambiato nulla."
+
+msgctxt "@info"
+msgid "This app needs something that is not available on this computer, so it cannot be installed."
+msgstr "Questa app ha bisogno di qualcosa che non è disponibile su questo computer, quindi non si può installare."
+
+msgctxt "@info"
+msgid "Something this app needs could not be found."
+msgstr "Non è stato possibile trovare qualcosa di cui questa app ha bisogno."
+
+msgctxt "@info"
+msgid "Install an app from a file"
+msgstr "Installa un’app da un file"
+
+msgctxt "@info:shell"
+msgid "Print what the file is and quit"
+msgstr "Mostra che cos’è il file ed esci"
+
+msgctxt "@info:shell"
+msgid "Install without asking, print what happened and quit (for tests)"
+msgstr "Installa senza chiedere, mostra cosa è successo ed esci (per i test)"
+
+msgctxt "@info:shell"
+msgid "The file to install"
+msgstr "Il file da installare"
+
+msgctxt "@title:window"
+msgid "Install App"
+msgstr "Installa app"
+
+msgctxt "@title %1 an app"
+msgid "Installing %1…"
+msgstr "Installazione di %1…"
+
+msgctxt "@info accessible name"
+msgid "Progress"
+msgstr "Avanzamento"
+
+msgctxt "@info"
+msgid "If asked, enter your password to allow the installation."
+msgstr "Se richiesto, inserisci la tua password per consentire l’installazione."
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Fatto"
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Riprova"
+
+msgctxt "@info %1 a number of files"
+msgid "Adds %1 file"
+msgid_plural "Adds %1 files"
+msgstr[0] "Aggiunge %1 file"
+msgstr[1] "Aggiunge %1 file"
+
+msgctxt "@action:button"
+msgid "Replace"
+msgstr "Sostituisci"
+
+msgctxt "@info"
+msgid "This file was downloaded from the internet"
+msgstr "Questo file è stato scaricato da internet"
+
+msgctxt "@info"
+msgid "This file was downloaded from the internet. Install it only if you trust the website it came from: once installed, the app can read and change your files."
+msgstr "Questo file è stato scaricato da internet. Installalo solo se ti fidi del sito da cui arriva: una volta installata, l'app può leggere e modificare i tuoi file."
+
+msgctxt "@info"
+msgid "This app is already installed. Installing this file replaces it."
+msgstr "Questa app è già installata. Installando questo file viene sostituita."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is installed. This file is newer and replaces it."
+msgstr "È installata la versione %1. Questo file è più recente e la sostituisce."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is installed, and it is newer than this file. Replacing it goes back to an older version."
+msgstr "È installata la versione %1, più recente di questo file. Sostituendola si torna a una versione più vecchia."
+
+msgctxt "@info %1 a version number"
+msgid "Version %1 is already installed. Installing this file puts it back as it was."
+msgstr "La versione %1 è già installata. Installando questo file l'app torna com'era."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be updated. The version you had is still there."
+msgstr "Non è stato possibile aggiornare %1. La versione che avevi è ancora al suo posto."
+
+msgctxt "@info %1 an app"
+msgid "%1 is updated."
+msgstr "%1 è aggiornata."
+
+msgctxt "@title %1 an app"
+msgid "Updating %1…"
+msgstr "Aggiornamento di %1…"
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be updated."
+msgstr "Impossibile aggiornare %1."
+
+msgctxt "@info %1 a file name"
+msgid "“%1” is not an app or a file this computer knows how to install. If you expected an app, look for it in the Store."
+msgstr "“%1” non è un’app né un file che questo computer sa installare. Se ti aspettavi un’app, cercala nello Store."
+
+msgctxt "@info"
+msgid "Apps like this need a small part that is not on this computer yet, and it could not be installed. Connect to the internet and try again."
+msgstr "Le app di questo tipo hanno bisogno di una piccola parte che non è ancora su questo computer, e non è stato possibile installarla. Collegati a internet e riprova."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be copied to your Applications folder. Make some free space, then try again."
+msgstr "Non è stato possibile copiare %1 nella cartella Applicazioni. Libera un po’ di spazio e riprova."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be added to the menu. Try again."
+msgstr "Non è stato possibile aggiungere %1 al menu. Riprova."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be updated. The version you had is still there. Try again."
+msgstr "Non è stato possibile aggiornare %1. La versione che avevi è ancora al suo posto. Riprova."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be unpacked. The file may be damaged: download it again."
+msgstr "Non è stato possibile aprire il contenuto di %1. Il file potrebbe essere danneggiato: scaricalo di nuovo."
+
+msgctxt "@info"
+msgid "The files could not be unpacked. The file may be damaged: download it again."
+msgstr "Non è stato possibile estrarre i file. Il file potrebbe essere danneggiato: scaricalo di nuovo."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be started. Try opening the file again."
+msgstr "Non è stato possibile avviare %1. Prova ad aprire di nuovo il file."
+
+msgctxt "@info"
+msgid "Nothing was changed, because the password was not entered or this account may not install apps. Try again and enter your password, or ask the person who looks after this computer."
+msgstr "Non è cambiato nulla, perché la password non è stata inserita oppure questo account non può installare app. Riprova e inserisci la password, oppure chiedi alla persona che gestisce questo computer."
+
+msgctxt "@info"
+msgid "This app needs something that is not available on this computer, so it cannot be installed. Look for another version of the app in the Store."
+msgstr "Questa app ha bisogno di qualcosa che non è disponibile su questo computer, quindi non si può installare. Cerca un’altra versione dell’app nello Store."
+
+msgctxt "@info"
+msgid "Something this app needs could not be found. Try again later, or look for a newer version of the app."
+msgstr "Non è stato trovato qualcosa di cui questa app ha bisogno. Riprova più tardi, oppure cerca una versione più recente dell’app."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be updated. Try again. If it fails again, download the file again."
+msgstr "Non è stato possibile aggiornare %1. Riprova. Se fallisce ancora, scarica di nuovo il file."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be installed. Try again. If it fails again, download the file again."
+msgstr "Non è stato possibile installare %1. Riprova. Se fallisce ancora, scarica di nuovo il file."
+
+msgctxt "@title:window"
+msgid "Open File"
+msgstr "Apri file"
+
+msgctxt "@title:window"
+msgid "Unpack Files"
+msgstr "Estrai file"
+
+msgctxt "@title:window"
+msgid "Update App"
+msgstr "Aggiorna app"
+
+msgctxt "@title %1 a file name"
+msgid "Unpacking %1…"
+msgstr "Estrazione di %1…"
+
+msgctxt "@info"
+msgid "If asked, enter your password to allow the update."
+msgstr "Se richiesto, inserisci la password per consentire l’aggiornamento."
+
+msgctxt "@info"
+msgid "Checking where this file comes from…"
+msgstr "Controllo da dove arriva questo file…"
+
+msgctxt "@info accessible name, %1 a caution"
+msgid "Caution. %1"
+msgstr "Attenzione. %1"
+
+msgctxt "@info a percentage of the work done"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info accessible name, %1 technical details"
+msgid "Details. %1"
+msgstr "Dettagli. %1"
+
+msgctxt "@action:button"
+msgid "Please wait…"
+msgstr "Attendi…"
+
+msgctxt "@info"
+msgid "Check the spelling, or try a shorter or different word."
+msgstr "Controlla l’ortografia, oppure prova una parola più corta o diversa."
+
+msgctxt "@info"
+msgid "Check back later: new apps are added all the time."
+msgstr "Riprova più tardi: nuove app vengono aggiunte di continuo."
+
+msgctxt "@info"
+msgid "Your computer's own sources offer an app with the same name and version number. This file itself could not be checked against it"
+msgstr "Le fonti del computer offrono un'app con lo stesso nome e numero di versione. Questo file non si è potuto confrontare con quella"
+
+msgctxt "@info"
+msgid "Only the name and version number of this file match an app your computer knows, not its contents. Install it only if you trust the person who gave it to you: once installed, it can read and change your files and settings."
+msgstr "Solo il nome e il numero di versione di questo file corrispondono a un'app che il computer conosce, non il suo contenuto. Installalo solo se ti fidi di chi te l'ha dato: una volta installata, l'app può leggere e modificare i tuoi file e le tue impostazioni."
+
+msgctxt "@info %1 an app, %2 a folder"
+msgid "%1 could not be updated, and the version you had could not be put back. It is saved in the folder “%2”."
+msgstr "Non è stato possibile aggiornare %1 e nemmeno rimettere la versione che avevi. È salvata nella cartella “%2”."
+
+msgctxt "@info %1 an app"
+msgid "%1 could not be opened. Try again, or open it from the menu."
+msgstr "Non è stato possibile aprire %1. Riprova, oppure aprila dal menu."

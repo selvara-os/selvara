@@ -1,0 +1,300 @@
+# Installed by @DISTRO_ID@-design: the names @DISTRO_NAME@ gives applications
+# (ADR-0159). Group: desktop id without ".desktop". Name is the short name
+# of the dock, the launcher and Spotlight; FullName the name of About pages
+# and menus ("@DISTRO_BRAND@ <Name>" for the system apps). Applications not
+# listed keep their own name, without a "KDE " prefix. Icon replaces an
+# icon that is KDE artwork with one of ours (ADR-0162).
+
+[@DISTRO_ID@-settings]
+Name=Settings
+Name[fr]=Paramètres
+Name[de]=Einstellungen
+Name[es]=Ajustes
+Name[nl]=Instellingen
+Name[it]=Impostazioni
+FullName=@DISTRO_BRAND@ Settings
+FullName[fr]=@DISTRO_BRAND@ Paramètres
+FullName[de]=@DISTRO_BRAND@ Einstellungen
+FullName[es]=@DISTRO_BRAND@ Ajustes
+FullName[nl]=@DISTRO_BRAND@ Instellingen
+FullName[it]=@DISTRO_BRAND@ Impostazioni
+
+# KDE's System Settings, replaced by @DISTRO_BRAND@ Settings (ADR-0167) and
+# hidden from the launcher; the name stays for a dock that still pins it.
+[systemsettings]
+Icon=@DISTRO_ID@-settings
+Name=Settings
+Name[fr]=Paramètres
+Name[de]=Einstellungen
+Name[es]=Ajustes
+Name[nl]=Instellingen
+Name[it]=Impostazioni
+FullName=@DISTRO_BRAND@ Settings
+FullName[fr]=@DISTRO_BRAND@ Paramètres
+FullName[de]=@DISTRO_BRAND@ Einstellungen
+FullName[es]=@DISTRO_BRAND@ Ajustes
+FullName[nl]=@DISTRO_BRAND@ Instellingen
+FullName[it]=@DISTRO_BRAND@ Impostazioni
+
+[org.kde.dolphin]
+Icon=system-file-manager
+Name=Files
+Name[fr]=Fichiers
+Name[de]=Dateien
+Name[es]=Archivos
+Name[nl]=Bestanden
+Name[it]=File
+FullName=@DISTRO_BRAND@ Files
+FullName[fr]=@DISTRO_BRAND@ Fichiers
+FullName[de]=@DISTRO_BRAND@ Dateien
+FullName[es]=@DISTRO_BRAND@ Archivos
+FullName[nl]=@DISTRO_BRAND@ Bestanden
+FullName[it]=@DISTRO_BRAND@ File
+
+[@DISTRO_ID@-store]
+Name=Store
+Name[fr]=Store
+Name[de]=Store
+Name[es]=Store
+Name[nl]=Store
+Name[it]=Store
+FullName=@DISTRO_BRAND@ Store
+FullName[fr]=@DISTRO_BRAND@ Store
+FullName[de]=@DISTRO_BRAND@ Store
+FullName[es]=@DISTRO_BRAND@ Store
+FullName[nl]=@DISTRO_BRAND@ Store
+FullName[it]=@DISTRO_BRAND@ Store
+
+[org.kde.spectacle]
+Name=Screenshot
+Name[fr]=Capture d'écran
+Name[de]=Bildschirmfoto
+Name[es]=Captura de pantalla
+Name[nl]=Schermafbeelding
+Name[it]=Screenshot
+FullName=@DISTRO_BRAND@ Screenshot
+FullName[fr]=@DISTRO_BRAND@ Capture d'écran
+FullName[de]=@DISTRO_BRAND@ Bildschirmfoto
+FullName[es]=@DISTRO_BRAND@ Captura de pantalla
+FullName[nl]=@DISTRO_BRAND@ Schermafbeelding
+FullName[it]=@DISTRO_BRAND@ Screenshot
+
+[@DISTRO_ID@-welcome]
+Name=Welcome
+Name[fr]=Bienvenue
+Name[de]=Willkommen
+Name[es]=Bienvenida
+Name[nl]=Welkom
+Name[it]=Benvenuto
+FullName=@DISTRO_BRAND@ Welcome
+FullName[fr]=@DISTRO_BRAND@ Bienvenue
+FullName[de]=@DISTRO_BRAND@ Willkommen
+FullName[es]=@DISTRO_BRAND@ Bienvenida
+FullName[nl]=@DISTRO_BRAND@ Welkom
+FullName[it]=@DISTRO_BRAND@ Benvenuto
+
+[@DISTRO_ID@-migration]
+Name=Migration
+Name[fr]=Migration
+Name[de]=Umzug
+Name[es]=Migración
+Name[nl]=Migratie
+Name[it]=Migrazione
+FullName=@DISTRO_BRAND@ Migration Assistant
+FullName[fr]=Assistant de migration @DISTRO_BRAND@
+FullName[de]=@DISTRO_BRAND@ Umzugsassistent
+FullName[es]=Asistente de migración de @DISTRO_BRAND@
+FullName[nl]=@DISTRO_BRAND@ Migratieassistent
+FullName[it]=Assistente migrazione @DISTRO_BRAND@
+
+[@DISTRO_ID@-crashreport]
+Name=Crash Reports
+Name[fr]=Rapports de plantage
+Name[de]=Absturzberichte
+Name[es]=Informes de fallos
+Name[nl]=Crashrapporten
+Name[it]=Segnalazione crash
+FullName=@DISTRO_BRAND@ Crash Reports
+FullName[fr]=@DISTRO_BRAND@ Rapports de plantage
+FullName[de]=@DISTRO_BRAND@ Absturzberichte
+FullName[es]=@DISTRO_BRAND@ Informes de fallos
+FullName[nl]=@DISTRO_BRAND@ Crashrapporten
+FullName[it]=@DISTRO_BRAND@ Segnalazione crash
+
+[Alacritty]
+Icon=@DISTRO_ID@-terminal
+Name=Terminal
+Name[fr]=Terminal
+Name[de]=Terminal
+Name[es]=Terminal
+Name[nl]=Terminal
+Name[it]=Terminale
+FullName=Terminal
+FullName[fr]=Terminal
+FullName[de]=Terminal
+FullName[es]=Terminal
+FullName[nl]=Terminal
+FullName[it]=Terminale
+
+# The terminal is kitty (ADR-0942); its own entry (kitty.desktop of
+# @DISTRO_ID@-desktop) already says Terminal, this gives the full name to
+# whatever reads the names from here.
+[kitty]
+Icon=@DISTRO_ID@-terminal
+Name=Terminal
+Name[fr]=Terminal
+Name[de]=Terminal
+Name[es]=Terminal
+Name[nl]=Terminal
+Name[it]=Terminale
+FullName=@DISTRO_BRAND@ Terminal
+FullName[fr]=@DISTRO_BRAND@ Terminal
+FullName[de]=@DISTRO_BRAND@ Terminal
+FullName[es]=@DISTRO_BRAND@ Terminal
+FullName[nl]=@DISTRO_BRAND@ Terminal
+FullName[it]=@DISTRO_BRAND@ Terminale
+
+[org.kde.konsole]
+# The fallback terminal shows the same Terminal icon as the Terminal.
+Icon=@DISTRO_ID@-terminal
+Name=Terminal
+Name[fr]=Terminal
+Name[de]=Terminal
+Name[es]=Terminal
+Name[nl]=Terminal
+Name[it]=Terminale
+FullName=Terminal
+FullName[fr]=Terminal
+FullName[de]=Terminal
+FullName[es]=Terminal
+FullName[nl]=Terminal
+FullName[it]=Terminale
+
+[org.kde.kate]
+Name=Text Editor
+Name[fr]=Éditeur de texte
+Name[de]=Texteditor
+Name[es]=Editor de texto
+Name[nl]=Teksteditor
+Name[it]=Editor di testo
+FullName=Text Editor
+FullName[fr]=Éditeur de texte
+FullName[de]=Texteditor
+FullName[es]=Editor de texto
+FullName[nl]=Teksteditor
+FullName[it]=Editor di testo
+Icon=@DISTRO_ID@-text-editor
+
+[org.kde.kwrite]
+Name=Text Editor
+Name[fr]=Éditeur de texte
+Name[de]=Texteditor
+Name[es]=Editor de texto
+Name[nl]=Teksteditor
+Name[it]=Editor di testo
+FullName=Text Editor
+FullName[fr]=Éditeur de texte
+FullName[de]=Texteditor
+FullName[es]=Editor de texto
+FullName[nl]=Teksteditor
+FullName[it]=Editor di testo
+Icon=@DISTRO_ID@-text-editor
+
+[org.kde.plasma-systemmonitor]
+Name=System Monitor
+Name[fr]=Moniteur système
+Name[de]=Systemmonitor
+Name[es]=Monitor del sistema
+Name[nl]=Systeemmonitor
+Name[it]=Monitor di sistema
+FullName=System Monitor
+FullName[fr]=Moniteur système
+FullName[de]=Systemmonitor
+FullName[es]=Monitor del sistema
+FullName[nl]=Systeemmonitor
+FullName[it]=Monitor di sistema
+
+[org.kde.partitionmanager]
+Name=Disk Utility
+Name[fr]=Utilitaire de disque
+Name[de]=Festplattendienstprogramm
+Name[es]=Utilidad de discos
+Name[nl]=Schijfhulpprogramma
+Name[it]=Utility Disco
+FullName=@DISTRO_BRAND@ Disk Utility
+FullName[fr]=@DISTRO_BRAND@ Utilitaire de disque
+FullName[de]=@DISTRO_BRAND@ Festplattendienstprogramm
+FullName[es]=@DISTRO_BRAND@ Utilidad de discos
+FullName[nl]=@DISTRO_BRAND@ Schijfhulpprogramma
+FullName[it]=@DISTRO_BRAND@ Utility Disco
+
+[org.kde.plasma.emojier]
+Name=Emoji
+Name[fr]=Emoji
+Name[de]=Emoji
+Name[es]=Emoji
+Name[nl]=Emoji
+Name[it]=Emoji
+FullName=Emoji
+FullName[fr]=Emoji
+FullName[de]=Emoji
+FullName[es]=Emoji
+FullName[nl]=Emoji
+FullName[it]=Emoji
+
+# The installer (Calamares) in the live session's top bar and dock.
+[calamares]
+Name=Installer
+Name[fr]=Installateur
+Name[de]=Installationsprogramm
+Name[es]=Instalador
+Name[nl]=Installatieprogramma
+Name[it]=Installazione
+Name[fr]=Installation
+Name[de]=Installation
+Name[es]=Instalación
+Name[nl]=Installatie
+FullName=@DISTRO_BRAND@ Installer
+FullName[fr]=@DISTRO_BRAND@ Installateur
+FullName[de]=@DISTRO_BRAND@ Installationsprogramm
+FullName[es]=@DISTRO_BRAND@ Instalador
+FullName[nl]=@DISTRO_BRAND@ Installatieprogramma
+FullName[it]=Programma di installazione di @DISTRO_BRAND@
+FullName[fr]=Programme d'installation de @DISTRO_BRAND@
+FullName[de]=@DISTRO_BRAND@-Installationsprogramm
+FullName[es]=Instalador de @DISTRO_BRAND@
+FullName[nl]=@DISTRO_BRAND@-installatieprogramma
+
+# Mail (Debian's Thunderbird and the Flathub one): our name and our tile,
+# never the original logo (docs/beta1-spec.md 9.2).
+[thunderbird]
+Icon=@DISTRO_ID@-mail
+Name=Mail
+Name[it]=Posta
+Name[fr]=Mail
+Name[de]=Mail
+Name[es]=Correo
+Name[nl]=Mail
+FullName=Thunderbird
+FullName[it]=Thunderbird
+
+[org.mozilla.Thunderbird]
+Icon=@DISTRO_ID@-mail
+Name=Mail
+Name[it]=Posta
+Name[fr]=Mail
+Name[de]=Mail
+Name[es]=Correo
+Name[nl]=Mail
+FullName=Thunderbird
+FullName[it]=Thunderbird
+
+# Video (Debian's VLC and the Flathub one): the short name; the original
+# cone stays, inside our tile.
+[vlc]
+Name=VLC
+FullName=VLC media player
+
+[org.videolan.VLC]
+Name=VLC
+FullName=VLC media player

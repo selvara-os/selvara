@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: drivers-log TAG MESSAGE...
+# One line about a graphics driver decision (ADR-0310), for whoever has to
+# understand a machine later: appended to /var/log/@DISTRO_ID@-drivers.log
+# when it can be written (as root, also inside the installer), and sent to
+# the journal when one is running, otherwise to standard error (which the
+# installer keeps in its own log). Never fails.
+tag="${1:-drivers}"
+shift 2>/dev/null
+message="$*"
+file=/var/log/@DISTRO_ID@-drivers.log
+
+if [ -w "${file}" ] || { [ ! -e "${file}" ] && [ -w "$(dirname "${file}")" ]; }; then
+    printf '%s %s: %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "${tag}" "${message}" >> "${file}" 2>/dev/null
+fi
+if [ -S /run/systemd/journal/dev-log ]; then
+    logger -t "@DISTRO_ID@-drivers" -- "${tag}: ${message}" 2>/dev/null
+else
+    printf '%s-drivers: %s: %s\n' "@DISTRO_ID@" "${tag}" "${message}" >&2
+fi
+exit 0

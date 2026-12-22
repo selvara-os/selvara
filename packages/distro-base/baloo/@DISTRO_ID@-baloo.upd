@@ -1,0 +1,6 @@
+Version=6
+
+# File names Search does not index (ADR-0913), for users whose Baloo
+# already wrote its own list.
+Id=@DISTRO_ID@-baloo-excludes-1
+Script=@DISTRO_ID@-baloo-excludes.sh,bash

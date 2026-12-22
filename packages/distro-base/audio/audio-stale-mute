@@ -1,0 +1,167 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Clears a mute that no one chose, before the sound server reads it
+(@DISTRO_NAME@, 11 Dec, ADR-0941).
+
+Plasma's audio shortcut service (plasma-pa, a module of kded) treats the
+mute key as "mute everything": it mutes every sound output, remembers that
+in plasmaparc (GlobalMute=true), and mutes every output that appears later
+for as long as the flag stays. @DISTRO_NAME@'s own volume keys and the
+Control Center only change the output in use, so they never cleared the
+flag. The result, on a computer with an HDMI monitor and a USB adapter: the
+monitor's output stayed muted in WirePlumber's saved routes, and the next
+boot started silent.
+
+The module is switched off in the @DISTRO_NAME@ session (audio-keys.sh).
+What it already left behind is cleared here, as the module itself would
+when the mute is turned off: every saved output route is unmuted, except
+the ones listed in GlobalMuteDevices, which were muted before the global
+mute and stay so. A route that would come back (nearly) silent is raised to
+a quiet but audible level. Then GlobalMute and GlobalMuteDevices are
+removed from plasmaparc, so this happens once.
+
+Run by wireplumber.service before WirePlumber starts, so the saved state is
+right before it is read (a sound output that appears late, like a USB
+adapter, is covered too). Nothing is touched unless GlobalMute=true is in
+plasmaparc: a mute chosen with the volume keys or the Control Center is
+saved by WirePlumber and restored as it was.
+"""
+
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+# Linear volume of a route below which it counts as silent (10 % on the
+# volume slider, which is cubic) and the level it is raised to (25 %).
+SILENT_BELOW = 0.001
+QUIET_LEVEL = 0.015625
+
+
+def config_home():
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+
+
+def state_home():
+    return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
+
+
+def read_flags(plasmaparc):
+    """(GlobalMute is true, names listed in GlobalMuteDevices)."""
+    muted = False
+    devices = []
+    group = None
+    for line in plasmaparc.read_text(encoding="utf-8", errors="replace").splitlines():
+        match = re.match(r"^\[(.+)\]\s*$", line)
+        if match:
+            group = match.group(1)
+            continue
+        if group != "General" or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = re.sub(r"\[\$[a-z]+\]$", "", key.strip())
+        if key == "GlobalMute":
+            muted = value.strip().lower() == "true"
+        elif key == "GlobalMuteDevices":
+            devices = [part for part in re.split(r"(?<!\\),", value.strip()) if part]
+    return muted, devices
+
+
+def card_prefix(device):
+    """The route-key prefix of the card behind an entry of GlobalMuteDevices.
+
+    The entries are "<sink name>.<port index>". An ALSA sink is
+    alsa_output.<card id>.<profile> (the card is alsa_card.<card id>), a
+    Bluetooth sink bluez_output.<address>.<n> (bluez_card.<address>).
+    """
+    name = re.sub(r"\.\d+$", "", device)
+    if name.startswith("alsa_output."):
+        card = name[len("alsa_output."):].rsplit(".", 1)[0]
+        return "alsa_card." + card + ":"
+    if name.startswith("bluez_output."):
+        card = re.sub(r"\.\d+$", "", name[len("bluez_output."):])
+        return "bluez_card." + card + ":"
+    return None
+
+
+def clean_routes(routes, kept_prefixes):
+    """Unmute the output routes in the text of a default-routes file.
+    Returns (new text, number of routes changed)."""
+    changed = 0
+    out = []
+    for line in routes.splitlines(keepends=True):
+        key, sep, value = line.partition("=")
+        if not sep or ":output:" not in key or any(key.startswith(p) for p in kept_prefixes):
+            out.append(line)
+            continue
+        try:
+            props = json.loads(value)
+        except ValueError:
+            out.append(line)
+            continue
+        if not isinstance(props, dict) or props.get("mute") is not True:
+            out.append(line)
+            continue
+        props["mute"] = False
+        volumes = props.get("channelVolumes")
+        if isinstance(volumes, list) and volumes and max(volumes) < SILENT_BELOW:
+            props["channelVolumes"] = [QUIET_LEVEL] * len(volumes)
+        out.append(key + "=" + json.dumps(props) + "\n")
+        changed += 1
+    return "".join(out), changed
+
+
+def replace_file(path, text):
+    """Writes text to path through a temporary file, keeping the mode."""
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.chmod(temporary, path.stat().st_mode & 0o7777 if path.exists() else 0o644)
+        os.replace(temporary, path)
+    except BaseException:
+        os.unlink(temporary)
+        raise
+
+
+def drop_flags(plasmaparc):
+    """Removes GlobalMute and GlobalMuteDevices from [General]."""
+    out = []
+    group = None
+    for line in plasmaparc.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True):
+        match = re.match(r"^\[(.+)\]\s*$", line)
+        if match:
+            group = match.group(1)
+        elif group == "General" and "=" in line:
+            key = re.sub(r"\[\$[a-z]+\]$", "", line.partition("=")[0].strip())
+            if key in ("GlobalMute", "GlobalMuteDevices"):
+                continue
+        out.append(line)
+    replace_file(plasmaparc, "".join(out))
+
+
+def main():
+    plasmaparc = config_home() / "plasmaparc"
+    if not plasmaparc.is_file():
+        return 0
+    muted, devices = read_flags(plasmaparc)
+    if not muted:
+        return 0
+    kept = [prefix for prefix in map(card_prefix, devices) if prefix]
+    routes_file = state_home() / "wireplumber" / "default-routes"
+    changed = 0
+    if routes_file.is_file():
+        text, changed = clean_routes(routes_file.read_text(encoding="utf-8"), kept)
+        if changed:
+            replace_file(routes_file, text)
+    drop_flags(plasmaparc)
+    print(f"audio-stale-mute: cleared the global mute left by Plasma's audio keys ({changed} saved output(s) unmuted)",
+          file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

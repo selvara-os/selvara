@@ -1,0 +1,43 @@
+Source: @DISTRO_ID@-store
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libappstream-dev (>= 1.0),
+               libappimage-dev,
+               libappstreamqt-dev (>= 1.0),
+               libflatpak-dev (>= 1.16),
+               libkf6archive-dev (>= 6.10),
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6dbusaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               libkf6service-dev (>= 6.10),
+               libpackagekitqt6-dev (>= 1.1),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-store
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         appstream,
+         flatpak,
+         packagekit,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: app store of @DISTRO_NAME@ for Flathub, Debian and its own apps
+ The app store of @DISTRO_NAME@: apps from Flathub, from Debian and from
+ @DISTRO_NAME@ in one list, with the same page for each. Apps are found,
+ installed, opened, updated and removed without a terminal. The store
+ reaches the network only while it is open.

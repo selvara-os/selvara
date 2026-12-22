@@ -1,0 +1,61 @@
+# The desktop and the live system tools.
+@DISTRO_ID@-desktop
+live-boot
+live-config
+live-config-systemd
+# live-config's recommendations that the image does not pull in
+# (--apt-recommends false) and only the live system needs: user-setup
+# creates the live user, live-tools has the live system's commands (sudo,
+# locales and the keyboard come with @DISTRO_ID@-base).
+user-setup
+live-tools
+# Wireless radio state for live diagnostics.
+rfkill
+# The installer.
+calamares
+@DISTRO_ID@-installer
+# Mail (Thunderbird) and video (VLC), preinstalled and removable
+# (ADR-0252).
+thunderbird
+thunderbird-l10n-it
+thunderbird-l10n-fr
+thunderbird-l10n-de
+thunderbird-l10n-es-es
+thunderbird-l10n-nl
+vlc-l10n
+vlc
+elisa
+# Media codecs for every GStreamer based application (Selvara Music, Qt
+# Multimedia, the thumbnailers): gstreamer1.0-libav decodes AAC, ALAC, WMA,
+# AC-3, H.264 and the rest of FFmpeg's formats; -plugins-bad and -ugly add
+# the parsers and decoders it does not cover (AAC through faad, MPEG
+# transport streams, MPEG-2 and AC-3 decoding). The same packages are
+# dependencies of @DISTRO_ID@-desktop so that an installed system that is
+# only updated gets them too.
+gstreamer1.0-libav
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+#if ARCHITECTURES amd64
+# The headers of the kernel (Debian's newer one from trixie-backports, ADR-0938:
+# the kernel and its headers meta packages resolve there through the
+# preference the build installs), so that a driver built from source can be
+# built on an installed computer. Broadcom's Wi-Fi driver is not here: it does
+# not build for that kernel and is installed, for kernel 6.12, only on a
+# computer with an adapter that needs it (ADR-0938, driver-install wl).
+# Intel CPU temperature management.
+linux-headers-amd64
+thermald
+# The scheduler of the desktop (ADR-0933, ADR-0938): scx_lavd runs only on an
+# installed computer whose kernel has sched_ext, never in the live session.
+@DISTRO_ID@-scheduler
+# Windows apps (ADR-0351): Wine for 64-bit programs here; the 32-bit part
+# (wine32:i386) comes from the 0400 hook, which adds the i386 architecture.
+wine
+wine64
+#endif
+# @DISTRO_NAME@'s own removable apps (ADR-0261).
+@DISTRO_ID@-text-editor
+@DISTRO_ID@-preview
+@DISTRO_ID@-quicklook
+@DISTRO_ID@-calendar
+@DISTRO_ID@-calculator

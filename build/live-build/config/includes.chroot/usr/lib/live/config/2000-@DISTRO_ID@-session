@@ -1,0 +1,73 @@
+#!/bin/sh
+# live-config script (ADR-0141): at every live boot, log the live user in to
+# the @DISTRO_NAME@ session. It writes the setting at run time, so it is not
+# part of the image that the installer copies to the disk.
+set -e
+
+LIVE_USERNAME="${LIVE_USERNAME:-user}"
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/zz-@DISTRO_ID@-live.conf <<CONF
+[Autologin]
+User=${LIVE_USERNAME}
+Session=@DISTRO_ID@.desktop
+Relogin=false
+CONF
+# live-config's own SDDM component writes /etc/sddm.conf, which SDDM reads
+# after sddm.conf.d and which names the Plasma session; the live user logs
+# in to the @DISTRO_NAME@ session.
+if [ -f /etc/sddm.conf ]; then
+    sed -i 's/^Session=.*/Session=@DISTRO_ID@.desktop/' /etc/sddm.conf
+fi
+
+# In the live system only the installer opens at login, never the Welcome
+# app (ADR-0205); both are on the desktop. Only the live system changes:
+# the installer copies the image, not this session.
+cp /usr/share/applications/@DISTRO_ID@-install.desktop /etc/xdg/autostart/@DISTRO_ID@-install-live.desktop
+echo 'Hidden=true' >> /etc/xdg/autostart/@DISTRO_ID@-welcome.desktop
+
+desktop="/home/${LIVE_USERNAME}/Desktop"
+if [ -d "/home/${LIVE_USERNAME}" ]; then
+    mkdir -p "${desktop}"
+    for app in @DISTRO_ID@-install @DISTRO_ID@-welcome; do
+        install -m 0755 "/usr/share/applications/${app}.desktop" "${desktop}/${app}.desktop"
+    done
+    chown -R "${LIVE_USERNAME}:" "${desktop}"
+fi
+
+# The live system never updates itself (ADR-0254); the installed system
+# has automatic security updates unless the user turns them off.
+cat > /etc/apt/apt.conf.d/99-@DISTRO_ID@-live-no-updates <<CONF
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+CONF
+
+# The live desktop shows the default wallpaper without its wordmark, which
+# the centred installer window would cut (ADR-0257). Added to the file the
+# user got from /etc/skel, whose defaults (the taskbar layout) stay.
+if [ -d "/home/${LIVE_USERNAME}" ]; then
+    mkdir -p "/home/${LIVE_USERNAME}/.config"
+    cat >> "/home/${LIVE_USERNAME}/.config/@DISTRO_ID@rc" <<CONF
+
+[Wallpaper]
+Image=/usr/share/wallpapers/@DISTRO_ID@-grafite/contents/greeter_dark/1920x1080.jpg
+MatchTheme=false
+CONF
+    chown -R "${LIVE_USERNAME}:" "/home/${LIVE_USERNAME}/.config"
+fi
+
+# The live system never locks by itself, and a lock the user asks for opens
+# without a password (a tester of the Nightly 4 ISO met the automatic lock
+# and could not get back in). The keys of Settings' "Use this computer
+# without a password" (kscreenlocker 6.3, [Daemon]), in the live user's home
+# only: an installed system locks as usual.
+if [ -d "/home/${LIVE_USERNAME}" ]; then
+    mkdir -p "/home/${LIVE_USERNAME}/.config"
+    cat >> "/home/${LIVE_USERNAME}/.config/kscreenlockerrc" <<CONF
+
+[Daemon]
+Autolock=false
+LockOnResume=false
+RequirePassword=false
+CONF
+    chown -R "${LIVE_USERNAME}:" "/home/${LIVE_USERNAME}/.config"
+fi

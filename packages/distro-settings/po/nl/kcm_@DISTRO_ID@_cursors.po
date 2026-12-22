@@ -1,0 +1,55 @@
+# Dutch translation of kcm_@DISTRO_ID@_cursors.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_cursors\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info error, %1 is the reason"
+msgid "The download failed: %1"
+msgstr "Het downloaden is mislukt: %1"
+
+msgctxt "@info error"
+msgid "The downloaded file is not the expected one, so it was not used."
+msgstr "Het gedownloade bestand is niet het verwachte bestand en is daarom niet gebruikt."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be saved."
+msgstr "Het aanwijzerthema kon niet worden opgeslagen."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be unpacked."
+msgstr "Het aanwijzerthema kon niet worden uitgepakt."
+
+msgctxt "@info"
+msgid "Size and other pointer themes are in Settings > Colors & Themes > Cursors."
+msgstr "Grootte en andere aanwijzerthema's vind je in Instellingen > Kleuren & thema's > Aanwijzers."
+
+msgctxt "@option:radio"
+msgid "@DISTRO_NAME@ pointer"
+msgstr "@DISTRO_NAME@-aanwijzer"
+
+msgctxt "@option:radio"
+msgid "Rounded black pointer (downloaded)"
+msgstr "Afgeronde zwarte aanwijzer (gedownload)"
+
+msgctxt "@info %1 is a link"
+msgid "A third-party theme, free software under the GPL-3.0, by ful1e5 (%1). It is not part of @DISTRO_NAME@: pressing Download fetches about 5.5 MB from GitHub, which sees your IP address. The file is checked before use and installed only for you."
+msgstr "Een thema van derden, vrije software onder de GPL-3.0, van ful1e5 (%1). Het hoort niet bij @DISTRO_NAME@: met Downloaden en gebruiken haal je ongeveer 5,5 MB op van GitHub, dat je IP-adres ziet. Het bestand wordt vóór gebruik gecontroleerd en alleen voor jou geïnstalleerd."
+
+msgctxt "@action:button"
+msgid "Download and Use"
+msgstr "Downloaden en gebruiken"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Verwijderen"

@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Debian's 6.12 kernel, the other boot entry of an installed computer
+# (ADR-0938). The image holds one kernel, Debian's newer one from
+# trixie-backports: live-build's boot menu code takes the kernel of the image
+# from a name pattern and stops on two kernels of one flavour. The packages of
+# the newest 6.12 kernel and its headers (and what they need that the image
+# lacks) are downloaded here and kept in /usr/lib/@DISTRO_ID@/kernel-fallback;
+# the installer installs them into the new system (kernel-fallback) and
+# removes the folder.
+set -eu
+
+arch="$(dpkg --print-architecture)"
+dest=/usr/lib/@DISTRO_ID@/kernel-fallback
+
+image="$(apt-cache search --names-only "^linux-image-6\\.12\\.[0-9]+\\+deb13(\\.[0-9]+)?-${arch}\$" | awk '{ print $1 }' | sort -V | tail -n 1)"
+[ -n "${image}" ] || { echo "kernel-fallback: no 6.12 kernel in the archive" >&2; exit 1; }
+release="${image#linux-image-}"
+
+mkdir -p "${dest}/partial"
+DEBIAN_FRONTEND=noninteractive apt-get -y --download-only --no-install-recommends \
+    -o "Dir::Cache::archives=${dest}" install "${image}" "linux-headers-${release}"
+rm -rf "${dest}/partial" "${dest}/lock"
+echo "kernel-fallback: ${release}, $(find "${dest}" -name '*.deb' | wc -l) packages, $(du -sh "${dest}" | cut -f1)"

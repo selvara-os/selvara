@@ -1,0 +1,316 @@
+Description: Zoom smoothly on every path: Ctrl+wheel, pinch, Ctrl+Plus and
+ Ctrl+Minus (and Ctrl+=), the View menu, Reset Zoom and the status bar slider
+ all move the icon size and the grid from the size shown now to the new step.
+ While the zoom runs only the layout follows a fractional level; the view
+ mode's settings keep the committed level, which is written once at the end,
+ so the zoom level, the slider and the zoom actions always agree and a zoom
+ that is interrupted goes on from where it is. The duration follows the
+ desktop's animation level (kdeglobals AnimationDurationFactor; 0 zooms at
+ once).
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-23
+---
+diff --color -ru a/src/dolphinviewcontainer.cpp dolphin-25.04.3/src/dolphinviewcontainer.cpp
+--- a/src/dolphinviewcontainer.cpp	2026-11-23 07:46:45.330914824 +0100
++++ b/src/dolphinviewcontainer.cpp	2026-11-23 07:51:12.628558774 +0100
+@@ -972,7 +972,7 @@
+ 
+ void DolphinViewContainer::slotStatusBarZoomLevelChanged(int zoomLevel)
+ {
+-    m_view->setZoomLevel(zoomLevel);
++    m_view->setZoomLevelAnimated(zoomLevel);
+ }
+ 
+ void DolphinViewContainer::slotErrorMessageFromView(const QString &message, const int kioErrorCode)
+diff --color -ru a/src/views/dolphinitemlistview.cpp dolphin-25.04.3/src/views/dolphinitemlistview.cpp
+--- a/src/views/dolphinitemlistview.cpp	2026-11-23 07:50:12.883629325 +0100
++++ b/src/views/dolphinitemlistview.cpp	2026-11-23 08:02:22.112087326 +0100
+@@ -62,6 +62,23 @@
+     return m_zoomLevel;
+ }
+ 
++void DolphinItemListView::setAnimatedZoom(qreal level)
++{
++    if (level >= 0) {
++        level = qBound<qreal>(ZoomLevelInfo::minimumLevel(), level, ZoomLevelInfo::maximumLevel());
++    }
++    if (level == m_animatedZoom) {
++        return;
++    }
++    m_animatedZoom = level;
++    updateGridSize();
++}
++
++qreal DolphinItemListView::displayedZoom() const
++{
++    return m_animatedZoom >= 0 ? m_animatedZoom : m_zoomLevel;
++}
++
+ void DolphinItemListView::setEnabledSelectionToggles(DolphinItemListView::SelectionTogglesEnabled selectionTogglesEnabled)
+ {
+     m_selectionTogglesEnabled = selectionTogglesEnabled;
+@@ -124,6 +141,8 @@
+ void DolphinItemListView::onItemLayoutChanged(ItemLayout current, ItemLayout previous)
+ {
+     setHeaderVisible(current == DetailsLayout);
++    // Another view mode has its own size: a zoom on the way is dropped.
++    m_animatedZoom = -1;
+ 
+     updateFont();
+     updateGridSize();
+@@ -165,8 +184,19 @@
+     const ViewModeSettings settings(itemLayout());
+ 
+     // Calculate the size of the icon
+-    const int iconSize = previewsShown() ? settings.previewSize() : settings.iconSize();
++    int iconSize = previewsShown() ? settings.previewSize() : settings.iconSize();
+     m_zoomLevel = ZoomLevelInfo::zoomLevelForIconSize(QSize(iconSize, iconSize));
++    qreal zoom = m_zoomLevel;
++    if (m_animatedZoom >= 0) {
++        // Between two steps the size moves in a straight line from one
++        // step's size to the next one's.
++        zoom = m_animatedZoom;
++        const int lower = qFloor(zoom);
++        const int upper = qCeil(zoom);
++        const int lowerSize = ZoomLevelInfo::iconSizeForZoomLevel(lower);
++        const int upperSize = ZoomLevelInfo::iconSizeForZoomLevel(upper);
++        iconSize = qRound(lowerSize + (upperSize - lowerSize) * (zoom - lower));
++    }
+     KItemListStyleOption option = styleOption();
+ 
+     const int padding = 2;
+@@ -182,7 +212,7 @@
+     switch (itemLayout()) {
+     case KFileItemListView::IconsLayout: {
+         // an exponential factor based on zoom, 0 -> 1, 4 -> 1.36 8 -> ~1.85, 16 -> 3.4
+-        auto zoomFactor = qExp(m_zoomLevel / 13.0);
++        auto zoomFactor = qExp(zoom / 13.0);
+         // 9 is the average char width for 10pt Noto Sans, making fontFactor =1
+         // by each pixel the font gets larger the factor increases by 1/9
+         auto fontFactor = option.fontMetrics.averageCharWidth() / 9.0;
+diff --color -ru a/src/views/dolphinitemlistview.h dolphin-25.04.3/src/views/dolphinitemlistview.h
+--- a/src/views/dolphinitemlistview.h	2026-11-23 07:50:12.883671169 +0100
++++ b/src/views/dolphinitemlistview.h	2026-11-23 07:51:12.621869305 +0100
+@@ -30,6 +30,15 @@
+     void setZoomLevel(int level);
+     int zoomLevel() const;
+ 
++    /**
++     * Lays the cells out for a zoom level between two steps while the zoom
++     * animates: the icon size and the grid follow \a level, the settings
++     * keep the committed level. A negative level ends it.
++     */
++    void setAnimatedZoom(qreal level);
++    /** The zoom level shown now: the animated one while it runs. */
++    qreal displayedZoom() const;
++
+     enum SelectionTogglesEnabled { True, False, FollowSetting };
+     /**
+      * Sets whether the items in this view should show a small selection toggle area on mouse hover.
+@@ -62,6 +71,7 @@
+ 
+ private:
+     int m_zoomLevel;
++    qreal m_animatedZoom = -1;
+ };
+ 
+ #endif
+diff --color -ru a/src/views/dolphinviewactionhandler.cpp dolphin-25.04.3/src/views/dolphinviewactionhandler.cpp
+--- a/src/views/dolphinviewactionhandler.cpp	2025-06-30 18:04:23.000000000 +0200
++++ b/src/views/dolphinviewactionhandler.cpp	2026-11-23 07:51:12.628354458 +0100
+@@ -535,15 +535,13 @@
+ 
+ void DolphinViewActionHandler::zoomIn()
+ {
+-    const int level = m_currentView->zoomLevel();
+-    m_currentView->setZoomLevel(level + 1);
++    m_currentView->setZoomLevelAnimated(m_currentView->targetZoomLevel() + 1);
+     updateViewActions();
+ }
+ 
+ void DolphinViewActionHandler::zoomOut()
+ {
+-    const int level = m_currentView->zoomLevel();
+-    m_currentView->setZoomLevel(level - 1);
++    m_currentView->setZoomLevelAnimated(m_currentView->targetZoomLevel() - 1);
+     updateViewActions();
+ }
+ 
+diff --color -ru a/src/views/dolphinview.cpp dolphin-25.04.3/src/views/dolphinview.cpp
+--- a/src/views/dolphinview.cpp	2026-11-23 07:50:12.883774549 +0100
++++ b/src/views/dolphinview.cpp	2026-11-23 07:51:39.809281308 +0100
+@@ -34,6 +34,7 @@
+ #include <Baloo/IndexerConfig>
+ #endif
+ #include <KColorScheme>
++#include <KConfigGroup>
+ #include <KDesktopFile>
+ #include <KDirModel>
+ #include <KFileItemListProperties>
+@@ -50,6 +51,7 @@
+ #include <KLocalizedString>
+ #include <KMessageBox>
+ #include <KProtocolManager>
++#include <KSharedConfig>
+ #include <KUrlMimeData>
+ 
+ #include <kwidgetsaddons_version.h>
+@@ -73,6 +75,7 @@
+ #include <QTimer>
+ #include <QToolTip>
+ #include <QVBoxLayout>
++#include <QVariantAnimation>
+ 
+ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+     : QWidget(parent)
+@@ -287,6 +290,7 @@
+ void DolphinView::setViewMode(Mode mode)
+ {
+     if (mode != m_mode) {
++        stopZoomAnimation();
+         // Reset scrollbars before changing the view mode.
+         m_container->horizontalScrollBar()->setValue(0);
+         m_container->verticalScrollBar()->setValue(0);
+@@ -498,6 +502,7 @@
+ 
+ void DolphinView::setZoomLevel(int level)
+ {
++    stopZoomAnimation();
+     const int oldZoomLevel = zoomLevel();
+     m_view->setZoomLevel(level);
+     if (zoomLevel() != oldZoomLevel) {
+@@ -511,6 +516,63 @@
+     return m_view->zoomLevel();
+ }
+ 
++int DolphinView::targetZoomLevel() const
++{
++    return m_zoomAnimation ? m_zoomTarget : zoomLevel();
++}
++
++void DolphinView::setZoomLevelAnimated(int level)
++{
++    level = qBound(ZoomLevelInfo::minimumLevel(), level, ZoomLevelInfo::maximumLevel());
++    if (level == targetZoomLevel()) {
++        return;
++    }
++    // The desktop's animation level (kdeglobals [KDE] AnimationDurationFactor,
++    // 0 when animations are off).
++    const qreal factor = KSharedConfig::openConfig()->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0);
++    const int duration = qRound(180 * qMax<qreal>(0, factor));
++    if (duration <= 0) {
++        setZoomLevel(level);
++        return;
++    }
++    // A zoom on the way goes on from where it is now, towards the new level.
++    const qreal from = m_view->displayedZoom();
++    if (m_zoomAnimation) {
++        m_zoomAnimation->disconnect(this);
++        m_zoomAnimation->stop();
++        m_zoomAnimation->deleteLater();
++    }
++    m_zoomTarget = level;
++    m_zoomAnimation = new QVariantAnimation(this);
++    m_zoomAnimation->setDuration(duration);
++    m_zoomAnimation->setEasingCurve(QEasingCurve::OutCubic);
++    m_zoomAnimation->setStartValue(from);
++    m_zoomAnimation->setEndValue(qreal(level));
++    connect(m_zoomAnimation, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
++        m_view->setAnimatedZoom(value.toReal());
++    });
++    connect(m_zoomAnimation, &QVariantAnimation::finished, this, [this]() {
++        // setZoomLevel() ends the animation, commits the level to the view
++        // mode's settings and tells the slider and the zoom actions.
++        setZoomLevel(m_zoomTarget);
++    });
++    hideToolTip();
++    m_zoomAnimation->start();
++}
++
++void DolphinView::stopZoomAnimation()
++{
++    if (!m_zoomAnimation) {
++        return;
++    }
++    m_zoomAnimation->disconnect(this);
++    m_zoomAnimation->stop();
++    m_zoomAnimation->deleteLater();
++    m_zoomAnimation = nullptr;
++    m_zoomTarget = -1;
++    m_view->setAnimatedZoom(-1);
++}
++
+ void DolphinView::setSortRole(const QByteArray &role)
+ {
+     if (role != sortRole()) {
+@@ -1772,7 +1834,7 @@
+     const int defaultIconSize = settings.iconSize();
+     settings.useDefaults(false);
+ 
+-    setZoomLevel(ZoomLevelInfo::zoomLevelForIconSize(QSize(defaultIconSize, defaultIconSize)));
++    setZoomLevelAnimated(ZoomLevelInfo::zoomLevelForIconSize(QSize(defaultIconSize, defaultIconSize)));
+ }
+ 
+ void DolphinView::observeCreatedItem(const QUrl &url)
+@@ -2390,12 +2452,12 @@
+ 
+ void DolphinView::slotIncreaseZoom()
+ {
+-    setZoomLevel(zoomLevel() + 1);
++    setZoomLevelAnimated(targetZoomLevel() + 1);
+ }
+ 
+ void DolphinView::slotDecreaseZoom()
+ {
+-    setZoomLevel(zoomLevel() - 1);
++    setZoomLevelAnimated(targetZoomLevel() - 1);
+ }
+ 
+ void DolphinView::slotSwipeUp()
+diff --color -ru a/src/views/dolphinview.h dolphin-25.04.3/src/views/dolphinview.h
+--- a/src/views/dolphinview.h	2026-11-23 07:50:12.883873254 +0100
++++ b/src/views/dolphinview.h	2026-11-23 07:51:12.626886844 +0100
+@@ -23,6 +23,8 @@
+ #include <QUrl>
+ #include <QWidget>
+ 
++class QVariantAnimation;
++
+ #include <memory>
+ 
+ typedef KIO::FileUndoManager::CommandType CommandType;
+@@ -215,6 +217,16 @@
+     int zoomLevel() const;
+ 
+     /**
++     * Zooms to \a level as setZoomLevel() does, with the icon size and the
++     * grid travelling smoothly from the size shown now (the animation level
++     * of the desktop sets the duration; none zooms at once). Every way to
++     * zoom uses it: Ctrl+wheel, pinch, the keys, the menu and the slider.
++     */
++    void setZoomLevelAnimated(int level);
++    /** The level a zoom on the way ends at, else zoomLevel(). */
++    int targetZoomLevel() const;
++
++    /**
+      * Resets the view's icon size to the default value
+      */
+     void resetZoomLevel();
+@@ -729,6 +741,7 @@
+     void slotItemLinkCreatedFromJob(KIO::Job *, const QUrl &, const QString &, const QUrl &to);
+     void slotIncreaseZoom();
+     void slotDecreaseZoom();
++    void stopZoomAnimation();
+     void slotSwipeUp();
+ 
+     /*
+@@ -964,6 +977,8 @@
+ 
+     KFileItemModel *m_model;
+     DolphinItemListView *m_view;
++    QVariantAnimation *m_zoomAnimation = nullptr;
++    int m_zoomTarget = -1;
+     KItemListContainer *m_container;
+ 
+     ToolTipManager *m_toolTipManager;

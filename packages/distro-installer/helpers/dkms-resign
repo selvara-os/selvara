@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs in the new system during installation (ADR-0208): gives it its own
+# driver signing key and signs the drivers built in the image (Broadcom
+# Wi-Fi) with it again. The image carries no key; with Secure Boot on, the
+# owner approves this computer's key once (driver-key).
+set -u
+
+rm -f /var/lib/dkms/mok.key /var/lib/dkms/mok.pub
+command -v dkms >/dev/null || exit 0
+dkms status 2>/dev/null | sed -n 's#^\([^/]*\)/\([^,]*\), \([^,]*\), [^:]*: installed.*#\1 \2 \3#p' |
+    while read -r module version kernel; do
+        echo "dkms-resign: ${module}/${version} for ${kernel}"
+        dkms install --force "${module}/${version}" -k "${kernel}" || echo "dkms-resign: ${module} failed"
+    done
+exit 0

@@ -1,0 +1,272 @@
+# Spanish translation of kcm_@DISTRO_ID@_updates.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_updates\n"
+"PO-Revision-Date: 2026-11-13 01:53+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The setting could not be changed. Try again."
+msgstr "No se ha podido cambiar el ajuste. Vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "Looking for updates on this computer…"
+msgstr "Buscando actualizaciones en este ordenador…"
+
+msgctxt "@info"
+msgid "Everything is up to date."
+msgstr "Todo está actualizado."
+
+msgctxt "@info"
+msgid "One update is ready to install."
+msgid_plural "%1 updates are ready to install."
+msgstr[0] "Hay una actualización lista para instalar."
+msgstr[1] "Hay %1 actualizaciones listas para instalar."
+
+msgctxt "@info"
+msgid "From the last check. Nothing is downloaded to count them."
+msgstr "Según la última comprobación. No se descarga nada para contarlas."
+
+msgctxt "@action:button"
+msgid "Install Updates…"
+msgstr "Instalar actualizaciones…"
+
+msgctxt "@info"
+msgid "No forced restarts. No updates while you work: nothing restarts on its own."
+msgstr "Sin reinicios forzados. Sin actualizaciones mientras trabajas: nada se reinicia solo."
+
+msgctxt "@option:check"
+msgid "Install security updates automatically"
+msgstr "Instalar automáticamente las actualizaciones de seguridad"
+
+msgctxt "@info"
+msgid "Fixes for security problems are downloaded and installed in the background."
+msgstr "Las correcciones de problemas de seguridad se descargan e instalan en segundo plano."
+
+msgctxt "@info"
+msgid "Not available on this system."
+msgstr "No disponible en este sistema."
+
+msgctxt "@option:check"
+msgid "Check for updates once a day"
+msgstr "Buscar actualizaciones una vez al día"
+
+msgctxt "@info"
+msgid "Downloads only the list of available updates, then tells you quietly. You choose what to install."
+msgstr "Solo descarga la lista de actualizaciones disponibles y luego te avisa con discreción. Tú eliges qué instalar."
+
+msgctxt "@item update channel"
+msgid "Beta"
+msgstr "Beta"
+
+msgctxt "@item update channel"
+msgid "Stable"
+msgstr "Estable"
+
+msgctxt "@info"
+msgid "The last update couldn't be installed. Your computer wasn't changed. We'll try again later."
+msgstr "No se ha podido instalar la última actualización. Tu ordenador no ha cambiado. Lo volveremos a intentar más tarde."
+
+msgctxt "@info"
+msgid "The last update couldn't be installed. We'll try again later."
+msgstr "No se ha podido instalar la última actualización. Lo volveremos a intentar más tarde."
+
+msgctxt "@title:group"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@info"
+msgid "Updates can't be installed in this trial session"
+msgstr "No se pueden instalar actualizaciones en esta sesión de prueba"
+
+msgctxt "@info"
+msgid "Everything changed here goes back when the computer restarts. Install @DISTRO_NAME@ to keep it up to date."
+msgstr "Todo lo que cambies aquí vuelve a como estaba al reiniciar el ordenador. Instala @DISTRO_NAME@ para mantenerlo al día."
+
+msgctxt "@info"
+msgid "Checking for updates…"
+msgstr "Buscando actualizaciones…"
+
+msgctxt "@info, %1 percent"
+msgid "Downloading the update… %1%"
+msgstr "Descargando la actualización… %1 %"
+
+msgctxt "@info"
+msgid "Downloading the update…"
+msgstr "Descargando la actualización…"
+
+msgctxt "@info"
+msgid "Restarting…"
+msgstr "Reiniciando…"
+
+msgctxt "@info"
+msgid "An update is ready to install"
+msgstr "Hay una actualización lista para instalar"
+
+msgctxt "@info"
+msgid "Your computer restarts when the download is complete."
+msgstr "Tu ordenador se reinicia cuando termina la descarga."
+
+msgctxt "@info"
+msgid "It installs tonight between 2 and 5 if the computer is on, plugged in and locked, or the next time you restart."
+msgstr "Se instala esta noche entre las 2 y las 5 si el ordenador está encendido, enchufado y bloqueado, o la próxima vez que reinicies."
+
+msgctxt "@info"
+msgid "It installs the next time you restart."
+msgstr "Se instala la próxima vez que reinicies."
+
+msgctxt "@info"
+msgid "The computer restarts to install, with no apps open, and starts again in a few minutes."
+msgstr "El ordenador se reinicia para instalar, sin apps abiertas, y vuelve a arrancar en unos minutos."
+
+msgctxt "@action:button"
+msgid "Cancel Update"
+msgstr "Cancelar actualización"
+
+msgctxt "@action:button"
+msgid "Restart Now"
+msgstr "Reiniciar ahora"
+
+msgctxt "@action:button"
+msgid "Update Tonight"
+msgstr "Actualizar esta noche"
+
+msgctxt "@action:button"
+msgid "Restart and Update"
+msgstr "Reiniciar y actualizar"
+
+msgctxt "@action:button"
+msgid "Check Now"
+msgstr "Comprobar ahora"
+
+msgctxt "@action:button"
+msgid "Hide Details"
+msgstr "Ocultar detalles"
+
+msgctxt "@action:button"
+msgid "Show Details"
+msgstr "Mostrar detalles"
+
+msgctxt "@action:button"
+msgid "Update Apps"
+msgstr "Actualizar apps"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgctxt "@info accessible name"
+msgid "Download progress"
+msgstr "Progreso de la descarga"
+
+msgctxt "@title:group"
+msgid "Apps"
+msgstr "Apps"
+
+msgctxt "@info"
+msgid "Apps update at once, with no restart. An open app uses the new version the next time it opens."
+msgstr "Las apps se actualizan al momento, sin reiniciar. Una app abierta usa la nueva versión la próxima vez que se abre."
+
+msgctxt "@info"
+msgid "Updating apps…"
+msgstr "Actualizando apps…"
+
+msgctxt "@info"
+msgid "Looking for app updates…"
+msgstr "Buscando actualizaciones de apps…"
+
+msgctxt "@info"
+msgid "All apps are up to date."
+msgstr "Todas las apps están al día."
+
+msgctxt "@info"
+msgid "One app can be updated."
+msgid_plural "%1 apps can be updated."
+msgstr[0] "Se puede actualizar una app."
+msgstr[1] "Se pueden actualizar %1 apps."
+
+msgctxt "@label"
+msgid "Update channel"
+msgstr "Canal de actualizaciones"
+
+msgctxt "@info"
+msgid "This is the only channel for now. Other channels appear here once they exist. A change of channel never installs older versions."
+msgstr "Por ahora es el único canal. Los demás canales aparecerán aquí cuando existan. Cambiar de canal nunca instala versiones anteriores."
+
+msgctxt "@info"
+msgid "A change of channel never installs older versions."
+msgstr "Cambiar de canal nunca instala versiones anteriores."
+
+msgctxt "@title:window"
+msgid "Restart and Update?"
+msgstr "¿Reiniciar y actualizar?"
+
+msgctxt "@info"
+msgid "Your apps will close. Save your work before continuing."
+msgstr "Tus apps se cerrarán. Guarda tu trabajo antes de continuar."
+
+msgctxt "@info"
+msgid "Couldn't check for updates. Check your internet connection and try again."
+msgstr "No se han podido buscar actualizaciones. Comprueba tu conexión a internet y vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "The update couldn't be canceled. Try again."
+msgstr "No se ha podido cancelar la actualización. Vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "Some apps couldn't be updated. Check your internet connection and try again."
+msgstr "No se han podido actualizar algunas apps. Comprueba tu conexión a internet y vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "The update couldn't be downloaded. Try again."
+msgstr "No se ha podido descargar la actualización. Vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "The update couldn't be downloaded. Check your internet connection and try again."
+msgstr "No se ha podido descargar la actualización. Comprueba tu conexión a internet y vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "The update couldn't be prepared. Try again."
+msgstr "No se ha podido preparar la actualización. Vuelve a intentarlo."
+
+
+msgctxt "@item update channel"
+msgid "Nightly"
+msgstr "Nocturno"
+
+msgctxt "@info %1 is the name of an update channel"
+msgid "You'll stay on your current version until %1 catches up."
+msgstr "Te quedarás en la versión actual hasta que %1 la alcance."
+
+msgctxt "@title:window"
+msgid "Change Update Channel?"
+msgstr "¿Cambiar el canal de actualización?"
+
+msgctxt "@info %1 is the name of an update channel"
+msgid "Your computer will follow the %1 channel. You can switch to another one here at any time."
+msgstr ""
+
+msgctxt "@action:button"
+msgid "Change Channel"
+msgstr "Cambiar canal"
+
+msgctxt "@info"
+msgid "The channel couldn't be changed. Try again."
+msgstr "No se ha podido cambiar el canal. Vuelve a intentarlo."
+
+msgctxt "@info"
+msgid "This update can't be installed yet: some of its parts don't fit together. Your computer wasn't changed. Try again later."
+msgstr "Esta actualización aún no se puede instalar: algunas de sus partes no encajan entre sí. Tu ordenador no ha cambiado. Vuelve a intentarlo más tarde."
+
+msgctxt "@info"
+msgid "This update can't be installed yet: it would take away parts of @DISTRO_NAME@. Your computer wasn't changed. A fixed update will come soon."
+msgstr "Esta actualización aún no se puede instalar: quitaría partes de @DISTRO_NAME@. Tu ordenador no ha cambiado. Pronto llegará una actualización corregida."

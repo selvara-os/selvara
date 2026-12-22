@@ -1,0 +1,12 @@
+@DISTRO_ID@-tiling (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Smarter tiling: a window alone fills the screen, new windows split
+    the focused one, smallest sizes are honoured, the split turns, one
+    window at a time, numbered desktops, a scratchpad.
+  * Hyprland's shortcuts as a set that applies only while tiling is on
+    and gives every key back afterwards.
+  * First version: tiled windows, an option that is off by default and
+    arranges the windows of each screen and desktop side by side,
+    driven from the keyboard.
+
+ -- @DISTRO_MAINTAINER@  Thu, 03 Dec 2026 18:00:00 +0100

@@ -1,0 +1,210 @@
+Description: Make the sidebar glass (docs/beta1-spec.md 6.7): the window is
+ see-through, paints its ground opaque except behind the docked Places
+ panel, where it paints the glass colour of the design tokens and asks the
+ compositor to blur; opaque where blur is unavailable or transparency is
+ reduced. Sidebar labels use the system fixed-width font.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+index a88c5ee..46aee6a 100644
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -58,6 +58,7 @@
+ #include <KShell>
+ #include <KShortcutsDialog>
+ #include <KStandardAction>
++#include <KSharedConfig>
+ #include <KSycoca>
+ #include <KTerminalLauncherJob>
+ #include <KToggleAction>
+@@ -65,6 +66,7 @@
+ #include <KToolBarPopupAction>
+ #include <KUrlComboBox>
+ #include <KUrlNavigator>
++#include <KWindowEffects>
+ #include <KWindowSystem>
+ #include <KXMLGUIFactory>
+ 
+@@ -77,13 +79,17 @@
+ #include <QDialog>
+ #include <QDomDocument>
+ #include <QFileInfo>
++#include <QFontDatabase>
+ #include <QLineEdit>
+ #include <QMenuBar>
++#include <QPaintEvent>
++#include <QPainter>
+ #include <QPushButton>
+ #include <QShowEvent>
+ #include <QStandardPaths>
+ #include <QTimer>
+ #include <QToolButton>
++#include <QWindow>
+ #include <QtConcurrentRun>
+ #include <dolphindebug.h>
+ 
+@@ -128,6 +134,10 @@ DolphinMainWindow::DolphinMainWindow()
+     , m_sessionSaveWatcher(nullptr)
+     , m_sessionSaveScheduled(false)
+ {
++    // The sidebar is glass (docs/beta1-spec.md 6.7): the window is
++    // see-through and paintEvent() draws the ground of the rest opaque.
++    setAttribute(Qt::WA_TranslucentBackground);
++
+     Q_INIT_RESOURCE(dolphin);
+ 
+     new MainWindowAdaptor(this);
+@@ -622,12 +632,86 @@ bool DolphinMainWindow::event(QEvent *event)
+ void DolphinMainWindow::showEvent(QShowEvent *event)
+ {
+     KXmlGuiWindow::showEvent(event);
++    updateSidebarGlass();
+ 
+     if (!event->spontaneous() && m_activeViewContainer) {
+         m_activeViewContainer->view()->setFocus();
+     }
+ }
+ 
++QRect DolphinMainWindow::sidebarGlassRect() const
++{
++    const QWidget *dock = m_placesPanel ? m_placesPanel->parentWidget() : nullptr;
++    if (!dock || !dock->isVisible() || dock->isWindow()) {
++        return QRect();
++    }
++    return dock->geometry();
++}
++
++void DolphinMainWindow::updateSidebarGlass()
++{
++    // The same rules and values as the glass of the design tokens
++    // (packages/distro-design/src/Tokens.qml, glass): the surface colour
++    // (the colour scheme's alternate content ground), 46% opaque in the
++    // dark theme and 56% in the light one, moved by the user's glass tint;
++    // fully opaque where the compositor cannot blur or the user reduced
++    // transparency.
++    const KConfigGroup appearance(KSharedConfig::openConfig(QStringLiteral("@DISTRO_ID@rc")), QStringLiteral("Appearance"));
++    const bool reduceTransparency = appearance.readEntry("ReduceTransparency", false);
++    const qreal tint = std::clamp(appearance.readEntry("GlassTint", 0.5), 0.0, 1.0);
++    const bool dark = palette().color(QPalette::Window).lightness() < 128;
++    const QRect glassRect = sidebarGlassRect();
++
++    m_sidebarGlass = !reduceTransparency && !glassRect.isEmpty() && KWindowEffects::isEffectAvailable(KWindowEffects::BlurBehind);
++    m_sidebarGlassColor = palette().color(QPalette::AlternateBase);
++    if (m_sidebarGlass) {
++        m_sidebarGlassColor.setAlphaF(std::clamp((dark ? 0.46 : 0.56) + (tint - 0.5) * 0.6, 0.0, 1.0));
++    }
++    if (QWindow *window = windowHandle()) {
++        KWindowEffects::enableBlurBehind(window, m_sidebarGlass, m_sidebarGlass ? QRegion(glassRect) : QRegion());
++    }
++    update();
++}
++
++void DolphinMainWindow::paintEvent(QPaintEvent *event)
++{
++    QPainter painter(this);
++    painter.setCompositionMode(QPainter::CompositionMode_Source);
++    const QRect glassRect = sidebarGlassRect();
++    const QRegion dirty = event->region();
++    painter.setClipRegion(dirty - QRegion(glassRect));
++    painter.fillRect(rect(), palette().color(QPalette::Window));
++    if (!glassRect.isEmpty()) {
++        painter.setClipRegion(dirty & QRegion(glassRect));
++        painter.fillRect(glassRect, m_sidebarGlassColor.isValid() ? m_sidebarGlassColor : palette().color(QPalette::AlternateBase));
++    }
++}
++
++bool DolphinMainWindow::eventFilter(QObject *watched, QEvent *event)
++{
++    if (m_placesPanel && watched == m_placesPanel->parentWidget()) {
++        switch (event->type()) {
++        case QEvent::Move:
++        case QEvent::Resize:
++        case QEvent::Show:
++        case QEvent::Hide:
++            updateSidebarGlass();
++            break;
++        default:
++            break;
++        }
++    }
++    return KXmlGuiWindow::eventFilter(watched, event);
++}
++
++void DolphinMainWindow::changeEvent(QEvent *event)
++{
++    KXmlGuiWindow::changeEvent(event);
++    if (event->type() == QEvent::PaletteChange) {
++        updateSidebarGlass();
++    }
++}
++
+ void DolphinMainWindow::closeEvent(QCloseEvent *event)
+ {
+     // Find out if Dolphin is closed directly by the user or
+@@ -2389,6 +2473,20 @@ void DolphinMainWindow::setupDockWidgets()
+     m_placesPanel = new PlacesPanel(placesDock);
+     m_placesPanel->setCustomContextMenuActions({lockLayoutAction});
+     placesDock->setWidget(m_placesPanel);
++    // The sidebar has no ground of its own: the window paints the glass
++    // behind it. Its labels use the interface font, Geist (ADR-0372).
++    m_placesPanel->setFrameShape(QFrame::NoFrame);
++    m_placesPanel->viewport()->setAutoFillBackground(false);
++    {
++        QPalette sidebarPalette = m_placesPanel->palette();
++        sidebarPalette.setColor(QPalette::Base, Qt::transparent);
++        m_placesPanel->setPalette(sidebarPalette);
++        QFont sidebarFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
++        sidebarFont.setPointSizeF(font().pointSizeF());
++        sidebarFont.setWeight(QFont::Medium);
++        m_placesPanel->setFont(sidebarFont);
++    }
++    placesDock->installEventFilter(this);
+ 
+     createPanelAction(QIcon::fromTheme(QStringLiteral("compass")), Qt::Key_F9, placesDock, QStringLiteral("show_places_panel"));
+ 
+diff --git a/src/dolphinmainwindow.h b/src/dolphinmainwindow.h
+index ecc84b9..a895640 100644
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -275,6 +275,13 @@ protected:
+     /** Sets a sane initial window size **/
+     QSize sizeHint() const override;
+ 
++    /** Paints the window ground: opaque, and glass behind the sidebar. */
++    void paintEvent(QPaintEvent *event) override;
++
++    /** Follows the sidebar's geometry and the theme for the glass. */
++    bool eventFilter(QObject *watched, QEvent *event) override;
++    void changeEvent(QEvent *event) override;
++
+ protected Q_SLOTS:
+     /**
+      * Calls the base method KXmlGuiWindow::saveNewToolbarConfig().
+@@ -728,6 +735,16 @@ private:
+      */
+     bool addHamburgerMenuToToolbar();
+ 
++    /** The part of the window behind the docked sidebar, or an empty rectangle. */
++    QRect sidebarGlassRect() const;
++
++    /**
++     * Reads whether the sidebar is glass (blur available in the compositor
++     * and transparency not reduced by the user), its colour, and asks the
++     * compositor to blur behind it.
++     */
++    void updateSidebarGlass();
++
+     /** Creates an action representing an item in the URL navigator history */
+     static QAction *urlNavigatorHistoryAction(const KUrlNavigator *urlNavigator, int historyIndex, QObject *parent = nullptr);
+ 
+@@ -760,6 +777,8 @@ private:
+ 
+     TerminalPanel *m_terminalPanel;
+     PlacesPanel *m_placesPanel;
++    bool m_sidebarGlass = false;
++    QColor m_sidebarGlassColor;
+     bool m_tearDownFromPlacesRequested;
+ 
+     KToolBarPopupAction *m_backAction;

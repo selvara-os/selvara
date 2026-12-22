@@ -1,0 +1,87 @@
+# The held stack (ADR-0711): Debian source packages whose binaries stay at
+# the versions an update of ours was tested with. build/scripts/held-stack.py
+# turns this list into @DISTRO_ID@-held-stack.pref on the tested system.
+# One source name or fnmatch pattern per line.
+
+# KWin and the Plasma 6.3 release it belongs to: our decoration and effects
+# are built against KWin's private interface; the shell, Settings and the
+# session use the Plasma libraries, QML modules and services.
+kwin
+kdecoration
+kwayland
+layer-shell-qt
+kglobalacceld
+kscreenlocker
+kpipewire
+libkscreen
+libksysguard
+libplasma
+plasma-activities
+plasma-activities-stats
+plasma-workspace
+plasma-desktop
+plasma-integration
+plasma5support
+plasma-nm
+plasma-pa
+plasma-disks
+plasma-systemmonitor
+plasma-thunderbolt
+bluedevil
+breeze
+qqc2-breeze-style
+powerdevil
+polkit-kde-agent-1
+xdg-desktop-portal-kde
+kactivitymanagerd
+kinfocenter
+kscreen
+ksystemstats
+kwallet-pam
+kde-cli-tools
+kde-gtk-config
+sddm-kcm
+systemsettings
+milou
+drkonqi
+ocean-sound-theme
+oxygen-sounds
+
+# Qt 6 and KDE Frameworks 6.
+qt6-*
+kf6-*
+
+# KDE libraries in C++ that our own programs link against.
+dolphin
+baloo-widgets
+kpmcore
+calamares
+packagekit-qt
+pulseaudio-qt
+phonon
+
+# Graphics: Mesa and the DRM library, the Nvidia driver and its parts.
+mesa
+libdrm
+nvidia-graphics-drivers*
+nvidia-settings*
+nvidia-modprobe
+nvidia-persistenced
+nvidia-open-gpu-kernel-modules
+nvidia-support
+egl-wayland*
+egl-gbm
+
+# The kernel and the firmware of the devices.
+linux
+linux-signed-amd64
+linux-signed-arm64
+firmware-nonfree
+firmware-free
+firmware-sof
+
+# Sound, screen sharing and the portals.
+pipewire
+wireplumber
+xdg-desktop-portal
+xdg-desktop-portal-gtk

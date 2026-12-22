@@ -1,0 +1,27 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# live-build installs every firmware package of Debian (--firmware-chroot).
+# These ones are for hardware that does not exist in laptops and desktops:
+# server network cards and switches (Netronome, Marvell Prestera, Cavium,
+# QLogic, Myricom, NetXen, Broadcom NetXtreme II), NVIDIA's data-centre GSP
+# firmware, and Qualcomm phone and Arm-laptop SoC firmware (amd64 only). Every
+# Wi-Fi, graphics, Bluetooth, audio, camera and wired network firmware of
+# desktops and laptops stays (ADR-0701).
+set -eu
+
+packages="firmware-netronome firmware-marvell-prestera firmware-cavium
+firmware-qlogic firmware-myricom firmware-netxen firmware-bnx2x firmware-bnx2
+firmware-nvidia-tesla-535-gsp"
+[ "$(dpkg --print-architecture)" = amd64 ] && packages="${packages} firmware-qcom-soc"
+
+installed=""
+for package in ${packages}; do
+    if dpkg-query -W -f='${Status}\n' "${package}" 2>/dev/null | grep -q '^install ok installed'; then
+        installed="${installed} ${package}"
+    fi
+done
+[ -n "${installed}" ] || exit 0
+# shellcheck disable=SC2086
+DEBIAN_FRONTEND=noninteractive apt-get purge --yes ${installed}
+echo "firmware-trim: removed${installed}"

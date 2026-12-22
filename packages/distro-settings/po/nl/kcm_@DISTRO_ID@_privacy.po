@@ -1,0 +1,91 @@
+# Dutch translation of kcm_@DISTRO_ID@_privacy.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_privacy\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title"
+msgid "@DISTRO_NAME@ collects nothing"
+msgstr "@DISTRO_NAME@ verzamelt niets"
+
+msgctxt "@info"
+msgid "There is no telemetry, no usage statistics and no automatic crash reporting. This page lists what can use the internet, and what does so from the start."
+msgstr "Er is geen telemetrie, geen gebruiksstatistiek en geen automatische crashmelding. Op deze pagina staat wat het internet kan gebruiken en wat dat vanaf het begin doet."
+
+msgctxt "@title:group"
+msgid "Only if you turn it on"
+msgstr "Alleen als je het aanzet"
+
+msgctxt "@option:check"
+msgid "Set the time from the internet"
+msgstr "Tijd via internet instellen"
+
+msgctxt "@info"
+msgid "Asks a time server for the exact time now and then. The server sees your IP address. Changing this asks for the administrator password."
+msgstr "Vraagt af en toe de exacte tijd aan een tijdserver. De server ziet je IP-adres. Om dit te wijzigen is het beheerderswachtwoord nodig."
+
+msgctxt "@option:check"
+msgid "Offer to report crashes"
+msgstr "Aanbieden om crashes te melden"
+
+msgctxt "@info"
+msgid "When an application crashes, you see the whole report first and can edit it. If you agree, it opens a report on the project's issue tracker in your browser, ready for you to submit. Nothing is ever sent on its own."
+msgstr "Als een app crasht, zie je eerst het hele rapport en kun je het aanpassen. Als je akkoord gaat, opent er in je browser een melding in de probleemtracker van het project, klaar om door jou te worden verstuurd. Er wordt nooit iets vanzelf verstuurd."
+
+msgctxt "@title:group"
+msgid "Only while you use them"
+msgstr "Alleen terwijl je ze gebruikt"
+
+msgctxt "@label"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@info"
+msgid "Contacts Flathub and the Debian archive to list, install and update applications, only while it is open."
+msgstr "Neemt contact op met Flathub en het Debian-archief om apps te tonen, te installeren en bij te werken, alleen terwijl hij open is."
+
+msgctxt "@label"
+msgid "Software updates"
+msgstr "Software-updates"
+
+msgctxt "@info"
+msgid "On an installed system, security fixes from Debian are looked for once a day and installed without restarting; you can turn this off in Software Update. Nothing else is installed until you choose. A trial session checks for nothing."
+msgstr "Beveiligingsfixes van Debian worden één keer per dag gezocht en zonder herstart geïnstalleerd; dit kun je uitzetten in Software-update. Verder wordt niets geïnstalleerd tot je het kiest. Een proefsessie controleert niets."
+
+msgctxt "@label"
+msgid "Web browser"
+msgstr "Webbrowser"
+
+msgctxt "@info"
+msgid "Connects to the sites you visit. Every browser has its own privacy rules; read them in the browser's own settings."
+msgstr "Maakt verbinding met de sites die je bezoekt. Elke browser heeft eigen privacyregels; lees ze in de instellingen van de browser."
+
+msgctxt "@label"
+msgid "Applications you install"
+msgstr "Apps die je installeert"
+
+msgctxt "@info"
+msgid "Follow their own privacy rules."
+msgstr "Volgen hun eigen privacyregels."
+
+msgctxt "@label"
+msgid "Security updates"
+msgstr "Beveiligingsupdates"
+
+msgctxt "@info"
+msgid "On from the start. Once a day the computer asks the update servers of Debian and of @DISTRO_NAME@ what is new, and installs the fixes published by Debian. The servers see your IP address. You can turn this off in Software Update."
+msgstr "Vanaf het begin ingeschakeld. Eén keer per dag vraagt de computer de updateservers van Debian en @DISTRO_NAME@ wat er nieuw is en installeert de door Debian gepubliceerde correcties. De servers zien uw IP-adres. U kunt dit uitschakelen bij Software-update."
+
+msgctxt "@label"
+msgid "Coding assistants"
+msgstr "Programmeerassistenten"

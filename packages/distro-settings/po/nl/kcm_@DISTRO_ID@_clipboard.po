@@ -1,0 +1,121 @@
+# Dutch translation of kcm_@DISTRO_ID@_clipboard.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_clipboard\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "History:"
+msgstr "Geschiedenis:"
+
+msgctxt "@info"
+msgid "Pinned items are kept until you remove them."
+msgstr "Vastgezette items blijven bewaard tot je ze verwijdert."
+
+msgctxt "@option:check"
+msgid "Keep a history of copied text"
+msgstr "Geschiedenis van gekopieerde tekst bijhouden"
+
+msgctxt "@label:spinbox"
+msgid "Keep up to:"
+msgstr "Bewaren tot:"
+
+msgctxt "@item:valuesuffix"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 item"
+msgstr[1] "%1 items"
+
+msgctxt "@label accessible name"
+msgid "Number of items to keep"
+msgstr "Aantal items om te bewaren"
+
+msgctxt "@label:listbox"
+msgid "Forget items after:"
+msgstr "Items vergeten na:"
+
+msgctxt "@item:inlistbox"
+msgid "1 day"
+msgstr "1 dag"
+
+msgctxt "@item:inlistbox"
+msgid "1 week"
+msgstr "1 week"
+
+msgctxt "@item:inlistbox"
+msgid "1 month"
+msgstr "1 maand"
+
+msgctxt "@item:inlistbox"
+msgid "3 months"
+msgstr "3 maanden"
+
+msgctxt "@item:inlistbox"
+msgid "1 year"
+msgstr "1 jaar"
+
+msgctxt "@action:button"
+msgid "Clear History…"
+msgstr "Geschiedenis wissen…"
+
+msgctxt "@title:group"
+msgid "Never record"
+msgstr "Nooit opslaan"
+
+msgctxt "@info"
+msgid "Text copied in every application is recorded."
+msgstr "Tekst die je in elke app kopieert, wordt opgeslagen."
+
+msgctxt "@action:button %1 is an application name"
+msgid "Record %1 again"
+msgstr "%1 weer opslaan"
+
+msgctxt "@action:button"
+msgid "Add Application…"
+msgstr "App toevoegen…"
+
+msgctxt "@title:group"
+msgid "Always"
+msgstr "Altijd"
+
+msgctxt "@info"
+msgid "Passwords copied from a password manager are never recorded. The history is stored only on this computer, in a file only you can read, and clearing it removes it from the disk."
+msgstr "Wachtwoorden die je uit een wachtwoordbeheerder kopieert, worden nooit opgeslagen. De geschiedenis staat alleen op deze computer, in een bestand dat alleen jij kunt lezen, en wissen verwijdert hem van de schijf."
+
+msgctxt "@title:window"
+msgid "Clear Clipboard History?"
+msgstr "Klembordgeschiedenis wissen?"
+
+msgctxt "@info"
+msgid "Every item, pinned ones too, is deleted from the disk. This cannot be undone."
+msgstr "Alle items, ook vastgezette, worden van de schijf verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgctxt "@action:button"
+msgid "Clear History"
+msgstr "Geschiedenis wissen"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "@title:window"
+msgid "Never Record Copies From"
+msgstr "Kopieën nooit opslaan uit"
+
+msgctxt "@label accessible name"
+msgid "Search applications"
+msgstr "Apps zoeken"
+
+msgctxt "@info accessible name"
+msgid "Applications"
+msgstr "Toepassingen"

@@ -1,0 +1,28 @@
+Source: @DISTRO_ID@-groves
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libpipewire-0.3-dev (>= 1.4),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-groves
+Architecture: any
+Depends: systemd (>= 257),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Groves for @DISTRO_NAME@: apps of the Groves not in use sleep
+ A Grove is a named set of apps, windows and desktops. This package holds
+ the service that puts the apps of the Groves not in use to sleep with the
+ kernel's cgroup freezer, so they use no processor time and their memory
+ can be compressed, and wakes them at once when their Grove is opened
+ again. Apps that play audio, are in a call or share the screen, download,
+ or that the user marked to keep running stay awake.

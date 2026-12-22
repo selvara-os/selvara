@@ -1,0 +1,23 @@
+#!/usr/sbin/nft -f
+# The @DISTRO_NAME@ firewall (ADR-0191): nothing from the network reaches
+# this computer unless it answers a connection the computer opened.
+# Outgoing traffic is not filtered. Rules an administrator adds go in
+# /etc/@DISTRO_ID@/firewall.d/*.nft, inside the input chain.
+
+table inet @DISTRO_ID@ {
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+
+        # Network errors and IPv6 neighbour discovery.
+        meta l4proto { icmp, ipv6-icmp } accept
+        # Addresses from the network's DHCP server (IPv4 and IPv6).
+        udp sport 67 udp dport 68 accept
+        udp sport 547 udp dport 546 accept
+
+        include "/etc/@DISTRO_ID@/firewall.d/*.nft"
+    }
+}

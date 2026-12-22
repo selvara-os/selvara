@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-security;",
+    "KPlugin": {
+        "Description": "What collects data and what can use the internet",
+        "Description[de]": "Was Daten sammelt und was das Internet nutzen kann",
+        "Description[es]": "Qué recopila datos y qué puede usar internet",
+        "Description[fr]": "Ce qui collecte des données et ce qui peut utiliser Internet",
+        "Description[it]": "Cosa raccoglie dati e cosa può usare internet",
+        "Description[nl]": "Wat gegevens verzamelt en wat internet kan gebruiken",
+        "Icon": "preferences-system-privacy",
+        "Name": "Privacy",
+        "Name[de]": "Datenschutz",
+        "Name[es]": "Privacidad",
+        "Name[fr]": "Confidentialité",
+        "Name[it]": "Privacy",
+        "Name[nl]": "Privacy"
+    },
+    "X-KDE-Keywords": "privacy,telemetry,network,internet,crash,report,time,ntp,data",
+    "X-KDE-Keywords[it]": "privacy,telemetria,rete,internet,crash,segnalazione,ora,ntp,dati",
+    "X-KDE-System-Settings-Parent-Category": "security-privacy",
+    "X-KDE-Weight": 1
+}

@@ -1,0 +1,496 @@
+# French translation of @DISTRO_ID@-rings.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-rings\n"
+"PO-Revision-Date: 2026-11-15 06:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@info why a ring was made"
+msgid "Before an update"
+msgstr "Avant une mise à jour"
+
+msgctxt "@info why a ring was made"
+msgid "Before installing or removing apps"
+msgstr "Avant d'installer ou de supprimer des apps"
+
+msgctxt "@info why a ring was made"
+msgid "Before installing a driver"
+msgstr "Avant d'installer un pilote"
+
+msgctxt "@info why a ring was made"
+msgid "Before going back"
+msgstr "Avant de revenir en arrière"
+
+msgctxt "@info why a ring was made"
+msgid "Made by you"
+msgstr "Créé par vous"
+
+msgctxt "@info:shell"
+msgid "Rings can only be made on an installed system."
+msgstr "Les anneaux ne peuvent être créés que sur un système installé."
+
+msgctxt "@info:shell"
+msgid "No ring was made: permission was not given."
+msgstr "Aucun anneau n'a été créé : l'autorisation n'a pas été donnée."
+
+msgctxt "@info:shell"
+msgid "The ring could not be made."
+msgstr "L'anneau n'a pas pu être créé."
+
+msgctxt "@info:shell %1 is a ring's name"
+msgid "Made the ring %1."
+msgstr "Anneau %1 créé."
+
+msgctxt "@info:shell"
+msgid "always kept"
+msgstr "toujours conservé"
+
+msgctxt "@title notification"
+msgid "Rings need your attention"
+msgstr "Les anneaux ont besoin de vous"
+
+msgctxt "@info notification"
+msgid "Free space on the disk is running low. Choose which Rings to keep: nothing is deleted without you."
+msgstr "L'espace libre sur le disque diminue. Choisissez les anneaux à garder : rien n'est supprimé sans vous."
+
+msgctxt "@info notification %1 is a number"
+msgid "There are more Rings than the %1 you chose. Choose what to do: nothing is deleted without you."
+msgstr "Il y a plus d'anneaux que les %1 que vous avez choisis. Choisissez quoi faire : rien n'est supprimé sans vous."
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Rings"
+msgstr "@DISTRO_BRAND@ Anneaux"
+
+msgctxt "@action:button"
+msgid "Open Rings"
+msgstr "Ouvrir Anneaux"
+
+msgctxt "@info"
+msgid "Go back to how the system was before a change"
+msgstr "Revenez à l'état du système avant une modification"
+
+msgctxt "@info:shell"
+msgid "Make a ring now, with an optional note"
+msgstr "Créer un anneau maintenant, avec une note facultative"
+
+msgctxt "@info %1 is a date, %2 a time of day"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info accessible: %1 why the ring was made, %2 its date and time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info separator between the names of apps"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info %1 is a date, %2 a time of day"
+msgid "%1 at %2"
+msgstr "%1 à %2"
+
+msgctxt "@info"
+msgid "Always kept: the last ring made before an update."
+msgstr "Toujours conservé : le dernier anneau créé avant une mise à jour."
+
+msgctxt "@title:group"
+msgid "Since this ring"
+msgstr "Depuis cet anneau"
+
+msgctxt "@title:group"
+msgid "Until the next ring"
+msgstr "Jusqu'à l'anneau suivant"
+
+msgctxt "@info"
+msgid "Nothing in the system changed."
+msgstr "Rien n'a changé dans le système."
+
+msgctxt "@info"
+msgid "What changed is not known yet."
+msgstr "Ce qui a changé n'est pas encore connu."
+
+msgctxt "@label"
+msgid "Updates"
+msgstr "Mises à jour"
+
+msgctxt "@info"
+msgid "%1 part of the system was updated"
+msgid_plural "%1 parts of the system were updated"
+msgstr[0] "%1 partie du système a été mise à jour"
+msgstr[1] "%1 parties du système ont été mises à jour"
+
+msgctxt "@label"
+msgid "Apps installed"
+msgstr "Apps installées"
+
+msgctxt "@label"
+msgid "Apps removed"
+msgstr "Apps supprimées"
+
+msgctxt "@label"
+msgid "Other parts of the system"
+msgstr "Autres parties du système"
+
+msgctxt "@info %1 and %2 are numbers"
+msgid "%1 added, %2 removed"
+msgstr "%1 ajoutées, %2 supprimées"
+
+msgctxt "@label"
+msgid "System settings"
+msgstr "Réglages du système"
+
+msgctxt "@info"
+msgid "%1 settings file changed"
+msgid_plural "%1 settings files changed"
+msgstr[0] "%1 fichier de réglages modifié"
+msgstr[1] "%1 fichiers de réglages modifiés"
+
+msgctxt "@action:button"
+msgid "Hide"
+msgstr "Masquer"
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Afficher"
+
+msgctxt "@action:button"
+msgid "Hide the settings files"
+msgstr "Masquer les fichiers de réglages"
+
+msgctxt "@action:button"
+msgid "Show the settings files"
+msgstr "Afficher les fichiers de réglages"
+
+msgctxt "@action:button"
+msgid "Going Back at the Next Restart"
+msgstr "Retour au prochain redémarrage"
+
+msgctxt "@action:button"
+msgid "Go Back to This Ring…"
+msgstr "Revenir à cet anneau…"
+
+msgctxt "@action:button"
+msgid "Recover Files…"
+msgstr "Récupérer des fichiers…"
+
+msgctxt "@action:button"
+msgid "Delete Ring…"
+msgstr "Supprimer l'anneau…"
+
+msgctxt "@info"
+msgid "This ring is always kept, so you can go back if an update goes wrong."
+msgstr "Cet anneau est toujours conservé, pour pouvoir revenir en arrière si une mise à jour se passe mal."
+
+msgctxt "@info"
+msgid "The system goes back to this ring at the next restart."
+msgstr "Le système revient à cet anneau au prochain redémarrage."
+
+msgctxt "@info"
+msgid "The computer is running from this ring."
+msgstr "L'ordinateur fonctionne depuis cet anneau."
+
+msgctxt "@info the name of a folder in the home folder"
+msgid "Recovered from Rings"
+msgstr "Récupérés des anneaux"
+
+msgctxt "@info added to the name of a recovered file, %1 is a date"
+msgid "from the ring of %1"
+msgstr "de l'anneau du %1"
+
+msgctxt "@info"
+msgid "The item already there could not be moved to the Trash, so nothing was copied."
+msgstr "L'élément déjà présent n'a pas pu être mis à la corbeille, donc rien n'a été copié."
+
+msgctxt "@info"
+msgid "An item with this name is already there. Nothing was copied."
+msgstr "Un élément de ce nom existe déjà. Rien n'a été copié."
+
+msgctxt "@info"
+msgid "The copy could not be written there. Choose another folder."
+msgstr "La copie n'a pas pu être écrite à cet endroit. Choisissez un autre dossier."
+
+msgctxt "@info %1 is a number of files"
+msgid "Copied. %1 file only the system can read was left out."
+msgid_plural "Copied. %1 files only the system can read were left out."
+msgstr[0] "Copié. %1 fichier que seul le système peut lire a été laissé de côté."
+msgstr[1] "Copié. %1 fichiers que seul le système peut lire ont été laissés de côté."
+
+msgctxt "@info"
+msgid "Copied."
+msgstr "Copié."
+
+msgctxt "@action:button back to the list of rings"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@title %1 is a date and time"
+msgid "Files of the ring of %1"
+msgstr "Fichiers de l'anneau du %1"
+
+msgctxt "@info"
+msgid "Rings hold the system's files, read-only. Your home folder is not part of them."
+msgstr "Les anneaux contiennent les fichiers du système, en lecture seule. Votre dossier personnel n'en fait pas partie."
+
+msgctxt "@action:button"
+msgid "Up"
+msgstr "Remonter"
+
+msgctxt "@info accessible %1 is a folder"
+msgid "Folder %1"
+msgstr "Dossier %1"
+
+msgctxt "@label accessible"
+msgid "Files of the ring"
+msgstr "Fichiers de l'anneau"
+
+msgctxt "@info accessible %1 is a file name"
+msgid "%1, only the system can read it"
+msgstr "%1, seul le système peut le lire"
+
+msgctxt "@info"
+msgid "Only the system can read this"
+msgstr "Seul le système peut le lire"
+
+msgctxt "@info %1 is a folder"
+msgid "Copies go to %1"
+msgstr "Les copies vont dans %1"
+
+msgctxt "@action:button"
+msgid "Change Folder…"
+msgstr "Changer de dossier…"
+
+msgctxt "@action:button"
+msgid "Show Copy"
+msgstr "Afficher la copie"
+
+msgctxt "@action:button"
+msgid "Copying…"
+msgstr "Copie…"
+
+msgctxt "@action:button"
+msgid "Copy Out"
+msgstr "Copier"
+
+msgctxt "@title:window"
+msgid "Where to Put the Copies"
+msgstr "Où placer les copies"
+
+msgctxt "@title:window"
+msgid "Already There"
+msgstr "Déjà présent"
+
+msgctxt "@info %1 is a file or folder name, %2 a folder"
+msgid "“%1” is already in %2. Keep both, or replace it? A replaced item goes to the Trash."
+msgstr "« %1 » est déjà dans %2. Garder les deux ou le remplacer ? Un élément remplacé va à la corbeille."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "@action:button"
+msgid "Replace"
+msgstr "Remplacer"
+
+msgctxt "@action:button"
+msgid "Keep Both"
+msgstr "Garder les deux"
+
+msgctxt "@label accessible"
+msgid "Rings, the newest outside"
+msgstr "Anneaux, le plus récent à l'extérieur"
+
+msgctxt "@title:window"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@info"
+msgid "Ring made."
+msgstr "Anneau créé."
+
+msgctxt "@info"
+msgid "The ring could not be made."
+msgstr "L'anneau n'a pas pu être créé."
+
+msgctxt "@info"
+msgid "Going back could not be prepared. The system stays as it is."
+msgstr "Le retour en arrière n'a pas pu être préparé. Le système reste tel quel."
+
+msgctxt "@info"
+msgid "The system stays as it is."
+msgstr "Le système reste tel quel."
+
+msgctxt "@info"
+msgid "Ring deleted."
+msgstr "Anneau supprimé."
+
+msgctxt "@info"
+msgid "The ring could not be deleted."
+msgstr "L'anneau n'a pas pu être supprimé."
+
+msgctxt "@info"
+msgid "The setting could not be changed."
+msgstr "Le réglage n'a pas pu être modifié."
+
+msgctxt "@info"
+msgid "The ring could not be opened."
+msgstr "L'anneau n'a pas pu être ouvert."
+
+msgctxt "@title"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@info"
+msgid "%1 ring of the system, the newest outside"
+msgid_plural "%1 rings of the system, the newest outside"
+msgstr[0] "%1 anneau du système, le plus récent à l'extérieur"
+msgstr[1] "%1 anneaux du système, le plus récent à l'extérieur"
+
+msgctxt "@info"
+msgid "Points in time the system can go back to."
+msgstr "Des moments auxquels le système peut revenir."
+
+msgctxt "@action:button"
+msgid "New Ring…"
+msgstr "Nouvel anneau…"
+
+msgctxt "@info"
+msgid "Rings are made on an installed system. In this trial session nothing is kept."
+msgstr "Les anneaux sont créés sur un système installé. Dans cette session d'essai, rien n'est conservé."
+
+msgctxt "@info"
+msgid "Rings need the disk layout @DISTRO_NAME@ sets up when it is installed. This computer's disk is set up differently, so no rings can be made."
+msgstr "Les anneaux nécessitent l'organisation du disque que @DISTRO_NAME@ met en place à l'installation. Le disque de cet ordinateur est organisé autrement, donc aucun anneau ne peut être créé."
+
+msgctxt "@info %1 is a date and time"
+msgid "The system goes back to the ring of %1 when the computer restarts. The files in your home folder stay as they are."
+msgstr "Le système revient à l'anneau du %1 au redémarrage de l'ordinateur. Les fichiers de votre dossier personnel restent tels quels."
+
+msgctxt "@action:button"
+msgid "Restart Now"
+msgstr "Redémarrer maintenant"
+
+msgctxt "@action:button"
+msgid "Don't Go Back"
+msgstr "Ne pas revenir en arrière"
+
+msgctxt "@info %1 is a date and time"
+msgid "The computer started from the ring of %1. Changes to the system made now are not kept. To keep this ring, go back to it."
+msgstr "L'ordinateur a démarré depuis l'anneau du %1. Les modifications du système faites maintenant ne sont pas conservées. Pour garder cet anneau, revenez-y."
+
+msgctxt "@info %1 is a date and time"
+msgid "The system went back to the ring of %1. The system as it was before is kept in the ring “Before going back”, if you want to return to it."
+msgstr "Le système est revenu à l'anneau du %1. Le système tel qu'il était avant est conservé dans l'anneau « Avant de revenir en arrière », si vous voulez y retourner."
+
+msgctxt "@action:button"
+msgid "Show It"
+msgstr "Le montrer"
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "@info %1 is a percentage"
+msgid "Free space on the disk is below %1%. Rings take part of it. Nothing is deleted without you: choose what to do."
+msgstr "L'espace libre sur le disque est inférieur à %1 %. Les anneaux en occupent une partie. Rien n'est supprimé sans vous : choisissez quoi faire."
+
+msgctxt "@info %1 and %2 are numbers"
+msgid "There are %1 rings, more than the %2 you chose. Nothing is deleted without you: choose what to do."
+msgstr "Il y a %1 anneaux, plus que les %2 que vous avez choisis. Rien n'est supprimé sans vous : choisissez quoi faire."
+
+msgctxt "@action:button"
+msgid "Delete the Oldest…"
+msgstr "Supprimer le plus ancien…"
+
+msgctxt "@action:button"
+msgid "Allow Less Free Space"
+msgstr "Accepter moins d'espace libre"
+
+msgctxt "@action:button"
+msgid "Allow More Rings"
+msgstr "Autoriser plus d'anneaux"
+
+msgctxt "@action:button"
+msgid "Pause Automatic Rings"
+msgstr "Suspendre les anneaux automatiques"
+
+msgctxt "@info"
+msgid "No rings yet"
+msgstr "Aucun anneau pour l'instant"
+
+msgctxt "@info"
+msgid "A ring is made before every update and before important changes to the system. You can make one now, too."
+msgstr "Un anneau est créé avant chaque mise à jour et avant les changements importants du système. Vous pouvez aussi en créer un maintenant."
+
+msgctxt "@title:window"
+msgid "New Ring"
+msgstr "Nouvel anneau"
+
+msgctxt "@info"
+msgid "A ring keeps the system as it is now, so you can go back to it. It takes a moment and little space. Your home folder is not part of it."
+msgstr "Un anneau garde le système tel qu'il est maintenant, pour pouvoir y revenir. Cela prend un instant et peu d'espace. Votre dossier personnel n'en fait pas partie."
+
+msgctxt "@info:placeholder"
+msgid "A note, for example: before trying a new printer"
+msgstr "Une note, par exemple : avant d'essayer une nouvelle imprimante"
+
+msgctxt "@label accessible"
+msgid "Note"
+msgstr "Note"
+
+msgctxt "@action:button"
+msgid "Make Ring"
+msgstr "Créer l'anneau"
+
+msgctxt "@title:window %1 is a date and time"
+msgid "Go back to the ring of %1?"
+msgstr "Revenir à l'anneau du %1 ?"
+
+msgctxt "@info"
+msgid "The system goes back to how it was then. The computer restarts to do it: apps ask you to save your work first."
+msgstr "Le système revient à son état d'alors. L'ordinateur redémarre pour cela : les apps vous proposent d'abord d'enregistrer votre travail."
+
+msgctxt "@info"
+msgid "The files in your home folder stay exactly as they are."
+msgstr "Les fichiers de votre dossier personnel restent exactement tels quels."
+
+msgctxt "@info %1 is a list of apps"
+msgid "Apps installed after this ring will be gone: %1."
+msgstr "Les apps installées après cet anneau disparaîtront : %1."
+
+msgctxt "@info %1 is a list of apps"
+msgid "Apps removed after this ring will be back: %1."
+msgstr "Les apps supprimées après cet anneau reviendront : %1."
+
+msgctxt "@info"
+msgid "%1 update made after this ring will be undone."
+msgid_plural "%1 updates made after this ring will be undone."
+msgstr[0] "%1 mise à jour faite après cet anneau sera annulée."
+msgstr[1] "%1 mises à jour faites après cet anneau seront annulées."
+
+msgctxt "@info"
+msgid "First a ring of the system as it is now is made, so you can come back to it."
+msgstr "D'abord, un anneau du système tel qu'il est maintenant est créé, pour pouvoir y revenir."
+
+msgctxt "@action:button"
+msgid "Restart and Go Back"
+msgstr "Redémarrer et revenir"
+
+msgctxt "@title:window %1 is a date and time"
+msgid "Delete the ring of %1?"
+msgstr "Supprimer l'anneau du %1 ?"
+
+msgctxt "@info"
+msgid "You can't go back to this ring afterwards. This can't be undone. The other rings stay."
+msgstr "Vous ne pourrez plus revenir à cet anneau ensuite. C'est définitif. Les autres anneaux restent."
+
+msgctxt "@action:button"
+msgid "Delete Ring"
+msgstr "Supprimer l'anneau"

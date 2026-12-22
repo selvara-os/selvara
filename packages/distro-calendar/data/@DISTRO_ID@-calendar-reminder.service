@@ -1,0 +1,9 @@
+[Unit]
+Description=Deliver Selvara Calendar reminders
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/@DISTRO_ID@-calendar --deliver-reminders
+Environment=QT_QPA_PLATFORM=offscreen
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX

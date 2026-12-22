@@ -1,0 +1,115 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# APT hook (DPkg::Pre-Install-Pkgs, protocol version 2), before dpkg changes
+# anything (ADR-0940). Stops the two ways a computer meets a kernel and a
+# driver that do not work together, which leave dpkg half configured (the
+# driver's build fails while the kernel package is set up):
+#   - a kernel other than 6.12 is about to be installed on a computer that
+#     kernel-policy keeps on 6.12;
+#   - a package whose module is known not to build for the newer kernel
+#     (kernel-needs, "dkms" rows) is about to be installed while the
+#     newer kernel's headers are installed or part of the same change.
+# The normal ways in (System Drivers, the installer, apt through its
+# preferences) never reach it; this catches an explicit "apt install".
+# Reads the plan on standard input: a "VERSION 2" line, the configuration up
+# to an empty line, then "package old compare new file" per package.
+# For tests: KERNEL_NEEDS, SELVARA_ROOT and KERNEL_POLICY (the policy tool).
+set -u
+
+root="${SELVARA_ROOT:-}"
+table="${KERNEL_NEEDS:-${root}/usr/share/@DISTRO_ID@/kernel-needs}"
+policy="${KERNEL_POLICY:-/usr/libexec/@DISTRO_ID@/kernel-policy}"
+series=6.12
+
+[ -r "${table}" ] || exit 0
+
+lang="$(sed -n 's/^LANG=["]\{0,1\}\([^"._]*\).*/\1/p' "${root}/etc/default/locale" 2>/dev/null | tail -n1)"
+
+message_newer_kernel() {
+    case "${lang}" in
+        it) printf '%s\n' "Il nucleo del sistema $1 non viene installato: un driver di questo computer (${2}) non funziona ancora con il nucleo più recente." "Il computer resta sul nucleo ${series}. Nessuna modifica è stata fatta." ;;
+        *) printf '%s\n' "The newer system core ($1) is not installed: a driver of this computer (${2}) does not work with it yet." "The computer stays on system core ${series}. Nothing was changed." ;;
+    esac
+}
+
+message_driver() {
+    case "${lang}" in
+        it) printf '%s\n' "Il driver $1 non funziona ancora con il nucleo del sistema più recente, che è installato." "Per installarlo usa Impostazioni > Driver di sistema, che sceglie il nucleo adatto. Nessuna modifica è stata fatta." ;;
+        *) printf '%s\n' "The driver $1 does not work with the newest system core, which is installed." "Install it from Settings > System Drivers, which picks the right system core. Nothing was changed." ;;
+    esac
+}
+
+# Not the series the computer is kept on: "7.3.4-1~bpo13+1" and so on.
+other_series() {
+    case "$1" in
+        "${series}".*|"${series}"-*|*:"${series}".*) return 1 ;;
+    esac
+    return 0
+}
+
+# Package names of kernels: linux-image-7.3.4+deb13-amd64, linux-headers-7...
+kernel_version_of() {
+    case "$1" in
+        linux-image-[0-9]*|linux-headers-[0-9]*)
+            rest="${1#linux-image-}"
+            rest="${rest#linux-headers-}"
+            echo "${rest}" ;;
+        linux-image-amd64|linux-image-arm64|linux-headers-amd64|linux-headers-arm64)
+            echo "$2" ;;
+    esac
+}
+
+known_bad() {
+    while read -r kind name version result _; do
+        [ "${kind}" = dkms ] || continue
+        [ "${result}" = no ] || continue
+        # shellcheck disable=SC2254
+        case "$1" in ${name}) ;; *) continue ;; esac
+        # shellcheck disable=SC2254
+        case "$2" in ${version}) echo "${name}"; return 0 ;; esac
+    done < "${table}"
+    return 1
+}
+
+newer_kernel=""
+bad_driver=""
+while IFS= read -r line; do
+    [ -z "${line}" ] && break
+done
+while read -r package old compare new file; do
+    : "${old}" "${compare}"
+    case "${file}" in "**"*) continue ;; esac
+    version="$(kernel_version_of "${package}" "${new}")"
+    if [ -n "${version}" ] && other_series "${version}"; then
+        newer_kernel="${newer_kernel:-${version}}"
+        continue
+    fi
+    if bad="$(known_bad "${package}" "${new}")"; then
+        bad_driver="${bad_driver:-${package}}"
+        : "${bad}"
+    fi
+done
+
+# Headers of a newer kernel that are already installed count as part of the change.
+headers_installed() {
+    dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' 'linux-headers-[0-9]*' 2>/dev/null \
+        | awk -v keep="linux-headers-${series}." '$1 == "ii" && index($2, keep) != 1 { found = 1 } END { exit !found }'
+}
+
+if [ -n "${newer_kernel}" ] && [ -x "${policy}" ]; then
+    held="$("${policy}" status 2>/dev/null | sed -n 's/^series=//p')"
+    if [ "${held}" = "${series}" ]; then
+        why="$("${policy}" status 2>/dev/null | sed -n 's/^blocker=//p; s/^hold=//p' | head -n1 | cut -d' ' -f1)"
+        message_newer_kernel "${newer_kernel}" "${why:-driver}" >&2
+        exit 1
+    fi
+fi
+
+if [ -n "${bad_driver}" ]; then
+    if [ -n "${newer_kernel}" ] || headers_installed; then
+        message_driver "${bad_driver}" >&2
+        exit 1
+    fi
+fi
+exit 0

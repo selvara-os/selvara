@@ -1,0 +1,71 @@
+# Spanish translation of kcm_@DISTRO_ID@_graphics.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_graphics\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "Automatic runs ordinary apps on the power-saving card and games and heavy apps on the high-performance one, which turns off when no app uses it."
+msgstr "Automático usa la tarjeta de bajo consumo para las aplicaciones normales y la de alto rendimiento para juegos y aplicaciones pesadas, que se apaga cuando ninguna aplicación la usa."
+
+msgctxt "@label"
+msgid "Power saving"
+msgstr "Ahorro de energía"
+
+msgctxt "@label"
+msgid "Graphics card"
+msgstr "Tarjeta gráfica"
+
+msgctxt "@info"
+msgid "Draws the screen; uses little energy."
+msgstr "Dibuja la pantalla; consume poca energía."
+
+msgctxt "@label"
+msgid "High performance"
+msgstr "Alto rendimiento"
+
+msgctxt "@info"
+msgid "For games and heavy apps; uses more energy."
+msgstr "Para juegos y aplicaciones pesadas; consume más energía."
+
+msgctxt "@info"
+msgid "This computer has one graphics card: every app uses it."
+msgstr "Este ordenador tiene una sola tarjeta gráfica: todas las aplicaciones la usan."
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Buscar aplicaciones"
+
+msgctxt "@info"
+msgid "Automatic: high performance"
+msgstr "Automático: alto rendimiento"
+
+msgctxt "@info"
+msgid "Automatic: power saving"
+msgstr "Automático: ahorro de energía"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Power Saving"
+msgstr "Ahorro de energía"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "High Performance"
+msgstr "Alto rendimiento"
+
+msgctxt "@label accessible name, %1 is an app"
+msgid "Graphics card for %1"
+msgstr "Tarjeta gráfica para %1"

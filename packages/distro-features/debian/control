@@ -1,0 +1,16 @@
+Source: @DISTRO_ID@-features
+Section: misc
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-features
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Feature list and feature videos of @DISTRO_NAME@
+ The list of features and apps of the system, with which of them are
+ available to present, their short texts in six languages and their
+ settings, and the folder of the compressed feature videos.

@@ -1,0 +1,9 @@
+# Installed by @DISTRO_ID@-base (ADR-0263): the lock screen (kscreenlocker's
+# PAM service "kde"). As common-auth, but a wrong password is answered at
+# once (nodelay): the lock screen itself waits 1 minute after 5 wrong
+# passwords, then 5 minutes, then asks for a restart (ADR-0217).
+auth	[success=1 default=ignore]	pam_unix.so nullok nodelay
+auth	requisite			pam_deny.so
+auth	required			pam_permit.so
+-auth	optional			pam_kwallet5.so
+@include common-account

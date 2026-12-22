@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Pages of @DISTRO_NAME@ Settings",
+        "EnabledByDefault": true,
+        "Icon": "@DISTRO_ID@-settings",
+        "Name": "@DISTRO_NAME@ Settings pages"
+    }
+}

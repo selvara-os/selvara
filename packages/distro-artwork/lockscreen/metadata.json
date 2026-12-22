@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Description": "The @DISTRO_NAME@ lock screen",
+        "Id": "org.@DISTRO_ID@.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "@DISTRO_NAME@"
+    },
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-FallbackPackage": "org.kde.plasma.desktop"
+}

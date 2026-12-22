@@ -1,0 +1,574 @@
+# Italian translation of @DISTRO_ID@-welcome.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-welcome\n"
+"PO-Revision-Date: 2026-11-12 04:40+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:window"
+msgid "Welcome to @DISTRO_NAME@"
+msgstr "Benvenuto in @DISTRO_NAME@"
+
+msgctxt "@info:shell"
+msgid "Run only if the Welcome app was never finished."
+msgstr "Avvia solo se l'app Benvenuto non è mai stata completata."
+
+msgctxt "@info reason for reduced effects"
+msgid "This computer's NVIDIA graphics card runs on the free driver, which keeps it at low speed."
+msgstr "La scheda grafica NVIDIA di questo computer funziona con il driver libero, che la tiene a bassa velocità."
+
+msgctxt "@info reason for reduced effects"
+msgid "Graphics acceleration is not available on this computer."
+msgstr "Questo computer non ha l'accelerazione grafica attiva."
+
+msgctxt "@action:button"
+msgid "Skip and Use Defaults"
+msgstr "Salta e usa le scelte predefinite"
+
+msgctxt "@title"
+msgid "Welcome to @DISTRO_NAME@"
+msgstr "Benvenuto in @DISTRO_NAME@"
+
+msgctxt "@info"
+msgid "A few choices and you are ready. Each one applies right away, and all of them stay in System Settings."
+msgstr "Poche scelte e sei pronto. Ognuna si applica subito e le ritrovi tutte nelle Impostazioni di sistema."
+
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgctxt "@info"
+msgid "Light or dark, your accent color and the icons you prefer."
+msgstr "Chiaro o scuro, il colore di evidenziazione e le icone che preferisci."
+
+msgctxt "@option:radio appearance"
+msgid "Light"
+msgstr "Chiaro"
+
+msgctxt "@option:radio appearance"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@label"
+msgid "Accent color"
+msgstr "Colore di evidenziazione"
+
+msgctxt "@option:radio accent color"
+msgid "Selvara Green"
+msgstr "Verde Selvara"
+
+msgctxt "@option:radio accent color"
+msgid "Blue"
+msgstr "Blu"
+
+msgctxt "@option:radio accent color"
+msgid "Purple"
+msgstr "Viola"
+
+msgctxt "@option:radio accent color"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@option:radio accent color"
+msgid "Red"
+msgstr "Rosso"
+
+msgctxt "@option:radio accent color"
+msgid "Orange"
+msgstr "Arancione"
+
+msgctxt "@option:radio accent color"
+msgid "Yellow"
+msgstr "Giallo"
+
+msgctxt "@option:radio accent color"
+msgid "Graphite"
+msgstr "Grafite"
+
+msgctxt "@label"
+msgid "Icons"
+msgstr "Icone"
+
+msgctxt "@option:radio icon theme, the default icons"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@option:radio icon theme"
+msgid "Papirus"
+msgstr "Papirus"
+
+msgctxt "@title"
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+msgctxt "@info"
+msgid "Pick a picture for the desktop. It follows light and dark mode."
+msgstr "Scegli un'immagine per la scrivania. Segue la modalità chiara e scura."
+
+msgctxt "@title"
+msgid "Launcher"
+msgstr "Launcher"
+
+msgctxt "@option:radio launcher style"
+msgid "Full Screen"
+msgstr "Schermo intero"
+
+msgctxt "@info"
+msgid "Pages of large icons"
+msgstr "Pagine di icone grandi"
+
+msgctxt "@info"
+msgid "A panel that opens from its icon"
+msgstr "Un pannello che si apre dalla sua icona"
+
+msgctxt "@option:radio launcher style"
+msgid "Panel under Search"
+msgstr "Pannello sotto Cerca"
+
+msgctxt "@info"
+msgid "Your apps right under the search field"
+msgstr "Le tue app subito sotto il campo di ricerca"
+
+msgctxt "@title"
+msgid "Dock"
+msgstr "Dock"
+
+msgctxt "@info"
+msgid "The row of apps at the bottom of the screen."
+msgstr "La fila di app in fondo allo schermo."
+
+msgctxt "@option:check"
+msgid "Magnify icons under the pointer"
+msgstr "Ingrandisci le icone sotto il puntatore"
+
+msgctxt "@title"
+msgid "Keyboard Shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+msgctxt "@info"
+msgid "Which key copies, pastes and opens Search."
+msgstr "Quale tasto copia, incolla e apre Cerca."
+
+msgctxt "@option:radio shortcut scheme"
+msgid "macOS"
+msgstr "macOS"
+
+msgctxt "@info"
+msgid "The key next to the space bar is Command"
+msgstr "Il tasto accanto alla barra spaziatrice è Comando"
+
+msgctxt "@option:radio shortcut scheme"
+msgid "Linux"
+msgstr "Linux"
+
+msgctxt "@info"
+msgid "Ctrl for apps, Super for the desktop"
+msgstr "Ctrl per le app, Super per il desktop"
+
+msgctxt "@label"
+msgid "Window buttons"
+msgstr "Pulsanti delle finestre"
+
+msgctxt "@info"
+msgid "Where close, minimize and zoom sit in every window."
+msgstr "Dove stanno chiudi, riduci e ingrandisci in ogni finestra."
+
+msgctxt "@option:radio window buttons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio window buttons"
+msgid "Right"
+msgstr "A destra"
+
+msgctxt "@title"
+msgid "Motion and Glass"
+msgstr "Movimento e vetro"
+
+msgctxt "@info"
+msgid "Animations and see-through surfaces."
+msgstr "Animazioni e superfici trasparenti."
+
+msgctxt "@info %1 is the reason"
+msgid "Motion and glass are reduced to keep this computer smooth. %1"
+msgstr "Animazioni e trasparenze sono ridotte per mantenere fluido questo computer. %1"
+
+msgctxt "@info"
+msgid "Motion and glass are reduced to keep this computer smooth."
+msgstr "Animazioni e trasparenze sono ridotte per mantenere fluido questo computer."
+
+msgctxt "@action:button"
+msgid "Use Full Effects"
+msgstr "Usa tutti gli effetti"
+
+msgctxt "@info"
+msgid "Every animation and effect."
+msgstr "Tutte le animazioni e gli effetti."
+
+msgctxt "@info"
+msgid "Shorter animations without bounce."
+msgstr "Animazioni più brevi, senza rimbalzo."
+
+msgctxt "@info"
+msgid "No animations."
+msgstr "Nessuna animazione."
+
+msgctxt "@label"
+msgid "Animations"
+msgstr "Animazioni"
+
+msgctxt "@option:radio animation level"
+msgid "Full"
+msgstr "Complete"
+
+msgctxt "@option:radio animation level"
+msgid "Reduced"
+msgstr "Ridotte"
+
+msgctxt "@option:radio animation level"
+msgid "Minimal"
+msgstr "Minime"
+
+msgctxt "@label:slider"
+msgid "Glass"
+msgstr "Vetro"
+
+msgctxt "@item:inrange the clear end of the glass slider"
+msgid "Clear"
+msgstr "Trasparente"
+
+msgctxt "@label accessible name"
+msgid "Glass tint, from clear to tinted"
+msgstr "Tinta del vetro, da trasparente a colorato"
+
+msgctxt "@item:inrange the tinted end of the glass slider"
+msgid "Tinted"
+msgstr "Colorato"
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Riduci trasparenza"
+
+msgctxt "@title"
+msgid "Privacy and Updates"
+msgstr "Privacy e aggiornamenti"
+
+msgctxt "@info"
+msgid "@DISTRO_NAME@ collects nothing. These things talk to the internet only when they are on."
+msgstr "@DISTRO_NAME@ non raccoglie nulla. Queste funzioni usano internet solo quando sono attive."
+
+msgctxt "@option:check"
+msgid "Install security updates automatically"
+msgstr "Installa automaticamente gli aggiornamenti di sicurezza"
+
+msgctxt "@info"
+msgid "Fixes for security problems are downloaded and installed in the background. Nothing restarts on its own."
+msgstr "Le correzioni dei problemi di sicurezza vengono scaricate e installate in background. Niente si riavvia da solo."
+
+msgctxt "@option:check"
+msgid "Check for updates once a day"
+msgstr "Cerca aggiornamenti una volta al giorno"
+
+msgctxt "@info"
+msgid "Downloads only the list of available updates. You choose what to install in Settings > Software Update."
+msgstr "Scarica solo l'elenco degli aggiornamenti disponibili. Scegli tu cosa installare in Impostazioni > Aggiornamento software."
+
+msgctxt "@option:check"
+msgid "Offer to report crashes"
+msgstr "Proponi di segnalare i crash"
+
+msgctxt "@info"
+msgid "When an app crashes, you see the whole report first and decide. If you agree, it opens a report on the project's issue tracker in your browser, ready for you to submit. Nothing is ever sent on its own."
+msgstr "Quando un'app si chiude per errore, vedi prima il rapporto completo e decidi tu. Se sei d'accordo, si apre nel browser una segnalazione sul tracker del progetto, pronta da inviare. Non viene mai inviato nulla da solo."
+
+msgctxt "@option:check"
+msgid "Set date and time automatically"
+msgstr "Imposta data e ora automaticamente"
+
+msgctxt "@info"
+msgid "Keeps the clock right by asking a public time server now and then. It needs the administrator password."
+msgstr "Tiene l'orologio preciso chiedendo l'ora a un server pubblico ogni tanto. Serve la password di amministratore."
+
+msgctxt "@title"
+msgid "Accounts"
+msgstr "Account"
+
+msgctxt "@info"
+msgid "Mail, calendars and files from Google, Nextcloud or Microsoft."
+msgstr "Posta, calendari e file da Google, Nextcloud o Microsoft."
+
+msgctxt "@info"
+msgid "Add an account whenever you want it in Settings > Accounts. Nothing is set up now, and nothing connects to the internet until you add one."
+msgstr "Aggiungi un account quando vuoi in Impostazioni > Account. Ora non viene configurato nulla, e niente si collega a internet finché non ne aggiungi uno."
+
+msgctxt "@action:button"
+msgid "Open Accounts"
+msgstr "Apri Account"
+
+msgctxt "@title"
+msgid "You Are All Set"
+msgstr "Tutto pronto"
+
+msgctxt "@info"
+msgid "Open this app again from the launcher whenever you like."
+msgstr "Puoi riaprire questa app dal launcher quando vuoi."
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "@action:button"
+msgid "Lagging? Turn off animations"
+msgstr "Scatti? Disattiva le animazioni"
+
+msgctxt "@action:button"
+msgid "Reduce transparency"
+msgstr "Riduci trasparenza"
+
+msgctxt "@info accessible name, %1 and %2 are numbers"
+msgid "Step %1 of %2"
+msgstr "Passo %1 di %2"
+
+msgctxt "@action:button"
+msgid "Start Using @DISTRO_NAME@"
+msgstr "Inizia a usare @DISTRO_NAME@"
+
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Continua"
+
+msgctxt "@info"
+msgid "A few choices and you are ready. Each one applies right away, and all of them stay in Settings."
+msgstr "Poche scelte e sei pronto. Ognuna vale subito, e le ritrovi tutte nelle Impostazioni."
+
+msgctxt "@info:shell"
+msgid "Open at this page (1 is the first)."
+msgstr "Apri a questa pagina (1 è la prima)."
+
+msgctxt "@info accessible name of a video, %1 is the feature's name"
+msgid "Video about %1"
+msgstr "Video su %1"
+
+msgctxt "@label"
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+msgctxt "@action:button leaves the pages that present each feature"
+msgid "Skip the Tour"
+msgstr "Salta la presentazione"
+
+msgctxt "@info:shell"
+msgid "Print the id of every page, one per line, and exit."
+msgstr "Stampa l'id di ogni pagina, uno per riga, ed esce."
+
+msgctxt "@label"
+msgid "Stop charging at"
+msgstr "Ferma la carica al"
+
+msgctxt "@info"
+msgid "Keeps the battery healthy for longer. You can change it any time in Settings > Battery."
+msgstr "Mantiene sana la batteria più a lungo. Puoi cambiarlo quando vuoi in Impostazioni > Batteria."
+
+msgctxt "@option:radio no charge limit"
+msgid "Never"
+msgstr "Mai"
+
+msgctxt "@option:radio percentage of charge"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info"
+msgid "This computer has no battery, so there is nothing to limit."
+msgstr "Questo computer non ha una batteria, quindi non c'è nulla da limitare."
+
+msgctxt "@info"
+msgid "This computer does not let the system limit how full the battery charges. Some makers only allow it from the setup screen that opens when the computer starts."
+msgstr "Questo computer non permette al sistema di limitare fino a che livello si carica la batteria. Alcuni produttori lo consentono solo dalla schermata di impostazione che si apre all'avvio del computer."
+
+msgctxt "@title"
+msgid "Your apps"
+msgstr "Le tue app"
+
+msgctxt "@info"
+msgid "Everything that comes with @DISTRO_NAME@. Click an app to open it."
+msgstr "Tutto quello che trovi in @DISTRO_NAME@. Fai clic su un'app per aprirla."
+
+msgctxt "@title app name"
+msgid "Files"
+msgstr "File"
+
+msgctxt "@title app name"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "@title app name"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@title app name"
+msgid "Preview"
+msgstr "Anteprima"
+
+msgctxt "@title app name"
+msgid "Text Editor"
+msgstr "Editor di testo"
+
+msgctxt "@title app name"
+msgid "Screenshot"
+msgstr "Schermata"
+
+msgctxt "@title app name"
+msgid "Rings"
+msgstr "Anelli"
+
+msgctxt "@title app name"
+msgid "Migration"
+msgstr "Migrazione"
+
+msgctxt "@info app description"
+msgid "Browse, preview and organize your files and drives."
+msgstr "Sfoglia, guarda e ordina i tuoi file e i tuoi dischi."
+
+msgctxt "@info app description"
+msgid "Change how the computer looks, sounds and behaves, and install updates."
+msgstr "Cambia aspetto, suoni e comportamento del computer e installa gli aggiornamenti."
+
+msgctxt "@info app description"
+msgid "Find, install and remove apps."
+msgstr "Trova, installa e rimuovi app."
+
+msgctxt "@info app description"
+msgid "Look at pictures and PDFs, sign and annotate them."
+msgstr "Guarda immagini e PDF, firmali e annotali."
+
+msgctxt "@info app description"
+msgid "Write notes and text, saved as you type."
+msgstr "Scrivi appunti e testi, salvati mentre scrivi."
+
+msgctxt "@info app description"
+msgid "Capture the screen or record it."
+msgstr "Cattura lo schermo o registralo."
+
+msgctxt "@info app description"
+msgid "Go back to how the system was before a change."
+msgstr "Torna a com'era il sistema prima di una modifica."
+
+msgctxt "@info app description"
+msgid "Bring your files and settings from another system."
+msgstr "Porta qui file e impostazioni da un altro sistema."
+
+msgctxt "@title section of the release notes"
+msgid "New"
+msgstr "Novità"
+
+msgctxt "@title section of the release notes"
+msgid "Fixed"
+msgstr "Correzioni"
+
+msgctxt "@info accessible name"
+msgid "Release notes, scrollable list"
+msgstr "Note di rilascio, elenco scorrevole"
+
+msgctxt "@info:shell"
+msgid "Show what is new, once, at the first login after an update."
+msgstr "Mostra le novità, una sola volta, al primo accesso dopo un aggiornamento."
+
+msgctxt "@info:shell"
+msgid "Show what is new in this version."
+msgstr "Mostra le novità di questa versione."
+
+msgctxt "@info:shell"
+msgid "Read the release notes from this file."
+msgstr "Legge le note di rilascio da questo file."
+
+msgctxt "@info"
+msgid "A top bar and a Dock, or one taskbar at the bottom with everything in it."
+msgstr "Una barra in alto e un Dock, oppure un'unica barra delle applicazioni in basso con tutto dentro."
+
+msgctxt "@option:radio the desktop's layout"
+msgid "Dock and top bar"
+msgstr "Dock e barra in alto"
+
+msgctxt "@info"
+msgid "The taskbar layout has no top bar, so the menus stay in each window."
+msgstr "Il layout con la barra delle applicazioni non ha una barra in alto, quindi i menu restano in ogni finestra."
+
+msgctxt "@title"
+msgid "Transfer Your Data"
+msgstr "Trasferisci i tuoi dati"
+
+msgctxt "@info"
+msgid "Bring selected files and supported settings from another system before you start using the desktop."
+msgstr "Importa file e impostazioni supportate da un altro sistema prima di iniziare a usare il desktop."
+
+msgctxt "@label"
+msgid "Your other system is only read"
+msgstr "L'altro sistema viene solo letto"
+
+msgctxt "@info"
+msgid "The Migration Assistant copies the items you choose and leaves the original data in place."
+msgstr "Migration Assistant copia gli elementi scelti e lascia invariati i dati originali."
+
+msgctxt "@label"
+msgid "You stay in control"
+msgstr "Hai sempre il controllo"
+
+msgctxt "@info"
+msgid "Review the size and available space, and cancel safely whenever you need to."
+msgstr "Controlla la dimensione e lo spazio disponibile. Puoi annullare in sicurezza quando vuoi."
+
+msgctxt "@action:button"
+msgid "Open Migration Assistant"
+msgstr "Apri Migration Assistant"
+
+msgctxt "@action:button"
+msgid "Set Up as New"
+msgstr "Configura come nuovo"
+
+msgctxt "@info"
+msgid "How your apps open from the taskbar."
+msgstr "Come si aprono le app dalla barra."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel on the taskbar"
+msgstr "Pannello sulla barra"
+
+msgctxt "@title"
+msgid "Taskbar"
+msgstr "Barra delle applicazioni"
+
+msgctxt "@info"
+msgid "The bar with your apps, the clock and the status icons. Choose where it stands."
+msgstr "La barra con le app, l'orologio e le icone di stato. Scegli dove metterla."
+
+msgctxt "@title:group"
+msgid "Position on screen"
+msgstr "Posizione sullo schermo"
+
+msgctxt "@option:check"
+msgid "Hide the taskbar until the pointer reaches its edge"
+msgstr "Nascondi la barra finché il puntatore non raggiunge il suo bordo"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Bottom"
+msgstr "In basso"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Top"
+msgstr "In alto"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Right"
+msgstr "A destra"

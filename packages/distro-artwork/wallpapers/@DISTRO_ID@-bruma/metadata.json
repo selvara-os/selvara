@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Dejan Zakic"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-bruma",
+        "Name": "Bruma"
+    }
+}

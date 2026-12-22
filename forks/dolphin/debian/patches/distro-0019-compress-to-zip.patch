@@ -1,0 +1,875 @@
+Description: Compress to Zip in the context menu: the selected files and
+ folders become one Zip file beside them, named after the item (a file
+ without its extension, "Archive" for several), with a number when the name
+ is taken, so nothing is overwritten. The progress shows the percentage and
+ the current file and can be cancelled; the Zip file is written under a
+ temporary name and only gets its name when it is complete, so a cancelled or
+ failed run leaves nothing behind.
+ Double-clicking a Zip file unpacks it into a new folder beside it, with the
+ same naming and progress and no half-written folder; Files does this itself,
+ so no other program appears. Zip files therefore extract instead of opening
+ as folders.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-21
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -68,6 +68,7 @@
+ endif()
+ 
+ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
++    Archive
+     KCMUtils
+     NewStuff
+     CoreAddons
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -117,6 +117,7 @@
+     views/viewproperties.cpp
+     views/zoomlevelinfo.cpp
+     dolphinremoveaction.cpp
++    dolphinzipactions.cpp
+     middleclickactioneventfilter.cpp
+     dolphinnewfilemenu.cpp
+ 
+@@ -170,6 +171,7 @@
+     views/viewproperties.h
+     views/zoomlevelinfo.h
+     dolphinremoveaction.h
++    dolphinzipactions.h
+     middleclickactioneventfilter.h
+     dolphinnewfilemenu.h
+ )
+@@ -213,6 +215,7 @@
+     Qt6::Concurrent
+     Qt6::DBus
+     Qt6::Gui
++    KF6::Archive
+     KF6::I18n
+     KF6::GuiAddons
+     KF6::IconThemes
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -21,6 +21,7 @@
+ #include "dolphintabpage.h"
+ #include "dolphinurlnavigatorscontroller.h"
+ #include "dolphinviewcontainer.h"
++#include "dolphinzipactions.h"
+ #include "global.h"
+ #include "middleclickactioneventfilter.h"
+ #include "panels/folders/folderspanel.h"
+@@ -1390,6 +1391,19 @@
+     m_quickLook->closeWriteChannel();
+ }
+ 
++void DolphinMainWindow::compressSelectedItemsToZip()
++{
++    QPointer<DolphinView> view = m_activeViewContainer->view();
++    const KFileItemList selected = view->selectedItems();
++    if (selected.isEmpty()) {
++        return;
++    }
++    const QUrl archive = DolphinZipActions::compressToZip(this, selected);
++    if (!archive.isEmpty() && view) {
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Created “%1”.", archive.fileName()), KMessageWidget::Positive);
++    }
++}
++
+ void DolphinMainWindow::toggleSelectionMode()
+ {
+     const bool checked = !m_activeViewContainer->isSelectionModeEnabled();
+@@ -2180,6 +2194,13 @@
+     actionCollection()->setDefaultShortcut(previewAction, Qt::Key_Space);
+     connect(previewAction, &QAction::triggered, this, &DolphinMainWindow::previewSelectedFile);
+ 
++    QAction *compressAction = actionCollection()->addAction(QStringLiteral("compress_to_zip"));
++    compressAction->setText(i18nd("@DISTRO_ID@-files", "Compress to Zip"));
++    compressAction->setToolTip(i18nd("@DISTRO_ID@-files", "Put the selected files and folders into one Zip file"));
++    compressAction->setIcon(QIcon::fromTheme(QStringLiteral("archive-insert-directory")));
++    actionCollection()->setDefaultShortcut(compressAction, QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_Z));
++    connect(compressAction, &QAction::triggered, this, &DolphinMainWindow::compressSelectedItemsToZip);
++
+     // A special version of the toggleSelectionModeAction for the toolbar that also contains a menu
+     // with the selectAllAction and invertSelectionAction.
+     auto *toggleSelectionModeToolBarAction =
+@@ -2778,6 +2799,7 @@
+     QAction *copyToOtherViewAction = col->action(QStringLiteral("copy_to_inactive_split_view"));
+     QAction *moveToOtherViewAction = col->action(QStringLiteral("move_to_inactive_split_view"));
+     QAction *copyLocation = col->action(QStringLiteral("copy_location"));
++    QAction *compressAction = col->action(QStringLiteral("compress_to_zip"));
+ 
+     if (list.isEmpty()) {
+         stateChanged(QStringLiteral("has_no_selection"));
+@@ -2790,6 +2812,8 @@
+         duplicateAction->setEnabled(true);
+         addToPlacesAction->setEnabled(true);
+         copyLocation->setEnabled(true);
++        compressAction->setEnabled(false);
++        m_disabledActionNotifier->setDisabledReason(compressAction, i18nd("@DISTRO_ID@-files", "Cannot compress: No files selected."));
+         // Them triggering selection mode and not directly acting on selected items is signified by adding "…" to their text.
+         m_actionTextHelper->textsWhenNothingIsSelectedEnabled(true);
+ 
+@@ -2820,6 +2844,10 @@
+         duplicateAction->setEnabled(capabilitiesSource.supportsWriting());
+         m_disabledActionNotifier->setDisabledReason(duplicateAction,
+                                                     i18nc("@info", "Cannot duplicate here: You do not have permission to create items in this folder."));
++        compressAction->setEnabled(capabilitiesSource.isLocal() && capabilitiesSource.supportsWriting());
++        m_disabledActionNotifier->setDisabledReason(
++            compressAction,
++            i18nd("@DISTRO_ID@-files", "Cannot compress here: You do not have permission to create items in this folder."));
+ 
+         if (enableMoveToTrash) {
+             moveToTrashAction->setEnabled(true);
+diff --git a/src/dolphinmainwindow.h b/src/dolphinmainwindow.h
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -393,6 +393,11 @@
+     void toggleSelectionMode();
+ 
+     /**
++     * Compresses the selected items into a Zip file beside them.
++     */
++    void compressSelectedItemsToZip();
++
++    /**
+      * Shows the selected file in Quick Look (the space bar).
+      */
+     void previewSelectedFile();
+diff --git a/src/dolphincontextmenu.cpp b/src/dolphincontextmenu.cpp
+--- a/src/dolphincontextmenu.cpp
++++ b/src/dolphincontextmenu.cpp
+@@ -284,6 +284,13 @@
+         addOpenWithActions();
+     }
+ 
++    // Compress the selection to a Zip file beside it, without another app.
++    if (selectedItemsProps.isLocal()) {
++        if (QAction *compressAction = m_mainWindow->actionCollection()->action(QStringLiteral("compress_to_zip"))) {
++            addAction(compressAction);
++        }
++    }
++
+     insertDefaultItemActions(selectedItemsProps);
+ 
+     addAdditionalActions(selectedItemsProps);
+diff --git a/src/dolphinviewcontainer.cpp b/src/dolphinviewcontainer.cpp
+--- a/src/dolphinviewcontainer.cpp
++++ b/src/dolphinviewcontainer.cpp
+@@ -15,6 +15,7 @@
+ #include "dolphin_iconsmodesettings.h"
+ #include "dolphindebug.h"
+ #include "dolphinplacesmodelsingleton.h"
++#include "dolphinzipactions.h"
+ #include "filterbar/filterbar.h"
+ #include "global.h"
+ #include "kitemviews/kitemlistcontainer.h"
+@@ -734,6 +735,16 @@
+     // results in an active view.
+     m_view->setActive(true);
+ 
++    // A Zip file opens as a folder beside it, written by Files itself: no
++    // other program shows up for it (distro-0019).
++    if (DolphinZipActions::isZipFile(item)) {
++        const QUrl folder = DolphinZipActions::extractZip(this, item.url());
++        if (!folder.isEmpty()) {
++            setUrl(folder);
++        }
++        return;
++    }
++
+     const QUrl &url = DolphinView::openItemAsFolderUrl(item, GeneralSettings::browseThroughArchives());
+     if (!url.isEmpty()) {
+         const auto modifiers = QGuiApplication::keyboardModifiers();
+diff --git a/src/dolphinui.rc b/src/dolphinui.rc
+--- a/src/dolphinui.rc
++++ b/src/dolphinui.rc
+@@ -13,6 +13,7 @@
+             <Separator/>
+             <Action name="renamefile" />
+             <Action name="duplicate" />
++            <Action name="compress_to_zip" />
+             <Action name="movetotrash" />
+             <Action name="deletefile" />
+             <Separator/>
+diff --git a/src/dolphinzipactions.h b/src/dolphinzipactions.h
+new file mode 100644
+--- /dev/null
++++ b/src/dolphinzipactions.h
+@@ -0,0 +1,54 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef DOLPHINZIPACTIONS_H
++#define DOLPHINZIPACTIONS_H
++
++#include "dolphin_export.h"
++
++#include <QUrl>
++
++class KFileItem;
++class KFileItemList;
++class QWidget;
++
++/**
++ * @brief Creates and opens Zip files without another application.
++ *
++ * compressToZip() writes the selected items into one Zip file beside them,
++ * extractZip() unpacks a Zip file into a new folder beside it. Both write
++ * into a temporary file or folder first and give it its final name only when
++ * everything has been written, so a cancelled or failed operation leaves
++ * nothing behind. A window-modal progress dialog shows the percentage and the
++ * current file and stops the operation when it is cancelled.
++ */
++namespace DolphinZipActions
++{
++/**
++ * Compresses @p items into a Zip file in the folder of the first item.
++ *
++ * The file is named after the item, or "Archive" for several items; when the
++ * name is taken a number is appended, so nothing is overwritten.
++ *
++ * @return the Url of the new Zip file, or an empty Url when the user
++ *         cancelled or the file could not be written.
++ */
++DOLPHIN_EXPORT QUrl compressToZip(QWidget *parent, const KFileItemList &items);
++
++/**
++ * Extracts @p archiveUrl into a new folder beside it, named after the Zip
++ * file with a number appended when the name is taken.
++ *
++ * @return the Url of the new folder, or an empty Url on failure or when the
++ *         user cancelled.
++ */
++DOLPHIN_EXPORT QUrl extractZip(QWidget *parent, const QUrl &archiveUrl);
++
++/** Whether @p item is a Zip file on this computer. */
++DOLPHIN_EXPORT bool isZipFile(const KFileItem &item);
++}
++
++#endif // DOLPHINZIPACTIONS_H
+diff --git a/src/dolphinzipactions.cpp b/src/dolphinzipactions.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/dolphinzipactions.cpp
+@@ -0,0 +1,614 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "dolphinzipactions.h"
++
++#include <KArchiveDirectory>
++#include <KArchiveEntry>
++#include <KArchiveFile>
++#include <KFileItem>
++#include <KLocalizedString>
++#include <KMessageBox>
++#include <KZip>
++
++#include <QCoreApplication>
++#include <QDateTime>
++#include <QDialog>
++#include <QDir>
++#include <QElapsedTimer>
++#include <QFile>
++#include <QFileInfo>
++#include <QPointer>
++#include <QProgressDialog>
++#include <QSet>
++#include <QTemporaryDir>
++#include <QTemporaryFile>
++
++#include <memory>
++#include <utility>
++
++namespace
++{
++// Reading and writing in 512 KiB steps keeps the progress moving and the
++// memory small, also for very large files.
++constexpr qint64 BufferSize = 512 * 1024;
++// Repainting and answering the Cancel button more often than this makes a
++// big Zip file slow without showing anything new.
++constexpr int UpdateIntervalMs = 40;
++
++QString compressTitle()
++{
++    return i18nd("@DISTRO_ID@-files", "Compress to Zip");
++}
++
++QString compressProgressTitle()
++{
++    return i18nd("@DISTRO_ID@-files", "Compressing to Zip");
++}
++
++QString extractProgressTitle()
++{
++    return i18nd("@DISTRO_ID@-files", "Extracting Zip");
++}
++
++/**
++ * The window-modal progress of one Zip operation: percentage, current file
++ * and a Cancel button that also answers Escape.
++ */
++class ZipProgress
++{
++public:
++    ZipProgress(QWidget *parent, const QString &title, const QString &labelTemplate)
++        : m_labelTemplate(labelTemplate)
++        , m_dialog(new QProgressDialog(parent))
++    {
++        m_dialog->setWindowTitle(title);
++        m_dialog->setLabelText(title);
++        // What a screen reader reads out when the dialog opens.
++        m_dialog->setAccessibleName(title);
++        m_dialog->setAccessibleDescription(i18nd("@DISTRO_ID@-files", "Shows how much has been written and lets you stop."));
++        m_dialog->setWindowModality(Qt::WindowModal);
++        m_dialog->setMinimumDuration(0);
++        m_dialog->setAutoClose(false);
++        m_dialog->setAutoReset(false);
++        m_dialog->setRange(0, 100);
++        m_dialog->setValue(0);
++        QObject::connect(m_dialog, &QDialog::rejected, m_dialog, &QProgressDialog::cancel);
++        m_dialog->show();
++        QCoreApplication::processEvents();
++    }
++
++    ~ZipProgress()
++    {
++        delete m_dialog.data();
++    }
++
++    void setTotalBytes(qint64 totalBytes)
++    {
++        m_totalBytes = qMax<qint64>(totalBytes, 0);
++    }
++
++    void setCurrentFile(const QString &path)
++    {
++        m_currentFile = path;
++        refresh();
++    }
++
++    bool wasCancelled() const
++    {
++        return !m_dialog || m_dialog->wasCanceled();
++    }
++
++    /**
++     * Records the bytes written and lets the window repaint; returns false
++     * as soon as the user has cancelled.
++     */
++    bool advance(qint64 doneBytes)
++    {
++        if (wasCancelled()) {
++            return false;
++        }
++        m_doneBytes = doneBytes;
++        if (!m_timer.isValid() || m_timer.elapsed() >= UpdateIntervalMs) {
++            refresh();
++            QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
++            m_timer.restart();
++        }
++        return !wasCancelled();
++    }
++
++private:
++    void refresh()
++    {
++        if (!m_dialog) {
++            return;
++        }
++        if (m_totalBytes > 0) {
++            m_dialog->setValue(int(qMin<qint64>(100, m_doneBytes * 100 / m_totalBytes)));
++        }
++        if (!m_currentFile.isEmpty()) {
++            m_dialog->setLabelText(m_labelTemplate.arg(m_currentFile));
++        }
++    }
++
++    QString m_labelTemplate;
++    QString m_currentFile;
++    qint64 m_totalBytes = 0;
++    qint64 m_doneBytes = 0;
++    QElapsedTimer m_timer;
++    QPointer<QProgressDialog> m_dialog;
++};
++
++/** The first free name in @p dir: "name.zip", then "name 2.zip" and so on. */
++QString uniquePath(const QDir &dir, const QString &baseName, const QString &suffix)
++{
++    QString candidate = baseName + suffix;
++    for (int number = 2; QFileInfo::exists(dir.filePath(candidate)); ++number) {
++        candidate = QStringLiteral("%1 %2%3").arg(baseName).arg(number).arg(suffix);
++    }
++    return dir.filePath(candidate);
++}
++
++/** "Holiday" for a folder, "notes" for "notes.txt"; the Zip file is <name>.zip. */
++QString compressedBaseName(const KFileItem &item)
++{
++    if (item.isDir()) {
++        return item.name();
++    }
++    const QString completeBaseName = QFileInfo(item.name()).completeBaseName();
++    return completeBaseName.isEmpty() ? item.name() : completeBaseName;
++}
++
++struct ZipEntry {
++    QString sourcePath;
++    QString archivePath;
++    QString linkTarget;
++    QDateTime modified;
++    mode_t permissions = 0;
++    qint64 size = 0;
++    bool isDirectory = false;
++    bool isSymLink = false;
++};
++
++/**
++ * Adds @p path to @p entries, the folders before what they hold, and counts
++ * the bytes a Zip file would have to compress.
++ */
++void collectItem(const QString &path, const QString &archivePath, QList<ZipEntry> &entries, qint64 &totalBytes)
++{
++    const QFileInfo info(path);
++
++    ZipEntry entry;
++    entry.sourcePath = path;
++    entry.archivePath = archivePath;
++    entry.modified = info.lastModified();
++    // QFileInfo::permissions() is Qt's own flag set, not the file mode the
++    // Zip file stores; lstat gives the mode and does not follow a link.
++    struct stat status;
++    if (::lstat(QFile::encodeName(path).constData(), &status) == 0) {
++        entry.permissions = status.st_mode & 07777;
++    }
++
++    // A link stays a link, so a link to a folder cannot make the walk endless.
++    if (info.isSymLink()) {
++        entry.isSymLink = true;
++        entry.linkTarget = info.symLinkTarget();
++        entries.append(entry);
++        return;
++    }
++    if (info.isDir()) {
++        entry.isDirectory = true;
++        entries.append(entry);
++        const QFileInfoList children =
++            QDir(path).entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System, QDir::DirsFirst | QDir::Name);
++        for (const QFileInfo &child : children) {
++            collectItem(child.absoluteFilePath(), archivePath + QLatin1Char('/') + child.fileName(), entries, totalBytes);
++        }
++        return;
++    }
++    if (!info.isFile()) {
++        // Sockets and pipes have no content that could be put into a Zip file.
++        return;
++    }
++    entry.size = info.size();
++    totalBytes += entry.size;
++    entries.append(entry);
++}
++
++struct ExtractEntry {
++    QString relativePath;
++    const KArchiveEntry *entry = nullptr;
++    QDateTime modified;
++    mode_t permissions = 0;
++    qint64 size = 0;
++};
++
++/**
++ * Walks the archive's folder tree into @p entries and counts the bytes to
++ * write. Names that would leave the folder we made are left out.
++ */
++void collectArchiveEntries(const KArchiveDirectory *directory, const QString &prefix, QList<ExtractEntry> &entries, qint64 &totalBytes)
++{
++    const QStringList names = directory->entries();
++    for (const QString &name : names) {
++        if (name.isEmpty() || name == QLatin1String(".") || name == QLatin1String("..") || name.contains(QLatin1Char('/'))
++            || name.contains(QLatin1Char('\\'))) {
++            continue;
++        }
++        const KArchiveEntry *entry = directory->entry(name);
++        if (!entry) {
++            continue;
++        }
++        const QString relativePath = prefix.isEmpty() ? name : prefix + QLatin1Char('/') + name;
++        if (entry->isDirectory()) {
++            ExtractEntry extractEntry;
++            extractEntry.relativePath = relativePath;
++            extractEntry.entry = entry;
++            extractEntry.modified = entry->date();
++            extractEntry.permissions = entry->permissions();
++            entries.append(extractEntry);
++            collectArchiveEntries(static_cast<const KArchiveDirectory *>(entry), relativePath, entries, totalBytes);
++        } else if (entry->isFile()) {
++            ExtractEntry extractEntry;
++            extractEntry.relativePath = relativePath;
++            extractEntry.entry = entry;
++            extractEntry.modified = entry->date();
++            extractEntry.permissions = entry->permissions();
++            extractEntry.size = static_cast<const KArchiveFile *>(entry)->size();
++            entries.append(extractEntry);
++            totalBytes += extractEntry.size;
++        }
++    }
++}
++} // namespace
++
++namespace DolphinZipActions
++{
++QUrl compressToZip(QWidget *parent, const KFileItemList &items)
++{
++    if (items.isEmpty()) {
++        return QUrl();
++    }
++
++    for (const KFileItem &item : items) {
++        if (!item.url().isLocalFile()) {
++            KMessageBox::error(parent,
++                               i18nd("@DISTRO_ID@-files", "Files can only compress items on this computer."),
++                               compressTitle());
++            return QUrl();
++        }
++    }
++
++    const QDir folder(items.first().url().adjusted(QUrl::RemoveFilename).toLocalFile());
++    const QString baseName = items.size() == 1 ? compressedBaseName(items.first()) : i18nd("@DISTRO_ID@-files", "Archive");
++
++    // What goes into the Zip file, and how many bytes that is, so the
++    // percentage can follow the size rather than only the number of files.
++    QList<ZipEntry> entries;
++    qint64 totalBytes = 0;
++    QSet<QString> usedNames;
++    for (const KFileItem &item : items) {
++        QString name = item.name();
++        // Items from a search can lie in different folders and share a name.
++        for (int number = 2; usedNames.contains(name); ++number) {
++            name = QStringLiteral("%1 %2").arg(item.name()).arg(number);
++        }
++        usedNames.insert(name);
++        collectItem(item.url().toLocalFile(), name, entries, totalBytes);
++    }
++
++    QTemporaryFile temporary(folder.filePath(QStringLiteral(".selvara-zip-XXXXXX")));
++    temporary.setAutoRemove(false);
++    if (!temporary.open()) {
++        KMessageBox::error(parent,
++                           i18nd("@DISTRO_ID@-files", "Could not create the Zip file: %1", temporary.errorString()),
++                           compressTitle());
++        return QUrl();
++    }
++    const QString temporaryPath = temporary.fileName();
++    temporary.close();
++
++    QString errorString;
++    bool cancelled = false;
++    {
++        KZip zip(temporaryPath);
++        if (!zip.open(QIODevice::WriteOnly)) {
++            QFile::remove(temporaryPath);
++            KMessageBox::error(parent,
++                               i18nd("@DISTRO_ID@-files", "Could not create the Zip file: %1", zip.errorString()),
++                               compressTitle());
++            return QUrl();
++        }
++
++        ZipProgress progress(parent, compressProgressTitle(), i18nd("@DISTRO_ID@-files", "Compressing “%1”…"));
++        progress.setTotalBytes(totalBytes);
++
++        qint64 doneBytes = 0;
++        for (const ZipEntry &entry : std::as_const(entries)) {
++            if (progress.wasCancelled()) {
++                cancelled = true;
++                break;
++            }
++            progress.setCurrentFile(entry.archivePath);
++
++            if (entry.isDirectory) {
++                if (!zip.writeDir(entry.archivePath, QString(), QString(), entry.permissions, entry.modified, entry.modified, entry.modified)) {
++                    errorString = zip.errorString();
++                    break;
++                }
++                continue;
++            }
++            if (entry.isSymLink) {
++                if (!zip.writeSymLink(entry.archivePath,
++                                      entry.linkTarget,
++                                      QString(),
++                                      QString(),
++                                      entry.permissions,
++                                      entry.modified,
++                                      entry.modified,
++                                      entry.modified)) {
++                    errorString = zip.errorString();
++                    break;
++                }
++                continue;
++            }
++
++            QFile source(entry.sourcePath);
++            if (!source.open(QIODevice::ReadOnly)) {
++                errorString = source.errorString();
++                break;
++            }
++            if (!zip.prepareWriting(entry.archivePath,
++                                    QString(),
++                                    QString(),
++                                    entry.size,
++                                    entry.permissions,
++                                    entry.modified,
++                                    entry.modified,
++                                    entry.modified)) {
++                errorString = zip.errorString();
++                break;
++            }
++
++            QByteArray buffer(BufferSize, Qt::Uninitialized);
++            qint64 written = 0;
++            bool writeFailed = false;
++            while (written < entry.size) {
++                const qint64 read = source.read(buffer.data(), qMin<qint64>(buffer.size(), entry.size - written));
++                if (read <= 0) {
++                    break;
++                }
++                if (!zip.writeData(buffer.constData(), read)) {
++                    writeFailed = true;
++                    break;
++                }
++                written += read;
++                doneBytes += read;
++                if (!progress.advance(doneBytes)) {
++                    break;
++                }
++            }
++            if (writeFailed) {
++                errorString = zip.errorString();
++                break;
++            }
++            if (progress.wasCancelled()) {
++                cancelled = true;
++                break;
++            }
++            if (written != entry.size) {
++                errorString = i18nd("@DISTRO_ID@-files", "“%1” changed while it was being read.", entry.archivePath);
++                break;
++            }
++            if (!zip.finishWriting(written)) {
++                errorString = zip.errorString();
++                break;
++            }
++        }
++
++        if (!cancelled && errorString.isEmpty() && progress.wasCancelled()) {
++            cancelled = true;
++        }
++        if (cancelled || !errorString.isEmpty()) {
++            zip.close();
++        } else if (!zip.close() && errorString.isEmpty()) {
++            errorString = zip.errorString();
++        }
++    }
++
++    if (cancelled || !errorString.isEmpty()) {
++        QFile::remove(temporaryPath);
++        if (!cancelled) {
++            KMessageBox::error(parent, i18nd("@DISTRO_ID@-files", "Could not create the Zip file: %1", errorString), compressTitle());
++        }
++        return QUrl();
++    }
++
++    // Name it only now: anything that appeared meanwhile is not overwritten,
++    // and the view never shows a half-written Zip file.
++    const QString finalPath = uniquePath(folder, baseName, QStringLiteral(".zip"));
++    if (!QFile::rename(temporaryPath, finalPath)) {
++        QFile::remove(temporaryPath);
++        KMessageBox::error(parent, i18nd("@DISTRO_ID@-files", "Could not give the new Zip file its name."), compressTitle());
++        return QUrl();
++    }
++    // The temporary file is private to its writer; the result is a normal file.
++    ::chmod(QFile::encodeName(finalPath).constData(), 0644);
++    return QUrl::fromLocalFile(finalPath);
++}
++
++QUrl extractZip(QWidget *parent, const QUrl &archiveUrl)
++{
++    if (!archiveUrl.isLocalFile()) {
++        return QUrl();
++    }
++
++    const QFileInfo archiveInfo(archiveUrl.toLocalFile());
++    const QDir folder(archiveInfo.absolutePath());
++    QString baseName = archiveInfo.completeBaseName();
++    if (baseName.isEmpty()) {
++        baseName = archiveInfo.fileName();
++    }
++
++    KZip zip(archiveUrl.toLocalFile());
++    if (!zip.open(QIODevice::ReadOnly)) {
++        KMessageBox::error(parent,
++                           i18nd("@DISTRO_ID@-files", "Could not open the Zip file: %1", zip.errorString()),
++                           extractProgressTitle());
++        return QUrl();
++    }
++
++    QList<ExtractEntry> entries;
++    qint64 totalBytes = 0;
++    if (const KArchiveDirectory *root = zip.directory()) {
++        collectArchiveEntries(root, QString(), entries, totalBytes);
++    }
++
++    // The new folder gets its name only when everything is in it.
++    QTemporaryDir temporary(folder.filePath(QStringLiteral(".selvara-unzip-XXXXXX")));
++    if (!temporary.isValid()) {
++        zip.close();
++        KMessageBox::error(parent,
++                           i18nd("@DISTRO_ID@-files", "Could not extract the Zip file: %1", temporary.errorString()),
++                           extractProgressTitle());
++        return QUrl();
++    }
++    temporary.setAutoRemove(false);
++    const QString temporaryPath = temporary.path();
++
++    ZipProgress progress(parent, extractProgressTitle(), i18nd("@DISTRO_ID@-files", "Extracting “%1”…"));
++    progress.setTotalBytes(totalBytes);
++
++    QString errorString;
++    bool cancelled = false;
++    qint64 doneBytes = 0;
++    QList<const ExtractEntry *> directories;
++
++    for (const ExtractEntry &item : std::as_const(entries)) {
++        if (progress.wasCancelled()) {
++            cancelled = true;
++            break;
++        }
++        progress.setCurrentFile(item.relativePath);
++        const QString targetPath = temporaryPath + QLatin1Char('/') + item.relativePath;
++
++        if (item.entry->isDirectory()) {
++            if (!QDir().mkpath(targetPath)) {
++                errorString = i18nd("@DISTRO_ID@-files", "A folder could not be created.");
++                break;
++            }
++            directories.append(&item);
++            continue;
++        }
++
++        const KArchiveFile *file = static_cast<const KArchiveFile *>(item.entry);
++        const QString linkTarget = file->symLinkTarget();
++        if (!linkTarget.isEmpty()) {
++            if (!QFile::link(linkTarget, targetPath)) {
++                errorString = i18nd("@DISTRO_ID@-files", "A link could not be created.");
++                break;
++            }
++            doneBytes += item.size;
++            continue;
++        }
++
++        // A Zip file need not list the folders it holds, so make the way.
++        if (!QDir().mkpath(QFileInfo(targetPath).absolutePath())) {
++            errorString = i18nd("@DISTRO_ID@-files", "A folder could not be created.");
++            break;
++        }
++
++        QFile target(targetPath);
++        if (!target.open(QIODevice::WriteOnly)) {
++            errorString = target.errorString();
++            break;
++        }
++        std::unique_ptr<QIODevice> source(file->createDevice());
++        if (!source) {
++            errorString = i18nd("@DISTRO_ID@-files", "A file could not be read.");
++            break;
++        }
++
++        QByteArray buffer(BufferSize, Qt::Uninitialized);
++        qint64 written = 0;
++        bool writeFailed = false;
++        while (true) {
++            const qint64 read = source->read(buffer.data(), buffer.size());
++            if (read < 0) {
++                writeFailed = true;
++                errorString = source->errorString();
++                break;
++            }
++            if (read == 0) {
++                break;
++            }
++            if (target.write(buffer.constData(), read) != read) {
++                writeFailed = true;
++                errorString = target.errorString();
++                break;
++            }
++            written += read;
++            if (!progress.advance(doneBytes + written)) {
++                break;
++            }
++        }
++        target.close();
++        if (progress.wasCancelled()) {
++            cancelled = true;
++            break;
++        }
++        if (writeFailed) {
++            break;
++        }
++
++        // Keep the rights and the date the Zip file carries, where it has them.
++        if (item.permissions != 0) {
++            ::chmod(QFile::encodeName(targetPath).constData(), item.permissions & 07777);
++        }
++        QFile restored(targetPath);
++        if (restored.open(QIODevice::ReadWrite)) {
++            restored.setFileTime(item.modified, QFileDevice::FileModificationTime);
++            restored.close();
++        }
++        doneBytes += written;
++    }
++
++    zip.close();
++
++    if (cancelled || !errorString.isEmpty()) {
++        temporary.remove();
++        if (!cancelled) {
++            KMessageBox::error(parent, i18nd("@DISTRO_ID@-files", "Could not extract the Zip file: %1", errorString), extractProgressTitle());
++        }
++        return QUrl();
++    }
++
++    // Folder rights after their contents, so nothing is written into a folder
++    // that already refuses writes.
++    for (const ExtractEntry *item : std::as_const(directories)) {
++        if (item->permissions != 0) {
++            ::chmod(QFile::encodeName(temporaryPath + QLatin1Char('/') + item->relativePath).constData(), item->permissions & 07777);
++        }
++    }
++
++    const QString finalPath = uniquePath(folder, baseName, QString());
++    if (!QDir().rename(temporaryPath, finalPath)) {
++        temporary.remove();
++        KMessageBox::error(parent, i18nd("@DISTRO_ID@-files", "Could not give the new folder its name."), extractProgressTitle());
++        return QUrl();
++    }
++    // The temporary folder is private to its writer; the result is a normal
++    // folder. What the Zip file holds keeps its own rights (above).
++    ::chmod(QFile::encodeName(finalPath).constData(), 0755);
++    return QUrl::fromLocalFile(finalPath);
++}
++
++bool isZipFile(const KFileItem &item)
++{
++    return !item.isNull() && !item.isDir() && item.url().isLocalFile()
++        && item.url().fileName().endsWith(QLatin1String(".zip"), Qt::CaseInsensitive);
++}
++} // namespace DolphinZipActions

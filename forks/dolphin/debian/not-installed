@@ -1,0 +1,19 @@
+# The version control plugin library and its development files stay
+# Debian's packages libdolphinvcs6 and libdolphinvcs-dev (same release).
+usr/include/Dolphin/KVersionControlPlugin
+usr/include/Dolphin/dolphinvcs_version.h
+usr/include/Dolphin/kversioncontrolplugin.h
+usr/include/dolphin_export.h
+usr/include/dolphinvcs_export.h
+usr/lib/*/cmake/DolphinVcs/DolphinVcsConfig.cmake
+usr/lib/*/cmake/DolphinVcs/DolphinVcsConfigVersion.cmake
+usr/lib/*/cmake/DolphinVcs/DolphinVcsTargets.cmake
+usr/lib/*/cmake/DolphinVcs/DolphinVcsTargets-*.cmake
+usr/lib/*/libdolphinvcs.so
+usr/lib/*/libdolphinvcs.so.*
+# Dolphin's own application icon: Files uses system-file-manager from the
+# @DISTRO_NAME@ icon theme (ADR-0359).
+usr/share/icons/hicolor/*/apps/org.kde.dolphin.*
+# The handbook (Help > Handbook is hidden; the build turns the handbook
+# tools off, this catches it should they be found anyway).
+usr/share/doc/HTML/*

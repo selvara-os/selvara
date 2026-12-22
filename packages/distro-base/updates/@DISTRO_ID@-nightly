@@ -1,0 +1,150 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: @DISTRO_ID@-nightly enable | disable | status
+# Switches the system between the Beta channel and the Nightly channel
+# (ADR-0420, ADR-0441). Nightly is one more APT source, written next to the
+# one the system ships: it is not edited, so a later change of the shipped
+# file never asks the user a question. The nightly source and the Beta one
+# serve the same packages, the nightly ones with a higher version, so APT
+# picks nightly while the source exists. Leaving nightly removes that file
+# and nothing else: APT never installs an older version of a package
+# without a pin above 1000 (apt_preferences(5): "Never downgrade unless
+# the priority of an available version exceeds 1000"), so what is newer
+# than the Beta stays until the Beta catches up.
+set -eu
+
+TEXTDOMAIN=@DISTRO_ID@-nightly
+TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN TEXTDOMAINDIR
+
+shipped=/etc/apt/sources.list.d/@DISTRO_ID@.sources
+nightly=/etc/apt/sources.list.d/@DISTRO_ID@-nightly.sources
+stable=/etc/apt/sources.list.d/@DISTRO_ID@-stable.sources
+name=@DISTRO_ID@-nightly
+
+say() {
+    gettext "$1"
+    printf '\n'
+}
+
+# say_n SINGULAR PLURAL NUMBER: a translated line with a number in it.
+say_n() {
+    # shellcheck disable=SC2059
+    printf "$(ngettext "$1" "$2" "$3")\n" "$3"
+}
+
+field() {
+    sed -n "s/^$1: *//p" "$2" | head -n 1
+}
+
+on_nightly() {
+    [ -f "$nightly" ] || return 1
+    ! grep -q '^Enabled: *no' "$nightly" && grep -q '^Suites: .*-nightly' "$nightly"
+}
+
+# How many of our own parts are newer than the newest version the sources
+# offer. APT's "Candidate" cannot be used: when the installed version is
+# newer than every available one, it is the candidate itself. So the table
+# of versions is read, and the versions that only dpkg's own record
+# (/var/lib/dpkg/status) provides are skipped. LC_ALL=C keeps the field
+# names of apt-cache in English.
+ahead_count() {
+    names=$(dpkg-query -W -f '${Package}\n' '@DISTRO_ID@-*' 2>/dev/null || true)
+    [ -n "$names" ] || { echo 0; return; }
+    # shellcheck disable=SC2086
+    LC_ALL=C apt-cache policy $names 2>/dev/null | awk '
+        function check() {
+            if (installed != "" && installed != "(none)" && best != "") {
+                cmd = "dpkg --compare-versions \"" installed "\" gt \"" best "\""
+                if (system(cmd) == 0) count++
+            }
+        }
+        /^[^ ]/ { check(); installed = ""; best = ""; cur = "" }
+        $1 == "Installed:" { installed = $2 }
+        /^( \*\*\* |     )[^ ]/ { cur = ($1 == "***") ? $2 : $1 }
+        /^        [0-9]+ / { if ($2 != "/var/lib/dpkg/status" && best == "") best = cur }
+        END { check(); print count + 0 }'
+}
+
+need_root() {
+    if [ "$(id -u)" != 0 ]; then
+        say "This needs administrator rights. You may be asked for your password."
+        exec sudo "$0" "$@"
+    fi
+}
+
+do_enable() {
+    if on_nightly; then
+        say "Nightly updates are already on."
+        return 0
+    fi
+    if [ -f "$stable" ] && ! grep -q '^Enabled: *no' "$stable"; then
+        say "This computer follows the Stable channel, so nightly updates can't be turned on. Nothing was changed."
+        exit 1
+    fi
+    suites=$(field Suites "$shipped" 2>/dev/null || true)
+    case "$suites" in
+        *-beta) ;;
+        *)
+            say "This computer doesn't follow the Beta channel, so nightly updates can't be turned on. Nothing was changed."
+            exit 1
+            ;;
+    esac
+    {
+        printf '# Written by %s. Turn it off with: %s disable\n' "$name" "$name"
+        printf 'Types: deb\n'
+        printf 'URIs: %s\n' "$(field URIs "$shipped")"
+        printf 'Suites: %s-nightly\n' "${suites%-beta}"
+        printf 'Components: %s\n' "$(field Components "$shipped")"
+        printf 'Signed-By: %s\n' "$(field Signed-By "$shipped")"
+    } > "$nightly.new"
+    mv "$nightly.new" "$nightly"
+    say "Nightly updates are on."
+    say "Your computer gets a new build of the system every night, ahead of the Beta. These builds are tested less and can break things. Use them only to help with testing."
+    say "They arrive with the next update check. To look for them now, open Software Update in Settings."
+}
+
+do_disable() {
+    if ! on_nightly; then
+        say "Nightly updates are already off."
+        return 0
+    fi
+    rm -f "$nightly"
+    say "Nightly updates are off. Your computer follows the Beta again."
+    count=$(ahead_count)
+    if [ "$count" -gt 0 ]; then
+        say_n "%s part of the system is newer than the Beta. It stays as it is, and gets updates again once the Beta catches up." \
+            "%s parts of the system are newer than the Beta. They stay as they are, and get updates again once the Beta catches up." "$count"
+    else
+        say "Nothing on your computer is newer than the Beta."
+    fi
+}
+
+status() {
+    if on_nightly; then
+        say "You are on the Nightly channel."
+        return 0
+    fi
+    suites=$(field Suites "$shipped" 2>/dev/null || true)
+    case "$suites" in
+        *-beta) say "You are on the Beta channel." ;;
+        *) say "This computer doesn't follow the Beta channel." ;;
+    esac
+    count=$(ahead_count)
+    if [ "$count" -gt 0 ]; then
+        say_n "%s part of the system is newer than the Beta. It stays as it is, and gets updates again once the Beta catches up." \
+            "%s parts of the system are newer than the Beta. They stay as they are, and get updates again once the Beta catches up." "$count"
+    fi
+}
+
+case "${1:-}" in
+    enable) need_root "$@"; do_enable ;;
+    disable) need_root "$@"; do_disable ;;
+    status) status ;;
+    *)
+        # shellcheck disable=SC2059
+        printf "$(gettext "Usage: %s enable | disable | status")\n" "$name" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,12 @@
+[Unit]
+Description=Stop charging the battery at the level that was chosen
+Documentation=file:/usr/libexec/@DISTRO_ID@/battery-care
+# Nothing was chosen, nothing runs: the firmware is left alone.
+ConditionPathExists=/var/lib/@DISTRO_ID@/battery-care.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/battery-care apply
+
+[Install]
+WantedBy=multi-user.target

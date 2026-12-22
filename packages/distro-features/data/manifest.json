@@ -1,0 +1,1095 @@
+{
+  "schema": 1,
+  "reviewLanguages": [
+    "fr",
+    "de",
+    "es",
+    "nl"
+  ],
+  "features": [
+    {
+      "id": "launcher",
+      "title": {
+        "en": "All your apps, one click away",
+        "it": "Tutte le tue app, a un clic",
+        "fr": "Toutes vos applications, à un clic",
+        "de": "Alle deine Apps, einen Klick entfernt",
+        "es": "Todas tus aplicaciones, a un clic",
+        "nl": "Al je apps, één klik verderop"
+      },
+      "line": {
+        "en": "Click the logo on the taskbar for your pinned apps, recent files and All apps.",
+        "it": "Clicca il logo sulla barra delle applicazioni per le app fissate, i file recenti e Tutte le app.",
+        "fr": "Cliquez sur le logo de la barre des tâches : applications épinglées, fichiers récents et toutes les applications.",
+        "de": "Klicke auf das Logo in der Taskleiste für angeheftete Apps, zuletzt benutzte Dateien und alle Apps.",
+        "es": "Pulsa el logotipo de la barra de tareas: aplicaciones fijadas, archivos recientes y todas las aplicaciones.",
+        "nl": "Klik op het logo in de taakbalk voor vastgezette apps, recente bestanden en alle apps."
+      },
+      "video": "launcher.mp4",
+      "picture": "launcher",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "search",
+      "title": {
+        "en": "Search everything",
+        "it": "Cerca tutto",
+        "fr": "Recherchez tout",
+        "de": "Alles durchsuchen",
+        "es": "Búscalo todo",
+        "nl": "Zoek alles"
+      },
+      "line": {
+        "en": "Press Super and Space to find apps, files and settings, or to do a quick sum.",
+        "it": "Premi Super e Spazio per trovare app, file e impostazioni, o per fare un calcolo veloce.",
+        "fr": "Appuyez sur Super et Espace pour trouver applications, fichiers et réglages, ou calculer.",
+        "de": "Drücke Super und Leertaste, um Apps, Dateien und Einstellungen zu finden oder zu rechnen.",
+        "es": "Pulsa Super y Espacio para encontrar aplicaciones, archivos y ajustes, o calcular.",
+        "nl": "Druk op Super en Spatie om apps, bestanden en instellingen te vinden of te rekenen."
+      },
+      "video": "search.mp4",
+      "picture": "search",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "taskbar",
+      "title": {
+        "en": "The taskbar",
+        "it": "La barra delle applicazioni",
+        "fr": "La barre des tâches",
+        "de": "Die Taskleiste",
+        "es": "La barra de tareas",
+        "nl": "De taakbalk"
+      },
+      "line": {
+        "en": "Your apps, open windows and the clock in one bar. Put it on any edge of the screen.",
+        "it": "App, finestre aperte e orologio in una sola barra. Mettila su qualsiasi lato dello schermo.",
+        "fr": "Applications, fenêtres ouvertes et horloge dans une seule barre. Placez-la sur le bord de votre choix.",
+        "de": "Apps, offene Fenster und Uhr in einer Leiste. Lege sie an einen beliebigen Bildschirmrand.",
+        "es": "Aplicaciones, ventanas abiertas y reloj en una sola barra. Ponla en el borde que quieras.",
+        "nl": "Apps, open vensters en de klok in één balk. Zet hem aan elke rand van het scherm."
+      },
+      "video": "taskbar.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [],
+      "picture": "taskbar"
+    },
+    {
+      "id": "taskbar-activity",
+      "title": {
+        "en": "See what is going on",
+        "it": "Vedi cosa sta succedendo",
+        "fr": "Voyez ce qui se passe",
+        "de": "Sieh, was gerade läuft",
+        "es": "Mira qué está pasando",
+        "nl": "Zie wat er speelt"
+      },
+      "line": {
+        "en": "Music, timers and downloads appear live in the taskbar.",
+        "it": "Musica, timer e download compaiono in diretta nella barra delle applicazioni.",
+        "fr": "Musique, minuteurs et téléchargements s'affichent en direct dans la barre des tâches.",
+        "de": "Musik, Timer und Downloads erscheinen live in der Taskleiste.",
+        "es": "Música, temporizadores y descargas aparecen en directo en la barra de tareas.",
+        "nl": "Muziek, timers en downloads verschijnen live in de taakbalk."
+      },
+      "video": "taskbar-activity.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [],
+      "picture": "activity"
+    },
+    {
+      "id": "window-controls",
+      "title": {
+        "en": "Window controls",
+        "it": "Controlli delle finestre",
+        "fr": "Boutons de fenêtre",
+        "de": "Fenstertasten",
+        "es": "Botones de ventana",
+        "nl": "Vensterknoppen"
+      },
+      "line": {
+        "en": "Close, minimize and zoom: choose their side and their style.",
+        "it": "Chiudi, riduci e ingrandisci: scegli da che lato stanno e il loro stile.",
+        "fr": "Fermer, réduire et agrandir : choisissez leur côté et leur style.",
+        "de": "Schließen, Minimieren und Zoomen: Wähle Seite und Stil.",
+        "es": "Cerrar, minimizar y ampliar: elige su lado y su estilo.",
+        "nl": "Sluiten, minimaliseren en zoomen: kies de kant en de stijl."
+      },
+      "video": "window-controls.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [
+        {
+          "id": "windowButtons",
+          "kind": "builtin",
+          "builtin": "windowButtons",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": {
+        "en": "Actions",
+        "it": "Azioni",
+        "fr": "Actions",
+        "de": "Aktionen",
+        "es": "Acciones",
+        "nl": "Acties"
+      },
+      "line": {
+        "en": "Press Super and A for quick actions, such as taking a screenshot or recording the screen.",
+        "it": "Premi Super e A per le azioni rapide, come catturare o registrare lo schermo.",
+        "fr": "Appuyez sur Super et A pour des actions rapides, comme capturer ou enregistrer l'écran.",
+        "de": "Drücke Super und A für schnelle Aktionen wie Bildschirmfoto oder Bildschirmaufnahme.",
+        "es": "Pulsa Super y A para acciones rápidas, como capturar o grabar la pantalla.",
+        "nl": "Druk op Super en A voor snelle acties, zoals een schermafbeelding of schermopname."
+      },
+      "video": "actions.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "desktops",
+      "title": {
+        "en": "Panorama and desktops",
+        "it": "Panorama e scrivanie",
+        "fr": "Panorama et bureaux",
+        "de": "Panorama und Schreibtische",
+        "es": "Panorama y escritorios",
+        "nl": "Panorama en bureaubladen"
+      },
+      "line": {
+        "en": "Press Super and W to see every window at once, and keep your work on separate desktops.",
+        "it": "Premi Super e W per vedere tutte le finestre insieme, e tieni il lavoro su scrivanie separate.",
+        "fr": "Appuyez sur Super et W pour voir toutes les fenêtres, et répartissez votre travail sur plusieurs bureaux.",
+        "de": "Drücke Super und W, um alle Fenster zu sehen, und verteile deine Arbeit auf mehrere Schreibtische.",
+        "es": "Pulsa Super y W para ver todas las ventanas, y reparte tu trabajo en varios escritorios.",
+        "nl": "Druk op Super en W om alle vensters te zien, en verdeel je werk over aparte bureaubladen."
+      },
+      "video": "desktops.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "groves",
+      "title": {
+        "en": "Groves and Canopy view",
+        "it": "Groves and Canopy view",
+        "fr": "Groves and Canopy view",
+        "de": "Groves and Canopy view",
+        "es": "Groves and Canopy view",
+        "nl": "Groves and Canopy view"
+      },
+      "line": {
+        "en": "Keep school, work and play apart. Swipe up with three fingers to switch; the others sleep.",
+        "it": "Tieni separati scuola, lavoro e svago. Scorri su con tre dita per cambiare; gli altri dormono.",
+        "fr": "Séparez école, travail et loisirs. Glissez trois doigts vers le haut pour changer ; les autres dorment.",
+        "de": "Halte Schule, Arbeit und Freizeit getrennt. Wische mit drei Fingern nach oben zum Wechseln; die anderen schlafen.",
+        "es": "Separa estudio, trabajo y ocio. Desliza tres dedos hacia arriba para cambiar; los demás duermen.",
+        "nl": "Houd school, werk en vrije tijd gescheiden. Veeg met drie vingers omhoog om te wisselen; de rest slaapt."
+      },
+      "video": "groves.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": [
+        {
+          "id": "grovesEnabled",
+          "kind": "toggle",
+          "status": "pending",
+          "config": {
+            "file": "@DISTRO_ID@rc",
+            "group": "Groves",
+            "key": "Enabled",
+            "default": true
+          },
+          "label": {
+            "en": "Use Groves",
+            "it": "Usa i Groves",
+            "fr": "Utiliser les Groves",
+            "de": "Groves verwenden",
+            "es": "Usar Groves",
+            "nl": "Groves gebruiken"
+          },
+          "description": {
+            "en": "A Grove you are not using sleeps, so its apps stop using the processor and free memory. You can change this later in Settings.",
+            "it": "Un Grove che non usi va a dormire: le sue app smettono di usare il processore e liberano memoria. Puoi cambiarlo più tardi nelle Impostazioni.",
+            "fr": "Un Grove inutilisé s'endort : ses applications n'utilisent plus le processeur et libèrent de la mémoire. Vous pouvez le changer plus tard dans les Paramètres.",
+            "de": "Ein Grove, den du nicht nutzt, schläft: Seine Apps verbrauchen keine Rechenleistung mehr und geben Speicher frei. Du kannst das später in den Einstellungen ändern.",
+            "es": "Un Grove que no usas se duerme: sus apps dejan de usar el procesador y liberan memoria. Puedes cambiarlo más tarde en Ajustes.",
+            "nl": "Een Grove die je niet gebruikt slaapt: de apps gebruiken geen processor meer en geven geheugen vrij. Je kunt dit later wijzigen in Instellingen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gestures",
+      "title": {
+        "en": "Gestures and shortcuts",
+        "it": "Gesti e scorciatoie",
+        "fr": "Gestes et raccourcis",
+        "de": "Gesten und Tastenkürzel",
+        "es": "Gestos y atajos",
+        "nl": "Gebaren en sneltoetsen"
+      },
+      "line": {
+        "en": "Swipe with three or four fingers on the touchpad to switch desktops or see every window.",
+        "it": "Scorri con tre o quattro dita sul touchpad per cambiare scrivania o vedere tutte le finestre.",
+        "fr": "Glissez trois ou quatre doigts sur le pavé tactile pour changer de bureau ou voir toutes les fenêtres.",
+        "de": "Wische mit drei oder vier Fingern über das Touchpad, um Desktops zu wechseln oder alle Fenster zu sehen.",
+        "es": "Desliza tres o cuatro dedos en el panel táctil para cambiar de escritorio o ver todas las ventanas.",
+        "nl": "Veeg met drie of vier vingers over het touchpad om van bureaublad te wisselen of alle vensters te zien."
+      },
+      "video": "gestures.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [
+        {
+          "id": "shortcutScheme",
+          "kind": "builtin",
+          "builtin": "shortcutScheme",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": {
+        "en": "Files",
+        "it": "File",
+        "fr": "Fichiers",
+        "de": "Dateien",
+        "es": "Archivos",
+        "nl": "Bestanden"
+      },
+      "line": {
+        "en": "Browse and find your files. Press Space to look inside before you open.",
+        "it": "Sfoglia e ritrova i tuoi file. Premi Spazio per guardare dentro prima di aprire.",
+        "fr": "Parcourez et retrouvez vos fichiers. Appuyez sur Espace pour jeter un œil avant d'ouvrir.",
+        "de": "Durchsuche und finde deine Dateien. Drücke die Leertaste, um vor dem Öffnen hineinzuschauen.",
+        "es": "Explora y encuentra tus archivos. Pulsa Espacio para echar un vistazo antes de abrir.",
+        "nl": "Blader door je bestanden en vind ze terug. Druk op Spatie om te kijken voordat je opent."
+      },
+      "video": "files.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "preview",
+      "title": {
+        "en": "Preview",
+        "it": "Anteprima",
+        "fr": "Aperçu",
+        "de": "Vorschau",
+        "es": "Vista previa",
+        "nl": "Voorvertoning"
+      },
+      "line": {
+        "en": "Look at pictures and PDFs, sign and mark them up.",
+        "it": "Guarda immagini e PDF, firmali e annotali.",
+        "fr": "Regardez images et PDF, signez-les et annotez-les.",
+        "de": "Bilder und PDFs ansehen, unterschreiben und markieren.",
+        "es": "Mira imágenes y PDF, fírmalos y anótalos.",
+        "nl": "Bekijk afbeeldingen en pdf's, onderteken en markeer ze."
+      },
+      "video": "preview.mp4",
+      "picture": "preview",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "text-editor",
+      "title": {
+        "en": "Text Editor",
+        "it": "Editor di testo",
+        "fr": "Éditeur de texte",
+        "de": "Texteditor",
+        "es": "Editor de texto",
+        "nl": "Teksteditor"
+      },
+      "line": {
+        "en": "Notes and code in tabs, saved as you type.",
+        "it": "Note e codice in schede, salvati mentre scrivi.",
+        "fr": "Notes et code en onglets, enregistrés au fil de la frappe.",
+        "de": "Notizen und Code in Tabs, gespeichert beim Tippen.",
+        "es": "Notas y código en pestañas, guardados mientras escribes.",
+        "nl": "Notities en code in tabbladen, bewaard terwijl je typt."
+      },
+      "video": "text-editor.mp4",
+      "picture": "text-editor",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "store",
+      "title": {
+        "en": "One store for every app",
+        "it": "Un solo negozio per ogni app",
+        "fr": "Une seule boutique pour chaque application",
+        "de": "Ein Store für jede App",
+        "es": "Una sola tienda para cada aplicación",
+        "nl": "Eén winkel voor elke app"
+      },
+      "line": {
+        "en": "Apps from Flathub and Debian, installed and updated in one place.",
+        "it": "App da Flathub e Debian, installate e aggiornate in un solo posto.",
+        "fr": "Des applications de Flathub et Debian, installées et mises à jour au même endroit.",
+        "de": "Apps von Flathub und Debian, an einem Ort installiert und aktualisiert.",
+        "es": "Aplicaciones de Flathub y Debian, instaladas y actualizadas en un solo lugar.",
+        "nl": "Apps van Flathub en Debian, op één plek geïnstalleerd en bijgewerkt."
+      },
+      "video": "store.mp4",
+      "picture": "store",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "windows-apps",
+      "title": {
+        "en": "Windows apps",
+        "it": "App di Windows",
+        "fr": "Applications Windows",
+        "de": "Windows-Apps",
+        "es": "Aplicaciones de Windows",
+        "nl": "Windows-apps"
+      },
+      "line": {
+        "en": "Open a Windows program with a double click. It runs in its own window, next to your other apps.",
+        "it": "Apri un programma di Windows con un doppio clic. Funziona nella sua finestra, accanto alle altre app.",
+        "fr": "Ouvrez un programme Windows d'un double clic. Il s'affiche dans sa propre fenêtre, à côté de vos autres applications.",
+        "de": "Öffne ein Windows-Programm mit einem Doppelklick. Es läuft in einem eigenen Fenster neben deinen anderen Apps.",
+        "es": "Abre un programa de Windows con doble clic. Se ejecuta en su propia ventana, junto a tus otras aplicaciones.",
+        "nl": "Open een Windows-programma met een dubbelklik. Het draait in een eigen venster naast je andere apps."
+      },
+      "video": "windows-apps.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "twins",
+      "title": {
+        "en": "Twins",
+        "it": "Twins",
+        "fr": "Twins",
+        "de": "Twins",
+        "es": "Twins",
+        "nl": "Twins"
+      },
+      "line": {
+        "en": "Opening a Windows installer for an app that has a native version? We offer the native one first.",
+        "it": "Apri l'installer Windows di un'app che ha una versione nativa? Ti proponiamo prima quella.",
+        "fr": "Vous ouvrez l'installateur Windows d'une application qui a une version native ? Nous proposons d'abord celle-ci.",
+        "de": "Du öffnest ein Windows-Installationsprogramm für eine App mit nativer Version? Wir bieten zuerst die native an.",
+        "es": "¿Abres el instalador de Windows de una aplicación con versión nativa? Te ofrecemos primero la nativa.",
+        "nl": "Open je het Windows-installatieprogramma van een app met een eigen versie? Dan bieden we eerst die aan."
+      },
+      "video": "twins.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "undo",
+      "title": {
+        "en": "Undo",
+        "it": "Annulla",
+        "fr": "Annuler",
+        "de": "Rückgängig",
+        "es": "Deshacer",
+        "nl": "Ongedaan maken"
+      },
+      "line": {
+        "en": "On the desktop, Super+Z takes back a file move, copy, link, rename or move to Trash.",
+        "it": "Sul desktop, Super+Z annulla lo spostamento, la copia, il collegamento, la rinomina o lo spostamento nel Cestino di un file.",
+        "fr": "Sur le bureau, Super+Z annule le déplacement, la copie, le lien, le renommage ou la mise à la corbeille d'un fichier.",
+        "de": "Auf dem Desktop macht Super+Z das Verschieben, Kopieren, Verknüpfen, Umbenennen oder Verschieben in den Papierkorb einer Datei rückgängig.",
+        "es": "En el escritorio, Super+Z deshace el traslado, la copia, el enlace, el cambio de nombre o el envío a la papelera de un archivo.",
+        "nl": "Op het bureaublad maakt Super+Z het verplaatsen, kopiëren, koppelen, hernoemen of naar de prullenbak verplaatsen van een bestand ongedaan."
+      },
+      "video": "undo.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "shelf",
+      "title": {
+        "en": "Keep files at hand",
+        "it": "Tieni i file a portata di mano",
+        "fr": "Gardez vos fichiers sous la main",
+        "de": "Dateien griffbereit",
+        "es": "Ten tus archivos a mano",
+        "nl": "Bestanden bij de hand"
+      },
+      "line": {
+        "en": "Drop a file on the taskbar to keep it there while you switch apps, then drag it out again.",
+        "it": "Lascia un file sulla barra delle applicazioni mentre cambi app, poi trascinalo di nuovo fuori.",
+        "fr": "Déposez un fichier sur la barre des tâches pendant que vous changez d'application, puis ressortez-le.",
+        "de": "Lege eine Datei auf die Taskleiste, während du die App wechselst, und zieh sie dann wieder heraus.",
+        "es": "Suelta un archivo en la barra de tareas mientras cambias de aplicación y arrástralo de nuevo fuera.",
+        "nl": "Zet een bestand op de taakbalk terwijl je van app wisselt en sleep het er later weer uit."
+      },
+      "video": "shelf.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "leaves",
+      "title": {
+        "en": "Leaves",
+        "it": "Leaves",
+        "fr": "Leaves",
+        "de": "Leaves",
+        "es": "Leaves",
+        "nl": "Leaves"
+      },
+      "line": {
+        "en": "Stick a short note on any file, folder or app. It shows up when you open it, and Search finds it.",
+        "it": "Attacca una breve nota a qualsiasi file, cartella o app. Compare quando la apri e Cerca la trova.",
+        "fr": "Collez une courte note sur n'importe quel fichier, dossier ou application. Elle apparaît à l'ouverture et la recherche la retrouve.",
+        "de": "Hefte eine kurze Notiz an jede Datei, jeden Ordner oder jede App. Sie erscheint beim Öffnen, und die Suche findet sie.",
+        "es": "Pega una nota corta en cualquier archivo, carpeta o app. Aparece al abrirlo y la búsqueda la encuentra.",
+        "nl": "Plak een korte notitie op elk bestand, elke map of app. Die verschijnt als je het opent en Zoeken vindt hem."
+      },
+      "video": "leaves.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "whisper",
+      "title": {
+        "en": "Volume for each app",
+        "it": "Il volume di ogni app",
+        "fr": "Le volume de chaque application",
+        "de": "Lautstärke pro App",
+        "es": "El volumen de cada aplicación",
+        "nl": "Volume per app"
+      },
+      "line": {
+        "en": "Scroll over an app's taskbar icon to change only its volume. Click with the middle button to mute it.",
+        "it": "Scorri sull'icona di un'app nella barra per cambiare solo il suo volume. Clic centrale per silenziarla.",
+        "fr": "Faites défiler sur l'icône d'une application pour régler son seul volume. Clic du milieu pour le couper.",
+        "de": "Scrolle über das Symbol einer App, um nur ihre Lautstärke zu ändern. Mittelklick schaltet sie stumm.",
+        "es": "Desplaza sobre el icono de una aplicación para cambiar solo su volumen. Clic central para silenciarla.",
+        "nl": "Scrol over het pictogram van een app om alleen dat volume te wijzigen. Middelklik dempt het."
+      },
+      "video": "whisper.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "control-center",
+      "title": {
+        "en": "Control Center",
+        "it": "Centro di controllo",
+        "fr": "Centre de contrôle",
+        "de": "Kontrollzentrum",
+        "es": "Centro de control",
+        "nl": "Bedieningspaneel"
+      },
+      "line": {
+        "en": "Network, sound, brightness, Night Light, Do Not Disturb and everyday switches in one panel.",
+        "it": "Rete, audio, luminosità, luce notturna, Non disturbare e gli interruttori di ogni giorno in un pannello.",
+        "fr": "Réseau, son, luminosité, éclairage nocturne, Ne pas déranger et réglages du quotidien dans un panneau.",
+        "de": "Netzwerk, Ton, Helligkeit, Nachtlicht, Nicht stören und tägliche Schalter in einem Feld.",
+        "es": "Red, sonido, brillo, luz nocturna, No molestar y los interruptores de cada día en un solo panel.",
+        "nl": "Netwerk, geluid, helderheid, nachtlicht, Niet storen en dagelijkse schakelaars in één paneel."
+      },
+      "video": "control-center.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "restart-into-windows",
+      "title": {
+        "en": "Restart into Windows",
+        "it": "Riavvia in Windows",
+        "fr": "Redémarrer sous Windows",
+        "de": "Neu starten in Windows",
+        "es": "Reiniciar en Windows",
+        "nl": "Opnieuw starten in Windows"
+      },
+      "line": {
+        "en": "With Windows or another system installed, the power menu can start it once, without changing your usual choice.",
+        "it": "Con Windows o un altro sistema installato, il menu di spegnimento lo avvia una volta, senza cambiare la scelta solita.",
+        "fr": "Avec Windows ou un autre système, le menu d'arrêt le démarre une fois, sans changer votre choix habituel.",
+        "de": "Ist Windows oder ein anderes System installiert, startet es das Ausschaltmenü einmal, ohne die übliche Wahl zu ändern.",
+        "es": "Con Windows u otro sistema instalado, el menú de apagado lo inicia una vez, sin cambiar tu elección habitual.",
+        "nl": "Met Windows of een ander systeem start het uitschakelmenu dat eenmalig, zonder je gewone keuze te wijzigen."
+      },
+      "video": "restart-into-windows.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "battery-care",
+      "title": {
+        "en": "Battery care",
+        "it": "Cura della batteria",
+        "fr": "Soin de la batterie",
+        "de": "Akkupflege",
+        "es": "Cuidado de la batería",
+        "nl": "Accuzorg"
+      },
+      "line": {
+        "en": "Where your computer allows it, stop charging at 80% or another level, so the battery wears more slowly.",
+        "it": "Se il computer lo permette, ferma la carica all'80% o a un altro livello: la batteria si usura meno.",
+        "fr": "Si l'ordinateur le permet, arrêtez la charge à 80 % ou à un autre niveau pour user moins la batterie.",
+        "de": "Wenn der Computer es erlaubt, stoppe das Laden bei 80 % oder anders, damit der Akku länger hält.",
+        "es": "Si tu equipo lo permite, detén la carga al 80 % u otro nivel para que la batería se desgaste menos.",
+        "nl": "Als je computer het toestaat, stop het laden bij 80% of een ander niveau, zodat de accu minder slijt."
+      },
+      "video": "battery-care.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "welcomeOnlyWith": "battery",
+      "settings": [
+        {
+          "id": "batteryLimit",
+          "kind": "builtin",
+          "builtin": "batteryCare",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "canopy-light",
+      "title": {
+        "en": "Canopy light",
+        "it": "Canopy light",
+        "fr": "Canopy light",
+        "de": "Canopy light",
+        "es": "Canopy light",
+        "nl": "Canopy light"
+      },
+      "line": {
+        "en": "Turn it on in Settings > Wallpaper: a soft color over the wallpaper and glass follows the time of day.",
+        "it": "Attivala in Impostazioni > Sfondo: un colore tenue su sfondo e vetro segue l'ora del giorno.",
+        "fr": "Activez-la dans Paramètres > Fond d'écran : une teinte douce sur le fond et le verre suit l'heure.",
+        "de": "Einschalten unter Einstellungen > Hintergrundbild: Ein sanfter Farbton folgt der Tageszeit.",
+        "es": "Actívala en Ajustes > Fondo de pantalla: un color suave sobre el fondo y el cristal sigue la hora.",
+        "nl": "Zet het aan in Instellingen > Achtergrond: een zachte kleur over achtergrond en glas volgt de tijd."
+      },
+      "video": "canopy-light.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [
+        {
+          "id": "canopyLight",
+          "kind": "toggle",
+          "status": "ready",
+          "config": {
+            "file": "@DISTRO_ID@rc",
+            "group": "Canopy",
+            "key": "Enabled",
+            "default": false
+          },
+          "label": {
+            "en": "Let the light change through the day",
+            "it": "Lascia cambiare la luce durante il giorno",
+            "fr": "Laisser la lumière évoluer au fil de la journée",
+            "de": "Das Licht über den Tag wechseln lassen",
+            "es": "Dejar que la luz cambie durante el día",
+            "nl": "Laat het licht door de dag veranderen"
+          },
+          "description": {
+            "en": "It follows sunrise and sunset for your time zone. Your location is never used.",
+            "it": "Segue alba e tramonto del tuo fuso orario. La tua posizione non viene mai usata.",
+            "fr": "Elle suit le lever et le coucher du soleil de votre fuseau horaire. Votre position n'est jamais utilisée.",
+            "de": "Es folgt Sonnenauf- und -untergang deiner Zeitzone. Dein Standort wird nie verwendet.",
+            "es": "Sigue el amanecer y el atardecer de tu zona horaria. Tu ubicación nunca se usa.",
+            "nl": "Het volgt zonsopkomst en zonsondergang van je tijdzone. Je locatie wordt nooit gebruikt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "veil",
+      "title": {
+        "en": "Veil",
+        "it": "Veil",
+        "fr": "Veil",
+        "de": "Veil",
+        "es": "Veil",
+        "nl": "Veil"
+      },
+      "line": {
+        "en": "While you share your screen, notifications and the apps you choose are hidden from the others.",
+        "it": "Mentre condividi lo schermo, notifiche e app scelte da te restano nascoste agli altri.",
+        "fr": "Pendant le partage d'écran, les notifications et les applications choisies sont cachées aux autres.",
+        "de": "Beim Teilen deines Bildschirms bleiben Benachrichtigungen und von dir gewählte Apps für die anderen verborgen.",
+        "es": "Mientras compartes pantalla, las notificaciones y las apps que elijas quedan ocultas para los demás.",
+        "nl": "Terwijl je je scherm deelt, blijven meldingen en door jou gekozen apps verborgen voor de anderen."
+      },
+      "video": "veil.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": [
+        {
+          "id": "veilEnabled",
+          "kind": "toggle",
+          "status": "pending",
+          "config": {
+            "file": "@DISTRO_ID@rc",
+            "group": "Veil",
+            "key": "Enabled",
+            "default": true
+          },
+          "label": {
+            "en": "Hide notifications and chat apps while sharing the screen",
+            "it": "Nascondi notifiche e app di chat quando condividi lo schermo",
+            "fr": "Cacher notifications et applis de messagerie pendant le partage d'écran",
+            "de": "Benachrichtigungen und Chat-Apps beim Teilen des Bildschirms verbergen",
+            "es": "Ocultar notificaciones y apps de chat al compartir pantalla",
+            "nl": "Meldingen en chat-apps verbergen tijdens het delen van je scherm"
+          },
+          "description": {
+            "en": "Mail, chat apps, password managers and notifications are hidden from the shared picture. You choose which ones in Settings.",
+            "it": "Posta, app di chat, gestori di password e notifiche restano nascosti nell'immagine condivisa. Scegli quali nelle Impostazioni.",
+            "fr": "Courrier, messagerie, gestionnaires de mots de passe et notifications sont cachés dans l'image partagée. Vous choisissez lesquels dans les Paramètres.",
+            "de": "Mail, Chat-Apps, Passwortverwaltungen und Benachrichtigungen bleiben im geteilten Bild verborgen. Welche, bestimmst du in den Einstellungen.",
+            "es": "Correo, apps de chat, gestores de contraseñas y notificaciones quedan ocultos en la imagen compartida. Eliges cuáles en Ajustes.",
+            "nl": "Mail, chat-apps, wachtwoordbeheerders en meldingen blijven verborgen in het gedeelde beeld. Welke, kies je in Instellingen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": {
+        "en": "Private by design",
+        "it": "Privato per natura",
+        "fr": "Privé par conception",
+        "de": "Privat von Grund auf",
+        "es": "Privado por diseño",
+        "nl": "Privé van ontwerp"
+      },
+      "line": {
+        "en": "No telemetry. Settings lists everything that can use the internet.",
+        "it": "Nessuna telemetria. Le Impostazioni elencano tutto ciò che può usare internet.",
+        "fr": "Aucune télémétrie. Les Paramètres listent tout ce qui peut utiliser Internet.",
+        "de": "Keine Telemetrie. Die Einstellungen listen alles auf, was das Internet nutzen kann.",
+        "es": "Sin telemetría. Ajustes muestra todo lo que puede usar internet.",
+        "nl": "Geen telemetrie. Instellingen toont alles wat internet kan gebruiken."
+      },
+      "video": "privacy.mp4",
+      "picture": "privacy",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "pulse",
+      "title": {
+        "en": "Pulse",
+        "it": "Pulse",
+        "fr": "Pulse",
+        "de": "Pulse",
+        "es": "Pulse",
+        "nl": "Pulse"
+      },
+      "line": {
+        "en": "When an app reaches a new place on the internet, the Activity Island pulses quietly. Tap it to block that app.",
+        "it": "Quando un'app contatta un nuovo posto su internet, l'Activity Island pulsa piano. Toccala per bloccare l'app.",
+        "fr": "Quand une appli contacte un nouvel endroit sur Internet, l'Activity Island pulse discrètement. Touchez-la pour bloquer l'appli.",
+        "de": "Wenn eine App eine neue Stelle im Internet kontaktiert, pulsiert die Activity Island leise. Tippe darauf, um die App zu blockieren.",
+        "es": "Cuando una app contacta un lugar nuevo de internet, la Activity Island late en silencio. Tócala para bloquear la app.",
+        "nl": "Als een app een nieuwe plek op internet benadert, pulseert de Activity Island zachtjes. Tik erop om de app te blokkeren."
+      },
+      "video": "pulse.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "software-update",
+      "title": {
+        "en": "Updates without surprises",
+        "it": "Aggiornamenti senza sorprese",
+        "fr": "Des mises à jour sans surprise",
+        "de": "Updates ohne Überraschungen",
+        "es": "Actualizaciones sin sorpresas",
+        "nl": "Updates zonder verrassingen"
+      },
+      "line": {
+        "en": "Security fixes install quietly; nothing restarts without you.",
+        "it": "Le correzioni di sicurezza si installano da sole; niente si riavvia senza di te.",
+        "fr": "Les correctifs de sécurité s'installent discrètement ; rien ne redémarre sans vous.",
+        "de": "Sicherheitskorrekturen kommen leise; nichts startet ohne dich neu.",
+        "es": "Los parches de seguridad se instalan solos; nada se reinicia sin ti.",
+        "nl": "Beveiligingsupdates komen stil binnen; niets herstart zonder jou."
+      },
+      "video": "software-update.mp4",
+      "picture": "updates",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "rings",
+      "title": {
+        "en": "Rings",
+        "it": "Rings",
+        "fr": "Rings",
+        "de": "Rings",
+        "es": "Rings",
+        "nl": "Rings"
+      },
+      "line": {
+        "en": "Go back to how the system was before an update or a change. Your own files stay as they are.",
+        "it": "Torna a com'era il sistema prima di un aggiornamento o di una modifica. I tuoi file restano come sono.",
+        "fr": "Revenez au système d'avant une mise à jour ou un changement. Vos fichiers restent tels quels.",
+        "de": "Kehre zum System vor einem Update oder einer Änderung zurück. Deine Dateien bleiben, wie sie sind.",
+        "es": "Vuelve al sistema de antes de una actualización o un cambio. Tus archivos se quedan como están.",
+        "nl": "Ga terug naar het systeem van vóór een update of wijziging. Je eigen bestanden blijven zoals ze zijn."
+      },
+      "video": "rings.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": [
+        {
+          "id": "ringsHome",
+          "kind": "toggle",
+          "status": "pending",
+          "config": {
+            "file": "@DISTRO_ID@rc",
+            "group": "Rings",
+            "key": "HomeSnapshots",
+            "default": false
+          },
+          "label": {
+            "en": "Save my files as rings",
+            "it": "Salva i miei file come anelli",
+            "fr": "Garder mes fichiers sous forme d'anneaux",
+            "de": "Meine Dateien als Ringe sichern",
+            "es": "Guardar mis archivos como anillos",
+            "nl": "Mijn bestanden als ringen bewaren"
+          },
+          "description": {
+            "en": "Nothing is saved until you turn this on. You choose how often, how long to keep them and how much space they may use.",
+            "it": "Non viene salvato nulla finché non lo attivi. Scegli ogni quanto, per quanto tempo tenerli e quanto spazio possono usare.",
+            "fr": "Rien n'est gardé tant que vous ne l'activez pas. Vous choisissez la fréquence, la durée de conservation et l'espace utilisable.",
+            "de": "Nichts wird gesichert, bevor du das einschaltest. Du bestimmst, wie oft, wie lange und wie viel Platz sie belegen dürfen.",
+            "es": "No se guarda nada hasta que lo actives. Tú eliges cada cuánto, cuánto tiempo y cuánto espacio pueden usar.",
+            "nl": "Er wordt niets bewaard totdat je dit aanzet. Jij kiest hoe vaak, hoe lang en hoeveel ruimte ze mogen gebruiken."
+          }
+        },
+        {
+          "id": "ringsInterval",
+          "kind": "choice",
+          "status": "pending",
+          "dependsOn": "ringsHome",
+          "config": {
+            "file": "@DISTRO_ID@rc",
+            "group": "Rings",
+            "key": "HomeInterval",
+            "default": "hourly"
+          },
+          "label": {
+            "en": "How often",
+            "it": "Ogni quanto",
+            "fr": "Fréquence",
+            "de": "Wie oft",
+            "es": "Cada cuánto",
+            "nl": "Hoe vaak"
+          },
+          "options": [
+            {
+              "value": "15min",
+              "label": {
+                "en": "Every 15 minutes",
+                "it": "Ogni 15 minuti",
+                "fr": "Toutes les 15 minutes",
+                "de": "Alle 15 Minuten",
+                "es": "Cada 15 minutos",
+                "nl": "Elke 15 minuten"
+              }
+            },
+            {
+              "value": "hourly",
+              "label": {
+                "en": "Every hour",
+                "it": "Ogni ora",
+                "fr": "Toutes les heures",
+                "de": "Jede Stunde",
+                "es": "Cada hora",
+                "nl": "Elk uur"
+              }
+            },
+            {
+              "value": "daily",
+              "label": {
+                "en": "Every day",
+                "it": "Ogni giorno",
+                "fr": "Tous les jours",
+                "de": "Jeden Tag",
+                "es": "Cada día",
+                "nl": "Elke dag"
+              }
+            },
+            {
+              "value": "weekly",
+              "label": {
+                "en": "Every week",
+                "it": "Ogni settimana",
+                "fr": "Toutes les semaines",
+                "de": "Jede Woche",
+                "es": "Cada semana",
+                "nl": "Elke week"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "title": {
+        "en": "Try",
+        "it": "Try",
+        "fr": "Try",
+        "de": "Try",
+        "es": "Try",
+        "nl": "Try"
+      },
+      "line": {
+        "en": "Run something in a temporary space, then keep it or throw it away without a trace.",
+        "it": "Esegui qualcosa in uno spazio temporaneo, poi tienilo o buttalo senza lasciare tracce.",
+        "fr": "Lancez quelque chose dans un espace temporaire, puis gardez-le ou jetez-le sans laisser de trace.",
+        "de": "Starte etwas in einem temporären Bereich, behalte es danach oder wirf es spurlos weg.",
+        "es": "Ejecuta algo en un espacio temporal y luego conserva el resultado o descártalo sin dejar rastro.",
+        "nl": "Voer iets uit in een tijdelijke ruimte en bewaar het daarna of gooi het spoorloos weg."
+      },
+      "video": "try.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "guest",
+      "title": {
+        "en": "Guest",
+        "it": "Guest",
+        "fr": "Guest",
+        "de": "Guest",
+        "es": "Guest",
+        "nl": "Guest"
+      },
+      "line": {
+        "en": "A clean session for a friend. No access to your files, and nothing is kept when they log out.",
+        "it": "Una sessione pulita per un amico. Nessun accesso ai tuoi file e niente resta quando esce.",
+        "fr": "Une session propre pour un ami. Aucun accès à vos fichiers, et rien n'est gardé à la déconnexion.",
+        "de": "Eine saubere Sitzung für Freunde. Kein Zugriff auf deine Dateien, und nach dem Abmelden bleibt nichts zurück.",
+        "es": "Una sesión limpia para un amigo. Sin acceso a tus archivos y no se guarda nada al cerrarla.",
+        "nl": "Een schone sessie voor een vriend. Geen toegang tot je bestanden en niets blijft bewaard na afmelden."
+      },
+      "video": "guest.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "explain",
+      "title": {
+        "en": "Explain",
+        "it": "Explain",
+        "fr": "Explain",
+        "de": "Explain",
+        "es": "Explain",
+        "nl": "Explain"
+      },
+      "line": {
+        "en": "When something goes wrong, \"What does this mean?\" tells you in plain words and offers a fix.",
+        "it": "Quando qualcosa non va, «Cosa significa?» ti spiega in parole semplici e propone una soluzione.",
+        "fr": "Quand quelque chose ne va pas, « Que signifie cela ? » vous l'explique simplement et propose une solution.",
+        "de": "Wenn etwas schiefgeht, erklärt „Was bedeutet das?“ es in einfachen Worten und bietet eine Lösung an.",
+        "es": "Cuando algo falla, «¿Qué significa esto?» te lo explica con palabras sencillas y propone una solución.",
+        "nl": "Als er iets misgaat, legt ‘Wat betekent dit?’ het in gewone woorden uit en biedt een oplossing."
+      },
+      "video": "explain.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "adaptive-smoothness",
+      "title": {
+        "en": "Adaptive smoothness",
+        "it": "Fluidità adattiva",
+        "fr": "Fluidité adaptative",
+        "de": "Adaptive Flüssigkeit",
+        "es": "Fluidez adaptable",
+        "nl": "Adaptieve vloeiendheid"
+      },
+      "line": {
+        "en": "Watches how smooth things feel and eases the effects before you notice a stutter. Brings them back when there is room.",
+        "it": "Controlla quanto è fluido il sistema e alleggerisce gli effetti prima che tu veda uno scatto. Li riporta quando c'è spazio.",
+        "fr": "Surveille la fluidité et allège les effets avant que vous remarquiez une saccade. Les rétablit quand il y a de la marge.",
+        "de": "Beobachtet, wie flüssig alles läuft, und mindert Effekte, bevor es ruckelt. Bringt sie zurück, sobald wieder Platz ist.",
+        "es": "Vigila la fluidez y aligera los efectos antes de que notes un tirón. Los devuelve cuando hay margen.",
+        "nl": "Houdt in de gaten hoe soepel alles loopt en vermindert effecten voordat je haperen merkt. Brengt ze terug als er ruimte is."
+      },
+      "video": "adaptive-smoothness.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "disk-scan",
+      "title": {
+        "en": "Disk Scan",
+        "it": "Disk Scan",
+        "fr": "Disk Scan",
+        "de": "Disk Scan",
+        "es": "Disk Scan",
+        "nl": "Disk Scan"
+      },
+      "line": {
+        "en": "See what takes space as colored blocks, folders inside folders, and find the big files fast.",
+        "it": "Vedi cosa occupa spazio come blocchi colorati, cartelle dentro cartelle, e trova subito i file grandi.",
+        "fr": "Voyez ce qui prend de la place sous forme de blocs colorés, dossiers dans dossiers, et trouvez vite les gros fichiers.",
+        "de": "Sieh als farbige Blöcke, was Platz braucht, Ordner in Ordnern, und finde große Dateien schnell.",
+        "es": "Mira qué ocupa espacio como bloques de colores, carpetas dentro de carpetas, y encuentra rápido los archivos grandes.",
+        "nl": "Zie wat ruimte inneemt als gekleurde blokken, mappen in mappen, en vind grote bestanden snel."
+      },
+      "video": "disk-scan.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "storage-cleanup",
+      "title": {
+        "en": "Free up space",
+        "it": "Libera spazio",
+        "fr": "Libérez de l'espace",
+        "de": "Speicherplatz freigeben",
+        "es": "Libera espacio",
+        "nl": "Maak ruimte vrij"
+      },
+      "line": {
+        "en": "Settings > Storage shows what takes space, empties the Trash and clears temporary app files.",
+        "it": "Impostazioni > Archiviazione mostra cosa occupa spazio, svuota il Cestino e i file temporanei delle app.",
+        "fr": "Paramètres > Stockage montre ce qui prend de la place, vide la corbeille et les fichiers temporaires.",
+        "de": "Einstellungen > Speicher zeigt, was Platz belegt, leert den Papierkorb und temporäre App-Dateien.",
+        "es": "Ajustes > Almacenamiento muestra qué ocupa espacio, vacía la papelera y los archivos temporales.",
+        "nl": "Instellingen > Opslag toont wat ruimte inneemt, leegt de prullenbak en tijdelijke app-bestanden."
+      },
+      "video": "storage-cleanup.mp4",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    },
+    {
+      "id": "clearer",
+      "title": {
+        "en": "Clearer",
+        "it": "Clearer",
+        "fr": "Clearer",
+        "de": "Clearer",
+        "es": "Clearer",
+        "nl": "Clearer"
+      },
+      "line": {
+        "en": "One button finds what you can safely clear. You look it over and decide.",
+        "it": "Un pulsante trova ciò che puoi eliminare in sicurezza. Controlli e decidi tu.",
+        "fr": "Un bouton trouve ce que vous pouvez supprimer sans risque. Vous vérifiez et décidez.",
+        "de": "Ein Knopf findet, was du gefahrlos entfernen kannst. Du prüfst und entscheidest.",
+        "es": "Un botón encuentra lo que puedes borrar sin riesgo. Tú lo revisas y decides.",
+        "nl": "Eén knop vindt wat je veilig kunt opruimen. Jij kijkt het na en beslist."
+      },
+      "video": "clearer.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "seed",
+      "title": {
+        "en": "Seed",
+        "it": "Seed",
+        "fr": "Seed",
+        "de": "Seed",
+        "es": "Seed",
+        "nl": "Seed"
+      },
+      "line": {
+        "en": "Your setup in one small file: look, apps, shortcuts and Groves. Plant it on another computer.",
+        "it": "La tua configurazione in un piccolo file: aspetto, app, scorciatoie e Groves. Piantala su un altro computer.",
+        "fr": "Votre configuration dans un petit fichier : apparence, applis, raccourcis et Groves. Plantez-la sur un autre ordinateur.",
+        "de": "Dein Setup in einer kleinen Datei: Aussehen, Apps, Tastenkürzel und Groves. Pflanze es auf einem anderen Computer.",
+        "es": "Tu configuración en un archivo pequeño: aspecto, apps, atajos y Groves. Plántala en otro ordenador.",
+        "nl": "Je inrichting in één klein bestand: uiterlijk, apps, sneltoetsen en Groves. Plant het op een andere computer."
+      },
+      "video": "seed.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "cutting",
+      "title": {
+        "en": "Cutting",
+        "it": "Cutting",
+        "fr": "Cutting",
+        "de": "Cutting",
+        "es": "Cutting",
+        "nl": "Cutting"
+      },
+      "line": {
+        "en": "Make a @DISTRO_NAME@ USB stick for a friend, with your Seed on it if you like.",
+        "it": "Crea una chiavetta USB di @DISTRO_NAME@ per un amico, con il tuo Seed se vuoi.",
+        "fr": "Créez une clé USB @DISTRO_NAME@ pour un ami, avec votre Seed si vous le souhaitez.",
+        "de": "Erstelle einen @DISTRO_NAME@-USB-Stick für Freunde, wenn du magst mit deinem Seed.",
+        "es": "Crea una memoria USB de @DISTRO_NAME@ para un amigo, con tu Seed si quieres.",
+        "nl": "Maak een @DISTRO_NAME@-USB-stick voor een vriend, op wens met je Seed erop."
+      },
+      "video": "cutting.mp4",
+      "welcome": false,
+      "slideshow": false,
+      "settings": []
+    },
+    {
+      "id": "welcome",
+      "title": {
+        "en": "Made yours in a minute",
+        "it": "Tuo in un minuto",
+        "fr": "À vous en une minute",
+        "de": "In einer Minute deins",
+        "es": "Tuyo en un minuto",
+        "nl": "In een minuut van jou"
+      },
+      "line": {
+        "en": "Welcome sets up the look, the taskbar and your privacy. Open it again any time from Settings > About.",
+        "it": "Benvenuto imposta aspetto, barra delle applicazioni e privacy. Riaprilo da Impostazioni > Informazioni.",
+        "fr": "Bienvenue règle l'apparence, la barre des tâches et la confidentialité. Rouvrez-le depuis Paramètres > À propos.",
+        "de": "Willkommen richtet Aussehen, Taskleiste und Privatsphäre ein. Jederzeit unter Einstellungen > Info.",
+        "es": "Bienvenida configura el aspecto, la barra de tareas y la privacidad. Ábrela desde Ajustes > Acerca de.",
+        "nl": "Welkom stelt uiterlijk, taakbalk en privacy in. Open het weer via Instellingen > Over."
+      },
+      "video": "welcome.mp4",
+      "picture": "welcome",
+      "welcome": true,
+      "slideshow": true,
+      "settings": []
+    }
+  ]
+}

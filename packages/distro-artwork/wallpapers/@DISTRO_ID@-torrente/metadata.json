@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Pine Watt"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-torrente",
+        "Name": "Torrente"
+    }
+}

@@ -1,0 +1,123 @@
+# Dutch translation of kcm_@DISTRO_ID@_topbar.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_topbar\n"
+"PO-Revision-Date: 2026-11-13 01:53+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "Look"
+msgstr "Uiterlijk"
+
+msgctxt "@info"
+msgid "Text in the bar turns light or dark, with a light shade under it only when the wallpaper needs one to stay readable."
+msgstr "Tekst in de balk wordt licht of donker, met alleen een lichte schaduw eronder als de achtergrond die nodig heeft om leesbaar te blijven."
+
+msgctxt "@option:check"
+msgid "Transparent"
+msgstr "Transparant"
+
+msgctxt "@info"
+msgid "The wallpaper shows through the bar."
+msgstr "De achtergrond schijnt door de balk."
+
+msgctxt "@label:slider"
+msgid "Background blur"
+msgstr "Achtergrondvervaging"
+
+msgctxt "@item:inrange no blur"
+msgid "Off"
+msgstr "Uit"
+
+msgctxt "@item:inrange the most blur"
+msgid "Strong"
+msgstr "Sterk"
+
+msgctxt "@label"
+msgid "Application menus"
+msgstr "App-menu's"
+
+msgctxt "@info"
+msgid "Applications that publish their menus show them here; the others keep them in their windows."
+msgstr "Apps die hun menu's delen, tonen ze hier; de andere houden ze in hun vensters."
+
+msgctxt "@option:check"
+msgid "Show the active application's menus in the Top Bar"
+msgstr "Menu's van de actieve app in de bovenbalk tonen"
+
+msgctxt "@title:group"
+msgid "Activity Island"
+msgstr "Activity Island"
+
+msgctxt "@label:listbox"
+msgid "Open the Activity Island"
+msgstr "Activity Island openen"
+
+msgctxt "@info"
+msgid "The black panel in the middle of the Top Bar, with music, timers and what is going on."
+msgstr "Het zwarte paneel midden in de bovenbalk, met muziek, timers en wat er gebeurt."
+
+msgctxt "@item:inlistbox open the Activity Island"
+msgid "When the pointer rests on it"
+msgstr "Als de aanwijzer erop rust"
+
+msgctxt "@item:inlistbox open the Activity Island"
+msgid "When you click it"
+msgstr "Als je erop klikt"
+
+msgctxt "@title:group"
+msgid "Displays"
+msgstr "Beeldschermen"
+
+msgctxt "@label:listbox"
+msgid "Show the Top Bar and Dock on"
+msgstr "Bovenbalk en Dock tonen op"
+
+msgctxt "@item:inlistbox"
+msgid "Every display"
+msgstr "Alle beeldschermen"
+
+msgctxt "@item:inlistbox"
+msgid "The main display only"
+msgstr "Alleen het hoofdscherm"
+
+msgctxt "@label"
+msgid "Show in the Top Bar"
+msgstr "Tonen in de bovenbalk"
+
+msgctxt "@info"
+msgid "The values are read every two seconds, only while one of them is shown."
+msgstr "De waarden worden elke twee seconden gelezen, alleen zolang er een wordt getoond."
+
+msgctxt "@option:check"
+msgid "Processor load"
+msgstr "Processorbelasting"
+
+msgctxt "@option:check"
+msgid "Memory use"
+msgstr "Geheugengebruik"
+
+msgctxt "@option:check"
+msgid "Temperature"
+msgstr "Temperatuur"
+
+msgctxt "@info"
+msgid "This computer reports no temperature."
+msgstr "Deze computer geeft geen temperatuur door."
+
+msgctxt "@info"
+msgid "The volume and brightness indicator still appears at the top of the screen. The warning that the microphone or the camera is in use moves to the Top Bar."
+msgstr "De aanduiding voor volume en helderheid verschijnt nog steeds bovenaan het scherm. De waarschuwing dat de microfoon of de camera in gebruik is, verhuist naar de bovenbalk."
+
+msgctxt "@option:check"
+msgid "Show the Activity Island"
+msgstr "Activity Island tonen"

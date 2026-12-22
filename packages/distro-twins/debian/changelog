@@ -1,0 +1,6 @@
+@DISTRO_ID@-twins (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: the list of Windows programs that have a native
+    version, for the Windows app opener (Twins).
+
+ -- @DISTRO_MAINTAINER@  Sun, 15 Nov 2026 02:00:00 +0000

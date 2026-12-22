@@ -1,0 +1,259 @@
+# German translation of kcm_@DISTRO_ID@_wallpaper.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_wallpaper\n"
+"PO-Revision-Date: 2026-11-26 18:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@option:check"
+msgid "Match light/dark mode"
+msgstr "Hell-/Dunkelmodus folgen"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Variante"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Light"
+msgstr "Hell"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Dark"
+msgstr "Dunkel"
+
+msgctxt "@label:listbox how the picture fills the screen"
+msgid "Fit:"
+msgstr "Anpassung:"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fill Screen"
+msgstr "Bildschirm füllen"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fit to Screen"
+msgstr "An Bildschirm anpassen"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Center"
+msgstr "Zentrieren"
+
+msgctxt "@label accessible name"
+msgid "How the picture fills the screen"
+msgstr "Wie das Bild den Bildschirm füllt"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Ihre Fotos"
+
+msgctxt "@action:button"
+msgid "Add Photo…"
+msgstr "Foto hinzufügen…"
+
+msgctxt "@info accessible name"
+msgid "Wallpapers"
+msgstr "Hintergrundbilder"
+
+msgctxt "@action:button remove a user photo from the list"
+msgid "Remove"
+msgstr "Entfernen"
+
+msgctxt "@title:window"
+msgid "Choose a Photo"
+msgstr "Foto auswählen"
+
+msgctxt "@item:inlistbox file type filter"
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr "Bilder (*.png *.jpg *.jpeg *.webp)"
+
+msgctxt "@title:group"
+msgid "Desktop"
+msgstr "Schreibtisch"
+
+msgctxt "@option:radio wallpaper variant: light by day, dark by night"
+msgid "Day and Night"
+msgstr "Tag und Nacht"
+
+msgctxt "@info"
+msgid "Dark from sunset to sunrise where you are, worked out on this computer from its time zone."
+msgstr "Dunkel von Sonnenuntergang bis Sonnenaufgang an deinem Ort, auf diesem Computer aus seiner Zeitzone berechnet."
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Landschaften"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Wälder"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Falten"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Bänder"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Ihre Fotos"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Bögen"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Farn"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Hügel"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Blätter"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Kiesel"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Ringe"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Rosette"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Falte Graphit"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Falte Blau"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Falte Grün"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Falte Orange"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Falte Violett"
+
+msgctxt "@title:group"
+msgid "Login and lock screen"
+msgstr "Anmeldung und Sperrbildschirm"
+
+msgctxt "@info"
+msgid "The picture behind the login screen and the lock screen, blurred."
+msgstr "Das Bild hinter dem Anmelde- und dem Sperrbildschirm, unscharf."
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Bild"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Bild für Anmeldung und Sperrbildschirm"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Mein Hintergrundbild"
+
+msgctxt "@option:check"
+msgid "Show desktop icons"
+msgstr "Symbole auf dem Schreibtisch zeigen"
+
+msgctxt "@label"
+msgid "Show on desktop"
+msgstr "Auf dem Schreibtisch zeigen"
+
+msgctxt "@info"
+msgid "Drives are other disks and USB drives, shown while they are connected."
+msgstr "Laufwerke sind weitere Festplatten und USB-Sticks, die angezeigt werden, solange sie angeschlossen sind."
+
+msgctxt "@option:check shown on the desktop"
+msgid "Trash"
+msgstr "Papierkorb"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Home folder"
+msgstr "Persönlicher Ordner"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Drives"
+msgstr "Laufwerke"
+
+msgctxt "@label"
+msgid "Icon size"
+msgstr "Symbolgröße"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Medium"
+msgstr "Mittel"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Groß"
+
+msgctxt "@label:listbox order of the desktop icons"
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Date modified"
+msgstr "Änderungsdatum"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Type"
+msgstr "Typ"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Size"
+msgstr "Größe"
+
+msgctxt "@info"
+msgid "You can also change these by right-clicking an empty spot on the desktop."
+msgstr "Sie können dies auch per Rechtsklick auf eine freie Stelle des Schreibtischs ändern."
+
+msgctxt "@label the side of the screen the desktop icons start from"
+msgid "Align"
+msgstr "Ausrichten"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "Links"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Right"
+msgstr "Rechts"

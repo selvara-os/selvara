@@ -1,0 +1,96 @@
+# Translations of @DISTRO_BRAND@ Files (the patches in debian/patches).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Machine translation, to be reviewed.
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-files\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1 Files"
+msgstr "%1 Fichiers"
+
+msgid "Based on Dolphin, the file manager of the KDE community."
+msgstr "Basé sur Dolphin, le gestionnaire de fichiers de la communauté KDE."
+
+msgid "Files is running as an administrator. Be careful: changes here can affect the whole system."
+msgstr "Fichiers fonctionne en tant qu'administrateur. Attention : les modifications ici peuvent toucher tout le système."
+
+msgid "Files does not show web pages, so the page was opened in the web browser."
+msgstr "Fichiers n'affiche pas les pages web, la page a donc été ouverte dans le navigateur."
+
+msgid "Files cannot show this location, so it was opened with its default app."
+msgstr "Fichiers ne peut pas afficher cet emplacement, il a donc été ouvert avec son app par défaut."
+
+msgid "Files must be restarted to apply the updated version control settings."
+msgstr "Fichiers doit être redémarré pour appliquer les nouveaux réglages de gestion de versions."
+
+msgid "Files saves the display style inside each folder you change. Where that is not possible, it creates a hidden .directory file instead."
+msgstr "Fichiers enregistre le style d'affichage dans chaque dossier que vous modifiez. Si ce n'est pas possible, il crée à la place un fichier caché .directory."
+
+msgid "<para>Creating <emphasis>previews</emphasis> for folders on other computers uses a lot of network data.</para><para>Turn this off if browsing those folders in Files is slow or your connection is metered.</para>"
+msgstr "<para>Créer des <emphasis>aperçus</emphasis> pour les dossiers d'autres ordinateurs utilise beaucoup de données réseau.</para><para>Désactivez cette option si la navigation dans ces dossiers est lente dans Fichiers ou si votre connexion est limitée.</para>"
+
+msgid "<para>Use your administrator rights in Files:<numberedlist><numbereditem>Navigate to the file or folder you want to change.</numbereditem><numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>"
+msgstr "<para>Utilisez vos droits d'administrateur dans Fichiers :<numberedlist><numbereditem>Allez au fichier ou au dossier à modifier.</numbereditem><numbereditem>Activez l'action « %1 » dans <interface>Menu|Plus|Affichage</interface> ou <interface>Barre de menus|Affichage</interface>.<nl/>Raccourci par défaut : <shortcut>%2</shortcut></numbereditem><numbereditem>Après autorisation, vous pouvez gérer les fichiers en tant qu'administrateur.</numbereditem></numberedlist></para>"
+
+msgid "Open a new Files window"
+msgstr "Ouvrir une nouvelle fenêtre de Fichiers"
+
+msgid "Keep a single Files window, opening new folders in tabs"
+msgstr "Garder une seule fenêtre de Fichiers et ouvrir les nouveaux dossiers dans des onglets"
+
+msgid "Ask for confirmation in Files when:"
+msgstr "Demander une confirmation dans Fichiers lors de :"
+
+msgid "Favorites"
+msgstr "Favoris"
+
+msgid "Desktop"
+msgstr "Bureau"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Downloads"
+msgstr "Téléchargements"
+
+msgid "Pictures"
+msgstr "Images"
+
+msgid "Music"
+msgstr "Musique"
+
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 octet"
+msgstr[1] "%1 octets"
+
+msgid "Locations"
+msgstr "Emplacements"
+
+msgid "Quick Look"
+msgstr "Coup d'œil"
+
+msgid "Show the selected file without opening it"
+msgstr "Afficher le fichier sélectionné sans l'ouvrir"
+
+msgid "Quick Look is not installed. You can add it from the Store."
+msgstr "Coup d'œil n'est pas installé. Vous pouvez l'ajouter depuis le Store."
+
+msgid "Quick Look shows files on this computer. To see this one, open it."
+msgstr "Coup d'œil affiche les fichiers de cet ordinateur. Pour voir celui-ci, ouvrez-le."
+
+msgid "Show Home on the desktop"
+msgstr "Afficher le dossier personnel sur le bureau"
+
+msgid "Show the Trash on the desktop"
+msgstr "Afficher la corbeille sur le bureau"
+
+msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
+msgstr "Les disques et les clés USB apparaissent sur le bureau lorsqu'ils sont activés dans Paramètres > Fond d'écran."
+

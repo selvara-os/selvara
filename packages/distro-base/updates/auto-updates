@@ -1,0 +1,168 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage (through pkexec): auto-updates on | off | status
+#                         auto-updates check on | off
+#                         auto-updates check-status
+#                         auto-updates repo-off FILE SUITE
+#                         auto-updates refresh
+# The user's choices for updates (ADR-0254, ADR-0455). "on" and "off" switch
+# automatic security updates, which is Debian's unattended-upgrades; what it
+# installs is its default, the Debian security archive. "check" is "Check for
+# updates once a day": it only keeps apt's daily refresh of the package lists
+# on, which is what lets the session count and announce updates; nothing is
+# installed because of it. Security updates need fresh lists too, so the lists
+# are refreshed daily when either choice is on, and not at all when both are
+# off.
+set -eu
+
+choice=/etc/apt/apt.conf.d/21-@DISTRO_ID@-auto-upgrades-choice
+state=/var/lib/@DISTRO_ID@/updates-choice
+
+security_now() {
+    if apt-config dump APT::Periodic::Unattended-Upgrade | grep -q '"1"'; then echo on; else echo off; fi
+}
+
+check_now() {
+    if [ -r "${state}" ] && sed -n 's/^check=//p' "${state}" | grep -qx on; then echo on; else echo off; fi
+}
+
+# apply SECURITY CHECK: each "on" or "off".
+apply() {
+    lists=0
+    if [ "$1" = on ] || [ "$2" = on ]; then lists=1; fi
+    upgrade=0
+    if [ "$1" = on ]; then upgrade=1; fi
+    mkdir -p "$(dirname "${state}")"
+    printf 'security=%s\ncheck=%s\n' "$1" "$2" > "${state}"
+    cat > "${choice}" <<CONF
+// The user's choices in the Welcome app or Settings (ADR-0254, ADR-0455).
+APT::Periodic::Update-Package-Lists "${lists}";
+APT::Periodic::Unattended-Upgrade "${upgrade}";
+CONF
+}
+
+# Turns off the entries of FILE (/etc/apt/sources.list or a .list or
+# .sources file in /etc/apt/sources.list.d) that use SUITE: Software Update
+# offers it for a repository made for another system, such as Ubuntu's
+# "jammy" (Nightly 3 Block 0 item 4). One-line entries are commented out,
+# deb822 entries get "Enabled: no"; other entries of the file stay as they
+# are. The file keeps its name, so turning the entry on again is the
+# reverse edit.
+repo_off() {
+    file="$1" suite="$2"
+    case "${file}" in
+        /etc/apt/sources.list) ;;
+        /etc/apt/sources.list.d/*.list|/etc/apt/sources.list.d/*.sources)
+            name=${file#/etc/apt/sources.list.d/}
+            case "${name}" in
+                */*|.*|*[!A-Za-z0-9._-]*) echo "not a source file: ${file}" >&2; exit 2 ;;
+            esac
+            ;;
+        *) echo "not a source file: ${file}" >&2; exit 2 ;;
+    esac
+    case "${suite}" in
+        ''|*[!A-Za-z0-9._/-]*) echo "not a suite: ${suite}" >&2; exit 2 ;;
+    esac
+    if [ ! -f "${file}" ] || [ -L "${file}" ]; then echo "no such file: ${file}" >&2; exit 2; fi
+    tmp="${file}.@DISTRO_ID@-new"
+    case "${file}" in
+        *.sources)
+            awk -v suite="${suite}" '
+                function flush(   i, hit, n, f) {
+                    if (count == 0) return
+                    hit = 0
+                    for (i = 1; i <= count; i++) {
+                        if (lines[i] ~ /^Suites:/) {
+                            n = split(substr(lines[i], 8), f, /[ \t]+/)
+                            for (j = 1; j <= n; j++) if (f[j] == suite) hit = 1
+                        }
+                    }
+                    for (i = 1; i <= count; i++) {
+                        if (hit && lines[i] ~ /^Enabled:/) continue
+                        print lines[i]
+                    }
+                    if (hit) print "Enabled: no"
+                    count = 0
+                }
+                /^[ \t]*$/ { flush(); print; next }
+                { lines[++count] = $0 }
+                END { flush() }
+            ' "${file}" > "${tmp}"
+            ;;
+        *)
+            awk -v suite="${suite}" '
+                {
+                    line = $0
+                    sub(/^[ \t]+/, "", line)
+                    if (line ~ /^deb(-src)?[ \t]/) {
+                        n = split(line, f, /[ \t]+/)
+                        i = 2
+                        if (f[i] ~ /^\[/) { while (i <= n && f[i] !~ /\]$/) i++; i++ }
+                        if (f[i + 1] == suite) { print "# Turned off in Software Update: made for another system."; print "# " $0; next }
+                    }
+                    print
+                }
+            ' "${file}" > "${tmp}"
+            ;;
+    esac
+    chmod 0644 "${tmp}"
+    mv "${tmp}" "${file}"
+}
+
+# Downloads the lists of every source again (Settings > Software Update, before
+# each check and each update). apt-get update ends well even when a server did
+# not answer: it keeps that source's old list and only warns ("Err:", "W: Failed
+# to fetch"); PackageKit's refresh, run on the same library, reports nothing at
+# all (checked with PackageKit 1.3.1 and a refused connection). An update worked
+# out from such lists can need versions they do not have yet (22 Nov: Debian's
+# lists from before 13.8 next to ours from after it). Here a source that did not
+# answer is a failure: apt's output is printed, and the exit status is 3 when a
+# source failed, 4 when the refresh took longer than five minutes, apt's own
+# status when apt itself failed.
+refresh() {
+    out=$(LC_ALL=C timeout 300 apt-get update 2>&1) && status=0 || status=$?
+    printf '%s\n' "${out}"
+    [ "${status}" -ne 124 ] || exit 4
+    [ "${status}" -eq 0 ] || exit "${status}"
+    if printf '%s\n' "${out}" | grep -Eq '^(Err:[0-9]+ |[WE]: Failed to fetch )'; then
+        exit 3
+    fi
+}
+
+need_root() {
+    [ "$(id -u)" = 0 ] || { echo "run through pkexec" >&2; exit 1; }
+}
+
+case "${1:-}" in
+    on|off)
+        need_root
+        apply "$1" "$(check_now)"
+        ;;
+    check)
+        need_root
+        case "${2:-}" in
+            on|off) apply "$(security_now)" "$2" ;;
+            *) echo "usage: auto-updates check on|off" >&2; exit 2 ;;
+        esac
+        ;;
+    status)
+        security_now
+        ;;
+    check-status)
+        check_now
+        ;;
+    refresh)
+        need_root
+        refresh
+        ;;
+    repo-off)
+        need_root
+        [ $# -eq 3 ] || { echo "usage: auto-updates repo-off FILE SUITE" >&2; exit 2; }
+        repo_off "$2" "$3"
+        ;;
+    *)
+        echo "usage: auto-updates on|off|status | check on|off | check-status | repo-off FILE SUITE | refresh" >&2
+        exit 2
+        ;;
+esac

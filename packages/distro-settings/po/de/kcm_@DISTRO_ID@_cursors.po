@@ -1,0 +1,55 @@
+# German translation of kcm_@DISTRO_ID@_cursors.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_cursors\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info error, %1 is the reason"
+msgid "The download failed: %1"
+msgstr "Der Download ist fehlgeschlagen: %1"
+
+msgctxt "@info error"
+msgid "The downloaded file is not the expected one, so it was not used."
+msgstr "Die heruntergeladene Datei ist nicht die erwartete und wurde daher nicht verwendet."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be saved."
+msgstr "Das Zeigerdesign konnte nicht gespeichert werden."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be unpacked."
+msgstr "Das Zeigerdesign konnte nicht entpackt werden."
+
+msgctxt "@info"
+msgid "Size and other pointer themes are in Settings > Colors & Themes > Cursors."
+msgstr "Größe und weitere Zeigerdesigns finden Sie unter Einstellungen > Farben & Designs > Mauszeiger."
+
+msgctxt "@option:radio"
+msgid "@DISTRO_NAME@ pointer"
+msgstr "@DISTRO_NAME@-Zeiger"
+
+msgctxt "@option:radio"
+msgid "Rounded black pointer (downloaded)"
+msgstr "Abgerundeter schwarzer Zeiger (heruntergeladen)"
+
+msgctxt "@info %1 is a link"
+msgid "A third-party theme, free software under the GPL-3.0, by ful1e5 (%1). It is not part of @DISTRO_NAME@: pressing Download fetches about 5.5 MB from GitHub, which sees your IP address. The file is checked before use and installed only for you."
+msgstr "Ein Design eines Drittanbieters, freie Software unter der GPL-3.0, von ful1e5 (%1). Es ist nicht Teil von @DISTRO_NAME@: „Herunterladen und verwenden“ lädt etwa 5,5 MB von GitHub, das Ihre IP-Adresse sieht. Die Datei wird vor der Verwendung geprüft und nur für Sie installiert."
+
+msgctxt "@action:button"
+msgid "Download and Use"
+msgstr "Herunterladen und verwenden"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Entfernen"

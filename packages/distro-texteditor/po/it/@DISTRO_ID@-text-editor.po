@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-text-editor\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgctxt "@info:whatsthis"
+msgid "Markdown preview"
+msgstr "Anteprima Markdown"
+
+msgctxt "@title:tab a new document"
+msgid "Untitled"
+msgstr "Senza titolo"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "File"
+
+msgctxt "@action:inmenu"
+msgid "New Tab"
+msgstr "Nuova scheda"
+
+msgctxt "@action:inmenu"
+msgid "Open…"
+msgstr "Apri…"
+
+msgctxt "@action:inmenu"
+msgid "Save Now"
+msgstr "Salva ora"
+
+msgctxt "@action:inmenu"
+msgid "Save As…"
+msgstr "Salva come…"
+
+msgctxt "@action:inmenu"
+msgid "Earlier Versions…"
+msgstr "Versioni precedenti…"
+
+msgctxt "@action:inmenu"
+msgid "Close Tab"
+msgstr "Chiudi scheda"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Esci"
+
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Modifica"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Annulla"
+
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Ripeti"
+
+msgctxt "@action:inmenu"
+msgid "Find…"
+msgstr "Trova…"
+
+msgctxt "@action:inmenu"
+msgid "Find and Replace…"
+msgstr "Trova e sostituisci…"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Vista"
+
+msgctxt "@action:inmenu"
+msgid "Line Numbers"
+msgstr "Numeri di riga"
+
+msgctxt "@action:inmenu"
+msgid "Wrap Long Lines"
+msgstr "A capo automatico"
+
+msgctxt "@action:inmenu"
+msgid "Markdown Preview"
+msgstr "Anteprima Markdown"
+
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Impostazioni…"
+
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@title:window"
+msgid "Save As"
+msgstr "Salva come"
+
+msgctxt "@title:window"
+msgid "Earlier Versions"
+msgstr "Versioni precedenti"
+
+msgctxt "@info"
+msgid "Every time the document is saved, the version before is kept. Choose one to go back to it; the current text becomes a version too."
+msgstr "Ogni volta che il documento viene salvato, la versione precedente viene conservata. Scegline una per tornarci; anche il testo attuale diventa una versione."
+
+msgctxt "@info"
+msgid "No earlier versions yet."
+msgstr "Non ci sono ancora versioni precedenti."
+
+msgctxt "@action:button"
+msgid "Go Back to This Version"
+msgstr "Torna a questa versione"
+
+msgctxt "@title:window"
+msgid "Text Editor Settings"
+msgstr "Impostazioni dell'Editor di testo"
+
+msgctxt "@label:spinbox"
+msgid "Text size"
+msgstr "Dimensione del testo"
+
+msgctxt "@label:spinbox"
+msgid "Text size:"
+msgstr "Dimensione del testo:"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Text Editor"
+msgstr "@DISTRO_BRAND@ Editor di testo"
+
+msgctxt "@info"
+msgid "Plain text and code, saved as you type"
+msgstr "Testo e codice, salvati mentre scrivi"
+
+msgctxt "@info:shell"
+msgid "Files to open"
+msgstr "File da aprire"
+
+msgctxt "@info:status typing replaces the text after the cursor"
+msgid "Typing over text"
+msgstr "Sovrascrittura"
+
+msgctxt "@info:tooltip"
+msgid "Typing replaces the letters after the cursor. Press Insert to go back to normal typing."
+msgstr "Quello che scrivi sostituisce le lettere dopo il cursore. Premi Ins per tornare a scrivere normalmente."
+
+msgctxt "@info:status where the cursor is"
+msgid "Line %1, Column %2"
+msgstr "Riga %1, colonna %2"
+
+msgctxt "@info:status kind of document"
+msgid "Plain text"
+msgstr "Testo semplice"
+
+msgctxt "@action:inmenu"
+msgid "Cut"
+msgstr "Taglia"
+
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr "Copia"
+
+msgctxt "@action:inmenu"
+msgid "Paste"
+msgstr "Incolla"
+
+msgctxt "@action:inmenu"
+msgid "Select All"
+msgstr "Seleziona tutto"
+
+msgctxt "@action:inmenu"
+msgid "Comment or Uncomment"
+msgstr "Commenta o togli il commento"
+
+msgctxt "@action:inmenu"
+msgid "Zoom In"
+msgstr "Ingrandisci"
+
+msgctxt "@action:inmenu"
+msgid "Zoom Out"
+msgstr "Riduci"
+
+msgctxt "@action:inmenu"
+msgid "Actual Size"
+msgstr "Dimensione originale"
+
+msgctxt "@info:status the number of words and characters of the document"
+msgid "%1 words, %2 characters"
+msgstr "%1 parole, %2 caratteri"

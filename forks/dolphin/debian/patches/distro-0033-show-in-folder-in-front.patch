@@ -1,0 +1,91 @@
+Description: "Show in folder" brings Files to the front (ADR-0943). A program
+ that asks the file manager to show a file (org.freedesktop.FileManager1
+ ShowItems and ShowFolders, also through the portal's OpenDirectory) hands
+ over an XDG activation token. Files used it for a window that was already
+ open, but dropped it when the folder had no window yet and a new Files was
+ started: the new program was given no token, so KWin's focus stealing
+ prevention could leave its window behind the application the person was
+ using. The token now goes to the new program (the launcher job's startup
+ id, which Qt turns into the first window's activation).
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-11
+---
+diff --git a/src/global.h b/src/global.h
+--- a/src/global.h
++++ b/src/global.h
+@@ -27,9 +27,15 @@
+ Q_DECLARE_FLAGS(OpenNewWindowFlags, OpenNewWindowFlag)
+ 
+ /**
+- * Opens a new Dolphin window
++ * Opens a new Dolphin window. @p activationToken is the XDG activation token
++ * (or startup id) the caller gave, if any: the new window gets it, so that the
++ * compositor can bring the window to the front when the request came from a
++ * program the user was just working in.
+  */
+-void openNewWindow(const QList<QUrl> &urls = {}, QWidget *window = nullptr, const OpenNewWindowFlags &flags = OpenNewWindowFlag::None);
++void openNewWindow(const QList<QUrl> &urls = {},
++                   QWidget *window = nullptr,
++                   const OpenNewWindowFlags &flags = OpenNewWindowFlag::None,
++                   const QString &activationToken = QString());
+ 
+ /**
+  * Attaches URLs to an existing Dolphin instance if possible.
+diff --git a/src/global.cpp b/src/global.cpp
+--- a/src/global.cpp
++++ b/src/global.cpp
+@@ -40,7 +40,7 @@
+     return QUrl::fromUserInput(GeneralSettings::homeUrl(), QString(), QUrl::AssumeLocalFile);
+ }
+ 
+-void Dolphin::openNewWindow(const QList<QUrl> &urls, QWidget *window, const OpenNewWindowFlags &flags)
++void Dolphin::openNewWindow(const QList<QUrl> &urls, QWidget *window, const OpenNewWindowFlags &flags, const QString &activationToken)
+ {
+     QString command = QStringLiteral("dolphin --new-window");
+ 
+@@ -54,6 +54,9 @@
+     KService::Ptr service(new KService(KAboutData::applicationData().displayName(), command, QApplication::windowIcon().name()));
+     auto *job = new KIO::ApplicationLauncherJob(service, window);
+     job->setUrls(urls);
++    if (!activationToken.isEmpty()) {
++        job->setStartupId(activationToken.toUtf8());
++    }
+     job->setUiDelegate(new KDialogJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, window));
+     job->start();
+ }
+@@ -130,9 +133,9 @@
+     }
+     if (attached && !newWindowURLs.isEmpty()) {
+         if (openFiles) {
+-            openNewWindow(newWindowURLs, nullptr, Dolphin::OpenNewWindowFlag::Select);
++            openNewWindow(newWindowURLs, nullptr, Dolphin::OpenNewWindowFlag::Select, activationToken);
+         } else {
+-            openNewWindow(newWindowURLs);
++            openNewWindow(newWindowURLs, nullptr, Dolphin::OpenNewWindowFlag::None, activationToken);
+         }
+     }
+ 
+diff --git a/src/dbusinterface.cpp b/src/dbusinterface.cpp
+--- a/src/dbusinterface.cpp
++++ b/src/dbusinterface.cpp
+@@ -34,7 +34,7 @@
+     }
+     const auto serviceName = isDaemon() ? QString() : QStringLiteral("org.kde.dolphin-%1").arg(QCoreApplication::applicationPid());
+     if (!Dolphin::attachToExistingInstance(urls, false, GeneralSettings::splitView(), serviceName, startUpId)) {
+-        Dolphin::openNewWindow(urls);
++        Dolphin::openNewWindow(urls, nullptr, Dolphin::OpenNewWindowFlag::None, startUpId);
+     }
+ }
+ 
+@@ -46,8 +46,8 @@
+     }
+     const auto serviceName = isDaemon() ? QString() : QStringLiteral("org.kde.dolphin-%1").arg(QCoreApplication::applicationPid());
+     if (!Dolphin::attachToExistingInstance(urls, true, GeneralSettings::splitView(), serviceName, startUpId)) {
+-        Dolphin::openNewWindow(urls, nullptr, Dolphin::OpenNewWindowFlag::Select);
+-    };
++        Dolphin::openNewWindow(urls, nullptr, Dolphin::OpenNewWindowFlag::Select, startUpId);
++    }
+ }
+ 
+ void DBusInterface::ShowItemProperties(const QStringList &uriList, const QString &startUpId)

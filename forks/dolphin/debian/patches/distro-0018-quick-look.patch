@@ -1,0 +1,194 @@
+Description: The space bar opens Quick Look, a floating window that shows the
+ selected picture, PDF document, video, song, text, code file or folder.
+ Quick Look moves through the files of the view in the view's order with the
+ arrow keys and Files selects the file it shows (the up and down keys also
+ move in the details view).
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-17
+---
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -91,6 +91,7 @@
+ #include <QPaintEvent>
+ #include <QPainter>
+ #include <QPointer>
++#include <QProcess>
+ #include <QPushButton>
+ #include <QShowEvent>
+ #include <QStandardPaths>
+@@ -1327,39 +1328,66 @@
+ 
+ void DolphinMainWindow::previewSelectedFile()
+ {
+-    KFileItem file;
+-    const KFileItemList items = m_activeViewContainer->view()->selectedItems();
+-    for (const KFileItem &item : items) {
+-        if (!item.isDir()) {
+-            file = item;
+-            break;
+-        }
+-    }
+-    if (file.isNull()) {
++    // One Quick Look at a time: the space bar reaches this only while Files
++    // has the focus, so Quick Look has closed or is still opening.
++    if (m_quickLook) {
+         return;
+     }
+-
+-    const KService::Ptr preview = KService::serviceByDesktopName(QStringLiteral("@DISTRO_ID@-preview"));
+-    if (!preview) {
+-        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Preview is not installed. You can add it from the Store."), KMessageWidget::Information);
++    QPointer<DolphinView> view = m_activeViewContainer->view();
++    const KFileItemList selected = view->selectedItems();
++    if (selected.isEmpty()) {
+         return;
+     }
+-    const QMimeType mimeType = file.determineMimeType();
+-    const QStringList shown = preview->mimeTypes();
+-    const bool supported = std::any_of(shown.cbegin(), shown.cend(), [&mimeType](const QString &name) {
+-        return mimeType.inherits(name);
+-    });
+-    if (!supported) {
+-        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Preview shows pictures and PDF documents. To open this file, double-click it."),
++    const QUrl url = selected.first().mostLocalUrl();
++    if (!url.isLocalFile()) {
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look shows files on this computer. To see this one, open it."),
+                                            KMessageWidget::Information);
+         return;
+     }
++    if (QStandardPaths::findExecutable(QStringLiteral("@DISTRO_ID@-quicklook")).isEmpty()) {
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look is not installed. You can add it from the Store."), KMessageWidget::Information);
++        return;
++    }
+ 
+-    // Opened from here, Preview closes again with the space bar.
+-    auto *job = new KIO::CommandLauncherJob(QStringLiteral("@DISTRO_ID@-preview"), {QStringLiteral("--quick-look"), file.mostLocalUrl().toString(QUrl::PreferLocalFile)});
+-    job->setDesktopName(preview->desktopEntryName());
+-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, this));
+-    job->start();
++    // Quick Look moves through the files in the order of this view and tells
++    // Files which one it shows, so that the selection follows.
++    QByteArray order;
++    const KFileItemList all = view->items();
++    for (const KFileItem &item : all) {
++        const QUrl local = item.mostLocalUrl();
++        if (local.isLocalFile()) {
++            order += local.toLocalFile().toUtf8() + '\n';
++        }
++    }
++    QStringList arguments{QStringLiteral("--list-from-stdin")};
++    if (view->viewMode() == DolphinView::DetailsView) {
++        arguments << QStringLiteral("--vertical");
++    }
++    arguments << url.toLocalFile();
++
++    m_quickLook = new QProcess(this);
++    m_quickLook->setProcessChannelMode(QProcess::ForwardedErrorChannel);
++    connect(m_quickLook, &QProcess::readyReadStandardOutput, this, [this, view]() {
++        while (m_quickLook->canReadLine()) {
++            const QString line = QString::fromUtf8(m_quickLook->readLine()).trimmed();
++            if (view && line.startsWith(QLatin1String("select\t"))) {
++                view->selectOnlyUrl(QUrl::fromLocalFile(line.mid(7)));
++            }
++        }
++    });
++    connect(m_quickLook, &QProcess::finished, this, [this]() {
++        m_quickLook->deleteLater();
++        m_quickLook = nullptr;
++    });
++    connect(m_quickLook, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
++        if (error == QProcess::FailedToStart) {
++            m_quickLook->deleteLater();
++            m_quickLook = nullptr;
++        }
++    });
++    m_quickLook->start(QStringLiteral("@DISTRO_ID@-quicklook"), arguments);
++    m_quickLook->write(order);
++    m_quickLook->closeWriteChannel();
+ }
+ 
+ void DolphinMainWindow::toggleSelectionMode()
+@@ -2146,8 +2174,8 @@
+     connect(toggleSelectionModeAction, &QAction::triggered, this, &DolphinMainWindow::toggleSelectionMode);
+ 
+     QAction *previewAction = actionCollection()->addAction(QStringLiteral("preview_selected_file"));
+-    previewAction->setText(i18nd("@DISTRO_ID@-files", "Preview"));
+-    previewAction->setToolTip(i18nd("@DISTRO_ID@-files", "Show the selected picture or PDF document in Preview"));
++    previewAction->setText(i18nd("@DISTRO_ID@-files", "Quick Look"));
++    previewAction->setToolTip(i18nd("@DISTRO_ID@-files", "Show the selected file without opening it"));
+     previewAction->setIcon(QIcon::fromTheme(QStringLiteral("@DISTRO_ID@-preview")));
+     actionCollection()->setDefaultShortcut(previewAction, Qt::Key_Space);
+     connect(previewAction, &QAction::triggered, this, &DolphinMainWindow::previewSelectedFile);
+diff --git a/src/dolphinmainwindow.h b/src/dolphinmainwindow.h
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -44,6 +44,7 @@
+ class KNewFileMenu;
+ class KRecentFilesAction;
+ class KToolBarPopupAction;
++class QProcess;
+ class QToolButton;
+ class PlacesPanel;
+ class TerminalPanel;
+@@ -392,8 +393,7 @@
+     void toggleSelectionMode();
+ 
+     /**
+-     * Opens the selected file in @DISTRO_BRAND@ Preview (the space bar), or
+-     * says in the view which files Preview shows.
++     * Shows the selected file in Quick Look (the space bar).
+      */
+     void previewSelectedFile();
+ 
+@@ -772,6 +772,9 @@
+     DolphinTabWidget *m_tabWidget;
+     DolphinViewContainer *m_activeViewContainer;
+ 
++    /** The running Quick Look, if any. */
++    QProcess *m_quickLook = nullptr;
++
+     DolphinViewActionHandler *m_actionHandler;
+     DolphinRemoteEncoding *m_remoteEncoding;
+     QPointer<DolphinSettingsDialog> m_settingsDialog;
+diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -449,6 +449,19 @@
+     m_scrollToCurrentItem = true;
+ }
+ 
++void DolphinView::selectOnlyUrl(const QUrl &url)
++{
++    const int index = m_model->index(url);
++    if (index < 0) {
++        return;
++    }
++    KItemListSelectionManager *selectionManager = m_container->controller()->selectionManager();
++    selectionManager->clearSelection();
++    selectionManager->setSelected(index);
++    selectionManager->setCurrentItem(index);
++    m_container->controller()->view()->scrollToItem(index);
++}
++
+ void DolphinView::selectItems(const QRegularExpression &regexp, bool enabled)
+ {
+     const KItemListSelectionManager::SelectionMode mode = enabled ? KItemListSelectionManager::Select : KItemListSelectionManager::Deselect;
+diff --git a/src/views/dolphinview.h b/src/views/dolphinview.h
+--- a/src/views/dolphinview.h
++++ b/src/views/dolphinview.h
+@@ -181,6 +181,13 @@
+     void markUrlAsCurrent(const QUrl &url);
+ 
+     /**
++     * Selects only the item of \p url, makes it the current item and scrolls
++     * to it (Quick Look moving to another file). Does nothing when the view
++     * has no such item.
++     */
++    void selectOnlyUrl(const QUrl &url);
++
++    /**
+      * All items that match the regular expression \a regexp will get selected
+      * if \a enabled is true and deselected if \a enabled is false.
+      *

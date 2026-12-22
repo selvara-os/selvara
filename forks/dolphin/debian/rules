@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# The release tarball is unpacked into upstream/ by build-packages.sh; the
+# patch series (Debian's, then ours) is applied there with quilt.
+QUILT = cd upstream && QUILT_PATCHES=../debian/patches quilt --quiltrc=/dev/null
+
+%:
+	dh $@ --sourcedirectory=upstream
+
+override_dh_auto_clean:
+	dh_auto_clean -Skf6 -Dupstream
+	if [ -d upstream/.pc ]; then $(QUILT) pop -a; fi
+	rm -f upstream/po/*/@DISTRO_ID@-files.po
+
+override_dh_auto_configure:
+	$(QUILT) push -a || test $$? = 2
+	# Our translations, installed by upstream's ki18n_install(po).
+	set -e; for catalogue in po/*/@DISTRO_ID@-files.po; do \
+		lang=$$(basename $$(dirname $$catalogue)); \
+		install -m 0644 $$catalogue upstream/po/$$lang/; \
+	done
+	dh_auto_configure -Skf6 -Dupstream -- \
+		-DBUILD_TESTING=OFF \
+		-DCMAKE_DISABLE_FIND_PACKAGE_KF6DocTools=ON \
+		-DCMAKE_DISABLE_FIND_PACKAGE_KF6UserFeedback=ON
+
+# One binary package: install into debian/tmp anyway, so that the .install
+# list picks the files and debian/not-installed names the ones left out.
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+
+override_dh_auto_test:
+	# The upstream tests need a session; the release is Debian's, tested there.
+	:

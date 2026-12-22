@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Battery care (ADR-0484): choosing how full the battery charges. Like
+     UPower's own charging limit (org.freedesktop.UPower.enable-charging-limit),
+     the person at the computer needs no password: the choice is reversible,
+     touches no file and cannot harm the battery. Over the network or from an
+     inactive session an administrator is needed. The action is picked by the
+     first argument of the helper (pkexec(1), org.freedesktop.policykit.exec.argv1);
+     probe and apply need no authorisation. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.battery-care.set">
+    <description>Choose how full the battery charges</description>
+    <description xml:lang="it">Scegliere fino a che livello si carica la batteria</description>
+    <description xml:lang="fr">Choisir le niveau de charge maximal de la batterie</description>
+    <description xml:lang="de">Festlegen, wie voll der Akku geladen wird</description>
+    <description xml:lang="es">Elegir hasta qué nivel se carga la batería</description>
+    <description xml:lang="nl">Kiezen hoe vol de accu wordt opgeladen</description>
+    <message>Choosing how full the battery charges needs your permission.</message>
+    <message xml:lang="it">Per scegliere fino a che livello si carica la batteria serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Choisir le niveau de charge maximal de la batterie nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Festlegen, wie voll der Akku geladen wird, ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para elegir hasta qué nivel se carga la batería se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het kiezen van hoe vol de accu wordt opgeladen is je toestemming nodig.</message>
+    <icon_name>battery-good</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/battery-care</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">set</annotate>
+  </action>
+</policyconfig>

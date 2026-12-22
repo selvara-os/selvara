@@ -1,0 +1,80 @@
+#!/usr/bin/make -f
+
+LOGO := $(wildcard logo/*-logo.svg)
+LOGO_NAME := $(notdir $(basename $(LOGO)))
+LOGO_SIZES := 16 22 24 32 48 64 128 256 512
+
+%:
+	dh $@
+
+# The GTK themes as Flatpak theme extensions, so that sandboxed applications
+# load the same theme as the rest of the desktop (tools/gtk-theme.py).
+override_dh_link:
+	dh_link $$(cat build/gtk/flatpak.links)
+
+# The SVG logo is the master; the PNG sizes for icon themes are exported
+# from it at build time (build/ is listed in debian/clean).
+override_dh_auto_build:
+	set -e; for size in $(LOGO_SIZES); do \
+		mkdir -p build/icons/$${size}x$${size}/apps; \
+		rsvg-convert -w $$size -h $$size $(LOGO) \
+			-o build/icons/$${size}x$${size}/apps/$(LOGO_NAME).png; \
+	done
+	mkdir -p build/icons/scalable/apps
+	cp $(LOGO) build/icons/scalable/apps/
+	# The system apps' icons come from @DISTRO_ID@-icons (app-icons.py).
+	# The Launchpad icon in its light and dark versions (ADR-0187).
+	python3 tools/launchpad-icon.py build/icons/scalable/apps
+	python3 tools/convert-wallpapers.py wallpapers build/wallpapers
+	# The wallpapers without their wordmark, for the login and lock screens
+	# (ADR-0216).
+	python3 tools/greeter-backdrops.py wallpapers build/wallpapers
+	# Pointer themes with an image at the default 40 px size (ADR-0215).
+	set -e; for theme in cursors/*; do \
+		python3 tools/cursor-sizes.py $$theme build/cursors/$$(basename $$theme) 40; \
+	done
+	# GRUB theme (ADR-0164): logo, entry boxes, and Geist in GRUB's font
+	# format (docs/beta1-spec.md 13.6). The Geist files are copied in
+	# source/fonts: a package build sees only Debian's packages.
+	rsvg-convert -w 56 -h 56 $(LOGO) -o build/logo-56.png
+	python3 tools/grub-theme.py build/logo-56.png '@DISTRO_COLOR_ACCENT@' build/grub/@DISTRO_ID@
+	grub-mkfont -s 15 -n "Geist Medium 15" -o build/grub/@DISTRO_ID@/geist-medium-15.pf2 source/fonts/Geist-Medium.ttf
+	grub-mkfont -s 12 -n "Geist Regular 12" -o build/grub/@DISTRO_ID@/geist-regular-12.pf2 source/fonts/Geist-Regular.ttf
+	# The live medium's BIOS boot menu in the same look (ADR-0182).
+	python3 tools/isolinux-menu.py build/logo-56.png '@DISTRO_COLOR_ACCENT@' build/isolinux
+	# Plymouth splash (ADR-0164): the script theme and its images in four scales.
+	mkdir -p build/plymouth/@DISTRO_ID@
+	cp plymouth/@DISTRO_ID@.plymouth plymouth/@DISTRO_ID@.script build/plymouth/@DISTRO_ID@/
+	python3 tools/plymouth-images.py $(LOGO) /usr/share/fonts/opentype/inter '@DISTRO_COLOR_BRAND@' '@DISTRO_COLOR_ACCENT@' build/plymouth/@DISTRO_ID@
+	python3 tools/aurorae-theme.py '@DISTRO_ID@' build/aurorae
+	# The widget style of Qt applications, light and dark (ADR-0350).
+	python3 tools/kvantum-theme.py '@DISTRO_NAME@' '@DISTRO_COLOR_ACCENT@' build/kvantum
+	# The same program draws the widget style in the user's accent.
+	install -D -m755 tools/kvantum-theme.py build/accent/kvantum-accent
+	printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=@DISTRO_NAME@ accent' \
+		'Exec=/usr/lib/@DISTRO_ID@/kvantum-accent --apply "@DISTRO_NAME@" "@DISTRO_COLOR_ACCENT@"' \
+		'NoDisplay=true' 'X-KDE-autostart-phase=1' > 'build/accent/@DISTRO_ID@-kvantum-accent.desktop'
+	# The GTK themes, light and dark for every accent: named, so that
+	# running GTK 3 applications switch with the colour scheme and the
+	# accent (Nightly 3, item 27).
+	python3 tools/gtk-theme.py '@DISTRO_NAME@' '@DISTRO_COLOR_ACCENT@' build/gtk
+	# The Plasma style KWin draws its switcher, overview, outline and
+	# messages with: one style for light and dark (ADR-0360).
+	python3 tools/plasma-style.py '@DISTRO_ID@' '@DISTRO_NAME@' build/desktoptheme
+	python3 tools/color-schemes.py '@DISTRO_COLOR_ACCENT@' '@DISTRO_NAME@' '@DISTRO_NAME@' build/color-schemes
+	# Look-and-feel packages, previewed with the default wallpaper.
+	# Icons of the login and lock screens, drawn by us as SVG so they stay
+	# sharp at any scale: the login screen runs before any session and
+	# cannot count on an icon theme (ADR-0152).
+	mkdir -p build/greeter-icons
+	cp source/greeter-icons/*.svg build/greeter-icons/
+	mkdir -p build/lookandfeel
+	cp -r lookandfeel/* build/lookandfeel/
+	# The parts every variant shares (logout, system dialogs, OSD, splash):
+	# with them the packages are complete and nothing falls back to Breeze's
+	# look-and-feel (ADR-0350).
+	for package in build/lookandfeel/*; do cp -r lookandfeel-shared/contents/* $$package/contents/; done
+	python3 tools/lookandfeel-previews.py build/wallpapers/@DISTRO_ID@-grafite/contents/images_dark/1920x1080.jpg \
+		build/lookandfeel/org.@DISTRO_ID@.dark.desktop
+	python3 tools/lookandfeel-previews.py build/wallpapers/@DISTRO_ID@-grafite/contents/images/1920x1080.jpg \
+		build/lookandfeel/org.@DISTRO_ID@.light.desktop

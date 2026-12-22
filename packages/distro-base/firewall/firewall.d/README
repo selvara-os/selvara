@@ -1,0 +1,3 @@
+Rules added to the input chain of the @DISTRO_NAME@ firewall, one file per
+purpose ending in .nft, for example "tcp dport 22 accept" to allow SSH.
+Apply them with: systemctl reload @DISTRO_ID@-firewall

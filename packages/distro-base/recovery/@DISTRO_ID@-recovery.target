@@ -1,0 +1,10 @@
+# The recovery menu's target (Nightly 3): the file systems and the basic
+# system, then the menu on the console. Started by the boot menu's "Recovery"
+# entry (systemd.unit=@DISTRO_ID@-recovery.target). It replaces rescue.target,
+# which asks for the root password: this system's root account is locked.
+[Unit]
+Description=Recovery menu
+Documentation=file:/usr/libexec/@DISTRO_ID@/recovery-menu
+Requires=sysinit.target @DISTRO_ID@-recovery.service
+After=sysinit.target @DISTRO_ID@-recovery.service
+AllowIsolate=yes

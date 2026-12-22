@@ -1,0 +1,157 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: gpu-detect
+# Decides which graphics driver this computer's NVIDIA card needs, in every
+# BIOS graphics mode (ADR-0310), and prints the answer as shell assignments
+# for eval:
+#   GPU_ID       vendor:device of the NVIDIA card that decides, e.g.
+#                10de:11b7 (empty when there is none)
+#   GPU_NAME     its name from the hardware database
+#   GPU_DRIVER   the driver bound to it now (none when unbound)
+#   GPU_BOOT     1 when it is the card the computer starts on
+#   GPU_MODE     discrete (the NVIDIA card starts the computer or is the
+#                only card), hybrid (another card starts the computer and
+#                the NVIDIA card is there too: switchable graphics) or none
+#                (no NVIDIA card visible, e.g. the integrated-only mode)
+#   GPU_CHOICE   nvidia-470 (Kepler: NVIDIA's 470 driver, from the
+#                installation medium), nvidia (Maxwell to Volta: Debian's 550
+#                driver), nvidia-newer (Turing and newer: NVIDIA's newest
+#                driver from NVIDIA) or none (no NVIDIA card, or one older than
+#                Kepler, which keeps the free driver)
+#   GPU_BOOT_ID  vendor:device of the card the computer starts on, any
+#                maker (empty when there is no display controller)
+#   GPU_BOOT_DRIVER  the driver bound to that card (none when unbound)
+#   GPU_TEST     1 when the cards come from the test override below
+# Used by the installer, the first-login offer and the boot check; each of
+# them logs the decision.
+#
+# Test override, honoured only inside a virtual machine: a QEMU firmware
+# configuration item opt/org.@DISTRO_ID@/test-gpu, or the kernel
+# command-line word @DISTRO_ID@.test-gpu=, holding a comma-separated list of
+# vendor:device pairs; the first is the card the machine starts on:
+#   10de:11b7            a Kepler card alone (discrete)
+#   8086:0416,10de:11b7  switchable graphics: Intel HD 4600 starts, the
+#                        Quadro K4100M is there too (hybrid)
+#   8086:0416            integrated only (no NVIDIA card)
+# The machine then decides as if it had those cards, so a virtual machine
+# runs the whole path of each mode.
+# For the unit test (tests/drivers), a user other than root may point the
+# script at a fake tree with GPU_DETECT_TEST_ROOT (holding sys/ and proc/).
+set -u
+
+lists=/usr/share/@DISTRO_ID@
+root=""
+if [ "$(id -u)" != 0 ] && [ -n "${GPU_DETECT_TEST_ROOT:-}" ]; then
+    root="${GPU_DETECT_TEST_ROOT}"
+    lists="${GPU_DETECT_TEST_LISTS:-${lists}}"
+fi
+fwcfg="${root}/sys/firmware/qemu_fw_cfg/by_name/opt/org.@DISTRO_ID@/test-gpu/raw"
+
+hex4() {
+    printf '%04x' "$(( $1 ))"
+}
+
+listed() {
+    # listed FILE DEVICE: DEVICE (4 hexadecimal digits) is a line of FILE.
+    [ -r "$1" ] && sed -e 's/#.*//' -e 's/[[:space:]]//g' "$1" | grep -qix "$2"
+}
+
+name_of() {
+    # The marketing name from udev's hardware database (built from the PCI
+    # id list), e.g. "NVIDIA Quadro K4100M"; works for ids not present.
+    model="$(systemd-hwdb query "pci:v0000$(echo "$1" | tr a-f A-F)d0000$(echo "$2" | tr a-f A-F)" 2>/dev/null \
+        | sed -n 's/^ID_MODEL_FROM_DATABASE=//p' | head -n1)"
+    case "${model}" in
+        *\[*\]*) model="$(echo "${model}" | sed -E 's/.*\[(.*)\].*/\1/')" ;;
+    esac
+    [ "$1" = 10de ] && model="NVIDIA ${model}"
+    echo "${model}" | tr -cd '[:alnum:] ._()/+-'
+}
+
+choice_of() {
+    # choice_of DEVICE (4 hexadecimal digits) for an NVIDIA card.
+    if listed "${lists}/nvidia-newer.ids" "$1"; then
+        echo nvidia-newer
+    elif listed "${lists}/nvidia-470.ids" "$1"; then
+        echo nvidia-470
+    elif [ "$(( 0x$1 ))" -ge "$(( 0x1e00 ))" ] && [ "$(uname -m)" = x86_64 ]; then
+        # Turing and newer: NVIDIA's newest driver.
+        echo nvidia-newer
+    elif [ "$(( 0x$1 ))" -ge "$(( 0x1340 ))" ]; then
+        echo nvidia
+    else
+        echo none
+    fi
+}
+
+test_ids() {
+    systemd-detect-virt --vm --quiet 2>/dev/null || return 0
+    # The firmware item first, then the kernel word; a value is used only
+    # when every item of it is a vendor:device pair.
+    for value in "$(tr -d '[:space:]' 2>/dev/null < "${fwcfg}")" \
+        "$(tr ' ' '\n' 2>/dev/null < "${root}/proc/cmdline" | sed -n 's/^@DISTRO_ID@\.test-gpu=//p' | tail -n1)"; do
+        if echo "${value}" | grep -qiE '^[0-9a-f]{4}:[0-9a-f]{4}(,[0-9a-f]{4}:[0-9a-f]{4})*$'; then
+            echo "${value}" | tr A-F a-f | tr ',' ' '
+            return 0
+        fi
+    done
+}
+
+# The cards, one line each: "vendor:device driver boot_vga".
+cards() {
+    override="$(test_ids)"
+    if [ -n "${override}" ]; then
+        first=1
+        for pair in ${override}; do
+            echo "${pair} none ${first}"
+            first=0
+        done
+        return
+    fi
+    for dev in "${root}"/sys/bus/pci/devices/*; do
+        case "$(cat "${dev}/class" 2>/dev/null)" in 0x03*) ;; *) continue ;; esac
+        drv=none
+        [ -e "${dev}/driver" ] && drv="$(basename "$(readlink -f "${dev}/driver")")"
+        echo "$(hex4 "$(cat "${dev}/vendor")"):$(hex4 "$(cat "${dev}/device")") ${drv} $(cat "${dev}/boot_vga" 2>/dev/null || echo 0)"
+    done
+}
+
+is_test=0
+[ -n "$(test_ids)" ] && is_test=1
+list="$(cards)"
+
+# The card the computer starts on: the one firmware flags, else the first
+# card of another maker than NVIDIA (on a laptop with two cards the
+# integrated one starts it), else the first card.
+boot_line="$(echo "${list}" | awk '$3 == 1 { print; exit }')"
+[ -n "${boot_line}" ] || boot_line="$(echo "${list}" | awk '$1 !~ /^10de:/ && NF { print; exit }')"
+[ -n "${boot_line}" ] || boot_line="$(echo "${list}" | awk 'NF { print; exit }')"
+boot_id="$(echo "${boot_line}" | awk '{ print $1 }')"
+boot_driver="$(echo "${boot_line}" | awk '{ print $2 }')"
+[ -n "${boot_driver}" ] || boot_driver=none
+
+# The NVIDIA card that decides: the boot card when it is NVIDIA's, else the
+# first NVIDIA card.
+if [ "${boot_id%%:*}" = 10de ]; then
+    nv_line="${boot_line}"
+else
+    nv_line="$(echo "${list}" | awk '$1 ~ /^10de:/ { print; exit }')"
+fi
+id="$(echo "${nv_line}" | awk '{ print $1 }')"
+driver="$(echo "${nv_line}" | awk '{ print $2 }')"
+[ -n "${driver}" ] || driver=none
+
+choice=none; name=""; boot=0; mode=none
+if [ -n "${id}" ]; then
+    name="$(name_of 10de "${id#*:}")"
+    choice="$(choice_of "${id#*:}")"
+    if [ "${id}" = "${boot_id}" ] && [ "${nv_line}" = "${boot_line}" ]; then
+        boot=1; mode=discrete
+    else
+        mode=hybrid
+    fi
+fi
+
+printf "GPU_ID='%s'\nGPU_NAME='%s'\nGPU_DRIVER='%s'\nGPU_BOOT='%s'\nGPU_MODE='%s'\nGPU_CHOICE='%s'\nGPU_BOOT_ID='%s'\nGPU_BOOT_DRIVER='%s'\nGPU_TEST='%s'\n" \
+    "${id}" "${name}" "${driver}" "${boot}" "${mode}" "${choice}" "${boot_id}" "${boot_driver}" "${is_test}"

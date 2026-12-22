@@ -1,0 +1,14 @@
+# Installed by @DISTRO_ID@-desktop (Nightly 2.1): drops the stale compiled QML
+# of @DISTRO_NAME@ apps after an update; see /usr/libexec/@DISTRO_ID@/qmlcache-reset.
+[Unit]
+Description=Drop stale compiled QML after an update
+# Before the shell and everything the session starts, so no app of ours opens
+# a cache from the previous version.
+Before=@DISTRO_ID@-shell.service plasma-ksmserver.service plasma-kcminit.service plasma-workspace.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/qmlcache-reset
+
+[Install]
+WantedBy=default.target

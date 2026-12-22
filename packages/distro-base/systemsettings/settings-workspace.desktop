@@ -1,0 +1,11 @@
+# Installed by @DISTRO_ID@-desktop in place of System Settings' own file,
+# which is diverted to settings-workspace.desktop.kde (ADR-0154).
+[Desktop Entry]
+Type=Service
+X-KDE-System-Settings-Category=workspace
+X-KDE-System-Settings-Parent-Category=
+X-KDE-Weight=60
+Icon=preferences-desktop
+
+Name=Desktop & Dock
+Name[it]=Scrivania e Dock

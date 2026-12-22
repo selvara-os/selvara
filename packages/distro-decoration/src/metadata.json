@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Glass title bar with dot-matrix window buttons",
+        "Id": "org.@DISTRO_ID@.decoration",
+        "License": "GPL-3.0-or-later",
+        "Name": "@DISTRO_NAME@"
+    },
+    "org.kde.kdecoration3": {
+        "recommendedBorderSize": "Normal"
+    }
+}

@@ -1,0 +1,637 @@
+Description: Quick Look is part of Files (ADR-0895): it opens inside the
+ window, over the whole of it, instead of being a window of a program of its
+ own. The panel and its content are the QML module
+ org.@DISTRO_ID@.quicklook of @DISTRO_ID@-quicklook, loaded at run time into
+ a QQuickWidget at the first look (dolphinquicklook.cpp); Files talks to it
+ through its functions and signals, so it is not built against it. The space
+ bar and Escape close it, the arrows move through the files in view order and
+ Files selects the one shown, another folder or tab and closing the window
+ end it. This replaces the D-Bus service and the program started by
+ distro-0027; when the module is missing, Space offers to install it.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-02
+---
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -57,6 +57,9 @@
+     Widgets
+     Gui
+     DBus
++    Qml
++    Quick
++    QuickWidgets
+ )
+ 
+ if (Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -287,6 +287,7 @@
+     dolphinbookmarkhandler.cpp
+     dolphindockwidget.cpp
+     dolphinmainwindow.cpp
++    dolphinquicklook.cpp
+     dolphinviewcontainer.cpp
+     dolphincontextmenu.cpp
+     dolphinmessagewidget.cpp
+@@ -468,6 +469,9 @@
+ target_include_directories(dolphinstatic SYSTEM PRIVATE ${PHONON_INCLUDES})
+ target_link_libraries(dolphinstatic
+     dolphinprivate
++    Qt6::Qml
++    Qt6::Quick
++    Qt6::QuickWidgets
+     KF6::CoreAddons
+     KF6::GuiAddons
+     KF6::KCMUtils
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -17,6 +17,7 @@
+ #include "dolphinnavigatorswidgetaction.h"
+ #include "dolphinnewfilemenu.h"
+ #include "dolphinplacesmodelsingleton.h"
++#include "dolphinquicklook.h"
+ #include "dolphinrecenttabsmenu.h"
+ #include "dolphintabpage.h"
+ #include "dolphinurlnavigatorscontroller.h"
+@@ -79,10 +80,6 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QCloseEvent>
+-#include <QDBusConnection>
+-#include <QDBusMessage>
+-#include <QDBusPendingCallWatcher>
+-#include <QDBusPendingReply>
+ #include <QDesktopServices>
+ #include <QDialog>
+ #include <QDomDocument>
+@@ -385,18 +382,13 @@
+ 
+     QTimer::singleShot(0, this, &DolphinMainWindow::updateOpenPreferredSearchToolAction);
+ 
+-    // Quick Look keeps running between looks (item 12): waking it a moment
+-    // after Files opens lets the first space bar show the panel at once.
+-    QDBusConnection::sessionBus().connect(QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("/QuickLook"), QStringLiteral("org.@DISTRO_ID@.QuickLook"),
+-                                          QStringLiteral("Selected"), this, SLOT(slotQuickLookSelected(QString)));
+-    QDBusConnection::sessionBus().connect(QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("/QuickLook"), QStringLiteral("org.@DISTRO_ID@.QuickLook"),
+-                                          QStringLiteral("Closed"), this, SLOT(slotQuickLookClosed()));
+-    QTimer::singleShot(1500, this, []() {
+-        if (!QStandardPaths::findExecutable(QStringLiteral("@DISTRO_ID@-quicklook")).isEmpty()) {
+-            QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("/QuickLook"),
+-                                                                                   QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("Prepare")));
+-        }
+-    });
++    // Quick Look is shown inside this window; its widget is made before the
++    // window is first shown (DolphinQuickLook::prepare()).
++    m_quickLook = new DolphinQuickLook(this);
++    connect(m_quickLook, &DolphinQuickLook::reopenRequested, this, &DolphinMainWindow::previewSelectedFile);
++    // Another tab or the other side of a split view ends the look.
++    connect(m_tabWidget, &DolphinTabWidget::activeViewChanged, m_quickLook, &DolphinQuickLook::closeNow);
++    m_quickLook->prepare();
+ 
+     m_fileItemActions.setParentWidget(this);
+     connect(&m_fileItemActions, &KFileItemActions::error, this, [this](const QString &errorMessage) {
+@@ -408,6 +400,9 @@
+ 
+ DolphinMainWindow::~DolphinMainWindow()
+ {
++    delete m_quickLook;
++    m_quickLook = nullptr;
++
+     // This fixes a crash on Wayland when closing the mainwindow while another dialog is open.
+     disconnect(QGuiApplication::clipboard(), &QClipboard::dataChanged, this, &DolphinMainWindow::updatePasteAction);
+ 
+@@ -1347,17 +1342,12 @@
+ 
+ void DolphinMainWindow::previewSelectedFile()
+ {
+-    // One Quick Look at a time. The space bar in Files while it shows a
+-    // file of this window closes it, as in Finder.
+-    if (m_quickLook) {
++    // The space bar in Files while it shows a file closes it, as in Finder.
++    if (m_quickLook->isOpen()) {
++        m_quickLook->close();
+         return;
+     }
+-    if (m_quickLookOpen) {
+-        QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("/QuickLook"),
+-                                                                               QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("Close")));
+-        return;
+-    }
+-    QPointer<DolphinView> view = m_activeViewContainer->view();
++    DolphinView *view = m_activeViewContainer->view();
+     const KFileItemList selected = view->selectedItems();
+     if (selected.isEmpty()) {
+         return;
+@@ -1368,7 +1358,7 @@
+                                            KMessageWidget::Information);
+         return;
+     }
+-    if (QStandardPaths::findExecutable(QStringLiteral("@DISTRO_ID@-quicklook")).isEmpty()) {
++    if (!m_quickLook->load()) {
+         // One small note, only when the space bar asked for it, with the
+         // install in place: no banner over every folder and no other app.
+         m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look is not here yet. Install it to look at files without opening them."), KMessageWidget::Information);
+@@ -1380,96 +1370,9 @@
+         }
+         return;
+     }
+-
+-    // Quick Look moves through the files in the order of this view and tells
+-    // Files which one it shows, so that the selection follows.
+-    QByteArray order;
+-    const KFileItemList all = view->items();
+-    for (const KFileItem &item : all) {
+-        const QUrl local = item.mostLocalUrl();
+-        if (local.isLocalFile()) {
+-            order += local.toLocalFile().toUtf8() + '\n';
+-        }
+-    }
+-    QStringList arguments{QStringLiteral("--list-from-stdin")};
+-    if (view->viewMode() == DolphinView::DetailsView) {
+-        arguments << QStringLiteral("--vertical");
+-    }
+-    // Where the icon is on the screen: Quick Look grows out of it and goes
+-    // back into it (item 12). An empty rectangle fades in place instead.
+-    const QRect origin = view->selectedItemScreenRect();
+-    if (origin.isValid()) {
+-        arguments << QStringLiteral("--origin")
+-                  << QStringLiteral("%1,%2,%3,%4").arg(origin.x()).arg(origin.y()).arg(origin.width()).arg(origin.height());
+-    }
+-    arguments << url.toLocalFile();
+-
+-    // The running Quick Look shows it at once; when it cannot be reached
+-    // it is started as a program, as before.
+-    QStringList files;
+-    for (const QByteArray &line : order.split('\n')) {
+-        if (!line.isEmpty()) {
+-            files << QString::fromUtf8(line);
+-        }
+-    }
+-    QDBusMessage show = QDBusMessage::createMethodCall(QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("/QuickLook"),
+-                                                       QStringLiteral("org.@DISTRO_ID@.QuickLook"), QStringLiteral("Show"));
+-    show << files << url.toLocalFile() << origin.x() << origin.y() << (origin.isValid() ? origin.width() : 0) << (origin.isValid() ? origin.height() : 0)
+-         << (view->viewMode() == DolphinView::DetailsView)
+-         // The rectangle is in this window: Quick Look finds the window on
+-         // the screen through the shell, and its size tells the frame apart.
+-         << width() << height();
+-    m_quickLookOpen = true;
+-    m_quickLookView = view;
+-    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(show), this);
+-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, arguments, order]() {
+-        watcher->deleteLater();
+-        if (watcher->isError()) {
+-            m_quickLookOpen = false;
+-            startQuickLookProgram(arguments, order);
+-        }
+-    });
+-}
+-
+-void DolphinMainWindow::slotQuickLookSelected(const QString &path)
+-{
+-    if (m_quickLookOpen && m_quickLookView) {
+-        m_quickLookView->selectOnlyUrl(QUrl::fromLocalFile(path));
+-    }
+-}
+-
+-void DolphinMainWindow::slotQuickLookClosed()
+-{
+-    m_quickLookOpen = false;
+-    m_quickLookView.clear();
+-}
+-
+-void DolphinMainWindow::startQuickLookProgram(const QStringList &arguments, const QByteArray &order)
+-{
+-    QPointer<DolphinView> view = m_activeViewContainer->view();
+-    m_quickLook = new QProcess(this);
+-    m_quickLook->setProcessChannelMode(QProcess::ForwardedErrorChannel);
+-    connect(m_quickLook, &QProcess::readyReadStandardOutput, this, [this, view]() {
+-        while (m_quickLook->canReadLine()) {
+-            const QString line = QString::fromUtf8(m_quickLook->readLine()).trimmed();
+-            if (view && line.startsWith(QLatin1String("select\t"))) {
+-                view->selectOnlyUrl(QUrl::fromLocalFile(line.mid(7)));
+-            }
+-        }
+-    });
+-    connect(m_quickLook, &QProcess::finished, this, [this]() {
+-        m_quickLook->deleteLater();
+-        m_quickLook = nullptr;
+-    });
+-    connect(m_quickLook, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+-        if (error == QProcess::FailedToStart) {
+-            m_quickLook->deleteLater();
+-            m_quickLook = nullptr;
+-        }
+-    });
+-    m_quickLook->start(QStringLiteral("@DISTRO_ID@-quicklook"), arguments);
+-    m_quickLook->write(order);
+-    m_quickLook->closeWriteChannel();
++    // Quick Look moves through the files in the order of this view and Files
++    // selects the one it shows.
++    m_quickLook->show(view, url.toLocalFile());
+ }
+ 
+ void DolphinMainWindow::installQuickLook()
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -33,6 +33,7 @@
+ typedef KIO::FileUndoManager::CommandType CommandType;
+ 
+ class DolphinBookmarkHandler;
++class DolphinQuickLook;
+ class DolphinView;
+ class DolphinViewActionHandler;
+ class DolphinSettingsDialog;
+@@ -45,7 +46,6 @@
+ class KNewFileMenu;
+ class KRecentFilesAction;
+ class KToolBarPopupAction;
+-class QProcess;
+ class QToolButton;
+ class PlacesPanel;
+ class TerminalPanel;
+@@ -407,13 +407,6 @@
+      * (the button of the note the space bar shows when it is missing). */
+     void installQuickLook();
+ 
+-    /** Quick Look as a program, when its D-Bus service does not answer. */
+-    void startQuickLookProgram(const QStringList &arguments, const QByteArray &order);
+-    /** Quick Look moved to another file: the selection follows. */
+-    void slotQuickLookSelected(const QString &path);
+-    /** Quick Look closed. */
+-    void slotQuickLookClosed();
+-
+     void showFilterBar();
+     void toggleFilterBar();
+ 
+@@ -789,11 +782,8 @@
+     DolphinTabWidget *m_tabWidget;
+     DolphinViewContainer *m_activeViewContainer;
+ 
+-    /** The running Quick Look, if any. */
+-    QProcess *m_quickLook = nullptr;
+-    /** Quick Look shows a file of this window (asked over D-Bus). */
+-    bool m_quickLookOpen = false;
+-    QPointer<DolphinView> m_quickLookView;
++    /** Quick Look inside this window. */
++    DolphinQuickLook *m_quickLook = nullptr;
+ 
+     DolphinViewActionHandler *m_actionHandler;
+     DolphinRemoteEncoding *m_remoteEncoding;
+--- /dev/null
++++ b/src/dolphinquicklook.cpp
+@@ -0,0 +1,268 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "dolphinquicklook.h"
++
++#include "views/dolphinview.h"
++
++#include <KFileItem>
++
++#include <QApplication>
++#include <QFile>
++#include <QKeyEvent>
++#include <QLoggingCategory>
++#include <QQmlComponent>
++#include <QQmlEngine>
++#include <QQuickItem>
++#include <QQuickWidget>
++#include <QWidget>
++
++#include <algorithm>
++#include <memory>
++
++// QT_LOGGING_RULES="org.@DISTRO_ID@.files.quicklook.info=true" prints each
++// look: opened, the file shown, closed.
++Q_LOGGING_CATEGORY(FILES_QUICKLOOK, "org.@DISTRO_ID@.files.quicklook", QtWarningMsg)
++
++DolphinQuickLook::DolphinQuickLook(QWidget *window)
++    : QObject(window)
++    , m_window(window)
++{
++}
++
++DolphinQuickLook::~DolphinQuickLook()
++{
++    // The widget uses the engine until it is gone.
++    delete m_widget;
++    delete m_engine;
++}
++
++bool DolphinQuickLook::prepare()
++{
++    if (m_widget) {
++        return true;
++    }
++    auto engine = std::make_unique<QQmlEngine>();
++    const QStringList paths = engine->importPathList();
++    const bool installed = std::any_of(paths.cbegin(), paths.cend(), [](const QString &path) {
++        return QFile::exists(path + QStringLiteral("/org/@DISTRO_ID@/quicklook/qmldir"));
++    });
++    if (!installed) {
++        return false;
++    }
++    m_engine = engine.release();
++    m_widget = new QQuickWidget(m_engine, m_window);
++    m_widget->hide();
++    m_widget->setObjectName(QStringLiteral("quickLookView"));
++    m_widget->setResizeMode(QQuickWidget::SizeRootObjectToView);
++    // See-through around the panel: the window stays in sight underneath.
++    m_widget->setAttribute(Qt::WA_AlwaysStackOnTop);
++    m_widget->setClearColor(Qt::transparent);
++    m_widget->setFocusPolicy(Qt::StrongFocus);
++    m_widget->installEventFilter(this);
++    m_window->installEventFilter(this);
++    return true;
++}
++
++bool DolphinQuickLook::load()
++{
++    if (!prepare()) {
++        return false;
++    }
++    if (m_widget->rootObject()) {
++        return true;
++    }
++    // Owned by the engine.
++    auto *component = new QQmlComponent(m_engine, m_engine);
++    component->loadFromModule("org.@DISTRO_ID@.quicklook", "InWindowView");
++    QObject *created = component->isReady() ? component->create() : nullptr;
++    auto *root = qobject_cast<QQuickItem *>(created);
++    if (!root) {
++        qCWarning(FILES_QUICKLOOK) << "Quick Look cannot be loaded:" << component->errorString();
++        delete created;
++        delete component;
++        return false;
++    }
++    m_widget->setContent(component->url(), component, root);
++    connect(root, SIGNAL(selected(QString)), this, SLOT(slotSelected(QString)));
++    connect(root, SIGNAL(originNeeded()), this, SLOT(slotOriginNeeded()));
++    connect(root, SIGNAL(closed()), this, SLOT(slotClosed()));
++    return true;
++}
++
++bool DolphinQuickLook::viewFlag(const char *name) const
++{
++    return m_widget && m_widget->rootObject() && m_widget->rootObject()->property(name).toBool();
++}
++
++bool DolphinQuickLook::isOpen() const
++{
++    return viewFlag("active") && !viewFlag("closing");
++}
++
++void DolphinQuickLook::show(DolphinView *view, const QString &path)
++{
++    if (!load()) {
++        return;
++    }
++    if (!viewFlag("active")) {
++        m_previousFocus = QApplication::focusWidget();
++    }
++    if (m_view) {
++        disconnect(m_view, &DolphinView::urlChanged, this, &DolphinQuickLook::closeNow);
++    }
++    m_view = view;
++    // Another folder in the view ends the look.
++    connect(view, &DolphinView::urlChanged, this, &DolphinQuickLook::closeNow);
++
++    QStringList files;
++    m_urls.clear();
++    const KFileItemList items = view->items();
++    for (const KFileItem &item : items) {
++        const QUrl local = item.mostLocalUrl();
++        if (local.isLocalFile()) {
++            files << local.toLocalFile();
++            m_urls.insert(local.toLocalFile(), item.url());
++        }
++    }
++
++    m_widget->setGeometry(m_window->rect());
++    m_widget->show();
++    // The shortcut question goes to the item of the panel that has the
++    // keyboard, not to the widget: it is caught for the whole program.
++    qApp->installEventFilter(this);
++    m_widget->raise();
++    m_widget->setFocus(Qt::OtherFocusReason);
++    qCInfo(FILES_QUICKLOOK) << "opened" << path;
++    QMetaObject::invokeMethod(m_widget->rootObject(),
++                              "openLook",
++                              Q_ARG(QVariant, files),
++                              Q_ARG(QVariant, path),
++                              Q_ARG(QVariant, QRectF(origin())),
++                              Q_ARG(QVariant, view->viewMode() == DolphinView::DetailsView));
++}
++
++void DolphinQuickLook::close()
++{
++    if (viewFlag("active")) {
++        QMetaObject::invokeMethod(m_widget->rootObject(), "closeLook");
++    }
++}
++
++void DolphinQuickLook::closeNow()
++{
++    if (viewFlag("active")) {
++        QMetaObject::invokeMethod(m_widget->rootObject(), "closeNow");
++    }
++}
++
++QRect DolphinQuickLook::origin() const
++{
++    if (!m_view || !m_view->isVisible()) {
++        return QRect();
++    }
++    const QRect onScreen = m_view->selectedItemScreenRect();
++    if (!onScreen.isValid()) {
++        return QRect();
++    }
++    const QRect inWindow(m_window->mapFromGlobal(onScreen.topLeft()), onScreen.size());
++    return m_window->rect().intersects(inWindow) ? inWindow : QRect();
++}
++
++void DolphinQuickLook::slotSelected(const QString &path)
++{
++    qCInfo(FILES_QUICKLOOK) << "shows" << path;
++    if (m_view) {
++        m_view->selectOnlyUrl(m_urls.value(path, QUrl::fromLocalFile(path)));
++    }
++    m_widget->setFocus(Qt::OtherFocusReason);
++}
++
++void DolphinQuickLook::slotOriginNeeded()
++{
++    m_widget->rootObject()->setProperty("origin", QRectF(origin()));
++}
++
++void DolphinQuickLook::slotClosed()
++{
++    qApp->removeEventFilter(this);
++    const bool hadFocus = m_widget->hasFocus();
++    m_widget->hide();
++    if (hadFocus || !QApplication::focusWidget()) {
++        if (m_previousFocus && m_previousFocus->isVisible()) {
++            m_previousFocus->setFocus(Qt::OtherFocusReason);
++        } else if (m_view) {
++            m_view->setFocus(Qt::OtherFocusReason);
++        }
++    }
++    if (m_view) {
++        disconnect(m_view, &DolphinView::urlChanged, this, &DolphinQuickLook::closeNow);
++    }
++    m_view.clear();
++    m_previousFocus.clear();
++    m_urls.clear();
++    qCInfo(FILES_QUICKLOOK) << "closed";
++}
++
++bool DolphinQuickLook::eventFilter(QObject *watched, QEvent *event)
++{
++    // No plain key reaches the actions of the window underneath (the space
++    // bar, Delete); shortcuts with Ctrl, Alt or Meta stay.
++    if (event->type() == QEvent::ShortcutOverride) {
++        if (QApplication::focusWidget() != m_widget) {
++            return false;
++        }
++        const auto *key = static_cast<QKeyEvent *>(event);
++        const Qt::KeyboardModifiers modifiers = key->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
++        if (!modifiers || (modifiers == Qt::ControlModifier && key->key() == Qt::Key_0)) {
++            event->accept();
++            return true;
++        }
++        return false;
++    }
++    if (watched == m_window) {
++        if (event->type() == QEvent::Resize && m_widget->isVisible()) {
++            m_widget->setGeometry(m_window->rect());
++        } else if (event->type() == QEvent::Close) {
++            closeNow();
++        }
++        return false;
++    }
++    if (watched != m_widget) {
++        return false;
++    }
++    // The toolbar menu of the window underneath stays shut.
++    if (event->type() == QEvent::ContextMenu) {
++        event->accept();
++        return true;
++    }
++    if (event->type() != QEvent::KeyPress) {
++        return false;
++    }
++    auto *key = static_cast<QKeyEvent *>(event);
++    const Qt::KeyboardModifiers modifiers = key->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
++    const bool toggle = !modifiers && (key->key() == Qt::Key_Space || key->key() == Qt::Key_Escape);
++    const bool move = !modifiers
++        && (key->key() == Qt::Key_Left || key->key() == Qt::Key_Right || key->key() == Qt::Key_Up || key->key() == Qt::Key_Down || key->key() == Qt::Key_F11);
++    const bool zoom = modifiers == Qt::ControlModifier && key->key() == Qt::Key_0;
++    if (!toggle && !move && !zoom) {
++        return false;
++    }
++    // A held space bar or Escape does not open and close over and over.
++    if (toggle && key->isAutoRepeat()) {
++        return true;
++    }
++    if (viewFlag("closing")) {
++        if (key->key() == Qt::Key_Space) {
++            Q_EMIT reopenRequested();
++        }
++        return true;
++    }
++    QMetaObject::invokeMethod(m_widget->rootObject(), "handleKey", Q_ARG(QVariant, key->key()), Q_ARG(QVariant, int(key->modifiers())));
++    return true;
++}
++
++#include "moc_dolphinquicklook.cpp"
+--- /dev/null
++++ b/src/dolphinquicklook.h
+@@ -0,0 +1,83 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef DOLPHINQUICKLOOK_H
++#define DOLPHINQUICKLOOK_H
++
++#include <QHash>
++#include <QObject>
++#include <QPointer>
++#include <QRect>
++#include <QUrl>
++
++class DolphinView;
++class QQmlEngine;
++class QQuickWidget;
++class QWidget;
++
++/**
++ * Quick Look inside the window of @DISTRO_BRAND@ Files. The panel and what it
++ * shows are the QML module org.@DISTRO_ID@.quicklook, loaded at run time from
++ * the package of Quick Look; here it is laid over the whole window and fed
++ * with the files of the view. Before the first look there is only an empty,
++ * hidden widget (see prepare()); after a look closed, nothing of it is left
++ * running.
++ */
++class DolphinQuickLook : public QObject
++{
++    Q_OBJECT
++
++public:
++    explicit DolphinQuickLook(QWidget *window);
++    ~DolphinQuickLook() override;
++
++    /**
++     * Makes the empty, hidden widget the view will go into. Called before
++     * the window is first shown: a window that gets its first Qt Quick
++     * widget later is destroyed and made again, in plain sight. False when
++     * Quick Look is not installed.
++     */
++    bool prepare();
++    /** Loads the view. False when Quick Look is not installed. */
++    bool load();
++    /** A look is open and not on its way out. */
++    bool isOpen() const;
++    /** Shows the local file @p path of @p view, moving in the view's order. */
++    void show(DolphinView *view, const QString &path);
++
++public Q_SLOTS:
++    /** Closes the look with its animation. */
++    void close();
++    /** Ends the look at once. */
++    void closeNow();
++
++Q_SIGNALS:
++    /** The space bar was pressed while a look was closing. */
++    void reopenRequested();
++
++protected:
++    bool eventFilter(QObject *watched, QEvent *event) override;
++
++private Q_SLOTS:
++    void slotSelected(const QString &path);
++    void slotOriginNeeded();
++    void slotClosed();
++
++private:
++    /** The selected icon in the window; empty when it is not in sight. */
++    QRect origin() const;
++    bool viewFlag(const char *name) const;
++
++    QWidget *m_window;
++    QQmlEngine *m_engine = nullptr;
++    QQuickWidget *m_widget = nullptr;
++    QPointer<DolphinView> m_view;
++    QPointer<QWidget> m_previousFocus;
++    /** The address in the view of each local file shown. */
++    QHash<QString, QUrl> m_urls;
++};
++
++#endif

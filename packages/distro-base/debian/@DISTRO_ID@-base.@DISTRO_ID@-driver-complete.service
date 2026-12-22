@@ -1,0 +1,13 @@
+[Unit]
+Description=Finish installing the graphics driver
+Documentation=file:///usr/share/doc/@DISTRO_ID@-base/
+# Started by @DISTRO_ID@-graphics-boot.service only when parts of NVIDIA's
+# driver are missing (ADR-0209); the login screen waits for it.
+Wants=network-online.target
+After=network-online.target @DISTRO_ID@-graphics-boot.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/driver-install complete
+TimeoutStartSec=120

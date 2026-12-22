@@ -1,0 +1,82 @@
+# Texts of @DISTRO_ID@-nightly (ADR-0441).
+# Machine-translated (French): to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "This needs administrator rights. You may be asked for your password."
+msgstr "Les droits d'administrateur sont nécessaires. Votre mot de passe peut vous être demandé."
+
+msgid "Nightly updates are already on."
+msgstr "Les mises à jour nocturnes sont déjà activées."
+
+msgid "Nightly updates are already off."
+msgstr "Les mises à jour nocturnes sont déjà désactivées."
+
+msgid "This computer doesn't follow the Beta channel, so nightly updates can't be turned on. Nothing was changed."
+msgstr "Cet ordinateur ne suit pas le canal Bêta : les mises à jour nocturnes ne peuvent pas être activées. Rien n'a été modifié."
+
+msgid "Nightly updates are on."
+msgstr "Les mises à jour nocturnes sont activées."
+
+msgid "Your computer gets a new build of the system every night, ahead of the Beta. These builds are tested less and can break things. Use them only to help with testing."
+msgstr "Votre ordinateur reçoit chaque nuit une nouvelle version du système, en avance sur la Bêta. Ces versions sont moins testées et peuvent poser problème. Utilisez-les uniquement pour aider aux tests."
+
+msgid "They arrive with the next update check. To look for them now, open Software Update in Settings."
+msgstr "Elles arrivent à la prochaine recherche de mises à jour. Pour les chercher maintenant, ouvrez Mise à jour logicielle dans les Réglages."
+
+msgid "Nightly updates are off. Your computer follows the Beta again."
+msgstr "Les mises à jour nocturnes sont désactivées. Votre ordinateur suit de nouveau la Bêta."
+
+#, c-format
+msgid "%s part of the system is newer than the Beta. It stays as it is, and gets updates again once the Beta catches up."
+msgid_plural "%s parts of the system are newer than the Beta. They stay as they are, and get updates again once the Beta catches up."
+msgstr[0] "%s élément du système est plus récent que la Bêta. Il reste tel quel et sera de nouveau mis à jour quand la Bêta le rattrapera."
+msgstr[1] "%s éléments du système sont plus récents que la Bêta. Ils restent tels quels et seront de nouveau mis à jour quand la Bêta les rattrapera."
+
+msgid "Nothing on your computer is newer than the Beta."
+msgstr "Rien sur votre ordinateur n'est plus récent que la Bêta."
+
+msgid "You are on the Nightly channel."
+msgstr "Vous êtes sur le canal Nocturne."
+
+msgid "You are on the Beta channel."
+msgstr "Vous êtes sur le canal Bêta."
+
+msgid "This computer doesn't follow the Beta channel."
+msgstr "Cet ordinateur ne suit pas le canal Bêta."
+
+#, c-format
+msgid "Usage: %s enable | disable | status"
+msgstr "Usage : %s enable | disable | status"
+
+msgid "This computer follows the Stable channel, so nightly updates can't be turned on. Nothing was changed."
+msgstr "Cet ordinateur suit le canal Stable ; les mises à jour nocturnes ne peuvent donc pas être activées. Rien n'a été modifié."
+
+msgid "That channel doesn't exist. Nothing was changed."
+msgstr "Ce canal n'existe pas. Rien n'a été modifié."
+
+msgid "This computer doesn't follow a channel that can be changed. Nothing was changed."
+msgstr "Cet ordinateur ne suit pas un canal modifiable. Rien n'a été modifié."
+
+msgid "You are already on this channel."
+msgstr "Vous êtes déjà sur ce canal."
+
+msgid "A computer only moves to a steadier channel, never back, so it never gets older versions. Nothing was changed."
+msgstr "Un ordinateur passe seulement à un canal plus stable, jamais en arrière, et ne reçoit donc jamais de versions plus anciennes. Rien n'a été modifié."
+
+msgid "That channel isn't ready yet. Nothing was changed."
+msgstr "Ce canal n'est pas encore prêt. Rien n'a été modifié."
+
+msgid "The update channel was changed."
+msgstr "Le canal de mise à jour a été modifié."
+
+#, c-format
+msgid "Usage: %s list | status | set CHANNEL"
+msgstr "Usage : %s list | status | set CANAL"

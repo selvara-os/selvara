@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "@DISTRO_ID@-bootloader-config"
+interface:  "process"
+command:    "/usr/share/@DISTRO_ID@/installer/bootloader-config"
+timeout:    900

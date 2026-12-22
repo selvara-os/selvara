@@ -1,0 +1,73 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: updates-count [system|apps|status]
+# The one source of what is waiting (ADR-0456, Nightly 3): from the package
+# lists and Flatpak summaries already on this computer, nothing is downloaded.
+#   (no argument)  system plus app updates, one integer (the Store's number
+#                  before Nightly 3; kept for the update stamp)
+#   system         the system updates only: what apt can upgrade
+#   apps           the app updates only: Flatpak apps and the parts they share
+#   status         key=value lines for the shell: system, apps, kind
+#                  (release, security or none: Debian updates are
+#                  one Security Update, ours one release), label (the pending
+#                  release name when the update service published one, else
+#                  empty) and signature (a hash of the pending versions: it
+#                  changes when a newer update arrives).
+# Settings > Software Update shows the system updates and the Store the app
+# updates; the Activity Island and the dock read this helper, so they say the
+# same as those two.
+set -eu
+
+export LC_ALL=C
+mode=${1:-total}
+
+system_list() {
+    apt list --upgradable 2>/dev/null | grep '\[upgradable from:' || true
+}
+
+app_count() {
+    if command -v flatpak >/dev/null 2>&1; then
+        flatpak remote-ls --updates --cached --columns=ref 2>/dev/null | sort -u | grep -c . || true
+    else
+        echo 0
+    fi
+}
+
+case "${mode}" in
+system)
+    system_list | grep -c . || true
+    ;;
+apps)
+    app_count
+    ;;
+status)
+    list=$(system_list)
+    system=$(printf '%s' "${list}" | grep -c . || true)
+    kind=none
+    if [ "${system}" -gt 0 ]; then
+        if printf '%s\n' "${list}" | grep -q '^@DISTRO_ID@-'; then
+            kind=release
+        else
+            kind=security
+        fi
+    fi
+    label=
+    if [ "${kind}" = release ] && [ -r /var/lib/@DISTRO_ID@/pending-release ]; then
+        label=$(sed -n 's/^Label=//p' /var/lib/@DISTRO_ID@/pending-release | head -n 1)
+    fi
+    signature=
+    if [ "${system}" -gt 0 ]; then
+        signature=$(printf '%s\n' "${list}" | awk '{print $1, $2}' | sort | sha256sum | cut -c1-16)
+    fi
+    echo "system=${system}"
+    echo "apps=$(app_count)"
+    echo "kind=${kind}"
+    echo "label=${label}"
+    echo "signature=${signature}"
+    ;;
+*)
+    system=$(system_list | grep -c . || true)
+    echo $((system + $(app_count)))
+    ;;
+esac

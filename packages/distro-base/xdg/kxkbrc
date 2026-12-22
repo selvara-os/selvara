@@ -1,0 +1,7 @@
+# Installed by @DISTRO_ID@-base: the Linux shortcut scheme is the default, so
+# no key is remapped and the Super key stays Super. The macOS scheme (Settings
+# and the Welcome app) adds the XKB option ctrl:swap_lalt_lctl to the
+# user's own kxkbrc.
+[Layout]
+Options=
+ResetOldOptions=true

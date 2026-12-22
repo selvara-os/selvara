@@ -1,0 +1,196 @@
+Source: @DISTRO_ID@-base
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), gettext
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-base
+Architecture: all
+Depends: base-files (>= 13),
+         @DISTRO_ID@-apt-source (>= ${source:Version}),
+         apparmor,
+         btrfs-progs,
+         cryptsetup,
+         dosfstools,
+         efibootmgr,
+         keyboard-configuration,
+         console-setup,
+         locales,
+         nftables,
+         sudo,
+         util-linux-extra,
+         zstd,
+         systemd-oomd,
+         systemd-timesyncd,
+         systemd-zram-generator,
+         unattended-upgrades,
+         packagekit,
+         gettext-base,
+         curl,
+         kmod,
+         mokutil,
+         pciutils,
+         os-prober,
+         pkexec,
+         python3,
+         libkf6config-bin,
+         ${misc:Depends}
+Conflicts: desktop-base, popularity-contest
+Replaces: desktop-base
+Description: @DISTRO_NAME@ base system identity and defaults
+ Base configuration of the @DISTRO_NAME@ distribution on top of Debian:
+  * operating system identification in /etc/os-release, diverting the
+    file shipped by base-files;
+  * the dark theme as the default look-and-feel;
+  * local file name indexing for search;
+  * privacy defaults: Plasma user feedback and automatic crash reporting
+    are disabled and locked, popularity-contest cannot be installed, and a
+    Firefox enterprise policy turns off telemetry, studies, Pocket and
+    sponsored content, also for the Firefox Flatpak from Flathub;
+  * the system information page with the @DISTRO_NAME@ logo, replacing
+    the Debian branding of desktop-base;
+  * dpkg path exclusions for unused parts of kept packages: the KRunner
+    application, and Discover and GNOME Software, which the
+    @DISTRO_BRAND@ Store replaces;
+  * memory settings for 4 GB machines: compressed swap in RAM, reclaim
+    tuned for it, and systemd-oomd ending the app that fills memory before
+    the desktop freezes.
+
+Package: @DISTRO_ID@-apt-source
+Architecture: all
+Priority: important
+Depends: ${misc:Depends}
+Breaks: @DISTRO_ID@-base (<< ${source:Version}), @DISTRO_ID@-desktop (<< ${source:Version})
+Description: APT source and signing key of the @DISTRO_NAME@ repository
+ Configures APT to install and update @DISTRO_NAME@ packages from the
+ project repository, and ships the public key that signs it.
+
+Package: @DISTRO_ID@-desktop
+Architecture: all
+Depends: @DISTRO_ID@-base,
+         python3,
+         @DISTRO_ID@-artwork,
+         @DISTRO_ID@-appchooser,
+         @DISTRO_ID@-crashreport,
+         @DISTRO_ID@-welcome,
+         @DISTRO_ID@-migration,
+         pkexec,
+         pipewire-bin,
+         sound-theme-freedesktop,
+         kdialog,
+         libnotify-bin,
+         alacritty,
+         kitty (>= 0.41),
+         @DISTRO_ID@-settings,
+         @DISTRO_ID@-shell,
+         @DISTRO_ID@-store,
+         @DISTRO_ID@-decoration,
+         @DISTRO_ID@-rounded-corners,
+         @DISTRO_ID@-window-motion,
+         @DISTRO_ID@-panorama,
+         @DISTRO_ID@-tiling,
+         @DISTRO_ID@-rings,
+         bluedevil,
+         libspa-0.2-bluetooth,
+         @DISTRO_ID@-files,
+         @DISTRO_ID@-quicklook,
+         fastfetch,
+         @DISTRO_ID@-fonts,
+         fonts-inter,
+         ffmpegthumbs,
+         gstreamer1.0-plugins-base,
+         gstreamer1.0-plugins-good,
+         gstreamer1.0-plugins-bad,
+         gstreamer1.0-plugins-ugly,
+         gstreamer1.0-libav,
+         flatpak,
+         fonts-noto-color-emoji,
+         fonts-noto-core,
+         fonts-droid-fallback,
+         ark,
+         kate,
+         kde-cli-tools,
+         libkf6config-bin,
+         kde-config-gtk-style,
+         kde-config-screenlocker,
+         kde-config-sddm,
+         kde-spectacle,
+         kdegraphics-thumbnailers,
+         kinfocenter,
+         kio-extras,
+         kio-fuse,
+         konsole,
+         kscreen,
+         ksystemstats,
+         kwin-wayland (= @DISTRO_HELD_KWIN_VERSION@),
+         kwin-x11,
+         libcanberra-pulse,
+         libpam-kwallet5,
+         network-manager,
+         partitionmanager,
+         pipewire-pulse,
+         plasma-desktop,
+         plasma-disks,
+         plasma-nm,
+         plasma-pa,
+         plasma-thunderbolt,
+         plasma-workspace,
+         plymouth,
+         plymouth-label,
+         powerdevil,
+         sddm (>= 0.21.0+git20250502.4fe234b+@DISTRO_ID@4~),
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-virtualkeyboard,
+         systemsettings,
+         udisks2,
+         upower,
+         wireplumber,
+         xdg-desktop-portal-gtk,
+         xdg-desktop-portal-kde,
+         xdg-user-dirs,
+         xserver-xorg,
+         alsa-ucm-conf,
+         at-spi2-core,
+         avahi-daemon,
+         cups,
+         dnsmasq-base,
+         exfatprogs,
+         fprintd,
+         hunspell-en-us,
+         hunspell-it,
+         ipp-usb,
+         kimageformat6-plugins,
+         media-player-info,
+         mesa-va-drivers,
+         mesa-vdpau-drivers,
+         mesa-vulkan-drivers,
+         va-driver-all,
+         librsvg2-common,
+         vainfo,
+         vulkan-tools,
+         network-manager-l10n,
+         ntfs-3g,
+         power-profiles-daemon,
+         qml-qt6,
+         qt6-image-formats-plugins,
+         qt6-translations-l10n,
+         rtkit,
+         sane-airscan,
+         sonnet6-plugins,
+         switcheroo-control,
+         usbmuxd,
+         wpasupplicant,
+         xdg-utils,
+         xsettingsd,
+         @DISTRO_ID@-monitor,
+         ${misc:Depends}
+Description: @DISTRO_NAME@ desktop system
+ The applications and services preinstalled on a @DISTRO_NAME@ desktop,
+ listed explicitly so that the system is complete without APT
+ recommendations: KWin with the KDE Plasma services and the @DISTRO_NAME@
+ shell, the file manager, the terminal, System Settings and a small set of
+ system tools, including fastfetch with the @DISTRO_NAME@ logo. Other
+ applications, browsers included, are installed from Flathub, which this
+ package configures as a system-wide Flatpak remote.

@@ -1,0 +1,5 @@
+@DISTRO_ID@-preview (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * First version of the @DISTRO_NAME@ Preview.
+
+ -- @DISTRO_MAINTAINER@  Fri, 13 Nov 2026 03:00:00 +0100

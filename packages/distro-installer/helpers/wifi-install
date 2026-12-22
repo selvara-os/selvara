@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs in the new system during installation (ADR-0940), after the driver
+# signing key exists (dkms-resign). On a computer with a Wi-Fi adapter that
+# only Broadcom's driver supports it installs that driver, built for kernel
+# 6.12 (it does not build for the newer kernel), from the installation medium
+# or the network, and the computer then starts 6.12 by default. Every other
+# computer gets nothing: the driver is not in the image. Secure Boot needs no
+# step here: the driver's key is approved at the first login (driver-key).
+# Never fails the installation.
+set -u
+
+libexec=/usr/libexec/@DISTRO_ID@
+
+note() {
+    "${libexec}/drivers-log" installer "$*"
+}
+
+if [ ! -x "${libexec}/wifi-driver" ] || ! "${libexec}/wifi-driver" detect >/dev/null; then
+    note "wifi: no adapter that needs Broadcom's driver: nothing to install"
+    exit 0
+fi
+note "wifi: an adapter that needs Broadcom's driver was found"
+if "${libexec}/driver-install" --at-install wl; then
+    note "wifi: Broadcom's driver is installed for kernel 6.12; the computer starts it by default"
+else
+    note "wifi: Broadcom's driver was not installed; the computer has no Wi-Fi from that adapter"
+fi
+exit 0

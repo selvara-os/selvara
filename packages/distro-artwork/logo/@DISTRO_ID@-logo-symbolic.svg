@@ -1,0 +1,10 @@
+<svg viewBox="22 22 156 156" xmlns="http://www.w3.org/2000/svg">
+  <title>@DISTRO_NAME@</title>
+  <style type="text/css" id="current-color-scheme">.ColorScheme-Text { color:#232629; }</style>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round">
+    <circle cx="100" cy="100" r="70" stroke-dasharray="380 60" transform="rotate(-30 100 100)"/>
+    <circle cx="100" cy="100" r="49" stroke-dasharray="262 46" transform="rotate(60 100 100)"/>
+    <circle cx="100" cy="100" r="28" stroke-dasharray="146 30" transform="rotate(150 100 100)"/>
+  </g>
+  <circle class="ColorScheme-Text" cx="100" cy="100" r="10" fill="currentColor"/>
+</svg>

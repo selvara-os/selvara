@@ -1,0 +1,12 @@
+# Installed by @DISTRO_ID@-window-motion, read before the system's kwinrc
+# (/etc/xdg/kwinrc) because @DISTRO_ID@-window-motion.sh puts this folder
+# first in the session's configuration path (ADR-0401). Windows open,
+# close, minimise and restore with the window motion of @DISTRO_NAME@
+# (docs/beta1-spec.md 7.3), which replaces KWin's scale effect (open and
+# close) and magic lamp (minimise). Without this package the system's
+# kwinrc keeps those two.
+[Plugins]
+@DISTRO_ID@_window_motionEnabled=true
+@DISTRO_ID@_snap_roomEnabled=true
+scaleEnabled=false
+magiclampEnabled=false

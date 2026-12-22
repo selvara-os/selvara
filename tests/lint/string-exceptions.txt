@@ -1,0 +1,48 @@
+# Interface strings allowed to contain a banned word, with the reason.
+# Format: path (relative to the repository) <TAB> exact source string.
+# Keep this list short: every line is a place where a newcomer may stumble.
+
+# The crash report is written for the developers who read it on the
+# issue tracker; the user sees it in full before sending it.
+packages/distro-crashreport/src/crashmonitor.cpp	not from a package
+packages/distro-crashreport/po/it/@DISTRO_ID@-crashreport.po	non proviene da un pacchetto
+
+# Credits: who the system is built on, a legal and moral notice.
+packages/distro-settings/about/ui/MoreInfo.qml	Built on Debian and KDE technologies.
+packages/distro-settings/po/it/kcm_@DISTRO_ID@_about.po	Basato su Debian e sulle tecnologie KDE.
+packages/distro-settings/about/ui/Licenses.qml	%1 is built on Debian GNU/Linux and on KDE technologies, together with thousands of other free and open source projects. Thank you to everyone who makes them.
+packages/distro-settings/po/it/kcm_@DISTRO_ID@_about.po	%1 è basato su Debian GNU/Linux e sulle tecnologie KDE, insieme a migliaia di altri progetti liberi e open source. Grazie a tutte le persone che li realizzano.
+forks/dolphin/debian/patches/distro-0001-name-icon-and-about.patch	Based on Dolphin, the file manager of the KDE community.
+forks/dolphin/po/it/@DISTRO_ID@-files.po	Basato su Dolphin, il gestore di file della comunità KDE.
+forks/dolphin/po/fr/@DISTRO_ID@-files.po	Basé sur Dolphin, le gestionnaire de fichiers de la communauté KDE.
+forks/dolphin/po/es/@DISTRO_ID@-files.po	Basado en Dolphin, el gestor de archivos de la comunidad KDE.
+
+# The display system of the session, asked for by Davide (ADR-0214): it
+# tells support which session runs, in the Control Center's top line.
+# Kept on purpose after the visual review of 15 Nov (Davide: experts use
+# SelvaraOS too and must feel at home; it is a system for everyone).
+packages/distro-shell/src/qml/ControlCenter.qml	Environment: X11 on @DISTRO_BRAND@ Shell
+packages/distro-shell/src/qml/ControlCenter.qml	Environment: Wayland on @DISTRO_BRAND@ Shell
+packages/distro-shell/po/it/@DISTRO_ID@-shell.po	Ambiente: X11 su @DISTRO_BRAND@ Shell
+packages/distro-shell/po/it/@DISTRO_ID@-shell.po	Ambiente: Wayland su @DISTRO_BRAND@ Shell
+packages/distro-shell/po/fr/@DISTRO_ID@-shell.po	Environnement : X11 sur @DISTRO_BRAND@ Shell
+packages/distro-shell/po/fr/@DISTRO_ID@-shell.po	Environnement : Wayland sur @DISTRO_BRAND@ Shell
+packages/distro-shell/po/de/@DISTRO_ID@-shell.po	Umgebung: X11 auf @DISTRO_BRAND@ Shell
+packages/distro-shell/po/de/@DISTRO_ID@-shell.po	Umgebung: Wayland auf @DISTRO_BRAND@ Shell
+packages/distro-shell/po/es/@DISTRO_ID@-shell.po	Entorno: X11 en @DISTRO_BRAND@ Shell
+packages/distro-shell/po/es/@DISTRO_ID@-shell.po	Entorno: Wayland en @DISTRO_BRAND@ Shell
+packages/distro-shell/po/nl/@DISTRO_ID@-shell.po	Omgeving: X11 op @DISTRO_BRAND@ Shell
+packages/distro-shell/po/nl/@DISTRO_ID@-shell.po	Omgeving: Wayland op @DISTRO_BRAND@ Shell
+packages/distro-settings/po/fr/kcm_@DISTRO_ID@_about.po	Basé sur Debian et les technologies KDE.
+packages/distro-settings/po/fr/kcm_@DISTRO_ID@_about.po	%1 est basé sur Debian GNU/Linux et sur les technologies KDE, ainsi que sur des milliers d'autres projets libres et open source. Merci à toutes les personnes qui les réalisent.
+packages/distro-settings/po/es/kcm_@DISTRO_ID@_about.po	Basado en Debian y en las tecnologías de KDE.
+packages/distro-settings/po/es/kcm_@DISTRO_ID@_about.po	%1 está basado en Debian GNU/Linux y en las tecnologías de KDE, junto con miles de otros proyectos libres y de código abierto. Gracias a todas las personas que los hacen posibles.
+
+# The words for older apps, approved by Davide (Nightly 3, item 13), and the
+# name of the window system they were written for is what people know them
+# by: Plasma's own page says the same.
+packages/distro-settings/displays/ui/main.qml	Older apps (X11)
+packages/distro-settings/po/it/kcm_@DISTRO_ID@_displays.po	Applicazioni obsolete (X11)
+
+# The package format line of the same crash report.
+packages/distro-crashreport/src/crashmonitor.cpp	Flatpak application

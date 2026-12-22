@@ -1,0 +1,186 @@
+Description: Add a Desktop page to the settings: Home and the Trash on the
+ desktop (the keys of Settings > Wallpaper).
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 6e52772..46a5ff7 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -323,6 +323,7 @@ target_sources(dolphinstatic PRIVATE
+     settings/settingspagebase.cpp
+     settings/servicemodel.cpp
+     settings/trash/trashsettingspage.cpp
++    settings/desktop/desktopsettingspage.cpp
+     settings/viewmodes/dolphinfontrequester.cpp
+     settings/viewmodes/viewsettingspage.cpp
+     settings/viewmodes/viewmodesettings.cpp
+@@ -384,6 +385,7 @@ target_sources(dolphinstatic PRIVATE
+     settings/settingspagebase.h
+     settings/servicemodel.h
+     settings/trash/trashsettingspage.h
++    settings/desktop/desktopsettingspage.h
+     settings/viewmodes/dolphinfontrequester.h
+     settings/viewmodes/viewsettingspage.h
+     settings/viewmodes/viewmodesettings.h
+diff --git a/src/settings/desktop/desktopsettingspage.cpp b/src/settings/desktop/desktopsettingspage.cpp
+new file mode 100644
+index 0000000..af432ba
+--- /dev/null
++++ b/src/settings/desktop/desktopsettingspage.cpp
+@@ -0,0 +1,73 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include "desktopsettingspage.h"
++
++#include <KConfigGroup>
++#include <KLocalizedString>
++#include <KSharedConfig>
++
++#include <QCheckBox>
++#include <QFontDatabase>
++#include <QLabel>
++#include <QVBoxLayout>
++
++namespace
++{
++const char *const domain = "@DISTRO_ID@-files";
++
++KConfigGroup desktopGroup()
++{
++    return KSharedConfig::openConfig(QStringLiteral("@DISTRO_ID@rc"))->group(QStringLiteral("Desktop"));
++}
++}
++
++DesktopSettingsPage::DesktopSettingsPage(QWidget *parent)
++    : SettingsPageBase(parent)
++    , m_showHome(new QCheckBox(i18nd(domain, "Show Home on the desktop"), this))
++    , m_showTrash(new QCheckBox(i18nd(domain, "Show the Trash on the desktop"), this))
++{
++    auto *topLayout = new QVBoxLayout(this);
++
++    auto *footer = new QLabel(i18nd(domain, "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."), this);
++    footer->setWordWrap(true);
++    footer->setFont(QFontDatabase::systemFont(QFontDatabase::SmallestReadableFont));
++
++    topLayout->addWidget(m_showHome);
++    topLayout->addWidget(m_showTrash);
++    topLayout->addWidget(footer);
++    topLayout->addStretch();
++
++    loadSettings();
++
++    connect(m_showHome, &QCheckBox::toggled, this, &DesktopSettingsPage::changed);
++    connect(m_showTrash, &QCheckBox::toggled, this, &DesktopSettingsPage::changed);
++}
++
++DesktopSettingsPage::~DesktopSettingsPage() = default;
++
++void DesktopSettingsPage::applySettings()
++{
++    KConfigGroup desktop = desktopGroup();
++    desktop.writeEntry("ShowHome", m_showHome->isChecked(), KConfig::Notify);
++    desktop.writeEntry("ShowTrash", m_showTrash->isChecked(), KConfig::Notify);
++    desktop.sync();
++}
++
++void DesktopSettingsPage::restoreDefaults()
++{
++    m_showHome->setChecked(false);
++    m_showTrash->setChecked(true);
++}
++
++void DesktopSettingsPage::loadSettings()
++{
++    const KConfigGroup desktop = desktopGroup();
++    m_showHome->setChecked(desktop.readEntry("ShowHome", false));
++    m_showTrash->setChecked(desktop.readEntry("ShowTrash", true));
++}
++
++#include "moc_desktopsettingspage.cpp"
+diff --git a/src/settings/desktop/desktopsettingspage.h b/src/settings/desktop/desktopsettingspage.h
+new file mode 100644
+index 0000000..a30de88
+--- /dev/null
++++ b/src/settings/desktop/desktopsettingspage.h
+@@ -0,0 +1,42 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DESKTOPSETTINGSPAGE_H
++#define DESKTOPSETTINGSPAGE_H
++
++#include "settings/settingspagebase.h"
++
++class QCheckBox;
++
++/**
++ * @brief The 'Desktop' page of the settings dialog of @DISTRO_BRAND@ Files.
++ *
++ * The Trash is on the desktop unless turned off here, Home when turned on;
++ * disks and USB drives are turned on in Settings > Wallpaper. The page
++ * writes the same keys as Settings > Wallpaper ([Desktop] ShowHome and
++ * ShowTrash in @DISTRO_ID@rc), which the desktop follows at once.
++ */
++class DesktopSettingsPage : public SettingsPageBase
++{
++    Q_OBJECT
++
++public:
++    explicit DesktopSettingsPage(QWidget *parent);
++    ~DesktopSettingsPage() override;
++
++    /** @see SettingsPageBase::applySettings() */
++    void applySettings() override;
++
++    /** @see SettingsPageBase::restoreDefaults() */
++    void restoreDefaults() override;
++
++private:
++    void loadSettings();
++
++    QCheckBox *m_showHome;
++    QCheckBox *m_showTrash;
++};
++
++#endif
+diff --git a/src/settings/dolphinsettingsdialog.cpp b/src/settings/dolphinsettingsdialog.cpp
+index d918475..d420049 100644
+--- a/src/settings/dolphinsettingsdialog.cpp
++++ b/src/settings/dolphinsettingsdialog.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "config-dolphin.h"
+ #include "contextmenu/contextmenusettingspage.h"
++#include "desktop/desktopsettingspage.h"
+ #include "dolphin_generalsettings.h"
+ #include "dolphinmainwindow.h"
+ #include "interface/interfacesettingspage.h"
+@@ -82,6 +83,12 @@ DolphinSettingsDialog::DolphinSettingsDialog(const QUrl &url, QWidget *parent, K
+         connect(trashSettingsPage, &TrashSettingsPage::changed, this, &DolphinSettingsDialog::enableApply);
+     }
+ 
++    // Desktop (@DISTRO_BRAND@ Files)
++    auto desktopSettingsPage = new DesktopSettingsPage(this);
++    KPageWidgetItem *desktopSettingsFrame = addPage(desktopSettingsPage, i18nd("@DISTRO_ID@-files", "Desktop"));
++    desktopSettingsFrame->setIcon(QIcon::fromTheme(QStringLiteral("user-desktop")));
++    connect(desktopSettingsPage, &DesktopSettingsPage::changed, this, &DolphinSettingsDialog::enableApply);
++
+ #if HAVE_KUSERFEEDBACK
+     // User Feedback
+     UserFeedbackSettingsPage *feedbackSettingsPage = nullptr;
+@@ -99,6 +106,7 @@ DolphinSettingsDialog::DolphinSettingsDialog(const QUrl &url, QWidget *parent, K
+     if (trashSettingsPage) {
+         m_pages.append(trashSettingsPage);
+     }
++    m_pages.append(desktopSettingsPage);
+ #if HAVE_KUSERFEEDBACK
+     if (feedbackSettingsPage) {
+         m_pages.append(feedbackSettingsPage);

@@ -1,0 +1,10 @@
+{
+  "installedLabel": "Canopy Beta 1 Nightly 3",
+  "candidateLabel": "Canopy Beta 1 Nightly 3.0.1",
+  "entries": [
+    {"name": "selvara-base", "arch": "all", "source": "selvara-base", "installed": "0.1.0~beta1+n202611281000", "candidate": "0.1.0~beta1+n202611301200", "origin": "selvara", "size": 61440},
+    {"name": "nvidia-driver", "arch": "amd64", "source": "nvidia-graphics-drivers", "installed": "550.163.01-2", "candidate": "550.163.01-2+selvara1", "origin": "selvara", "size": 530000},
+    {"name": "nvidia-kernel-dkms", "arch": "amd64", "source": "nvidia-graphics-drivers", "installed": "550.163.01-2", "candidate": "550.163.01-2+selvara1", "origin": "selvara", "size": 41000000},
+    {"name": "libnvidia-glcore", "arch": "amd64", "source": "nvidia-graphics-drivers", "installed": "550.163.01-2", "candidate": "550.163.01-2+selvara1", "origin": "selvara", "size": 12000000}
+  ]
+}

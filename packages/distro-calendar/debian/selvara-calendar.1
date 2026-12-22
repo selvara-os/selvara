@@ -1,0 +1,30 @@
+.TH SELVARA-CALENDAR 1 "December 2026" "SelvaraOS" "User Commands"
+.SH NAME
+selvara-calendar \- local calendar and event reminders
+.SH SYNOPSIS
+.B selvara-calendar
+.RI [ FILE ... ]
+.SH DESCRIPTION
+.B selvara-calendar
+organizes local events in month, week, and day views. It stores calendars as
+iCalendar files in the user's data directory and can import or export
+.B .ics
+files. No network account is required.
+.SH OPTIONS
+.TP
+.B FILE
+Open a local iCalendar file. The file is imported into the selected calendar.
+.TP
+.B --help
+Show command-line help.
+.TP
+.B --version
+Show the application version.
+.SH STORAGE
+Calendar files are stored in
+.IR ~/.local/share/selvara/calendar .
+Reminder timers are managed by the user's systemd instance and notifications
+are sent through
+.BR org.freedesktop.Notifications .
+.SH SEE ALSO
+.BR systemd.timer (5)

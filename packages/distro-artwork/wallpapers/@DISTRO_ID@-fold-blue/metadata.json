@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "@DISTRO_NAME@"
+            }
+        ],
+        "Category": "folds",
+        "Id": "@DISTRO_ID@-fold-blue",
+        "Name": "Fold Blue"
+    }
+}

@@ -1,0 +1,59 @@
+/* SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Installer styling on top of the dark system colours (ADR-0204): the
+ * large progress bar in the brand green at the bottom of the installation
+ * page, and the notice pages' text. */
+
+QProgressBar#exec-progress {
+    min-height: 18px;
+    max-height: 18px;
+    border: none;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: transparent;
+    margin: 12px 24px 16px 24px;
+}
+
+QProgressBar#exec-progress::chunk {
+    border-radius: 9px;
+    background-color: @DISTRO_COLOR_BRAND@;
+}
+
+/* Calamares' job names: the slideshow shows our own status line for
+   each step instead (ADR-0358). */
+QLabel#exec-message {
+    max-height: 0px;
+    margin: 0px;
+    color: transparent;
+}
+
+QCheckBox#noticeConfirm {
+    font-weight: 600;
+}
+
+/* The window and the page area in the installer's own colour, so the QML
+   pages, the sidebar and the navigation bar meet without a frame. */
+#mainApp, #mainApp QStackedWidget {
+    background-color: #1C1C1E;
+}
+
+/* The installation page: the slideshow fills its area without the tab
+   frame around it (ADR-0267). */
+#slideshow, #slideshow QTabWidget::pane, #slideshow QQuickWidget {
+    border: none;
+    background-color: #1C1C1E;
+}
+
+/* Calamares' "Toggle log" button beside the progress bar: its icon reads as
+   a broken white square there, and a log is nothing to show while the slides
+   play. A failed installation still opens its own dialog with the log. */
+#mainApp QToolButton {
+    max-width: 0px;
+    max-height: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+}

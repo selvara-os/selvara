@@ -1,0 +1,259 @@
+# French translation of kcm_@DISTRO_ID@_wallpaper.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_wallpaper\n"
+"PO-Revision-Date: 2026-11-26 18:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@option:check"
+msgid "Match light/dark mode"
+msgstr "Suivre le mode clair/sombre"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Version"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Light"
+msgstr "Clair"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Dark"
+msgstr "Sombre"
+
+msgctxt "@label:listbox how the picture fills the screen"
+msgid "Fit:"
+msgstr "Ajustement :"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fill Screen"
+msgstr "Remplir l'écran"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fit to Screen"
+msgstr "Adapter à l'écran"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Center"
+msgstr "Centrer"
+
+msgctxt "@label accessible name"
+msgid "How the picture fills the screen"
+msgstr "Comment l'image remplit l'écran"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Vos photos"
+
+msgctxt "@action:button"
+msgid "Add Photo…"
+msgstr "Ajouter une photo…"
+
+msgctxt "@info accessible name"
+msgid "Wallpapers"
+msgstr "Fonds d'écran"
+
+msgctxt "@action:button remove a user photo from the list"
+msgid "Remove"
+msgstr "Supprimer"
+
+msgctxt "@title:window"
+msgid "Choose a Photo"
+msgstr "Choisir une photo"
+
+msgctxt "@item:inlistbox file type filter"
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr "Images (*.png *.jpg *.jpeg *.webp)"
+
+msgctxt "@title:group"
+msgid "Desktop"
+msgstr "Bureau"
+
+msgctxt "@option:radio wallpaper variant: light by day, dark by night"
+msgid "Day and Night"
+msgstr "Jour et nuit"
+
+msgctxt "@info"
+msgid "Dark from sunset to sunrise where you are, worked out on this computer from its time zone."
+msgstr "Sombre du coucher au lever du soleil là où vous êtes, calculé sur cet ordinateur à partir de son fuseau horaire."
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Paysages"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Forêts"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Plis"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Rubans"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Vos photos"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Arcs"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Fougère"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Collines"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Feuilles"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Galets"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Rosace"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Pli graphite"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Pli bleu"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Pli vert"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Pli orange"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Pli violet"
+
+msgctxt "@title:group"
+msgid "Login and lock screen"
+msgstr "Connexion et verrouillage"
+
+msgctxt "@info"
+msgid "The picture behind the login screen and the lock screen, blurred."
+msgstr "L'image derrière l'écran de connexion et de verrouillage, floutée."
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Image"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Image de connexion et de verrouillage"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Mon fond d'écran"
+
+msgctxt "@option:check"
+msgid "Show desktop icons"
+msgstr "Afficher les icônes du bureau"
+
+msgctxt "@label"
+msgid "Show on desktop"
+msgstr "Afficher sur le bureau"
+
+msgctxt "@info"
+msgid "Drives are other disks and USB drives, shown while they are connected."
+msgstr "Les lecteurs sont les autres disques et les clés USB, affichés tant qu'ils sont connectés."
+
+msgctxt "@option:check shown on the desktop"
+msgid "Trash"
+msgstr "Corbeille"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Home folder"
+msgstr "Dossier personnel"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Drives"
+msgstr "Lecteurs"
+
+msgctxt "@label"
+msgid "Icon size"
+msgstr "Taille des icônes"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Small"
+msgstr "Petites"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Medium"
+msgstr "Moyennes"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Grandes"
+
+msgctxt "@label:listbox order of the desktop icons"
+msgid "Sort by"
+msgstr "Trier par"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Date modified"
+msgstr "Date de modification"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Type"
+msgstr "Type"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Size"
+msgstr "Taille"
+
+msgctxt "@info"
+msgid "You can also change these by right-clicking an empty spot on the desktop."
+msgstr "Vous pouvez aussi les modifier par un clic droit sur un endroit vide du bureau."
+
+msgctxt "@label the side of the screen the desktop icons start from"
+msgid "Align"
+msgstr "Aligner"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "Gauche"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Right"
+msgstr "Droite"

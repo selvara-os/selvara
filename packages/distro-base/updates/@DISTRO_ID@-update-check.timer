@@ -1,0 +1,12 @@
+# Installed by @DISTRO_ID@-base (ADR-0455). Once a day, at a random time, and
+# not at every login: nothing runs when the user did not turn the check on.
+[Unit]
+Description=Check for updates once a day
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

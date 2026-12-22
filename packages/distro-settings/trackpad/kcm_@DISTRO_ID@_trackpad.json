@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;",
+    "KPlugin": {
+        "Description": "Pointing, clicking, scrolling and gestures",
+        "Description[de]": "Zeigen, Klicken, Scrollen und Gesten",
+        "Description[es]": "Señalar, hacer clic, desplazarse y gestos",
+        "Description[fr]": "Pointage, clic, défilement et gestes",
+        "Description[it]": "Puntamento, clic, scorrimento e gesti",
+        "Description[nl]": "Aanwijzen, klikken, scrollen en gebaren",
+        "Icon": "input-touchpad",
+        "Name": "Trackpad",
+        "Name[de]": "Trackpad",
+        "Name[es]": "Trackpad",
+        "Name[fr]": "Trackpad",
+        "Name[it]": "Trackpad",
+        "Name[nl]": "Trackpad"
+    },
+    "X-KDE-Keywords": "trackpad,touchpad,tap,click,tap to click,secondary click,right click,two fingers,scroll,natural scrolling,speed,gestures,swipe,overview,desktops",
+    "X-KDE-Keywords[it]": "trackpad,touchpad,tocco,clic,tocca per fare clic,clic secondario,clic destro,due dita,scorrimento,scorrimento naturale,velocità,gesti,scorri,panoramica,scrivanie",
+    "X-KDE-System-Settings-Parent-Category": "input-devices",
+    "X-KDE-Weight": 2
+}

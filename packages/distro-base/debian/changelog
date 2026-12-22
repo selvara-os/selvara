@@ -1,0 +1,6 @@
+@DISTRO_ID@-base (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: os-release branding, APT source and signing key,
+    privacy defaults.
+
+ -- @DISTRO_MAINTAINER@  Wed, 11 Nov 2026 22:00:00 +0100

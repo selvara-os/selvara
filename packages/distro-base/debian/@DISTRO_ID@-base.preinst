@@ -1,0 +1,60 @@
+#!/bin/sh
+set -e
+
+# base-files owns /usr/lib/os-release (/etc/os-release is a symlink to it).
+# Divert the Debian file so this package can ship its own; base-files
+# upgrades then write to the diverted name. base-files is Essential, so the
+# file is copied instead of renamed: /usr/lib/os-release never disappears,
+# and dpkg replaces it atomically when this package is unpacked.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    if [ "$(dpkg-divert --listpackage /usr/lib/os-release)" != "@DISTRO_ID@-base" ]; then
+        cp -p /usr/lib/os-release /usr/lib/os-release.debian
+        dpkg-divert --package @DISTRO_ID@-base --add --no-rename \
+            --divert /usr/lib/os-release.debian /usr/lib/os-release
+    fi
+fi
+
+# Up to Nightly 3 the battery care sleep hook was installed as a folder
+# (system-sleep/@DISTRO_ID@-battery-care/sleep-hook) that systemd never ran;
+# it is a file of that name now (ADR-0791), and dpkg cannot put a file
+# where a folder with files is.
+if [ "$1" = upgrade ] && [ -d /usr/lib/systemd/system-sleep/@DISTRO_ID@-battery-care ]; then
+    rm -f /usr/lib/systemd/system-sleep/@DISTRO_ID@-battery-care/sleep-hook
+    rmdir /usr/lib/systemd/system-sleep/@DISTRO_ID@-battery-care 2>/dev/null || true
+fi
+
+# Debian's boot entry scripts are diverted out of /etc/grub.d, so
+# grub-mkconfig runs ours instead, which run them and rename the entries
+# (ADR-0170). grub-common upgrades then update the diverted copies.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    mkdir -p /usr/share/@DISTRO_ID@/grub
+    for script in 10_linux 30_uefi-firmware; do
+        if [ "$(dpkg-divert --listpackage "/etc/grub.d/$script")" != "@DISTRO_ID@-base" ]; then
+            dpkg-divert --package @DISTRO_ID@-base --add --rename \
+                --divert "/usr/share/@DISTRO_ID@/grub/$script.debian" "/etc/grub.d/$script"
+        fi
+    done
+fi
+
+# Network time (systemd-timesyncd) is a dependency, so "Set date and time
+# automatically" in Settings works (timedated can only switch on a time
+# service that is installed), but it stays off until the user switches it on
+# (ADR-0129). Debian's package starts the service when it is configured,
+# which would contact a time server; when it is not yet configured here,
+# hold it back until the postinst has switched it off.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    if [ "$(dpkg-query -W -f='${db:Status-Status}' systemd-timesyncd 2>/dev/null)" != installed ]; then
+        mkdir -p /run/systemd/system/systemd-timesyncd.service.d
+        printf '[Unit]\nConditionPathExists=/nonexistent/@DISTRO_ID@-network-time-held\n' \
+            > /run/systemd/system/systemd-timesyncd.service.d/10-@DISTRO_ID@-hold.conf
+        mkdir -p /var/lib/@DISTRO_ID@
+        : > /var/lib/@DISTRO_ID@/network-time-hold
+        if [ -d /run/systemd/system ]; then
+            systemctl daemon-reload || true
+        fi
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

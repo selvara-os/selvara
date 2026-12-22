@@ -1,0 +1,105 @@
+Description: Add Desktop, Documents, Downloads, Pictures and Music under Home in the
+ sidebar, once per user, without touching places the user has.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -13,8 +13,11 @@
+ #include <KLocalizedString>
+ #include <KSharedConfig>
+ 
++#include <QDir>
++#include <QFileInfo>
+ #include <QIcon>
+ #include <QMimeData>
++#include <QStandardPaths>
+ 
+ DolphinPlacesModel::DolphinPlacesModel(QObject *parent)
+     : KFilePlacesModel(parent)
+@@ -31,6 +34,66 @@
+         files.writeEntry("SidebarGroupsSet", true);
+         files.sync();
+     }
++
++    // @DISTRO_BRAND@ Files: the user's folders sit under Home. Each folder is
++    // handled once per user, when it exists: a place the user already has is
++    // left where it is, and one removed later stays removed.
++    addFavoriteFolders(files);
++}
++
++void DolphinPlacesModel::addFavoriteFolders(KConfigGroup &files)
++{
++    struct Folder {
++        QStandardPaths::StandardLocation location;
++        QString label;
++        QString icon;
++    };
++    const Folder folders[] = {
++        {QStandardPaths::DesktopLocation, i18nd("@DISTRO_ID@-files", "Desktop"), QStringLiteral("user-desktop")},
++        {QStandardPaths::DocumentsLocation, i18nd("@DISTRO_ID@-files", "Documents"), QStringLiteral("folder-documents")},
++        {QStandardPaths::DownloadLocation, i18nd("@DISTRO_ID@-files", "Downloads"), QStringLiteral("folder-download")},
++        {QStandardPaths::PicturesLocation, i18nd("@DISTRO_ID@-files", "Pictures"), QStringLiteral("folder-pictures")},
++        {QStandardPaths::MusicLocation, i18nd("@DISTRO_ID@-files", "Music"), QStringLiteral("folder-music")},
++    };
++
++    QStringList done = files.readEntry("SidebarFavoritesDone", QStringList());
++    const QString homePath = QDir::cleanPath(QDir::homePath());
++    QModelIndex after;
++    for (int row = 0; row < rowCount(); ++row) {
++        const QModelIndex place = index(row, 0);
++        if (url(place).isLocalFile() && QDir::cleanPath(url(place).toLocalFile()) == homePath) {
++            after = place;
++            break;
++        }
++    }
++
++    for (const Folder &folder : folders) {
++        const QString path = QDir::cleanPath(QStandardPaths::writableLocation(folder.location));
++        // Without a user folder of that kind the location is the home folder.
++        if (path.isEmpty() || path == homePath || !QFileInfo(path).isDir() || done.contains(folder.icon)) {
++            continue;
++        }
++        done << folder.icon;
++        bool present = false;
++        for (int row = 0; row < rowCount() && !present; ++row) {
++            const QUrl placeUrl = url(index(row, 0));
++            present = placeUrl.isLocalFile() && QDir::cleanPath(placeUrl.toLocalFile()) == path;
++        }
++        if (present) {
++            continue;
++        }
++        addPlace(folder.label, QUrl::fromLocalFile(path), folder.icon, QString(), after);
++        // The next folder goes under this one.
++        for (int row = 0; row < rowCount(); ++row) {
++            const QUrl placeUrl = url(index(row, 0));
++            if (placeUrl.isLocalFile() && QDir::cleanPath(placeUrl.toLocalFile()) == path) {
++                after = index(row, 0);
++                break;
++            }
++        }
++    }
++    files.writeEntry("SidebarFavoritesDone", done);
++    files.sync();
+ }
+ 
+ DolphinPlacesModel::~DolphinPlacesModel() = default;
+--- a/src/dolphinplacesmodelsingleton.h
++++ b/src/dolphinplacesmodelsingleton.h
+@@ -10,6 +10,7 @@
+ #include <QScopedPointer>
+ #include <QString>
+ 
++#include <KConfigGroup>
+ #include <KFilePlacesModel>
+ 
+ /**
+@@ -40,6 +41,7 @@
+ 
+ private:
+     bool isTrash(const QModelIndex &index) const;
++    void addFavoriteFolders(KConfigGroup &files);
+ 
+     bool m_isEmpty = false;
+     bool m_panelsLocked = true; // common-case, panels are locked

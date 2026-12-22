@@ -1,0 +1,7 @@
+# Listening sockets allowed on a non-loopback address in the dev VM
+# (ADR-0171): protocol, port, program. Everything else fails make privacy.
+# The ISO allows none.
+#
+# The dev VM is built from Debian's cloud image, which brings the SSH
+# server every test uses; the ISO does not install it.
+tcp 22 sshd

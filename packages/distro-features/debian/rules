@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+DEST := debian/@DISTRO_ID@-features/usr/share/@DISTRO_ID@/features
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+# manifest.json is the one list; manifest.js is the same data as a QML
+# library, for the installer slideshow, which has no JSON reader of its
+# own (ADR-0425). The compressed videos of videos/ are optional: a
+# feature without one shows an animated placeholder.
+override_dh_auto_install:
+	install -d $(DEST)/videos
+	install -m 644 data/manifest.json $(DEST)/manifest.json
+	{ printf '.pragma library\n\nvar manifest = '; cat data/manifest.json; printf ';\n'; } > $(DEST)/manifest.js
+	chmod 644 $(DEST)/manifest.js
+	for video in videos/*.mp4; do \
+	  [ -e "$$video" ] || continue; \
+	  install -m 644 "$$video" $(DEST)/videos/; \
+	done

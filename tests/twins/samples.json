@@ -1,0 +1,225 @@
+{
+  "comment": "Test samples for the Twins list (ADR-0474). The product, company and file names are written from the public descriptions of each program's installer; no real Windows program was downloaded or opened, so they have NOT been compared with real files (see docs/features/twins.md). 'selvara-windows-app --identify FILE' prints what a real file gives, to correct the list.",
+  "samples": [
+    {
+      "id": "firefox",
+      "product": "Firefox",
+      "company": "Mozilla Corporation",
+      "file": "Firefox Setup 130.0.exe"
+    },
+    {
+      "id": "librewolf",
+      "product": "LibreWolf",
+      "company": "LibreWolf Community",
+      "file": "librewolf-130.0-1.en-US.win64-setup.exe"
+    },
+    {
+      "id": "chrome",
+      "product": "Google Chrome Installer",
+      "company": "Google LLC",
+      "file": "ChromeSetup.exe"
+    },
+    {
+      "id": "chromium",
+      "product": "Chromium",
+      "company": "The Chromium Authors",
+      "file": "chromium-installer-130.exe"
+    },
+    {
+      "id": "brave",
+      "product": "Brave",
+      "company": "Brave Software, Inc.",
+      "file": "BraveBrowserSetup.exe"
+    },
+    {
+      "id": "vlc",
+      "product": "VLC media player",
+      "company": "VideoLAN",
+      "file": "vlc-3.0.21-win64.exe"
+    },
+    {
+      "id": "libreoffice",
+      "product": "LibreOffice 24.8",
+      "company": "The Document Foundation",
+      "file": "LibreOffice_24.8.2_Win_x86-64.msi"
+    },
+    {
+      "id": "steam",
+      "product": "Steam",
+      "company": "Valve Corporation",
+      "file": "SteamSetup.exe"
+    },
+    {
+      "id": "discord",
+      "product": "Discord",
+      "company": "Discord Inc.",
+      "file": "DiscordSetup.exe"
+    },
+    {
+      "id": "spotify",
+      "product": "Spotify",
+      "company": "Spotify AB",
+      "file": "SpotifySetup.exe"
+    },
+    {
+      "id": "vscode",
+      "product": "Visual Studio Code",
+      "company": "Microsoft Corporation",
+      "file": "VSCodeUserSetup-x64-1.95.0.exe"
+    },
+    {
+      "id": "gimp",
+      "product": "GIMP",
+      "company": "The GIMP Team",
+      "file": "gimp-2.10.38-setup.exe"
+    },
+    {
+      "id": "obs",
+      "product": "OBS Studio",
+      "company": "OBS Project",
+      "file": "OBS-Studio-30.2.3-Windows-Installer.exe"
+    },
+    {
+      "id": "thunderbird",
+      "product": "Thunderbird",
+      "company": "Mozilla Corporation",
+      "file": "Thunderbird Setup 128.4.0.exe"
+    },
+    {
+      "id": "telegram",
+      "product": "Telegram Desktop",
+      "company": "Telegram FZ-LLC",
+      "file": "tsetup.5.7.2.exe"
+    },
+    {
+      "id": "zoom",
+      "product": "Zoom Workplace",
+      "company": "Zoom Video Communications, Inc.",
+      "file": "ZoomInstaller.exe"
+    },
+    {
+      "id": "slack",
+      "product": "Slack",
+      "company": "Slack Technologies, LLC",
+      "file": "SlackSetup.exe"
+    },
+    {
+      "id": "audacity",
+      "product": "Audacity",
+      "company": "Audacity Team",
+      "file": "audacity-win-3.7.0-64bit.exe"
+    },
+    {
+      "id": "inkscape",
+      "product": "Inkscape",
+      "company": "Inkscape Developers",
+      "file": "inkscape-1.3.2_2023-11-25_091e20e-x64.exe"
+    },
+    {
+      "id": "blender",
+      "product": "Blender",
+      "company": "Blender Foundation",
+      "file": "blender-4.2.3-windows-x64.msi"
+    },
+    {
+      "id": "krita",
+      "product": "Krita",
+      "company": "Krita Foundation",
+      "file": "krita-x64-5.2.6-setup.exe"
+    },
+    {
+      "id": "handbrake",
+      "product": "HandBrake",
+      "company": "HandBrake Team",
+      "file": "HandBrake-1.8.2-x86_64-Win_GUI.exe"
+    },
+    {
+      "id": "qbittorrent",
+      "product": "qBittorrent",
+      "company": "The qBittorrent project",
+      "file": "qbittorrent_4.6.7_x64_setup.exe"
+    },
+    {
+      "id": "signal",
+      "product": "Signal",
+      "company": "Signal Messenger, LLC",
+      "file": "signal-desktop-win-7.30.0.exe"
+    },
+    {
+      "id": "dropbox",
+      "product": "Dropbox",
+      "company": "Dropbox, Inc.",
+      "file": "DropboxInstaller.exe"
+    },
+    {
+      "id": "filezilla",
+      "product": "FileZilla",
+      "company": "Tim Kosse",
+      "file": "FileZilla_3.67.1_win64-setup.exe"
+    },
+    {
+      "id": "bitwarden",
+      "product": "Bitwarden",
+      "company": "Bitwarden Inc.",
+      "file": "Bitwarden-Installer-2024.10.0.exe"
+    },
+    {
+      "id": "kdenlive",
+      "product": "Kdenlive",
+      "company": "KDE e.V.",
+      "file": "kdenlive-24.08.2.exe"
+    },
+    {
+      "id": "shotcut",
+      "product": "Shotcut",
+      "company": "Meltytech, LLC",
+      "file": "shotcut-win64-241111.exe"
+    },
+    {
+      "id": "nextcloud",
+      "product": "Nextcloud Desktop Client",
+      "company": "Nextcloud GmbH",
+      "file": "Nextcloud-3.14.3-x64.msi"
+    }
+  ],
+  "others": [
+    {
+      "product": "Notepad",
+      "company": "Microsoft Corporation"
+    },
+    {
+      "product": "7-Zip",
+      "company": "Igor Pavlov"
+    },
+    {
+      "product": "PuTTY suite",
+      "company": "Simon Tatham"
+    },
+    {
+      "product": "Microsoft Visual Studio",
+      "company": "Microsoft Corporation"
+    },
+    {
+      "product": "Setup Launcher",
+      "company": "Contoso Ltd."
+    },
+    {
+      "product": "Firefoxy Tools",
+      "company": "Someone Else"
+    },
+    {
+      "product": "Steamroller",
+      "company": "Valve Corporation"
+    }
+  ],
+  "other_files": [
+    "setup.exe",
+    "install.exe",
+    "notepad++ setup.exe",
+    "PuTTY-installer.msi",
+    "my-firefox-theme.exe",
+    "vlc.exe",
+    "steam.exe",
+    "document.msi"
+  ]
+}

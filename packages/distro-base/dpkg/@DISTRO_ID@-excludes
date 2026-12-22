@@ -1,0 +1,195 @@
+# Installed by @DISTRO_ID@-base (ADR-0126). Files of packages that
+# @DISTRO_NAME@ must keep but whose parts it does not use. dpkg never unpacks
+# them, on installation and on every upgrade.
+
+# Translations only for the six languages of @DISTRO_NAME@ (ADR-0264):
+# English, Italian, French, German, Spanish, Dutch. The rules below this
+# block still exclude single files in every language.
+path-exclude=/usr/share/locale/*/LC_MESSAGES/*
+path-include=/usr/share/locale/en*/LC_MESSAGES/*
+path-include=/usr/share/locale/it*/LC_MESSAGES/*
+path-include=/usr/share/locale/fr*/LC_MESSAGES/*
+path-include=/usr/share/locale/de*/LC_MESSAGES/*
+path-include=/usr/share/locale/es*/LC_MESSAGES/*
+path-include=/usr/share/locale/nl*/LC_MESSAGES/*
+path-exclude=/usr/share/help/*
+path-include=/usr/share/help/C/*
+path-include=/usr/share/help/en*/*
+path-include=/usr/share/help/it*/*
+path-include=/usr/share/help/fr*/*
+path-include=/usr/share/help/de*/*
+path-include=/usr/share/help/es*/*
+path-include=/usr/share/help/nl*/*
+
+# The KRunner application (plasma-workspace). The KRunner library (KF6
+# Runner) and the runner plugins stay: Spotlight uses them.
+path-exclude=/usr/bin/krunner
+path-exclude=/usr/lib/systemd/user/plasma-krunner.service
+path-exclude=/usr/share/dbus-1/services/org.kde.krunner.service
+path-exclude=/usr/share/kglobalaccel/org.kde.krunner.desktop
+
+# The Discover update notifier (plasma-discover): it starts at login and
+# checks for updates over the network without being asked (ADR-0011).
+path-exclude=/etc/xdg/autostart/org.kde.discover.notifier.desktop
+path-exclude=/usr/share/applications/org.kde.discover.notifier.desktop
+path-exclude=/usr/lib/*/libexec/DiscoverNotifier
+path-exclude=/usr/lib/*/qt6/plugins/discover-notifier/*
+path-exclude=/usr/share/knotifications6/discoverabstractnotifier.notifyrc
+path-exclude=/usr/share/locale/*/LC_MESSAGES/plasma-discover-notifier.mo
+
+# KDE Discover and GNOME Software: the @DISTRO_BRAND@ Store replaces them
+# (ADR-0374). Neither is installed; should apt bring one (a recommendation
+# of plasma-desktop), it has no launcher entry, no Search result and no
+# link handler.
+path-exclude=/usr/share/applications/org.kde.discover.desktop
+path-exclude=/usr/share/applications/org.kde.discover.urlhandler.desktop
+path-exclude=/usr/share/applications/org.kde.discover.apt.urlhandler.desktop
+path-exclude=/usr/share/metainfo/org.kde.discover*.xml
+path-exclude=/usr/share/applications/org.gnome.Software.desktop
+path-exclude=/usr/share/applications/gnome-software-local-file*.desktop
+path-exclude=/usr/share/applications/org.gnome.Software.*.desktop
+path-exclude=/etc/xdg/autostart/org.gnome.Software.desktop
+path-exclude=/usr/share/metainfo/org.gnome.Software*.xml
+
+# KDE-branded pages and sessions replaced by @DISTRO_NAME@ ones (ADR-0128):
+# the About page (replaced by About @DISTRO_NAME@ in @DISTRO_ID@-settings) and
+# the user feedback page (telemetry is off and locked). Plasma's own
+# sessions are no longer left out here but hidden at the login screen
+# (sddm/20-@DISTRO_ID@-sessions.conf, ADR-0833), so they come back when the
+# packages are removed.
+path-exclude=/usr/lib/*/qt6/plugins/plasma/kcms/kcm_about-distro.so
+path-exclude=/usr/share/applications/kcm_about-distro.desktop
+path-exclude=/usr/lib/*/qt6/plugins/plasma/kcms/systemsettings/kcm_feedback.so
+path-exclude=/usr/share/applications/kcm_feedback.desktop
+# Plasma's System Settings start page (Global Theme, Plasma names): the
+# General page of @DISTRO_ID@-settings takes its id and place (ADR-0154).
+path-exclude=/usr/lib/*/qt6/plugins/plasma/kcms/systemsettings/kcm_landingpage.so
+path-exclude=/usr/share/applications/kcm_landingpage.desktop
+
+# KDE's Users page and its avatars (Nightly 3): Settings > Users of
+# @DISTRO_ID@-settings replaces the page, and the picture choices are the
+# @DISTRO_NAME@ set in /usr/share/@DISTRO_ID@/avatars/set. plasma-workspace-data
+# ships the stock avatars (the Konqi mascots among them), read only by that
+# page; neither is unpacked, so no surface can offer them.
+path-exclude=/usr/lib/*/qt6/plugins/plasma/kcms/systemsettings/kcm_users.so
+path-exclude=/usr/share/applications/kcm_users.desktop
+path-exclude=/usr/share/locale/*/LC_MESSAGES/kcm_users.mo
+path-exclude=/usr/share/plasma/avatars
+path-exclude=/usr/share/plasma/avatars/*
+
+# The KDE default wallpaper (breeze-wallpaper, required by breeze): the
+# @DISTRO_NAME@ wallpapers in @DISTRO_ID@-artwork replace it (ADR-0130).
+path-exclude=/usr/share/wallpapers/Next
+path-exclude=/usr/share/wallpapers/Next/*
+# Plasma's wallpaper page sets the plasmashell wallpaper, which our session
+# does not run; Settings > Wallpaper of @DISTRO_ID@-settings replaces it.
+path-exclude=/usr/lib/*/qt6/plugins/plasma/kcms/systemsettings/kcm_wallpaper.so
+path-exclude=/usr/share/applications/kcm_wallpaper.desktop
+
+# Discover's KNewStuff backend lists Plasma add-ons from store.kde.org and
+# contacts api.kde-look.org whenever Discover opens; those add-ons are for
+# plasmashell, which @DISTRO_NAME@ does not run (ADR-0129).
+path-exclude=/usr/lib/*/qt6/plugins/discover/kns-backend.so
+
+# Plasma's session-shortcuts module of kded6: its name has hyphens, so kded6
+# refuses it at every start ("module name invalid", Nightly 4 item 78); it
+# never ran.
+path-exclude=/usr/lib/*/qt6/plugins/kf6/kded/plasma-session-shortcuts.so
+# DrKonqi's crash dialog reports to KDE's bug tracker; @DISTRO_ID@-crashreport
+# offers reports instead, only to users who chose it (ADR-0140). The parts
+# that start DrKonqi after a crash are left out; the crash viewer stays
+# hidden (Launcher HiddenApplications).
+path-exclude=/usr/lib/systemd/system/systemd-coredump@.service.wants/drkonqi-coredump-processor@.service
+path-exclude=/usr/lib/systemd/user/drkonqi-coredump-launcher.socket
+path-exclude=/usr/lib/systemd/user/drkonqi-coredump-launcher@.service
+path-exclude=/usr/lib/systemd/user/sockets.target.wants/drkonqi-coredump-launcher.socket
+path-exclude=/usr/lib/systemd/user/plasma-core.target.wants/drkonqi-coredump-pickup.service
+# DrKonqi's uploader to KDE's crash collector (Sentry): automatic reports
+# are off, and with this nothing even looks for queued ones.
+path-exclude=/usr/lib/systemd/user/*.target.wants/drkonqi-sentry-postman.*
+
+# KDE's own themes (ADR-0350): nothing KDE-branded may be visible or
+# selectable. The packages below are required by Plasma's libraries and
+# cannot be removed; their theme files are never unpacked. The icon and
+# cursor themes of @DISTRO_NAME@ no longer inherit from Breeze, the colour
+# schemes, window decoration, login screen and wallpapers are ours.
+path-exclude=/usr/share/icons/breeze/*
+path-exclude=/usr/share/icons/breeze-dark/*
+path-exclude=/usr/share/icons/breeze_cursors/*
+path-exclude=/usr/share/icons/Breeze_Light/*
+path-exclude=/usr/share/icons/hicolor/*/apps/breeze-settings*
+path-exclude=/usr/bin/breeze-settings6
+path-exclude=/usr/share/applications/breezestyleconfig.desktop
+path-exclude=/usr/lib/*/qt6/plugins/kstyle_config/breezestyleconfig.so
+path-exclude=/usr/share/color-schemes/Breeze*
+path-exclude=/usr/share/QtCurve/*
+path-exclude=/usr/share/kstyle/themes/breeze.themerc
+path-exclude=/usr/lib/*/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so
+path-exclude=/usr/lib/*/qt6/plugins/org.kde.kdecoration3.kcm/kcm_breezedecoration.so
+path-exclude=/usr/share/applications/kcm_breezedecoration.desktop
+path-exclude=/usr/share/themes/Breeze/*
+path-exclude=/usr/share/themes/Breeze-Dark/*
+path-exclude=/usr/share/sddm/themes/breeze/*
+path-exclude=/usr/share/sddm/themes/breeze-*/*
+# KDE's event sounds (Ocean, Oxygen) and the freedesktop set they and ours
+# would fall back to: events are silent until the @DISTRO_NAME@ sounds are
+# approved.
+path-exclude=/usr/share/sounds/ocean/*
+path-exclude=/usr/share/sounds/oxygen/*
+path-exclude=/usr/share/sounds/Oxygen-*
+path-exclude=/usr/share/sounds/freedesktop/*
+# Plasma's global themes Breeze Dark and Breeze Twilight: the
+# @DISTRO_NAME@ look-and-feel packages carry every part Plasma loads
+# (defaults, logout, system dialogs, OSD, splash) in @DISTRO_ID@-artwork.
+# org.kde.breeze.desktop stays: plasma-workspace's look-and-feel plugin
+# names it as the fallback of every global theme, and with its folder
+# empty the session's start-up loops until it crashes (found by the
+# drivers stream on 14 Nov). No picker of ours offers it.
+path-exclude=/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/*
+path-exclude=/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/*
+path-exclude=/usr/share/metainfo/org.kde.breeze*.appdata.xml
+# Qt's Breeze widget style: Qt applications draw with Kvantum and the
+# @DISTRO_NAME@ theme. Kvantum's sample themes, their colour schemes, the
+# Kvantum Manager and its preview are left out: the only themes are ours,
+# chosen with light and dark in Settings > Appearance.
+path-exclude=/usr/lib/*/qt6/plugins/styles/breeze6.so
+path-exclude=/usr/lib/*/qt5/plugins/styles/breeze5.so
+path-exclude=/usr/share/Kvantum/Kv*/*
+path-exclude=/usr/share/color-schemes/Kv*
+path-exclude=/usr/share/color-schemes/Kvantum*
+path-exclude=/usr/bin/kvantummanager
+path-exclude=/usr/bin/kvantumpreview
+path-exclude=/usr/share/applications/kvantummanager.desktop
+path-exclude=/usr/share/icons/hicolor/*/apps/kvantum.svg
+# Wine's own icon: Windows programs show with the @DISTRO_NAME@ icon and
+# wording, never Wine's (ADR-0351).
+path-exclude=/usr/share/icons/hicolor/*/apps/wine-stable.svg
+path-exclude=/usr/share/icons/hicolor/*/apps/wine.svg
+# Plasma's styles (Breeze, Breeze Dark, Breeze Light). plasma-desktoptheme
+# also carries Plasma's QML components, which KWin needs, so the package
+# stays and only the styles go. The @DISTRO_NAME@ Plasma style in
+# @DISTRO_ID@-artwork has every file and element of Plasma's default
+# style that anything installed can ask for, so KSvg never falls back to
+# it (ADR-0361).
+path-exclude=/usr/share/plasma/desktoptheme/default/*
+path-exclude=/usr/share/plasma/desktoptheme/breeze-dark/*
+path-exclude=/usr/share/plasma/desktoptheme/breeze-light/*
+
+# Documentation, manual pages and Qt's translations of other languages
+# (ADR-0701): nothing in the interface opens them, and the image is much
+# smaller. Each package's copyright file stays: Settings > About lists the
+# licences from /usr/share/doc/<package>/copyright.
+path-exclude=/usr/share/doc/*
+path-include=/usr/share/doc/*/copyright
+path-exclude=/usr/share/man/*
+path-exclude=/usr/share/info/*
+# Only lintian's overrides of other packages: lintian's own program is in
+# /usr/share/lintian/bin and must stay (Nightly 4, item 41).
+path-exclude=/usr/share/lintian/overrides/*
+path-exclude=/usr/share/qt6/translations/*.qm
+path-include=/usr/share/qt6/translations/*_en*.qm
+path-include=/usr/share/qt6/translations/*_it*.qm
+path-include=/usr/share/qt6/translations/*_fr*.qm
+path-include=/usr/share/qt6/translations/*_de*.qm
+path-include=/usr/share/qt6/translations/*_es*.qm
+path-include=/usr/share/qt6/translations/*_nl*.qm

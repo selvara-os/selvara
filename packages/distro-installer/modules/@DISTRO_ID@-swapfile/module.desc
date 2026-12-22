@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A swap file below zram, made after fstab (ADR-0418).
+---
+type:       "job"
+name:       "@DISTRO_ID@-swapfile"
+interface:  "process"
+command:    "/usr/share/@DISTRO_ID@/installer/swapfile"
+timeout:    300

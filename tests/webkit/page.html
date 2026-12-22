@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>wktest</title>
+<style>body{background:#123;color:#eee;font:16px sans-serif;margin:0}</style></head>
+<body>
+<h1>WebKitGTK accelerated compositing test</h1>
+<canvas id="c" width="640" height="360"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+let n = 0;
+function frame2d() {
+  n++;
+  ctx.fillStyle = 'hsl(' + (n * 3 % 360) + ',80%,40%)';
+  ctx.fillRect((n * 7) % 600, (n * 3) % 320, 40, 40);
+  requestAnimationFrame(frame2d);
+}
+frame2d();
+// WebGL, so the compositor really goes through the GPU path.
+const gl = document.createElement('canvas').getContext('webgl');
+if (gl) {
+  gl.clearColor(0.2, 0.6, 0.9, 1.0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  window.__webgl = gl.getParameter(gl.VERSION) + ' / ' + gl.getParameter(gl.RENDERER);
+  console.log('webgl: ' + window.__webgl);
+} else {
+  console.log('webgl: not available');
+}
+</script>
+</body>
+</html>

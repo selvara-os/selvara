@@ -1,0 +1,25 @@
+# Installed by @DISTRO_ID@-base (ADR-0430): a system installed before
+# ADR-0418 gets the swap file below zram that the installer now makes. It
+# runs at boot, never inside dpkg or during an offline update (a boot into
+# system-update.target does not start multi-user.target), and ends its runs
+# with the stamp once the swap file is made or cannot be.
+[Unit]
+Description=Add a swap file below the compressed swap in memory
+Documentation=file:/usr/lib/@DISTRO_ID@/make-swapfile
+ConditionPathExists=!/var/lib/@DISTRO_ID@/swapfile-done
+ConditionPathExists=!/run/live/medium
+After=local-fs.target swap.target
+# Never at the same time as an installation of packages.
+Before=apt-daily.service apt-daily-upgrade.service packagekit.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/@DISTRO_ID@/make-swapfile /
+# Written once, in the background of the first boot: only spare CPU time
+# and disk time, so the first login stays smooth (ADR-0172).
+Nice=10
+IOSchedulingClass=idle
+CPUWeight=idle
+
+[Install]
+WantedBy=multi-user.target

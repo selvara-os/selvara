@@ -1,0 +1,103 @@
+# Italian translation of kcm_@DISTRO_ID@_trackpad.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_trackpad\n"
+"PO-Revision-Date: 2026-11-12 12:15+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "No trackpad is connected."
+msgstr "Nessun trackpad collegato."
+
+msgctxt "@info"
+msgid "The gestures below work with any trackpad."
+msgstr "I gesti qui sotto funzionano con qualsiasi trackpad."
+
+msgctxt "@title:group"
+msgid "Point and click"
+msgstr "Punta e fai clic"
+
+msgctxt "@label:slider"
+msgid "Tracking speed"
+msgstr "Velocità del puntatore"
+
+msgctxt "@option:check"
+msgid "Tap to click"
+msgstr "Tocca per fare clic"
+
+msgctxt "@info"
+msgid "Tap with one finger to click."
+msgstr "Tocca con un dito per fare clic."
+
+msgctxt "@option:check"
+msgid "Tap and drag"
+msgstr "Tocca e trascina"
+
+msgctxt "@info"
+msgid "Tap, then touch again and slide to drag."
+msgstr "Tocca, poi tocca di nuovo e scorri per trascinare."
+
+msgctxt "@label"
+msgid "Secondary click"
+msgstr "Clic secondario"
+
+msgctxt "@item:inlistbox secondary click"
+msgid "Click with two fingers"
+msgstr "Clic con due dita"
+
+msgctxt "@item:inlistbox secondary click"
+msgid "Click in the bottom right corner"
+msgstr "Clic nell'angolo in basso a destra"
+
+msgctxt "@option:check"
+msgid "Ignore the trackpad while typing"
+msgstr "Ignora il trackpad mentre scrivi"
+
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Scorrimento"
+
+msgctxt "@option:check"
+msgid "Natural scrolling"
+msgstr "Scorrimento naturale"
+
+msgctxt "@info"
+msgid "The content follows your fingers."
+msgstr "Il contenuto segue le dita."
+
+msgctxt "@label:slider"
+msgid "Scrolling speed"
+msgstr "Velocità di scorrimento"
+
+msgctxt "@title:group"
+msgid "Gestures"
+msgstr "Gesti"
+
+msgctxt "@info"
+msgid "These gestures are built into the system and cannot be changed yet."
+msgstr "Questi gesti sono integrati nel sistema e per ora non si possono cambiare."
+
+msgctxt "@info gesture"
+msgid "Switch between desktops"
+msgstr "Passa da una scrivania all'altra"
+
+msgctxt "@info gesture"
+msgid "Swipe left or right with three or four fingers."
+msgstr "Scorri a sinistra o a destra con tre o quattro dita."
+
+msgctxt "@info gesture"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@info gesture"
+msgid "Swipe up with three or four fingers to see every window; swipe down to close it."
+msgstr "Scorri in alto con tre o quattro dita per vedere tutte le finestre; scorri in basso per chiudere."
+

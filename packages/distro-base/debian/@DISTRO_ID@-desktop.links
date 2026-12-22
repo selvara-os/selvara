@@ -1,0 +1,6 @@
+usr/lib/systemd/user/@DISTRO_ID@-update-check.timer usr/lib/systemd/user/timers.target.wants/@DISTRO_ID@-update-check.timer
+usr/lib/systemd/user/@DISTRO_ID@-gtk-settings.service usr/lib/systemd/user/default.target.wants/@DISTRO_ID@-gtk-settings.service
+usr/lib/systemd/user/@DISTRO_ID@-gtk-settings.path usr/lib/systemd/user/paths.target.wants/@DISTRO_ID@-gtk-settings.path
+usr/lib/systemd/user/@DISTRO_ID@-password-store.service usr/lib/systemd/user/plasma-workspace.target.wants/@DISTRO_ID@-password-store.service
+usr/lib/systemd/user/@DISTRO_ID@-qmlcache.service usr/lib/systemd/user/default.target.wants/@DISTRO_ID@-qmlcache.service
+usr/lib/systemd/user/@DISTRO_ID@-qmlcache.path usr/lib/systemd/user/paths.target.wants/@DISTRO_ID@-qmlcache.path

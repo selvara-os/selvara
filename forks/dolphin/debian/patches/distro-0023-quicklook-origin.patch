@@ -1,0 +1,48 @@
+Description: Expose the selected item's icon rectangle on the screen, so Quick
+ Look can grow out of it and shrink back into it.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-22
+---
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -462,6 +462,23 @@
+     m_container->controller()->view()->scrollToItem(index);
+ }
+ 
++QRect DolphinView::selectedItemScreenRect() const
++{
++    const KFileItemList items = selectedItems();
++    if (items.isEmpty()) {
++        return {};
++    }
++    const int index = m_model->index(items.first().url());
++    if (index < 0) {
++        return {};
++    }
++    const QRectF rect = m_container->controller()->view()->itemRect(index);
++    if (!rect.isValid()) {
++        return {};
++    }
++    return QRect(m_container->mapToGlobal(rect.topLeft().toPoint()), rect.size().toSize());
++}
++
+ void DolphinView::selectItems(const QRegularExpression &regexp, bool enabled)
+ {
+     const KItemListSelectionManager::SelectionMode mode = enabled ? KItemListSelectionManager::Select : KItemListSelectionManager::Deselect;
+--- a/src/views/dolphinview.h
++++ b/src/views/dolphinview.h
+@@ -186,6 +186,13 @@
+      * has no such item.
+      */
+     void selectOnlyUrl(const QUrl &url);
++
++    /**
++     * The place of the first selected item's icon on the screen, for Quick
++     * Look to grow out of it. Empty when nothing is selected or the view
++     * has no such item.
++     */
++    QRect selectedItemScreenRect() const;
+ 
+     /**
+      * All items that match the regular expression \a regexp will get selected

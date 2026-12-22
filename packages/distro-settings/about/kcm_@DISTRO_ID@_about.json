@@ -1,0 +1,23 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-personalization;X-KDE-information;",
+    "KPlugin": {
+        "Description": "System name, version, hardware and licenses",
+        "Description[de]": "Systemname, Version, Hardware und Lizenzen",
+        "Description[es]": "Nombre del sistema, versión, hardware y licencias",
+        "Description[fr]": "Nom du système, version, matériel et licences",
+        "Description[it]": "Nome del sistema, versione, hardware e licenze",
+        "Description[nl]": "Systeemnaam, versie, hardware en licenties",
+        "Icon": "@DISTRO_ID@-logo",
+        "Name": "About @DISTRO_NAME@",
+        "Name[de]": "Über @DISTRO_NAME@",
+        "Name[es]": "Acerca de @DISTRO_NAME@",
+        "Name[fr]": "À propos de @DISTRO_NAME@",
+        "Name[it]": "Informazioni su @DISTRO_NAME@",
+        "Name[nl]": "Over @DISTRO_NAME@"
+    },
+    "X-KDE-Keywords": "about,system,version,hardware,license,licenses,acknowledgements,credits",
+    "X-KDE-Keywords[it]": "informazioni,sistema,versione,hardware,licenza,licenze,riconoscimenti,crediti",
+    "X-KDE-KInfoCenter-Category": "basic_information",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 0
+}

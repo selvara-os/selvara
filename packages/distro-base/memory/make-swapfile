@@ -1,0 +1,373 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A swap file below zram (ADR-0418, ADR-0430). zram (ADR-0173) stays the
+# first swap; when it is full, pages go to /swap/swapfile on disk instead
+# of systemd-oomd ending an app at once. No hibernation. Between 2 and
+# 4 GiB, the size of the memory within that range, and never more than a
+# tenth of the free space. On Btrfs it lives in the @swap subvolume at
+# /swap, outside every snapshot of /; btrfs filesystem mkswapfile makes it
+# without copy-on-write and compression, as swap needs. On ext4 it is a
+# plain file in /swap. Its fstab line has pri=10, below zram's 100.
+#
+# Usage: make-swapfile TARGET   the installer's job, after fstab: the new
+#                               system is mounted at TARGET with @swap at
+#                               TARGET/swap and its fstab written
+#        make-swapfile /        @DISTRO_ID@-swapfile.service, at boot, on a
+#                               system installed before ADR-0418
+#
+# On the running system it changes nothing when the system is the live
+# session, the root file system is neither Btrfs nor ext4, a disk swap
+# already exists or there is not enough free space; every step it took is
+# undone when a later one fails, so the system is left as it was. The
+# stamp in /var/lib/@DISTRO_ID@ ends the service's runs; without enough
+# free space, or while packages are being installed, no stamp is written
+# and the next boot tries again. Never fails the installation: without a
+# swap file the system still has zram.
+set -euo pipefail
+
+GIB=$((1024 * 1024 * 1024))
+MIN_GIB=2
+MAX_GIB=4
+SWAP_DIR=/swap
+SWAP_FILE="${SWAP_DIR}/swapfile"
+SWAP_SUBVOLUME=@swap
+STATE_DIR=/var/lib/@DISTRO_ID@
+STAMP="${STATE_DIR}/swapfile-done"
+FSTAB_BACKUP="${STATE_DIR}/fstab.before-swapfile"
+# The swap line as the installer writes it, below zram (priority 100,
+# zram-generator.conf.d).
+SWAP_LINE="${SWAP_FILE} none swap defaults,pri=10 0 0"
+# The options of the @swap line in the installer's fstab: mount.conf's
+# btrfs_swap options after Calamares' subvol= (fstab module, 3.3.14).
+SWAP_MOUNT_OPTIONS="subvol=/${SWAP_SUBVOLUME},defaults,noatime"
+
+log() {
+    printf 'make-swapfile: %s\n' "$*"
+}
+
+# The swap size in GiB for FREE bytes of free space: the memory within
+# 2-4 GiB, lowered until it is at most a tenth of the free space; 0 when
+# even 2 GiB does not fit.
+swap_size() {
+    local free="$1" mem size
+    mem="$(awk '/^MemTotal:/ {print $2 * 1024}' /proc/meminfo)"
+    size=$(( (mem + GIB / 2) / GIB ))
+    (( size >= MIN_GIB )) || size=${MIN_GIB}
+    (( size <= MAX_GIB )) || size=${MAX_GIB}
+    while (( size >= MIN_GIB && size * GIB * 10 > free )); do
+        size=$((size - 1))
+    done
+    (( size >= MIN_GIB )) || size=0
+    printf '%s\n' "${size}"
+}
+
+free_bytes() {
+    df --output=avail -B1 "$1" | tail -n 1 | tr -d ' '
+}
+
+# Makes FILE of SIZE GiB on the file system type FSTYPE.
+make_file() {
+    local file="$1" size="$2" fstype="$3"
+    if [[ "${fstype}" == btrfs ]]; then
+        btrfs filesystem mkswapfile --size "${size}G" "${file}" >/dev/null || return 1
+    else
+        { fallocate -l "${size}G" "${file}" && chmod 600 "${file}" && mkswap "${file}" >/dev/null; } || return 1
+    fi
+    chmod 600 "${file}"
+}
+
+# ---------------------------------------------------------------------------
+# The installer's job: @swap is already mounted at TARGET/swap and its fstab
+# line written by Calamares.
+# ---------------------------------------------------------------------------
+install_target() {
+    local target="$1" size file
+    mkdir -p "${target}${SWAP_DIR}"
+    size="$(swap_size "$(free_bytes "${target}${SWAP_DIR}")")"
+    (( size > 0 )) || { log "not enough free space, zram only"; return 0; }
+    file="${target}${SWAP_FILE}"
+    if ! make_file "${file}" "${size}" "$(stat -f -c %T "${target}${SWAP_DIR}")"; then
+        log "the swap file could not be made, zram only"
+        rm -f "${file}"
+        return 0
+    fi
+    printf '%s\n' "${SWAP_LINE}" >> "${target}/etc/fstab"
+    log "${size} GiB at ${SWAP_FILE}"
+}
+
+# ---------------------------------------------------------------------------
+# The running system (ROOT = /).
+# ---------------------------------------------------------------------------
+ROOT_DEVICE=""
+FSTYPE=""
+# What this run changed, undone in reverse order on a failure.
+created_subvolume=0
+created_dir=0
+mounted=0
+fstab_changed=0
+made_file=0
+swapped_on=0
+
+stamp() {
+    install -d -m 0755 "${STATE_DIR}"
+    printf 'Result=%s\nTime=%s\n' "$1" "$(date +%s)" > "${STAMP}.new"
+    mv "${STAMP}.new" "${STAMP}"
+}
+
+# Runs CMD... with the file system's top-level subvolume (subvolid=5) as
+# the working directory, mounted in a mount namespace of its own: the mount
+# is seen by no other process and goes away with the namespace, also when
+# this script is killed. The status is CMD's.
+in_top_level() {
+    # The inner script expands its own variables.
+    # shellcheck disable=SC2016
+    unshare --mount --propagation private -- bash -c '
+        set -u
+        top="$(mktemp -d /run/@DISTRO_ID@-swapfile.XXXXXX)" || exit 70
+        if ! mount -o subvolid=5 "$1" "${top}"; then rmdir "${top}"; exit 70; fi
+        shift
+        status=0
+        (cd "${top}" && "$@") || status=$?
+        umount "${top}" || true
+        rmdir "${top}" || true
+        exit "${status}"' in-top-level "${ROOT_DEVICE}" "$@"
+}
+
+# Whether the top-level subvolume holds @swap as a subvolume (status 0),
+# nothing by that name (1), or something else by that name (2); 70 when
+# the top level cannot be mounted.
+subvolume_state() {
+    # shellcheck disable=SC2016
+    in_top_level bash -c '
+        if [ ! -e "$1" ] && [ ! -L "$1" ]; then exit 1; fi
+        btrfs subvolume show "$1" >/dev/null 2>&1 || exit 2' state "${SWAP_SUBVOLUME}"
+}
+
+# The free space must hold ten times the smallest swap file.
+enough_space() {
+    local free
+    free="$(free_bytes "$1")"
+    if (( free < MIN_GIB * GIB * 10 )); then
+        log "only $((free / 1024 / 1024)) MiB free on ${1}, at least $((MIN_GIB * 10)) GiB are needed: nothing changed, trying again at the next start"
+        return 1
+    fi
+}
+
+# The number of errors findmnt --verify reports for an fstab file, or
+# nothing when the file does not parse.
+fstab_errors() {
+    local out
+    out="$(findmnt --verify --tab-file "$1" 2>&1 || true)"
+    if grep -q '^Success, no errors' <<<"${out}"; then
+        printf '0\n'
+        return 0
+    fi
+    sed -n 's/^0 parse errors\{0,1\}, \([0-9][0-9]*\) errors\{0,1\}, .*/\1/p' <<<"${out}" | tail -n 1
+}
+
+# Replaces /etc/fstab with its current text plus LINE, atomically: a copy
+# with the line is checked with findmnt --verify (no parse error, no error
+# that the current file does not have already) and renamed over it.
+fstab_append() {
+    local line="$1" new before after
+    new="$(mktemp /etc/fstab.@DISTRO_ID@-swapfile.XXXXXX)"
+    cat /etc/fstab > "${new}"
+    [[ -z "$(tail -c 1 "${new}")" ]] || printf '\n' >> "${new}"
+    printf '%s\n' "${line}" >> "${new}"
+    chmod 0644 "${new}"
+    before="$(fstab_errors /etc/fstab)"
+    after="$(fstab_errors "${new}")"
+    if [[ -z "${after}" ]] || (( after > ${before:-0} )); then
+        log "the new fstab does not pass findmnt --verify:"
+        findmnt --verify --tab-file "${new}" 2>&1 | sed 's/^/  /' || true
+        rm -f "${new}"
+        return 1
+    fi
+    sync -f "${new}"
+    if ! mv "${new}" /etc/fstab; then
+        rm -f "${new}"
+        return 1
+    fi
+    fstab_changed=1
+}
+
+undo() {
+    log "undoing the changes of this run"
+    if (( swapped_on )); then swapoff "${SWAP_FILE}" || log "could not turn off ${SWAP_FILE}"; fi
+    if (( made_file )); then rm -f "${SWAP_FILE}"; fi
+    if (( fstab_changed )); then
+        if ! { cp "${FSTAB_BACKUP}" /etc/fstab.@DISTRO_ID@-swapfile.restore \
+                && mv /etc/fstab.@DISTRO_ID@-swapfile.restore /etc/fstab; }; then
+            log "could not restore /etc/fstab: the copy from before is ${FSTAB_BACKUP}"
+        fi
+    fi
+    if (( mounted )); then umount "${SWAP_DIR}" || log "could not unmount ${SWAP_DIR}"; fi
+    if (( created_dir )); then rmdir "${SWAP_DIR}" || log "could not remove ${SWAP_DIR}"; fi
+    if (( created_subvolume )); then
+        in_top_level btrfs subvolume delete "${SWAP_SUBVOLUME}" >/dev/null || log "could not delete the subvolume ${SWAP_SUBVOLUME}"
+    fi
+}
+
+fail() {
+    log "$*"
+    undo
+    log "the system is as it was; trying again at the next start"
+    exit 1
+}
+
+# The /swap mount point: the @swap subvolume on Btrfs, made and added to
+# fstab when missing; a plain directory on ext4.
+prepare_swap_dir() {
+    if [[ "${FSTYPE}" != btrfs ]]; then
+        if [[ ! -d "${SWAP_DIR}" ]]; then
+            mkdir -m 0755 "${SWAP_DIR}" || fail "could not make ${SWAP_DIR}"
+            created_dir=1
+        fi
+        return 0
+    fi
+
+    local mounted_from fstab_entry state=0 root_spec
+    mounted_from="$(findmnt -nvo FSROOT --mountpoint "${SWAP_DIR}" 2>/dev/null || true)"
+    if [[ -n "${mounted_from}" ]]; then
+        # A system installed with @swap whose swap file did not fit then.
+        if [[ "${mounted_from}" != "/${SWAP_SUBVOLUME}" || "$(findmnt -nvo FSTYPE --mountpoint "${SWAP_DIR}")" != btrfs ]]; then
+            log "${SWAP_DIR} is mounted from ${mounted_from}, not the ${SWAP_SUBVOLUME} subvolume: nothing changed"
+            stamp refused-swap-dir
+            exit 0
+        fi
+        return 0
+    fi
+    fstab_entry="$(findmnt --fstab -n -o TARGET --mountpoint "${SWAP_DIR}" 2>/dev/null || true)"
+    if [[ -n "${fstab_entry}" ]]; then
+        log "fstab has a line for ${SWAP_DIR} that is not mounted: nothing changed"
+        stamp refused-swap-dir
+        exit 0
+    fi
+    if [[ -e "${SWAP_DIR}" ]] && { [[ ! -d "${SWAP_DIR}" ]] || [[ -n "$(ls -A "${SWAP_DIR}")" ]]; }; then
+        log "${SWAP_DIR} already exists and is not an empty directory: nothing changed"
+        stamp refused-swap-dir
+        exit 0
+    fi
+
+    subvolume_state || state=$?
+    case "${state}" in
+        0) log "reusing the ${SWAP_SUBVOLUME} subvolume already on the disk" ;;
+        1)
+            in_top_level btrfs subvolume create "${SWAP_SUBVOLUME}" >/dev/null || true
+            # Made by this run whatever the command said, so it is
+            # deleted again on a failure.
+            state=0
+            subvolume_state || state=$?
+            [[ "${state}" == 0 ]] || fail "could not make the ${SWAP_SUBVOLUME} subvolume"
+            created_subvolume=1
+            ;;
+        2)
+            log "the top level of the file system has a ${SWAP_SUBVOLUME} that is not a subvolume: nothing changed"
+            stamp refused-swap-dir
+            exit 0
+            ;;
+        *) fail "could not read the top level of the file system" ;;
+    esac
+
+    if [[ ! -d "${SWAP_DIR}" ]]; then
+        mkdir -m 0755 "${SWAP_DIR}" || fail "could not make ${SWAP_DIR}"
+        created_dir=1
+    fi
+    # The device as the root line of fstab names it (UUID=... or the
+    # /dev/mapper name of an encrypted system), in Calamares' columns.
+    root_spec="$(awk '$1 !~ /^#/ && $2 == "/" {print $1; exit}' /etc/fstab)"
+    [[ -n "${root_spec}" ]] || fail "fstab has no line for /"
+    fstab_append "$(printf '%-41s %-14s %-7s %-10s 0 0' "${root_spec}" "${SWAP_DIR}" btrfs "${SWAP_MOUNT_OPTIONS}")" \
+        || fail "fstab was not changed"
+    mount "${SWAP_DIR}" || fail "could not mount ${SWAP_DIR}"
+    mounted=1
+    [[ "$(findmnt -nvo FSROOT --mountpoint "${SWAP_DIR}")" == "/${SWAP_SUBVOLUME}" ]] \
+        || fail "${SWAP_DIR} is not mounted from ${SWAP_SUBVOLUME}"
+}
+
+running_system() {
+    local swaps size free existing=0
+
+    if [[ -e /run/live/medium ]] || grep -qw 'boot=live' /proc/cmdline; then
+        log "this is the live session: nothing to do"
+        exit 0
+    fi
+    if [[ -e "${STAMP}" ]]; then
+        log "already done ($(sed -n 's/^Result=//p' "${STAMP}"))"
+        exit 0
+    fi
+    FSTYPE="$(findmnt -nvo FSTYPE --mountpoint /)"
+    if [[ "${FSTYPE}" != btrfs && "${FSTYPE}" != ext4 ]]; then
+        log "the system is on ${FSTYPE:-an unknown file system}, not Btrfs or ext4: zram only"
+        stamp refused-filesystem
+        exit 0
+    fi
+    if [[ -e "${SWAP_FILE}" ]]; then
+        log "${SWAP_FILE} already exists: nothing to do"
+        stamp present
+        exit 0
+    fi
+    swaps="$({ awk 'NR > 1 && $1 !~ "^/dev/zram" {print $1}' /proc/swaps; findmnt --fstab -n -t swap -o SOURCE 2>/dev/null || true; } | sort -u | paste -sd ' ')"
+    if [[ -n "${swaps}" ]]; then
+        log "the system already has a swap on disk (${swaps}): nothing to do"
+        stamp refused-existing-swap
+        exit 0
+    fi
+    # Never while packages are being installed.
+    if lslocks -n -o PATH 2>/dev/null | grep -Eq '^/var/lib/dpkg/lock(-frontend)?$'; then
+        log "packages are being installed: nothing changed, trying again at the next start"
+        exit 0
+    fi
+    enough_space / || exit 0
+
+    ROOT_DEVICE="$(findmnt -nvo SOURCE --mountpoint /)"
+    install -d -m 0755 "${STATE_DIR}"
+    cp -p /etc/fstab "${FSTAB_BACKUP}"
+
+    prepare_swap_dir
+
+    free="$(free_bytes "${SWAP_DIR}")"
+    if [[ -e "${SWAP_FILE}" ]]; then
+        # A swap file a rollback left in @swap: its space counts as free.
+        existing=1
+        free=$((free + $(stat -c %s "${SWAP_FILE}")))
+    fi
+    size="$(swap_size "${free}")"
+    if (( size == 0 )); then
+        log "only $((free / 1024 / 1024)) MiB free after preparing ${SWAP_DIR}"
+        undo
+        log "nothing changed; trying again at the next start"
+        exit 0
+    fi
+
+    if (( existing )) && swapon -p 10 "${SWAP_FILE}" 2>/dev/null; then
+        swapped_on=1
+        log "reusing ${SWAP_FILE} already in ${SWAP_SUBVOLUME}"
+    else
+        if (( existing )); then
+            log "${SWAP_FILE} in ${SWAP_SUBVOLUME} is not a usable swap file: making it again"
+            rm -f "${SWAP_FILE}" || fail "could not remove ${SWAP_FILE}"
+        fi
+        made_file=1
+        make_file "${SWAP_FILE}" "${size}" "${FSTYPE}" || fail "could not make ${SWAP_FILE}"
+        swapon -p 10 "${SWAP_FILE}" || fail "could not turn on ${SWAP_FILE}"
+        swapped_on=1
+    fi
+    fstab_append "${SWAP_LINE}" || fail "fstab was not changed"
+    sync -f /etc/fstab
+    stamp made
+    log "$(( $(stat -c %s "${SWAP_FILE}") / GIB )) GiB at ${SWAP_FILE}, priority 10 below zram"
+}
+
+case "${1:-}" in
+    /) running_system ;;
+    /?*)
+        [[ -d "$1/etc" ]] || { log "no system at $1"; exit 0; }
+        install_target "$1"
+        ;;
+    *)
+        echo "usage: make-swapfile TARGET|/" >&2
+        exit 2
+        ;;
+esac

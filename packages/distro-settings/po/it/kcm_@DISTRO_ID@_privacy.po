@@ -1,0 +1,149 @@
+# Italian translation of kcm_@DISTRO_ID@_privacy.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_privacy\n"
+"PO-Revision-Date: 2026-11-12 06:30+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title"
+msgid "@DISTRO_NAME@ collects nothing"
+msgstr "@DISTRO_NAME@ non raccoglie nulla"
+
+msgctxt "@info"
+msgid "There is no telemetry, no usage statistics and no automatic crash reporting. This page lists what can use the internet, and what does so from the start."
+msgstr "Non ci sono telemetria, statistiche d'uso né segnalazioni automatiche dei crash. Questa pagina elenca ciò che può usare internet e ciò che lo fa fin dall'inizio."
+
+msgctxt "@title:group"
+msgid "Only if you turn it on"
+msgstr "Solo se lo attivi"
+
+msgctxt "@option:check"
+msgid "Set the time from the internet"
+msgstr "Imposta l'ora da internet"
+
+msgctxt "@info"
+msgid "Asks a time server for the exact time now and then. The server sees your IP address. Changing this asks for the administrator password."
+msgstr "Chiede ogni tanto l'ora esatta a un server dell'ora. Il server vede il tuo indirizzo IP. Per cambiarlo serve la password di amministratore."
+
+msgctxt "@option:check"
+msgid "Offer to report crashes"
+msgstr "Proponi di segnalare i crash"
+
+msgctxt "@info"
+msgid "When an application crashes, you see the whole report first and can edit it. If you agree, it opens a report on the project's issue tracker in your browser, ready for you to submit. Nothing is ever sent on its own."
+msgstr "Quando un'applicazione va in crash, vedi prima tutto il rapporto e puoi modificarlo. Se sei d'accordo, si apre una segnalazione sul tracker del progetto nel browser, pronta da inviare. Niente viene mai inviato da solo."
+
+msgctxt "@title:group"
+msgid "Only while you use them"
+msgstr "Solo mentre li usi"
+
+msgctxt "@label"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@info"
+msgid "Contacts Flathub and the Debian archive to list, install and update applications, only while it is open."
+msgstr "Contatta Flathub e l'archivio Debian per elencare, installare e aggiornare le applicazioni, solo mentre è aperto."
+
+msgctxt "@label"
+msgid "Album art"
+msgstr "Copertine"
+
+msgctxt "@info"
+msgid "While music plays, the picture the player points to on the internet is downloaded once and kept on this computer for a week. Nothing is sent but the address of that picture, and nothing happens while nothing plays."
+msgstr "Mentre suona la musica, l'immagine a cui il lettore punta su internet viene scaricata una volta e tenuta su questo computer per una settimana. Non viene inviato altro che l'indirizzo di quell'immagine, e non succede nulla quando non suona niente."
+
+msgctxt "@label"
+msgid "Software updates"
+msgstr "Aggiornamenti"
+
+msgctxt "@info"
+msgid "On an installed system, security fixes from Debian are looked for once a day and installed without restarting; you can turn this off in Software Update. Nothing else is installed until you choose. A trial session checks for nothing."
+msgstr "Le correzioni di sicurezza di Debian vengono cercate una volta al giorno e installate senza riavviare; puoi disattivarlo in Aggiornamento software. Nient'altro viene installato finché non lo scegli. Una sessione di prova non controlla nulla."
+
+msgctxt "@label"
+msgid "Web browser"
+msgstr "Browser web"
+
+msgctxt "@info"
+msgid "Connects to the sites you visit. Every browser has its own privacy rules; read them in the browser's own settings."
+msgstr "Si collega ai siti che visiti. Ogni browser ha le proprie regole sulla privacy; leggile nelle impostazioni del browser."
+
+msgctxt "@label"
+msgid "Applications you install"
+msgstr "Applicazioni che installi"
+
+msgctxt "@info"
+msgid "Follow their own privacy rules."
+msgstr "Seguono le proprie regole sulla privacy."
+
+msgctxt "@label"
+msgid "Weather on the desktop"
+msgstr "Meteo sulla scrivania"
+
+msgctxt "@info"
+msgid "Only when you add the weather widget to the desktop and type a city. It then contacts Open-Meteo (open-meteo.com) to find that city and read its weather. Open-Meteo receives the name of the city and then the coordinates of that city, never your own location, and it can see your internet address. The taskbar's Weather widget shows the same weather. Removing the widget from the desktop and the taskbar turns it off."
+msgstr "Solo quando aggiungi il widget del meteo alla scrivania e scrivi una città. Contatta allora Open-Meteo (open-meteo.com) per trovare quella città e leggerne il meteo. Open-Meteo riceve il nome della città e poi le sue coordinate, mai la tua posizione, e può vedere il tuo indirizzo internet. Il widget Meteo della barra delle applicazioni mostra lo stesso meteo. Rimuovendo il widget dalla scrivania e dalla barra si spegne."
+
+msgctxt "@title:group"
+msgid "On this computer"
+msgstr "Su questo computer"
+
+msgctxt "@option:check"
+msgid "Show recent files in the App menu"
+msgstr "Mostra i file recenti nel menu app"
+
+msgctxt "@info"
+msgid "The App menu of the taskbar lists the files you opened last. The list is read from this computer and never leaves it."
+msgstr "Il menu app della barra delle applicazioni elenca gli ultimi file che hai aperto. L'elenco viene letto da questo computer e non lo lascia mai."
+msgctxt "@label"
+msgid "Notification history"
+msgstr "Cronologia delle notifiche"
+
+msgctxt "@info"
+msgid "The last 100 notifications of the last two weeks are kept in a file only you can read, so you can read them again. Clear All in the notification list empties it. It never leaves this computer."
+msgstr "Le ultime 100 notifiche delle ultime due settimane restano in un file che solo tu puoi leggere, così puoi rileggerle. «Cancella tutto» nell'elenco delle notifiche lo svuota. Non lascia mai questo computer."
+
+msgctxt "@title:group"
+msgid "Coding assistants"
+msgstr "Assistenti di programmazione"
+
+msgctxt "@option:check"
+msgid "Show when a coding assistant is working"
+msgstr "Mostra quando un assistente di programmazione sta lavorando"
+
+msgctxt "@info"
+msgid "On by default. Only if Claude, Codex, OpenCode or Copilot is installed and has been used. The taskbar shows which one is working, for how long and in which folder. It reads the times, the state and the folder from the records those programs keep on this computer, never what you or they wrote. Nothing is changed in them and nothing leaves this computer."
+msgstr "Attivo in modo predefinito. Solo se Claude, Codex, OpenCode o Copilot è installato ed è stato usato. La barra delle applicazioni mostra quale sta lavorando, da quanto tempo e in quale cartella. Legge gli orari, lo stato e la cartella dalle registrazioni che quei programmi tengono su questo computer, mai ciò che tu o loro avete scritto. Non vi modifica nulla e nulla lascia questo computer."
+
+msgctxt "@option:check"
+msgid "Show usage limits"
+msgstr "Mostra i limiti di utilizzo"
+
+msgctxt "@info"
+msgid "On by default, and uses the internet. For Claude and Codex only. While you look at their card in the taskbar or the AI Usage widget shows on it, every two minutes, and when you open the card if the figures are over a minute old, their own command is started and asks its company how much of your limits is used. The company sees your account and your internet address, as when you use the command yourself. Your passwords and keys are never read, and nothing you wrote is sent."
+msgstr "Attivo in modo predefinito, e usa Internet. Solo per Claude e Codex. Mentre guardi la loro scheda nella barra delle applicazioni o vi è visibile il widget Utilizzo IA, ogni due minuti, e quando apri la scheda se i dati hanno più di un minuto, viene avviato il loro comando, che chiede alla propria azienda quanto dei tuoi limiti è stato usato. L'azienda vede il tuo account e il tuo indirizzo Internet, come quando usi tu il comando. Le tue password e le tue chiavi non vengono mai lette e non viene inviato nulla di ciò che hai scritto."
+
+msgctxt "@label"
+msgid "Coding assistants"
+msgstr "Assistenti di programmazione"
+
+msgctxt "@label"
+msgid "Security updates"
+msgstr "Aggiornamenti di sicurezza"
+
+msgctxt "@info"
+msgid "On from the start. Once a day the computer asks the update servers of Debian and of @DISTRO_NAME@ what is new, and installs the fixes published by Debian. The servers see your IP address. You can turn this off in Software Update."
+msgstr "Attivi fin dall'inizio. Una volta al giorno il computer chiede ai server di aggiornamento di Debian e di @DISTRO_NAME@ che cosa c'è di nuovo, e installa le correzioni pubblicate da Debian. I server vedono il tuo indirizzo IP. Puoi disattivarli in Aggiornamenti software."
+
+msgctxt "@info"
+msgid "If Claude or Codex is installed and in use, its usage limits are asked for while you look at them in the taskbar, or while the AI Usage widget you added shows on it. It is on by default. You can turn it off below, under Coding assistants."
+msgstr "Se Claude o Codex è installato e in uso, i suoi limiti di utilizzo vengono richiesti mentre li guardi nella barra delle applicazioni, o mentre vi è visibile il widget Utilizzo IA che hai aggiunto. È attivo in modo predefinito. Puoi disattivarlo qui sotto, in Assistenti di programmazione."

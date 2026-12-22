@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-system;",
+    "KPlugin": {
+        "Description": "Drives, what uses the space, the apps that take the most, and cleanup",
+        "Description[it]": "Unità, cosa occupa spazio, le app che ne occupano di più e la pulizia",
+        "Icon": "drive-harddisk",
+        "Name": "Storage",
+        "Name[it]": "Archiviazione"
+    },
+    "X-KDE-Keywords": "storage,disk,drive,space,usb,smart,cleanup,trash,cache,apps,uninstall,eject",
+    "X-KDE-Keywords[it]": "archiviazione,disco,unità,spazio,usb,smart,pulizia,cestino,cache,app,disinstalla,espelli",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 60
+}

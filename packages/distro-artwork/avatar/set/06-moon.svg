@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>A moon and stars</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AE8DF0"/><stop offset="1" stop-color="#5E3AA8"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<path d="M300 96 C214 112 160 190 176 276 C192 362 270 420 356 404 C300 440 214 424 164 360 C112 292 128 188 196 134 C226 110 262 98 300 96 Z" fill="#F4EEFF" fill-opacity="1"/><path d="M330 160 L338 188 L366 196 L338 204 L330 232 L322 204 L294 196 L322 188 Z" fill="#FFFFFF" fill-opacity="0.95"/><circle cx="398" cy="292" r="12" fill="#FFFFFF" fill-opacity="0.9"/><circle cx="354" cy="380" r="8" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>

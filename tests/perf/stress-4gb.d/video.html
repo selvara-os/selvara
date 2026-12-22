@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stress video</title>
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 14px sans-serif; }
+  video, canvas { width: 49vw; height: 40vw; background: #000; }
+  #bar { height: 6px; background: #c33; width: 10%; animation: grow 5s linear infinite; }
+  @keyframes grow { to { width: 100%; } }
+</style>
+<div id="bar"></div>
+<video id="v" src="video.webm" autoplay muted loop playsinline></video>
+<canvas id="c" width="960" height="720"></canvas>
+<script>
+// Stands in for a YouTube tab: a looping 1080p VP9 video (decoded in
+// software) next to a canvas animation drawn on every frame.
+const g = document.getElementById("c").getContext("2d");
+const dots = Array.from({length: 120}, () => ({x: Math.random() * 960, y: Math.random() * 720,
+  vx: Math.random() * 6 - 3, vy: Math.random() * 6 - 3, r: 6 + Math.random() * 20}));
+function frame(t) {
+  g.fillStyle = "rgba(0,0,0,0.18)";
+  g.fillRect(0, 0, 960, 720);
+  for (const d of dots) {
+    d.x = (d.x + d.vx + 960) % 960;
+    d.y = (d.y + d.vy + 720) % 720;
+    g.fillStyle = "hsl(" + ((d.x + t / 20) % 360) + ",80%,60%)";
+    g.beginPath();
+    g.arc(d.x, d.y, d.r, 0, 6.283);
+    g.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>

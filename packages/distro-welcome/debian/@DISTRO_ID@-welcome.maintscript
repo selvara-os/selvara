@@ -1,0 +1,1 @@
+rm_conffile /etc/xdg/autostart/@DISTRO_ID@-welcome-autostart.desktop 0.1.0~beta1+n202611230730~

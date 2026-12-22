@@ -1,0 +1,95 @@
+Source: @DISTRO_ID@-files
+Section: utils
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+# Debian's build dependencies of dolphin 4:25.04.3-1+deb13u1, without the
+# handbook tools (no handbook is installed) and without KUserFeedback
+# (telemetry stays off, ADR-0390), plus quilt for the patch series and
+# libdolphinvcs6, the library of version control plugins that the
+# package keeps from Debian (see Depends).
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-kf6,
+               cmake (>= 3.16~),
+               extra-cmake-modules (>= 6.9.0~),
+               gettext,
+               libbaloowidgets-dev (>= 4:25.03.90~),
+               libdolphinvcs6 (>= 4:25.04.3),
+               libdolphinvcs6 (<< 4:25.04.4~),
+               libkf6archive-dev (>= 6.9.0~),
+               libkf6baloo-dev (>= 6.9.0~),
+               libkf6bookmarks-dev (>= 6.9.0~),
+               libkf6codecs-dev (>= 6.9.0~),
+               libkf6completion-dev (>= 6.9.0~),
+               libkf6config-dev (>= 6.9.0~),
+               libkf6coreaddons-dev (>= 6.9.0~),
+               libkf6crash-dev (>= 6.9.0~),
+               libkf6dbusaddons-dev (>= 6.9.0~),
+               libkf6filemetadata-dev (>= 6.9.0~),
+               libkf6guiaddons-dev (>= 6.9.0~),
+               libkf6i18n-dev (>= 6.9.0~),
+               libkf6iconthemes-dev (>= 6.9.0~),
+               libkf6kcmutils-dev (>= 6.9.0~),
+               libkf6kio-dev (>= 6.9.0~),
+               libkf6newstuff-dev (>= 6.9.0~),
+               libkf6notifications-dev (>= 6.9.0~),
+               libkf6parts-dev (>= 6.9.0~),
+               libkf6service-dev (>= 6.9.0~),
+               libkf6solid-dev (>= 6.9.0~),
+               libkf6textwidgets-dev (>= 6.9.0~),
+               libkf6widgetsaddons-dev (>= 6.9.0~),
+               libkf6windowsystem-dev (>= 6.9.0~),
+               libpackagekitqt6-dev,
+               libphonon4qt6-dev,
+               libphonon4qt6experimental-dev,
+               libplasmaactivities-dev,
+               pkgconf,
+               qt6-base-dev (>= 6.4.0~),
+               qt6-base-private-dev,
+               qt6-declarative-dev (>= 6.8),
+               quilt
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: @DISTRO_HOME_URL@
+
+Package: @DISTRO_ID@-files
+Architecture: any
+# Quick Look is shown inside the window: its QML module comes with
+# @DISTRO_ID@-quicklook, which names it @DISTRO_ID@-quicklook-view-1.
+# Built from the same release as Debian's dolphin and installed in its
+# place: the version control plugin library stays Debian's, from the same
+# upstream release; packages that depend on dolphin (dolphin-plugins,
+# kdenetwork-filesharing, konqueror and others) are satisfied by the
+# versioned Provides.
+Depends: baloo6,
+         kio6,
+         @DISTRO_ID@-quicklook,
+         @DISTRO_ID@-temporary,
+         @DISTRO_ID@-quicklook-view-1,
+         libdolphinvcs6 (>= 4:25.04.3),
+         libdolphinvcs6 (<< 4:25.04.4~),
+         libkf6service-bin,
+         phonon4qt6,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: dolphin-plugins,
+            ffmpegthumbs,
+            kdegraphics-thumbnailers,
+            kimageformat6-plugins,
+            kio-extras (>= 4:24.12.2~),
+            qt6-image-formats-plugins,
+            @DISTRO_ID@-preview
+Suggests: kio-admin
+Conflicts: dolphin,
+           dolphin-data
+Replaces: dolphin,
+          dolphin-data
+Provides: dolphin (= 4:25.04.3-1+deb13u1)
+Description: file manager of @DISTRO_NAME@
+ @DISTRO_BRAND@ Files browses and organises files and folders on the
+ computer, on USB drives and on other computers, with tabs, split views,
+ previews and tags. It opens archives like folders, shows a quick look at
+ pictures, PDF documents, videos, songs, text and folders with the space
+ bar, and sets what the desktop shows.
+ .
+ Built from Dolphin 25.04.3, the file manager of the KDE community, with
+ Debian's patches and the @DISTRO_NAME@ patch series.

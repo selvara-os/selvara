@@ -1,0 +1,42 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Name[it]=Store
+Name[fr]=Store
+Name[de]=Store
+Name[es]=Store
+Name[nl]=Store
+GenericName=@DISTRO_BRAND@ Store
+GenericName[it]=@DISTRO_BRAND@ Store
+GenericName[fr]=@DISTRO_BRAND@ Store
+GenericName[de]=@DISTRO_BRAND@ Store
+GenericName[es]=@DISTRO_BRAND@ Store
+GenericName[nl]=@DISTRO_BRAND@ Store
+Comment=Find, install and update apps
+Comment[it]=Trova, installa e aggiorna le app
+Comment[fr]=Trouver, installer et mettre à jour des applications
+Comment[de]=Apps finden, installieren und aktualisieren
+Comment[es]=Busca, instala y actualiza aplicaciones
+Comment[nl]=Apps zoeken, installeren en bijwerken
+Exec=@DISTRO_ID@-store %u
+Icon=@DISTRO_ID@-store
+Categories=Qt;System;
+MimeType=x-scheme-handler/appstream;
+Keywords=apps;software;store;install;uninstall;update;games;flathub;
+Keywords[it]=app;programmi;store;installa;disinstalla;aggiorna;giochi;flathub;
+Keywords[fr]=applications;logiciels;boutique;installer;désinstaller;mettre à jour;jeux;flathub;
+Keywords[de]=Apps;Programme;Store;installieren;deinstallieren;aktualisieren;Spiele;flathub;
+Keywords[es]=aplicaciones;programas;tienda;instalar;desinstalar;actualizar;juegos;flathub;
+Keywords[nl]=apps;programma's;winkel;installeren;verwijderen;bijwerken;spellen;flathub;
+StartupNotify=true
+SingleMainWindow=true
+Actions=Updates;
+
+[Desktop Action Updates]
+Name=Updates
+Name[it]=Aggiornamenti
+Name[fr]=Mises à jour
+Name[de]=Aktualisierungen
+Name[es]=Actualizaciones
+Name[nl]=Updates
+Exec=@DISTRO_ID@-store --updates

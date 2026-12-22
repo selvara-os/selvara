@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Roberto Shumski"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-orizzonte",
+        "Name": "Orizzonte"
+    }
+}

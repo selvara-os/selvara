@@ -1,0 +1,50 @@
+#!/usr/bin/make -f
+# scx_lavd from the upstream tree that build-packages.sh unpacks into
+# upstream/ (debian/upstream-tarball.conf). The Rust crates are vendored with
+# cargo vendor from upstream's Cargo.lock (cargo checks every crate's checksum
+# against the lock), checked against debian/crates.list, and the build runs
+# offline from that vendor directory.
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR = $(CURDIR)/debian/cargo-target
+# Reproducible: no host paths in the binary.
+export RUSTFLAGS = --remap-path-prefix=$(CURDIR)=.
+# scx's BPF part is built with clang.
+export BPF_CLANG = /usr/bin/clang
+
+DEST := debian/@DISTRO_ID@-scheduler
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	cd upstream && cargo vendor --locked $(CURDIR)/vendor > /dev/null
+	python3 -I tools/crates.py check vendor debian/crates.list
+	mkdir -p $(CARGO_HOME)
+	printf '[source.crates-io]\nreplace-with = "vendored"\n[source.vendored]\ndirectory = "$(CURDIR)/vendor"\n' > $(CARGO_HOME)/config.toml
+
+override_dh_auto_build:
+	cd upstream && cargo build --release --frozen --offline -p scx_lavd -j $(or $(DEB_BUILD_OPTION_PARALLEL),6)
+	python3 -I tools/crates.py notices vendor debian/crates.list third-party-licenses.txt
+
+override_dh_auto_test:
+	# upstream's tests need a kernel with sched_ext and root
+
+override_dh_auto_install:
+	install -D -m 755 $(CARGO_TARGET_DIR)/release/scx_lavd $(DEST)/usr/lib/@DISTRO_ID@/scx/scx_lavd
+	install -D -m 644 third-party-licenses.txt $(DEST)/usr/share/doc/@DISTRO_ID@-scheduler/third-party-licenses.txt
+	install -D -m 644 upstream/LICENSE $(DEST)/usr/share/doc/@DISTRO_ID@-scheduler/LICENSE.scx
+
+override_dh_installsystemd:
+	dh_installsystemd --name=@DISTRO_ID@-scheduler
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_dwz:
+	# Rust's debug information is not handled by dwz
+
+override_dh_clean:
+	dh_clean
+	rm -rf vendor third-party-licenses.txt debian/cargo-home debian/cargo-target

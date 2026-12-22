@@ -1,0 +1,58 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: driver-key check | approve
+# Drivers built on this computer (Broadcom Wi-Fi, NVIDIA) are signed with
+# a key made for this computer alone (/var/lib/dkms/mok.pub, ADR-0208).
+# With Secure Boot on, the firmware loads them only after the owner has
+# approved that key once, on the blue key-approval screen at the next
+# restart.
+#   check    exit 0 when such a driver is waiting for the key's approval
+#   approve  (as root, through pkexec) asks the firmware to offer the key at
+#            the next restart, protected by a one-time code it prints
+set -u
+
+key=/var/lib/dkms/mok.pub
+
+secure_boot_on() {
+    mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'
+}
+
+key_pending_or_enrolled() {
+    mokutil --test-key "${key}" 2>/dev/null | grep -qi 'already enrolled' && return 0
+    mokutil --list-new 2>/dev/null | grep -q . && return 0
+    return 1
+}
+
+driver_waiting() {
+    [ "$(cat /run/@DISTRO_ID@/wifi-driver 2>/dev/null)" = wl-needs-key ] && return 0
+    if dpkg-query -W -f='${Status}' nvidia-kernel-dkms 2>/dev/null | grep -q 'ok installed' \
+        || dpkg-query -W -f='${Status}' nvidia-kernel-open-dkms 2>/dev/null | grep -q 'ok installed' \
+        || dpkg-query -W -f='${Status}' nvidia-tesla-470-kernel-dkms 2>/dev/null | grep -q 'ok installed'; then
+        lsmod | grep -qE '^nvidia(_tesla_[0-9]+)? ' || return 0
+    fi
+    return 1
+}
+
+case "${1:-}" in
+    check)
+        secure_boot_on && [ -r "${key}" ] && driver_waiting && ! key_pending_or_enrolled
+        ;;
+    approve)
+        [ "$(id -u)" = 0 ] || { echo "run through pkexec" >&2; exit 1; }
+        [ -r "${key}" ] || { echo "no driver key on this computer" >&2; exit 1; }
+        code="$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-6)"
+        while [ "${#code}" -lt 6 ]; do code="0${code}"; done
+        hash="$(mktemp)"
+        mokutil --generate-hash="${code}" > "${hash}"
+        mokutil --import "${key}" --hash-file "${hash}" >/dev/null
+        status=$?
+        rm -f "${hash}"
+        [ "${status}" = 0 ] || exit "${status}"
+        echo "${code}"
+        ;;
+    *)
+        echo "usage: driver-key check|approve" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,6 @@
+# @DISTRO_NAME@ package repository, installed by @DISTRO_ID@-apt-source.
+Types: deb
+URIs: @DISTRO_REPO_URL@
+Suites: @DISTRO_REPO_SUITE@
+Components: main
+Signed-By: /usr/share/keyrings/@DISTRO_KEYRING_NAME@.pgp

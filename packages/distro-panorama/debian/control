@@ -1,0 +1,35 @@
+Source: @DISTRO_ID@-panorama
+Section: x11
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-panorama
+Architecture: any
+# The effect is QML that KWin loads as a scene effect (KWin 6.3: the
+# org.kde.kwin 3.0 types of src/scripting/scripting.cpp); the window
+# grid, the desktop strip and the springs are ours.
+Depends: dbus-bin,
+         kwin-wayland (>= 4:6.3.6),
+         kwin-wayland (<< 4:6.4),
+         qml6-module-qtquick-effects,
+         qml6-module-org-kde-kirigami,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Panorama: every window of the desktop at once, and the desktops
+ Panorama shows the windows of the current desktop side by side, without
+ overlap, over the blurred wallpaper, with a strip of all desktops at the
+ top. Click a window to bring it forward, drag it onto another desktop
+ to move it there, add a desktop with "+", remove one, or drag a desktop
+ to put it in another place. It opens with three or four fingers up on the
+ touchpad, following the fingers, and with Meta+W, and follows the
+ animation level of @DISTRO_NAME@.

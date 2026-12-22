@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Resolution, scale, arrangement, brightness and Night Light for each screen",
+        "Description[it]": "Risoluzione, scala, disposizione, luminosità e Luce notturna per ogni schermo",
+        "Icon": "video-display",
+        "Name": "Displays",
+        "Name[it]": "Schermi"
+    },
+    "X-KDE-Keywords": "displays,display,monitor,screen,resolution,scale,zoom,brightness,orientation,rotation,refresh,arrange,night light",
+    "X-KDE-Keywords[it]": "schermi,schermo,monitor,risoluzione,scala,zoom,luminosità,orientamento,rotazione,frequenza,disposizione,luce notturna",
+    "X-KDE-System-Settings-Parent-Category": "hardware",
+    "X-KDE-Weight": 30
+}

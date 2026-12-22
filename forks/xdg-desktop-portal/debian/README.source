@@ -1,0 +1,10 @@
+xdg-desktop-portal for @DISTRO_NAME@
+------------------------------------
+
+The source tree holds no upstream code. build/scripts/build-packages.sh
+downloads the release named in debian/upstream-tarball.conf (Debian's
+orig tarball), checks its SHA256 and unpacks it into upstream/. debian/rules
+applies the quilt series in debian/patches/ there (Debian's patch first,
+then the @DISTRO_NAME@ one, distro-*.patch) before configuring.
+The rest of debian/ is Debian's packaging of the same version.
+../REBASE.md has the steps for a new Debian version.

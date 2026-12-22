@@ -1,0 +1,243 @@
+# German translation of kcm_@DISTRO_ID@_drivers.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_drivers\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The NVIDIA driver is in use: the best one for this card."
+msgstr "Der NVIDIA-Treiber wird verwendet: der beste für diese Karte."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA driver from Debian 13 (550 series), for faster graphics and smooth effects. It is closed source."
+msgstr "Empfohlen: der NVIDIA-Treiber aus Debian 13 (Serie 550) für schnellere Grafik und flüssige Effekte. Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is in use: the last one made for this card."
+msgstr "Der NVIDIA-470-Treiber wird verwendet: der letzte für diese Karte."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA 470 driver from @DISTRO_NAME@, the last one made for this card. It is closed source, and with it the computer uses the compatibility mode."
+msgstr "Empfohlen: der NVIDIA-470-Treiber von @DISTRO_NAME@, der letzte für diese Karte. Er ist nicht quelloffen, und mit ihm verwendet der Computer den Kompatibilitätsmodus."
+
+msgctxt "@info"
+msgid "Debian 13 has no NVIDIA driver for this card: the last one made for it (470) is not part of it. The open driver in use is the right one, with motion and glass reduced so everything stays smooth."
+msgstr "Debian 13 hat keinen NVIDIA-Treiber für diese Karte: Der letzte dafür (470) ist nicht enthalten. Der verwendete offene Treiber ist der richtige, mit reduzierter Bewegung und reduziertem Glas, damit alles flüssig bleibt."
+
+msgctxt "@info"
+msgid "NVIDIA no longer makes drivers for this card. The open driver in use is the right one, with motion and glass reduced so everything stays smooth."
+msgstr "NVIDIA stellt für diese Karte keine Treiber mehr her. Der verwendete offene Treiber ist der richtige, mit reduzierter Bewegung und reduziertem Glas, damit alles flüssig bleibt."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's own driver (620, downloaded from NVIDIA), because the one in Debian 13 is too old for this card. It is closed source."
+msgstr "Empfohlen: NVIDIAs eigener Treiber (620, von NVIDIA heruntergeladen), weil der von Debian 13 für diese Karte zu alt ist. Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "This card is newer than the NVIDIA driver in Debian 13. The open driver gives basic graphics until a newer driver arrives with an update."
+msgstr "Diese Karte ist neuer als der NVIDIA-Treiber in Debian 13. Der offene Treiber bietet einfache Grafik, bis ein neuerer Treiber mit einem Update kommt."
+
+msgctxt "@info"
+msgid "Recommended: the Broadcom wireless driver (broadcom-sta), so this adapter can connect. It is closed source."
+msgstr "Empfohlen: der Broadcom-WLAN-Treiber (broadcom-sta), damit sich dieser Adapter verbinden kann. Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "The driver is installed. Restart the computer to start using it."
+msgstr "Der Treiber ist installiert. Starten Sie den Computer neu, um ihn zu verwenden."
+
+msgctxt "@info"
+msgid "Nothing was installed: the administrator password was not given."
+msgstr "Es wurde nichts installiert: Das Administratorpasswort wurde nicht eingegeben."
+
+msgctxt "@info"
+msgid "The driver could not be installed. Check that the computer is connected to the internet, then try again."
+msgstr "Der Treiber konnte nicht installiert werden. Prüfen Sie, ob der Computer mit dem Internet verbunden ist, und versuchen Sie es erneut."
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Unbekanntes Gerät (%1)"
+
+msgctxt "@info"
+msgid "Drivers are the software that lets the system talk to your graphics card and Wi-Fi. Here you can see which ones this computer uses and where they come from."
+msgstr "Treiber sind die Software, mit der das System mit Grafikkarte und WLAN spricht. Hier sehen Sie, welche dieser Computer verwendet und woher sie kommen."
+
+msgctxt "@label"
+msgid "Secure Boot"
+msgstr "Sicherer Start (Secure Boot)"
+
+msgctxt "@info"
+msgid "The computer starts only software signed by a trusted maker, drivers included."
+msgstr "Der Computer startet nur Software, die von einem vertrauenswürdigen Hersteller signiert ist, auch Treiber."
+
+msgctxt "@info"
+msgid "The computer also starts software that is not signed."
+msgstr "Der Computer startet auch nicht signierte Software."
+
+msgctxt "@info"
+msgid "This computer starts in legacy mode, which has no Secure Boot."
+msgstr "Dieser Computer startet im Legacy-Modus, der keinen sicheren Start kennt."
+
+msgctxt "@info Secure Boot state"
+msgid "On"
+msgstr "An"
+
+msgctxt "@info Secure Boot state"
+msgid "Off"
+msgstr "Aus"
+
+msgctxt "@info Secure Boot state"
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+msgctxt "@title:group %1 is the name of a graphics card"
+msgid "Graphics card: %1"
+msgstr "Grafikkarte: %1"
+
+msgctxt "@title:group %1 is the name of a wireless adapter"
+msgid "Wi-Fi: %1"
+msgstr "WLAN: %1"
+
+msgctxt "@label"
+msgid "Driver in use"
+msgstr "Verwendeter Treiber"
+
+msgctxt "@info no driver"
+msgid "None"
+msgstr "Keiner"
+
+msgctxt "@label"
+msgid "Comes from"
+msgstr "Herkunft"
+
+msgctxt "@info"
+msgid "Built into the system"
+msgstr "Im System enthalten"
+
+msgctxt "@info %1 is the name of what the driver comes with"
+msgid "%1, part of the system"
+msgstr "%1, Teil des Systems"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgctxt "@label"
+msgid "Open source"
+msgstr "Quelloffen"
+
+msgctxt "@info"
+msgid "Yes"
+msgstr "Ja"
+
+msgctxt "@info"
+msgid "No, closed source from the maker"
+msgstr "Nein, geschlossener Code vom Hersteller"
+
+msgctxt "@label"
+msgid "Signed for Secure Boot"
+msgstr "Für sicheren Start signiert"
+
+msgctxt "@info"
+msgid "Yes, as part of the system"
+msgstr "Ja, als Teil des Systems"
+
+msgctxt "@info"
+msgid "No"
+msgstr "Nein"
+
+msgctxt "@label"
+msgid "Device software (firmware)"
+msgstr "Gerätesoftware (Firmware)"
+
+msgctxt "@info %1 is a name"
+msgid "%1 (closed source)"
+msgstr "%1 (nicht quelloffen)"
+
+msgctxt "@info"
+msgid "Secure Boot is on: the install signs the driver and may ask you to confirm its key once at the next start."
+msgstr "Der sichere Start ist an: Die Installation signiert den Treiber und fragt beim nächsten Start eventuell einmal nach der Bestätigung seines Schlüssels."
+
+msgctxt "@action:button"
+msgid "Installing…"
+msgstr "Wird installiert…"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Installieren"
+
+msgctxt "@info"
+msgid "No graphics card or Wi-Fi adapter was found."
+msgstr "Es wurde keine Grafikkarte und kein WLAN-Adapter gefunden."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is installed and starts after a restart. With Secure Boot on, approve this computer's driver key when asked."
+msgstr "Der NVIDIA-470-Treiber ist installiert und startet nach einem Neustart. Ist der sichere Start an, bestätige den Treiberschlüssel dieses Computers, wenn du danach gefragt wirst."
+
+msgctxt "@info"
+msgid "Part of the NVIDIA driver is missing, so the desktop is drawn without the graphics card and everything is slow. Install it to finish the driver."
+msgstr "Ein Teil des NVIDIA-Treibers fehlt, deshalb wird der Schreibtisch ohne die Grafikkarte gezeichnet und alles ist langsam. Installiere ihn, um den Treiber abzuschließen."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver."
+msgstr "Neu starten, um die Installation des Grafiktreibers abzuschließen."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver. Until then the computer does not go to sleep."
+msgstr "Neu starten, um die Installation des Grafiktreibers abzuschließen. Bis dahin geht der Computer nicht in den Ruhezustand."
+
+msgctxt "@info"
+msgid "The NVIDIA 595 Open driver is in use: the recommended open driver for this card."
+msgstr "Der offene NVIDIA-Treiber 595 wird verwendet: der empfohlene offene Treiber für diese Karte."
+
+msgctxt "@info"
+msgid "The NVIDIA driver source could not be identified. No automatic driver change is offered."
+msgstr "Die Quelle des NVIDIA-Treibers konnte nicht ermittelt werden. Es wird kein automatischer Treiberwechsel angeboten."
+
+msgctxt "@info"
+msgid "The driver change did not finish. The saved system will be restored at the next restart."
+msgstr "Die Treiberänderung wurde nicht abgeschlossen. Das gespeicherte System wird beim nächsten Neustart wiederhergestellt."
+
+msgctxt "@info"
+msgid "The driver change did not finish and could not schedule automatic recovery. Use Go back to restore the saved system, then restart."
+msgstr "Die Treiberänderung wurde nicht abgeschlossen und die automatische Wiederherstellung konnte nicht geplant werden. Verwende „Zurück“, um das gespeicherte System wiederherzustellen, und starte dann neu."
+
+msgctxt "@info"
+msgid "A return to a saved system is already scheduled. Finish or cancel it before changing drivers."
+msgstr "Die Rückkehr zu einem gespeicherten System ist bereits geplant. Schließe sie ab oder brich sie ab, bevor du Treiber änderst."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's open 595 driver for this Turing-or-newer card. It saves a system Ring before installation."
+msgstr "Empfohlen: der offene NVIDIA-Treiber 595 für diese Turing- oder neuere Karte. Vor der Installation wird ein System-Ring gespeichert."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's newest driver for this card, downloaded from NVIDIA. It is closed source."
+msgstr "Empfohlen: der neueste Treiber von NVIDIA für diese Karte, von NVIDIA heruntergeladen. Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from NVIDIA. Its licence is NVIDIA's own: it is closed source."
+msgstr "Dieser Treiber wurde bei der Installation des Systems von NVIDIA heruntergeladen und installiert. Es gilt die Lizenz von NVIDIA: Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from Debian. Its licence is NVIDIA's own: it is closed source."
+msgstr "Dieser Treiber wurde bei der Installation des Systems von Debian heruntergeladen und installiert. Es gilt die Lizenz von NVIDIA: Er ist nicht quelloffen."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because there was no internet connection."
+msgstr "Bei der Installation blieb der freie Treiber, weil keine Internetverbindung bestand."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because Secure Boot is on. If you install NVIDIA's driver here, approve this computer's driver key at the next restart."
+msgstr "Bei der Installation blieb der freie Treiber, weil Secure Boot eingeschaltet ist. Wenn du den Treiber von NVIDIA hier installierst, bestätige beim nächsten Neustart den Treiberschlüssel dieses Computers."
+
+msgctxt "@info"
+msgid "Setup could not install NVIDIA's driver, so the free driver stayed."
+msgstr "Der Treiber von NVIDIA konnte bei der Installation nicht eingerichtet werden, daher blieb der freie Treiber."

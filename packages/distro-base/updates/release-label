@@ -1,0 +1,180 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The name of the release waiting on the update site (Nightly 3 Block 0 item 7).
+
+Usage: release-label fetch
+
+Run by APT after every successful refresh of the package lists
+(APT::Update::Post-Invoke-Success, 60-@DISTRO_ID@-release-label): the daily
+refresh the user turned on, "Check Now" in Settings (PackageKit uses libapt)
+or apt update in a terminal. It never runs on its own and talks to no other
+server: it reads release.json and its signature from the suite of the current
+update channel, on the same site and through APT's own downloader (proxy,
+IPv4 fallback and the rest of APT's settings apply), and believes it only when
+the signature verifies with the key of that source (Signed-By).
+
+The result is /var/lib/@DISTRO_ID@/pending-release, key=value lines:
+Label= (as os-release VERSION, "Canopy Beta 1 Nightly 2.2.1"), Kind= (update
+or quickfix), Date=, Notes= (English) and Notes[<lang>]= per language. The
+file is removed when the site names no release, names the installed one, or
+cannot be read; updates-count, the shell and Settings then fall back to
+"@DISTRO_NAME@ Update". Never fails APT: every error ends quietly.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+SOURCES = "/etc/apt/sources.list.d"
+SHIPPED = f"{SOURCES}/@DISTRO_ID@.sources"
+NIGHTLY = f"{SOURCES}/@DISTRO_ID@-nightly.sources"
+STABLE = f"{SOURCES}/@DISTRO_ID@-stable.sources"
+STATE = "/var/lib/@DISTRO_ID@"
+PENDING = f"{STATE}/pending-release"
+APT_HELPER = "/usr/lib/apt/apt-helper"
+LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .]{0,63}$")
+LANG = re.compile(r"^[a-z]{2,3}(_[A-Z]{2})?$")
+
+
+def fields(path):
+    """The first stanza of a deb822 .sources file, or {} when it is off."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError:
+        return {}
+    out = {}
+    for line in text.split("\n\n", 1)[0].splitlines():
+        if ":" in line and not line.startswith(("#", " ", "\t")):
+            key, value = line.split(":", 1)
+            out[key.strip()] = value.strip()
+    if out.get("Enabled", "yes").lower() == "no":
+        return {}
+    return out
+
+
+def current_source():
+    """URI, suite and keyring of the current channel, as `channel` decides it."""
+    nightly = fields(NIGHTLY)
+    if nightly.get("Suites", "").endswith("-nightly"):
+        chosen = nightly
+    else:
+        chosen = fields(STABLE) or fields(SHIPPED)
+    uri = chosen.get("URIs", "").split()
+    suite = chosen.get("Suites", "").split()
+    # Signed-By may name several keyring files, as APT allows.
+    keys = chosen.get("Signed-By", "").split()
+    if not uri or not suite or not keys or not all(k.startswith("/") for k in keys) \
+            or not uri[0].startswith(("https://", "http://", "file:/")):
+        return None
+    return uri[0].rstrip("/"), suite[0], keys
+
+
+def installed_label():
+    for path in ("/etc/os-release", "/usr/lib/os-release"):
+        try:
+            with open(path, encoding="utf-8") as handle:
+                for line in handle:
+                    if line.startswith("VERSION="):
+                        return line.split("=", 1)[1].strip().strip('"')
+        except OSError:
+            continue
+    return ""
+
+
+def download(url, target):
+    result = subprocess.run(
+        [APT_HELPER, "-o", "Acquire::http::Timeout=20", "-o", "Acquire::https::Timeout=20", "download-file", url, target],
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=90, check=False)
+    return result.returncode == 0 and os.path.getsize(target) > 0
+
+
+def one_line(text):
+    return " ".join(str(text).split())[:400]
+
+
+def fetch():
+    source = current_source()
+    if source is None:
+        return None
+    uri, suite, keys = source
+    with tempfile.TemporaryDirectory(prefix="@DISTRO_ID@-release.") as work:
+        # APT's downloader runs as the _apt user: the folder is its, so
+        # the download stays in APT's sandbox.
+        os.chmod(work, 0o755)
+        try:
+            shutil.chown(work, user="_apt")
+        except (LookupError, OSError):
+            pass
+        data, signature = f"{work}/release.json", f"{work}/release.json.gpg"
+        if not download(f"{uri}/dists/{suite}/release.json", data):
+            return None
+        if not download(f"{uri}/dists/{suite}/release.json.gpg", signature):
+            return None
+        # The verifier APT itself uses: sqv on trixie (apt 3.0), gpgv
+        # where sqv is not installed.
+        rings = [part for key in keys for part in ("--keyring", key)]
+        if shutil.which("sqv"):
+            command = ["sqv", *rings, "--signature-file", signature, data]
+        else:
+            command = ["gpgv", *rings, signature, data]
+        verified = subprocess.run(command,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        if verified.returncode != 0:
+            print("release-label: release.json does not verify; ignored", file=sys.stderr)
+            return None
+        with open(data, encoding="utf-8") as handle:
+            release = json.load(handle)
+    label = release.get("label", "")
+    kind = release.get("kind", "")
+    if release.get("schema") != 1 or not LABEL.match(label) or kind not in ("update", "quickfix"):
+        return None
+    lines = [f"Label={label}", f"Kind={kind}", f"Suite={suite}"]
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", str(release.get("date", ""))):
+        lines.append(f"Date={release['date']}")
+    notes = release.get("notes", {})
+    if isinstance(notes, dict):
+        for lang, text in sorted(notes.items()):
+            if not isinstance(text, str) or not text.strip():
+                continue
+            if lang == "en":
+                lines.append(f"Notes={one_line(text)}")
+            elif LANG.match(lang):
+                lines.append(f"Notes[{lang}]={one_line(text)}")
+    return label, "\n".join(lines) + "\n"
+
+
+def main(argv):
+    if argv[1:] != ["fetch"]:
+        print(__doc__, file=sys.stderr)
+        return 2
+    try:
+        found = fetch()
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"release-label: {error}", file=sys.stderr)
+        found = None
+    if found is None or found[0] == installed_label():
+        try:
+            os.unlink(PENDING)
+        except FileNotFoundError:
+            pass
+        return 0
+    os.makedirs(STATE, exist_ok=True)
+    temporary = PENDING + ".new"
+    with open(temporary, "w", encoding="utf-8") as handle:
+        handle.write(found[1])
+    os.chmod(temporary, 0o644)
+    os.replace(temporary, PENDING)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv))
+    except Exception as error:  # never fail APT's refresh
+        print(f"release-label: {error}", file=sys.stderr)
+        sys.exit(0)

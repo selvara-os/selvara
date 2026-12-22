@@ -1,0 +1,6 @@
+module ShellPrivate
+singleton SessionControl 1.0 SessionControl.qml
+singleton ShellSurface 1.0 ShellSurface.qml
+singleton AppsModel 1.0 AppsModel.qml
+singleton OtherSystems 1.0 OtherSystems.qml
+GlassArea 1.0 GlassArea.qml

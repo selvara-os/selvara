@@ -1,0 +1,18 @@
+# The apps on the Store's home page, in this order (ADR-0372): AppStream
+# ids, each checked on Flathub. Apps not in the catalog are skipped.
+org.libreoffice.LibreOffice
+org.gimp.GIMP
+org.videolan.VLC
+org.mozilla.Thunderbird
+org.inkscape.Inkscape
+org.kde.krita
+org.blender.Blender
+org.audacityteam.Audacity
+com.obsproject.Studio
+org.darktable.Darktable
+com.valvesoftware.Steam
+org.signal.Signal
+org.telegram.desktop
+md.obsidian.Obsidian
+com.github.johnfactotum.Foliate
+org.localsend.localsend_app

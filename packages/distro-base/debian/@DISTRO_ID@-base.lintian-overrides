@@ -1,0 +1,12 @@
+# make-swapfile only asks lslocks whether dpkg holds its lock, so that the
+# swap file is never made while packages are being installed (ADR-0430);
+# it reads nothing of the dpkg database.
+uses-dpkg-database-directly [usr/lib/@DISTRO_ID@/make-swapfile]
+# The held stack of the distribution (ADR-0711): the base package of a
+# Debian derivative keeps KWin, Qt, KDE Frameworks, Mesa, the kernel and the
+# rest of the stack its desktop was tested with, so that a Debian update of
+# them never removes the desktop. It never raises a priority above 1000.
+package-installs-apt-preferences [etc/apt/preferences.d/@DISTRO_ID@-held-stack.pref]
+# The kernel of the distribution (ADR-0940): the kernel packages come from
+# trixie-backports at priority 600, never above the held stack's.
+package-installs-apt-preferences [etc/apt/preferences.d/@DISTRO_ID@-kernel.pref]

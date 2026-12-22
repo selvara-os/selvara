@@ -1,0 +1,5 @@
+@DISTRO_ID@-artwork (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: WP12 and Resonance wallpapers, and the cursor themes.
+
+ -- @DISTRO_MAINTAINER@  Wed, 11 Nov 2026 23:00:00 +0100

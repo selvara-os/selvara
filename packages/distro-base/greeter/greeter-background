@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The picture behind the login screen (ADR-0611). SDDM reads the greeter
+# theme's theme.conf.user over theme.conf; this writes that file.
+#
+# Usage: greeter-background reset            back to the theme's own picture
+#        greeter-background shipped PATH     a wallpaper backdrop under
+#                                            /usr/share/wallpapers
+#        greeter-background file PATH        a JPEG made by the caller (at
+#                                            most 4 MB, owned by the caller),
+#                                            copied where the login screen
+#                                            can read it
+#        greeter-background clock KEY=VALUE...
+#                                            the clock of the login screen
+#                                            (Nightly 2.2): ClockStyle,
+#                                            ClockColor, ClockPosition,
+#                                            ClockHour12, ClockSeconds and
+#                                            ClockDateBelow, from a fixed set
+#                                            of values; "clock reset" returns
+#                                            to the theme's own
+#        greeter-background accent #RRGGBB|reset
+#                                            the accent of the login screen,
+#                                            the one the person chose
+# All of them need root (through pkexec; the policy allows the active local
+# session without a password, as the choice only changes a picture).
+#
+# For tests, GREETER_BACKGROUND_ROOT names a directory that stands in for /
+# and GREETER_BACKGROUND_UID the caller's user ID (otherwise PKEXEC_UID).
+#
+# Exit status: 0 done, 1 not possible, 2 usage, 3 the file is not acceptable.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+
+PREFIX="${GREETER_BACKGROUND_ROOT:-}"
+THEME="${PREFIX}/usr/share/sddm/themes/@DISTRO_ID@"
+STATE_DIR="${PREFIX}/var/lib/@DISTRO_ID@/greeter"
+PICTURE="${STATE_DIR}/background.jpg"
+WALLPAPERS="${PREFIX}/usr/share/wallpapers"
+MAX_BYTES=4194304
+
+die() {
+    printf 'greeter-background: %s\n' "$2" >&2
+    exit "$1"
+}
+
+CONF="${THEME}/theme.conf.user"
+
+# Clock keys and the values each accepts.
+clock_allowed() {
+    case "$1=$2" in
+    ClockStyle=thin | ClockStyle=bold | ClockStyle=mono | ClockStyle=outline) ;;
+    ClockColor=white | ClockColor=accent | ClockColor=wallpaper) ;;
+    ClockPosition=centre | ClockPosition=left) ;;
+    ClockHour12=auto | ClockHour12=12 | ClockHour12=24) ;;
+    ClockSeconds=true | ClockSeconds=false | ClockDateBelow=true | ClockDateBelow=false) ;;
+    *) return 1 ;;
+    esac
+}
+
+# theme.conf.user keeps the picture and the clock together: a change to one
+# keeps the other. get_key prints a value, put_conf rewrites the file from
+# the keys in the CONF_KEYS array (empty value = no line).
+declare -A CONF_KEYS=()
+load_conf() {
+    local key value
+    [[ -f "${CONF}" ]] || return 0
+    while IFS='=' read -r key value; do
+        case "${key}" in
+        background | accent | Clock*) CONF_KEYS["${key}"]="${value}" ;;
+        esac
+    done <"${CONF}"
+}
+
+put_conf() {
+    local tmp key count=0
+    for key in "${!CONF_KEYS[@]}"; do [[ -n "${CONF_KEYS[${key}]}" ]] && count=$((count + 1)); done
+    if ((count == 0)); then
+        rm -f "${CONF}"
+        return 0
+    fi
+    tmp="$(mktemp "${THEME}/.theme.conf.user.XXXXXX")"
+    {
+        printf '[General]\n'
+        for key in "${!CONF_KEYS[@]}"; do
+            [[ -n "${CONF_KEYS[${key}]}" ]] && printf '%s=%s\n' "${key}" "${CONF_KEYS[${key}]}"
+        done | sort
+    } >"${tmp}"
+    chmod 0644 "${tmp}"
+    mv -f "${tmp}" "${CONF}"
+}
+
+write_conf() {
+    load_conf
+    CONF_KEYS[background]="${1#"${PREFIX}"}"
+    put_conf
+}
+
+[[ $# -ge 1 ]] || die 2 "usage: greeter-background reset|shipped PATH|file PATH|clock KEY=VALUE...|accent COLOUR"
+[[ -d "${THEME}" ]] || die 1 "the login screen theme is not installed"
+
+case "$1" in
+reset)
+    load_conf
+    CONF_KEYS[background]=""
+    put_conf
+    rm -f "${PICTURE}"
+    ;;
+clock)
+    [[ $# -ge 2 ]] || die 2 "clock needs KEY=VALUE or reset"
+    load_conf
+    if [[ "$2" == reset ]]; then
+        for key in "${!CONF_KEYS[@]}"; do [[ "${key}" == Clock* ]] && CONF_KEYS["${key}"]=""; done
+    else
+        shift
+        for pair in "$@"; do
+            key="${pair%%=*}"
+            value="${pair#*=}"
+            [[ "${pair}" == *=* ]] && clock_allowed "${key}" "${value}" || die 3 "not a clock choice: ${pair}"
+            CONF_KEYS["${key}"]="${value}"
+        done
+    fi
+    put_conf
+    ;;
+accent)
+    [[ $# -eq 2 ]] || die 2 "accent needs #RRGGBB or reset"
+    load_conf
+    if [[ "$2" == reset ]]; then
+        CONF_KEYS[accent]=""
+    else
+        [[ "$2" =~ ^#[0-9a-fA-F]{6}$ ]] || die 3 "not a colour: $2"
+        CONF_KEYS[accent]="$2"
+    fi
+    put_conf
+    ;;
+shipped)
+    [[ $# -eq 2 ]] || die 2 "shipped needs a path"
+    path="$(realpath -e -- "$2" 2>/dev/null)" || die 3 "no such picture"
+    case "${path}" in
+    "${WALLPAPERS}"/*/contents/greeter*/1920x1080.jpg) ;;
+    *) die 3 "not a wallpaper backdrop" ;;
+    esac
+    [[ -f "${path}" ]] || die 3 "not a regular file"
+    write_conf "${path}"
+    rm -f "${PICTURE}"
+    ;;
+file)
+    [[ $# -eq 2 ]] || die 2 "file needs a path"
+    caller="${GREETER_BACKGROUND_UID:-${PKEXEC_UID:-}}"
+    [[ "${caller}" =~ ^[0-9]+$ ]] || die 2 "the caller is not known"
+    # One open file, checked through its descriptor, so that a link swapped
+    # in after the check cannot make this read another file.
+    exec 3<"$2" || die 3 "the picture cannot be read"
+    info="$(stat -L -c '%u|%F|%s' /proc/self/fd/3)"
+    IFS='|' read -r owner kind size <<<"${info}"
+    [[ "${owner}" == "${caller}" && "${kind}" == "regular file" ]] || die 3 "not the caller's own file"
+    ((size > 0 && size <= MAX_BYTES)) || die 3 "the picture is too large"
+    mkdir -p "${STATE_DIR}"
+    chmod 0755 "${STATE_DIR}"
+    tmp="$(mktemp "${STATE_DIR}/.background.XXXXXX")"
+    trap 'rm -f "${tmp}"' EXIT
+    head -c "${MAX_BYTES}" <&3 >"${tmp}"
+    [[ "$(head -c 3 "${tmp}" | od -An -tx1 | tr -d ' \n')" == "ffd8ff" ]] || die 3 "not a JPEG picture"
+    chmod 0644 "${tmp}"
+    mv -f "${tmp}" "${PICTURE}"
+    write_conf "${PICTURE}"
+    ;;
+*)
+    die 2 "unknown command $1"
+    ;;
+esac

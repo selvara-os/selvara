@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+DEST := debian/@DISTRO_ID@-twins/usr/share/@DISTRO_ID@/twins
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+	install -d $(DEST)
+	install -m 644 data/twins.json $(DEST)/twins.json

@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "@DISTRO_NAME@"
+            }
+        ],
+        "Description": "The @DISTRO_NAME@ dark theme",
+        "Description[it]": "Il tema scuro di @DISTRO_NAME@",
+        "Id": "org.@DISTRO_ID@.dark.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "@DISTRO_NAME@ Dark",
+        "Name[it]": "@DISTRO_NAME@ scuro",
+        "Website": "@DISTRO_HOME_URL@"
+    }
+}

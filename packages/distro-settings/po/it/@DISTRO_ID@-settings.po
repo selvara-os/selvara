@@ -1,0 +1,390 @@
+# Italian translation of @DISTRO_ID@-settings.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-settings\n"
+"PO-Revision-Date: 2026-11-12 11:40+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title settings page"
+msgid "General"
+msgstr "Generale"
+
+msgctxt "@title settings page"
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgctxt "@title settings page"
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+msgctxt "@title settings page"
+msgid "Dock & Launcher"
+msgstr "Dock e launcher"
+
+msgctxt "@title settings page"
+msgid "Top Bar"
+msgstr "Barra in alto"
+
+msgctxt "@title settings page"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "@title settings page"
+msgid "Clipboard"
+msgstr "Appunti"
+
+msgctxt "@title settings page"
+msgid "Privacy"
+msgstr "Privacy"
+
+msgctxt "@title:group settings section"
+msgid "Network"
+msgstr "Rete"
+
+msgctxt "@title settings page"
+msgid "Wi-Fi & Internet"
+msgstr "Wi-Fi e Internet"
+
+msgctxt "@title settings page"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@title:group settings section"
+msgid "Notifications & sound"
+msgstr "Notifiche e suono"
+
+msgctxt "@title settings page"
+msgid "Notifications"
+msgstr "Notifiche"
+
+msgctxt "@title settings page"
+msgid "Sound"
+msgstr "Suono"
+
+msgctxt "@title:group settings section"
+msgid "Displays & power"
+msgstr "Schermi e alimentazione"
+
+msgctxt "@title settings page"
+msgid "Displays"
+msgstr "Schermi"
+
+msgctxt "@title settings page"
+msgid "Night Light"
+msgstr "Luce notturna"
+
+msgctxt "@title settings page"
+msgid "Battery"
+msgstr "Batteria"
+
+msgctxt "@title settings page"
+msgid "Power"
+msgstr "Alimentazione"
+
+msgctxt "@title settings page"
+msgid "Lock Screen"
+msgstr "Blocco schermo"
+
+msgctxt "@title:group settings section"
+msgid "Keyboard & input"
+msgstr "Tastiera e input"
+
+msgctxt "@title settings page"
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgctxt "@title settings page"
+msgid "Keyboard Shortcuts"
+msgstr "Scorciatoie da tastiera"
+
+msgctxt "@title settings page"
+msgid "Mouse"
+msgstr "Mouse"
+
+msgctxt "@title settings page"
+msgid "Trackpad"
+msgstr "Trackpad"
+
+msgctxt "@title settings page"
+msgid "Pointer Style"
+msgstr "Stile del puntatore"
+
+msgctxt "@title settings page"
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+msgctxt "@title:group settings section"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@title settings page"
+msgid "Software Update"
+msgstr "Aggiornamento software"
+
+msgctxt "@title settings page"
+msgid "Rings"
+msgstr "Anelli"
+
+msgctxt "@title settings page"
+msgid "Users"
+msgstr "Utenti"
+
+msgctxt "@title settings page"
+msgid "Date & Time"
+msgstr "Data e ora"
+
+msgctxt "@title settings page"
+msgid "Language & Region"
+msgstr "Lingua e area geografica"
+
+msgctxt "@title settings page"
+msgid "Default Applications"
+msgstr "Applicazioni predefinite"
+
+msgctxt "@title settings page"
+msgid "Login Items"
+msgstr "Elementi di login"
+
+msgctxt "@title settings page"
+msgid "Desktops"
+msgstr "Scrivanie"
+
+msgctxt "@title settings page"
+msgid "File Search"
+msgstr "Ricerca file"
+
+msgctxt "@title settings page"
+msgid "System Drivers"
+msgstr "Driver di sistema"
+
+msgctxt "@title settings page"
+msgid "About"
+msgstr "Informazioni"
+
+msgctxt "@title settings page"
+msgid "Compatibility Mode"
+msgstr "Modalità compatibilità"
+
+msgctxt "@title the application's full name"
+msgid "@DISTRO_BRAND@ Settings"
+msgstr "@DISTRO_BRAND@ Impostazioni"
+
+msgctxt "@info"
+msgid "Settings of @DISTRO_NAME@"
+msgstr "Impostazioni di @DISTRO_NAME@"
+
+msgctxt "@info:shell"
+msgid "The page to open, such as kcm_keyboard"
+msgstr "La pagina da aprire, per esempio kcm_keyboard"
+
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "@info:placeholder"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Search settings"
+msgstr "Cerca nelle impostazioni"
+
+msgctxt "@info"
+msgid "No settings match “%1”."
+msgstr "Nessuna impostazione corrisponde a “%1”."
+
+msgctxt "@action:button back to the previous page"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "@action:button"
+msgid "Defaults"
+msgstr "Predefiniti"
+
+msgctxt "@action:button undo the changes not applied yet"
+msgid "Reset"
+msgstr "Annulla modifiche"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Applica"
+
+msgctxt "@title settings page"
+msgid "Graphics"
+msgstr "Grafica"
+
+msgctxt "@title:group settings section"
+msgid "Personal"
+msgstr "Personale"
+
+msgctxt "@title settings page"
+msgid "@DISTRO_BRAND@ Actions"
+msgstr "Azioni @DISTRO_BRAND@"
+
+msgctxt "@title settings page"
+msgid "Storage"
+msgstr "Archiviazione"
+
+msgctxt "@title settings page"
+msgid "Taskbar"
+msgstr "Barra delle applicazioni"
+
+msgctxt "@label"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@info"
+msgid "No Wi-Fi adapter found. Check the system drivers if your computer has one."
+msgstr "Nessun adattatore Wi-Fi trovato. Se il computer ne ha uno, controlla i driver di sistema."
+
+msgctxt "@info"
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr "Il Wi-Fi è disattivato da un interruttore hardware."
+
+msgctxt "@title:group"
+msgid "Wi-Fi networks"
+msgstr "Reti Wi-Fi"
+
+msgctxt "@info:status"
+msgid "Connecting…"
+msgstr "Connessione…"
+
+msgctxt "@info:status"
+msgid "Connected"
+msgstr "Connesso"
+
+msgctxt "@info:status"
+msgid "Secured with a password"
+msgstr "Protetta da password"
+
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Disconnetti"
+
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Connetti"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "@label:textbox %1 is a network name"
+msgid "Password for %1"
+msgstr "Password per %1"
+
+msgctxt "@action:button"
+msgid "Join"
+msgstr "Accedi"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@info:status %1 is the system's reason"
+msgid "Could not connect: %1"
+msgstr "Impossibile connettersi: %1"
+
+msgctxt "@action:button"
+msgid "Advanced network settings…"
+msgstr "Impostazioni di rete avanzate…"
+
+msgctxt "@info:status"
+msgid "Looking for networks…"
+msgstr "Ricerca delle reti…"
+
+msgctxt "@info:status"
+msgid "Enterprise network"
+msgstr "Rete aziendale"
+
+msgctxt "@info:status"
+msgid "Additional setup required"
+msgstr "È necessaria una configurazione aggiuntiva"
+
+msgctxt "@info:status"
+msgid "Open network"
+msgstr "Rete aperta"
+
+msgctxt "@info:status"
+msgid "Enhanced open network"
+msgstr "Rete aperta con cifratura"
+
+msgctxt "@info:status"
+msgid "No networks found."
+msgstr "Nessuna rete trovata."
+
+msgctxt "@title:group"
+msgid "Wired network"
+msgstr "Rete cablata"
+
+msgctxt "@info:status"
+msgid "Not connected"
+msgstr "Non connessa"
+
+msgctxt "@action:button"
+msgid "Details"
+msgstr "Dettagli"
+
+msgctxt "@action:button"
+msgid "Hide Details"
+msgstr "Nascondi dettagli"
+
+msgctxt "@label"
+msgid "For experts"
+msgstr "Per esperti"
+
+msgctxt "@info"
+msgid "Manual addresses, 802.1X and other technical options. Most people never need these."
+msgstr "Indirizzi manuali, 802.1X e altre opzioni tecniche. Quasi nessuno ne ha bisogno."
+
+msgctxt "@action:button"
+msgid "Open…"
+msgstr "Apri…"
+
+msgctxt "@action:button accessible name"
+msgid "Open the expert network settings"
+msgstr "Apri le impostazioni di rete per esperti"
+
+msgctxt "@title:group settings section"
+msgid "Network & devices"
+msgstr "Rete e dispositivi"
+
+msgctxt "@title:group settings section"
+msgid "Display & sound"
+msgstr "Schermo e audio"
+
+msgctxt "@title:group settings section"
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgctxt "@title:group settings section"
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgctxt "@title:group settings section"
+msgid "Notifications & focus"
+msgstr "Notifiche e concentrazione"
+
+msgctxt "@title:group settings section"
+msgid "Keyboard, mouse & gestures"
+msgstr "Tastiera, mouse e gesti"
+
+msgctxt "@title:group settings section"
+msgid "Search & productivity"
+msgstr "Ricerca e produttività"
+
+msgctxt "@title:group settings section"
+msgid "Privacy & security"
+msgstr "Privacy e sicurezza"
+
+msgctxt "@title:group settings section"
+msgid "Energy"
+msgstr "Energia"

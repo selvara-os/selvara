@@ -1,0 +1,14 @@
+# Installed by @DISTRO_ID@-base (ADR-0255): the @DISTRO_NAME@ look is for Qt
+# and KDE apps. GTK and Flatpak apps keep their own look (they still follow
+# light or dark through the desktop portal), so KDE's GTK theme sync is off.
+[Module-gtkconfig]
+autoload=false
+
+# The Plasma Workspace module only produces the periodic KDE donation prompt.
+[Module-donationmessage]
+autoload=false
+
+# No global menu (ADR-0898): applications keep their menu bars in their own
+# windows. The module that would take them over is not loaded.
+[Module-appmenu]
+autoload=false

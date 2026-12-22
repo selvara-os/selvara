@@ -1,0 +1,496 @@
+# German translation of @DISTRO_ID@-rings.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-rings\n"
+"PO-Revision-Date: 2026-11-15 06:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info why a ring was made"
+msgid "Before an update"
+msgstr "Vor einem Update"
+
+msgctxt "@info why a ring was made"
+msgid "Before installing or removing apps"
+msgstr "Vor dem Installieren oder Entfernen von Apps"
+
+msgctxt "@info why a ring was made"
+msgid "Before installing a driver"
+msgstr "Vor dem Installieren eines Treibers"
+
+msgctxt "@info why a ring was made"
+msgid "Before going back"
+msgstr "Vor dem Zurückkehren"
+
+msgctxt "@info why a ring was made"
+msgid "Made by you"
+msgstr "Von dir erstellt"
+
+msgctxt "@info:shell"
+msgid "Rings can only be made on an installed system."
+msgstr "Ringe können nur auf einem installierten System erstellt werden."
+
+msgctxt "@info:shell"
+msgid "No ring was made: permission was not given."
+msgstr "Es wurde kein Ring erstellt: Die Erlaubnis wurde nicht erteilt."
+
+msgctxt "@info:shell"
+msgid "The ring could not be made."
+msgstr "Der Ring konnte nicht erstellt werden."
+
+msgctxt "@info:shell %1 is a ring's name"
+msgid "Made the ring %1."
+msgstr "Ring %1 erstellt."
+
+msgctxt "@info:shell"
+msgid "always kept"
+msgstr "wird immer behalten"
+
+msgctxt "@title notification"
+msgid "Rings need your attention"
+msgstr "Die Ringe brauchen dich"
+
+msgctxt "@info notification"
+msgid "Free space on the disk is running low. Choose which Rings to keep: nothing is deleted without you."
+msgstr "Der freie Speicherplatz wird knapp. Wähle, welche Ringe bleiben: Ohne dich wird nichts gelöscht."
+
+msgctxt "@info notification %1 is a number"
+msgid "There are more Rings than the %1 you chose. Choose what to do: nothing is deleted without you."
+msgstr "Es gibt mehr Ringe als die %1, die du gewählt hast. Wähle, was passieren soll: Ohne dich wird nichts gelöscht."
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Rings"
+msgstr "@DISTRO_BRAND@ Ringe"
+
+msgctxt "@action:button"
+msgid "Open Rings"
+msgstr "Ringe öffnen"
+
+msgctxt "@info"
+msgid "Go back to how the system was before a change"
+msgstr "Zum Stand des Systems vor einer Änderung zurückkehren"
+
+msgctxt "@info:shell"
+msgid "Make a ring now, with an optional note"
+msgstr "Jetzt einen Ring erstellen, mit einer optionalen Notiz"
+
+msgctxt "@info %1 is a date, %2 a time of day"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info accessible: %1 why the ring was made, %2 its date and time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info separator between the names of apps"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info %1 is a date, %2 a time of day"
+msgid "%1 at %2"
+msgstr "%1 um %2"
+
+msgctxt "@info"
+msgid "Always kept: the last ring made before an update."
+msgstr "Wird immer behalten: der letzte Ring vor einem Update."
+
+msgctxt "@title:group"
+msgid "Since this ring"
+msgstr "Seit diesem Ring"
+
+msgctxt "@title:group"
+msgid "Until the next ring"
+msgstr "Bis zum nächsten Ring"
+
+msgctxt "@info"
+msgid "Nothing in the system changed."
+msgstr "Im System hat sich nichts geändert."
+
+msgctxt "@info"
+msgid "What changed is not known yet."
+msgstr "Was sich geändert hat, ist noch nicht bekannt."
+
+msgctxt "@label"
+msgid "Updates"
+msgstr "Updates"
+
+msgctxt "@info"
+msgid "%1 part of the system was updated"
+msgid_plural "%1 parts of the system were updated"
+msgstr[0] "%1 Teil des Systems wurde aktualisiert"
+msgstr[1] "%1 Teile des Systems wurden aktualisiert"
+
+msgctxt "@label"
+msgid "Apps installed"
+msgstr "Installierte Apps"
+
+msgctxt "@label"
+msgid "Apps removed"
+msgstr "Entfernte Apps"
+
+msgctxt "@label"
+msgid "Other parts of the system"
+msgstr "Andere Teile des Systems"
+
+msgctxt "@info %1 and %2 are numbers"
+msgid "%1 added, %2 removed"
+msgstr "%1 hinzugefügt, %2 entfernt"
+
+msgctxt "@label"
+msgid "System settings"
+msgstr "Systemeinstellungen"
+
+msgctxt "@info"
+msgid "%1 settings file changed"
+msgid_plural "%1 settings files changed"
+msgstr[0] "%1 Einstellungsdatei geändert"
+msgstr[1] "%1 Einstellungsdateien geändert"
+
+msgctxt "@action:button"
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Anzeigen"
+
+msgctxt "@action:button"
+msgid "Hide the settings files"
+msgstr "Einstellungsdateien ausblenden"
+
+msgctxt "@action:button"
+msgid "Show the settings files"
+msgstr "Einstellungsdateien anzeigen"
+
+msgctxt "@action:button"
+msgid "Going Back at the Next Restart"
+msgstr "Rückkehr beim nächsten Neustart"
+
+msgctxt "@action:button"
+msgid "Go Back to This Ring…"
+msgstr "Zu diesem Ring zurückkehren…"
+
+msgctxt "@action:button"
+msgid "Recover Files…"
+msgstr "Dateien wiederherstellen…"
+
+msgctxt "@action:button"
+msgid "Delete Ring…"
+msgstr "Ring löschen…"
+
+msgctxt "@info"
+msgid "This ring is always kept, so you can go back if an update goes wrong."
+msgstr "Dieser Ring wird immer behalten, damit du zurückkehren kannst, wenn ein Update schiefgeht."
+
+msgctxt "@info"
+msgid "The system goes back to this ring at the next restart."
+msgstr "Das System kehrt beim nächsten Neustart zu diesem Ring zurück."
+
+msgctxt "@info"
+msgid "The computer is running from this ring."
+msgstr "Der Computer läuft gerade von diesem Ring."
+
+msgctxt "@info the name of a folder in the home folder"
+msgid "Recovered from Rings"
+msgstr "Aus Ringen wiederhergestellt"
+
+msgctxt "@info added to the name of a recovered file, %1 is a date"
+msgid "from the ring of %1"
+msgstr "aus dem Ring vom %1"
+
+msgctxt "@info"
+msgid "The item already there could not be moved to the Trash, so nothing was copied."
+msgstr "Das vorhandene Objekt konnte nicht in den Papierkorb verschoben werden, daher wurde nichts kopiert."
+
+msgctxt "@info"
+msgid "An item with this name is already there. Nothing was copied."
+msgstr "Dort gibt es bereits ein Objekt mit diesem Namen. Es wurde nichts kopiert."
+
+msgctxt "@info"
+msgid "The copy could not be written there. Choose another folder."
+msgstr "Die Kopie konnte dort nicht gespeichert werden. Wähle einen anderen Ordner."
+
+msgctxt "@info %1 is a number of files"
+msgid "Copied. %1 file only the system can read was left out."
+msgid_plural "Copied. %1 files only the system can read were left out."
+msgstr[0] "Kopiert. %1 Datei, die nur das System lesen kann, wurde ausgelassen."
+msgstr[1] "Kopiert. %1 Dateien, die nur das System lesen kann, wurden ausgelassen."
+
+msgctxt "@info"
+msgid "Copied."
+msgstr "Kopiert."
+
+msgctxt "@action:button back to the list of rings"
+msgid "Rings"
+msgstr "Ringe"
+
+msgctxt "@title %1 is a date and time"
+msgid "Files of the ring of %1"
+msgstr "Dateien des Rings vom %1"
+
+msgctxt "@info"
+msgid "Rings hold the system's files, read-only. Your home folder is not part of them."
+msgstr "Ringe enthalten die Dateien des Systems, schreibgeschützt. Dein persönlicher Ordner gehört nicht dazu."
+
+msgctxt "@action:button"
+msgid "Up"
+msgstr "Nach oben"
+
+msgctxt "@info accessible %1 is a folder"
+msgid "Folder %1"
+msgstr "Ordner %1"
+
+msgctxt "@label accessible"
+msgid "Files of the ring"
+msgstr "Dateien des Rings"
+
+msgctxt "@info accessible %1 is a file name"
+msgid "%1, only the system can read it"
+msgstr "%1, nur das System kann es lesen"
+
+msgctxt "@info"
+msgid "Only the system can read this"
+msgstr "Nur das System kann es lesen"
+
+msgctxt "@info %1 is a folder"
+msgid "Copies go to %1"
+msgstr "Kopien kommen nach %1"
+
+msgctxt "@action:button"
+msgid "Change Folder…"
+msgstr "Ordner ändern…"
+
+msgctxt "@action:button"
+msgid "Show Copy"
+msgstr "Kopie zeigen"
+
+msgctxt "@action:button"
+msgid "Copying…"
+msgstr "Wird kopiert…"
+
+msgctxt "@action:button"
+msgid "Copy Out"
+msgstr "Herauskopieren"
+
+msgctxt "@title:window"
+msgid "Where to Put the Copies"
+msgstr "Wohin die Kopien sollen"
+
+msgctxt "@title:window"
+msgid "Already There"
+msgstr "Bereits vorhanden"
+
+msgctxt "@info %1 is a file or folder name, %2 a folder"
+msgid "“%1” is already in %2. Keep both, or replace it? A replaced item goes to the Trash."
+msgstr "„%1“ ist bereits in %2. Beide behalten oder ersetzen? Ein ersetztes Objekt kommt in den Papierkorb."
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgctxt "@action:button"
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgctxt "@action:button"
+msgid "Keep Both"
+msgstr "Beide behalten"
+
+msgctxt "@label accessible"
+msgid "Rings, the newest outside"
+msgstr "Ringe, der neueste außen"
+
+msgctxt "@title:window"
+msgid "Rings"
+msgstr "Ringe"
+
+msgctxt "@info"
+msgid "Ring made."
+msgstr "Ring erstellt."
+
+msgctxt "@info"
+msgid "The ring could not be made."
+msgstr "Der Ring konnte nicht erstellt werden."
+
+msgctxt "@info"
+msgid "Going back could not be prepared. The system stays as it is."
+msgstr "Das Zurückkehren konnte nicht vorbereitet werden. Das System bleibt, wie es ist."
+
+msgctxt "@info"
+msgid "The system stays as it is."
+msgstr "Das System bleibt, wie es ist."
+
+msgctxt "@info"
+msgid "Ring deleted."
+msgstr "Ring gelöscht."
+
+msgctxt "@info"
+msgid "The ring could not be deleted."
+msgstr "Der Ring konnte nicht gelöscht werden."
+
+msgctxt "@info"
+msgid "The setting could not be changed."
+msgstr "Die Einstellung konnte nicht geändert werden."
+
+msgctxt "@info"
+msgid "The ring could not be opened."
+msgstr "Der Ring konnte nicht geöffnet werden."
+
+msgctxt "@title"
+msgid "Rings"
+msgstr "Ringe"
+
+msgctxt "@info"
+msgid "%1 ring of the system, the newest outside"
+msgid_plural "%1 rings of the system, the newest outside"
+msgstr[0] "%1 Ring des Systems, der neueste außen"
+msgstr[1] "%1 Ringe des Systems, der neueste außen"
+
+msgctxt "@info"
+msgid "Points in time the system can go back to."
+msgstr "Zeitpunkte, zu denen das System zurückkehren kann."
+
+msgctxt "@action:button"
+msgid "New Ring…"
+msgstr "Neuer Ring…"
+
+msgctxt "@info"
+msgid "Rings are made on an installed system. In this trial session nothing is kept."
+msgstr "Ringe werden auf einem installierten System erstellt. In dieser Testsitzung wird nichts behalten."
+
+msgctxt "@info"
+msgid "Rings need the disk layout @DISTRO_NAME@ sets up when it is installed. This computer's disk is set up differently, so no rings can be made."
+msgstr "Ringe brauchen die Aufteilung der Festplatte, die @DISTRO_NAME@ bei der Installation einrichtet. Die Festplatte dieses Computers ist anders eingerichtet, daher können keine Ringe erstellt werden."
+
+msgctxt "@info %1 is a date and time"
+msgid "The system goes back to the ring of %1 when the computer restarts. The files in your home folder stay as they are."
+msgstr "Das System kehrt beim Neustart des Computers zum Ring vom %1 zurück. Die Dateien in deinem persönlichen Ordner bleiben, wie sie sind."
+
+msgctxt "@action:button"
+msgid "Restart Now"
+msgstr "Jetzt neu starten"
+
+msgctxt "@action:button"
+msgid "Don't Go Back"
+msgstr "Nicht zurückkehren"
+
+msgctxt "@info %1 is a date and time"
+msgid "The computer started from the ring of %1. Changes to the system made now are not kept. To keep this ring, go back to it."
+msgstr "Der Computer wurde vom Ring vom %1 gestartet. Änderungen am System werden jetzt nicht behalten. Um diesen Ring zu behalten, kehre zu ihm zurück."
+
+msgctxt "@info %1 is a date and time"
+msgid "The system went back to the ring of %1. The system as it was before is kept in the ring “Before going back”, if you want to return to it."
+msgstr "Das System ist zum Ring vom %1 zurückgekehrt. Das System, wie es vorher war, ist im Ring „Vor dem Zurückkehren“ gespeichert, falls du dorthin zurückwillst."
+
+msgctxt "@action:button"
+msgid "Show It"
+msgstr "Anzeigen"
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "@info %1 is a percentage"
+msgid "Free space on the disk is below %1%. Rings take part of it. Nothing is deleted without you: choose what to do."
+msgstr "Der freie Speicherplatz liegt unter %1 %. Ringe belegen einen Teil davon. Ohne dich wird nichts gelöscht: Wähle, was passieren soll."
+
+msgctxt "@info %1 and %2 are numbers"
+msgid "There are %1 rings, more than the %2 you chose. Nothing is deleted without you: choose what to do."
+msgstr "Es gibt %1 Ringe, mehr als die %2, die du gewählt hast. Ohne dich wird nichts gelöscht: Wähle, was passieren soll."
+
+msgctxt "@action:button"
+msgid "Delete the Oldest…"
+msgstr "Den ältesten löschen…"
+
+msgctxt "@action:button"
+msgid "Allow Less Free Space"
+msgstr "Weniger freien Speicher zulassen"
+
+msgctxt "@action:button"
+msgid "Allow More Rings"
+msgstr "Mehr Ringe zulassen"
+
+msgctxt "@action:button"
+msgid "Pause Automatic Rings"
+msgstr "Automatische Ringe pausieren"
+
+msgctxt "@info"
+msgid "No rings yet"
+msgstr "Noch keine Ringe"
+
+msgctxt "@info"
+msgid "A ring is made before every update and before important changes to the system. You can make one now, too."
+msgstr "Vor jedem Update und vor wichtigen Änderungen am System wird ein Ring erstellt. Du kannst auch jetzt einen erstellen."
+
+msgctxt "@title:window"
+msgid "New Ring"
+msgstr "Neuer Ring"
+
+msgctxt "@info"
+msgid "A ring keeps the system as it is now, so you can go back to it. It takes a moment and little space. Your home folder is not part of it."
+msgstr "Ein Ring hält das System fest, wie es jetzt ist, damit du dorthin zurückkehren kannst. Das dauert einen Moment und braucht wenig Platz. Dein persönlicher Ordner gehört nicht dazu."
+
+msgctxt "@info:placeholder"
+msgid "A note, for example: before trying a new printer"
+msgstr "Eine Notiz, zum Beispiel: vor dem Testen eines neuen Druckers"
+
+msgctxt "@label accessible"
+msgid "Note"
+msgstr "Notiz"
+
+msgctxt "@action:button"
+msgid "Make Ring"
+msgstr "Ring erstellen"
+
+msgctxt "@title:window %1 is a date and time"
+msgid "Go back to the ring of %1?"
+msgstr "Zum Ring vom %1 zurückkehren?"
+
+msgctxt "@info"
+msgid "The system goes back to how it was then. The computer restarts to do it: apps ask you to save your work first."
+msgstr "Das System kehrt zu dem Stand von damals zurück. Dafür startet der Computer neu: Apps fragen vorher, ob du deine Arbeit speichern willst."
+
+msgctxt "@info"
+msgid "The files in your home folder stay exactly as they are."
+msgstr "Die Dateien in deinem persönlichen Ordner bleiben genau, wie sie sind."
+
+msgctxt "@info %1 is a list of apps"
+msgid "Apps installed after this ring will be gone: %1."
+msgstr "Apps, die nach diesem Ring installiert wurden, sind dann weg: %1."
+
+msgctxt "@info %1 is a list of apps"
+msgid "Apps removed after this ring will be back: %1."
+msgstr "Apps, die nach diesem Ring entfernt wurden, sind dann wieder da: %1."
+
+msgctxt "@info"
+msgid "%1 update made after this ring will be undone."
+msgid_plural "%1 updates made after this ring will be undone."
+msgstr[0] "%1 Update nach diesem Ring wird rückgängig gemacht."
+msgstr[1] "%1 Updates nach diesem Ring werden rückgängig gemacht."
+
+msgctxt "@info"
+msgid "First a ring of the system as it is now is made, so you can come back to it."
+msgstr "Zuerst wird ein Ring des Systems, wie es jetzt ist, erstellt, damit du dorthin zurückkehren kannst."
+
+msgctxt "@action:button"
+msgid "Restart and Go Back"
+msgstr "Neu starten und zurückkehren"
+
+msgctxt "@title:window %1 is a date and time"
+msgid "Delete the ring of %1?"
+msgstr "Den Ring vom %1 löschen?"
+
+msgctxt "@info"
+msgid "You can't go back to this ring afterwards. This can't be undone. The other rings stay."
+msgstr "Danach kannst du nicht mehr zu diesem Ring zurückkehren. Das lässt sich nicht rückgängig machen. Die anderen Ringe bleiben."
+
+msgctxt "@action:button"
+msgid "Delete Ring"
+msgstr "Ring löschen"

@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# At login (ADR-0208): when a driver waits for its Secure Boot key to be
+# approved, say so in plain words and walk the user through it.
+set -u
+
+helper=/usr/libexec/@DISTRO_ID@/driver-key
+"${helper}" check || exit 0
+
+case "${LANG:-}" in
+    it*)
+        title="Un driver aspetta la tua approvazione"
+        body="Per far funzionare il Wi-Fi o la scheda grafica serve approvare una volta la chiave dei driver di questo computer."
+        action="Approva"
+        steps="Riavvia il computer. Comparirà una schermata blu:\n\n1. scegli Enroll MOK\n2. scegli Continue, poi Yes\n3. scrivi questo codice: %s\n4. scegli Reboot\n\nIl codice serve solo una volta."
+        ;;
+    *)
+        title="A driver is waiting for your approval"
+        body="To use the Wi-Fi or the graphics card, approve this computer's driver key once."
+        action="Approve"
+        steps="Restart the computer. A blue screen appears:\n\n1. choose Enroll MOK\n2. choose Continue, then Yes\n3. type this code: %s\n4. choose Reboot\n\nThe code is needed only once."
+        ;;
+esac
+
+choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=dialog-password --action=approve="${action}" --wait "${title}" "${body}" 2>/dev/null)"
+[ "${choice}" = approve ] || exit 0
+code="$(pkexec "${helper}" approve)" || exit 0
+# shellcheck disable=SC2059
+kdialog --title "${title}" --msgbox "$(printf "${steps}" "${code}")"
+exit 0

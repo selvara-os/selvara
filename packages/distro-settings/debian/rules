@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+
+assistant := $(if $(filter pkg.selvara.assistant,$(DEB_BUILD_PROFILES)),ON,OFF)
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DBUILD_ASSISTANT=$(assistant)

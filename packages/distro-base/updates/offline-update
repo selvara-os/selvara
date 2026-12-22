@@ -1,0 +1,288 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# System updates installed while the computer restarts (ADR-0380, ADR-0381).
+#
+# Usage: offline-update run       ExecStart of packagekit-offline-update.service
+#        offline-update cleanup   removes the system a rollback replaced
+#
+# "run" wraps PackageKit's pk-offline-update: it tells the splash what to
+# show in the system's language, takes a Btrfs snapshot of the system,
+# lets pk-offline-update install the prepared update without restarting
+# by itself, and then restarts (or powers off) as the user asked. When the
+# installation fails, the system is put back as it was in the snapshot;
+# the next restart starts the unchanged system. Without Btrfs (or without
+# the /.snapshots subvolume) no snapshot is taken and nothing is rolled
+# back; when the snapshot cannot be taken on a system that has them, the
+# update is not installed (result "no-ring"). The outcome is written to /var/lib/@DISTRO_ID@/update-result for
+# the session to tell the user after login. The snapshot is a ring of the
+# kind "update" (ADR-0465), made and put back by the shared logic of the
+# rings; earlier rings are never deleted here (ADR-0467).
+set -euo pipefail
+
+# shellcheck source=../rings/rings.sh
+. /usr/lib/@DISTRO_ID@/rings.sh
+
+PK_TRIGGER=/system-update
+PK_PREPARED=/var/lib/PackageKit/prepared-update
+PK_ACTION=/var/lib/PackageKit/offline-update-action
+PK_RESULTS=/var/lib/PackageKit/offline-update-competed
+PK_OFFLINE_UPDATE=/usr/libexec/pk-offline-update
+STATE_DIR=/var/lib/@DISTRO_ID@
+RESULT="${STATE_DIR}/update-result"
+CLEANUP="${STATE_DIR}/rollback-cleanup"
+
+log() {
+    printf '%s\n' "offline-update: $*" >&2
+}
+
+# The system's language for the splash texts: the splash runs before any
+# user setting, so the language chosen at installation is used.
+set_language() {
+    local lang=""
+    if [[ -r /etc/default/locale ]]; then
+        lang="$(sed -n 's/^LANG=["]\{0,1\}\([^"]*\)["]\{0,1\}$/\1/p' /etc/default/locale | tail -n 1)"
+    fi
+    if [[ -z "${lang}" && -r /etc/locale.conf ]]; then
+        lang="$(sed -n 's/^LANG=["]\{0,1\}\([^"]*\)["]\{0,1\}$/\1/p' /etc/locale.conf | tail -n 1)"
+    fi
+    export LANG="${lang:-C.UTF-8}"
+    unset LC_ALL LC_MESSAGES LANGUAGE
+    export TEXTDOMAIN=@DISTRO_ID@-update TEXTDOMAINDIR=/usr/share/locale
+}
+
+text() {
+    if command -v gettext >/dev/null 2>&1; then
+        gettext "$1"
+    else
+        printf '%s' "$1"
+    fi
+}
+
+# Messages for the update screen of the splash theme: "<key>:<text>" after
+# a prefix the theme recognises; every other message is ignored there.
+splash() {
+    command -v plymouth >/dev/null 2>&1 || return 0
+    plymouth --ping 2>/dev/null || return 0
+    plymouth display-message --text="@DISTRO_ID@-update:$1:$2" 2>/dev/null || true
+}
+
+splash_texts() {
+    command -v plymouth >/dev/null 2>&1 || return 0
+    plymouth --ping 2>/dev/null || return 0
+    # The theme starts its update screen when the mode changes; the texts
+    # follow, because a mode change starts the theme afresh.
+    plymouth change-mode --updates 2>/dev/null || true
+    local many before after
+    # TRANSLATORS: %1 is a number of minutes, always 2 or more.
+    many="$(text "Installing update. About %1 minutes remaining.")"
+    before="${many%%%1*}"
+    after="${many#*%1}"
+    splash start "$(text "Installing update.")"
+    splash one "$(text "Installing update. About 1 minute remaining.")"
+    splash many-before "${before}"
+    splash many-after "${after}"
+    splash note "$(text "Don't turn off your computer.")"
+}
+
+take_snapshot() {
+    local name=""
+    rings_mount_top || { log "could not reach the rings"; return 1; }
+    if ! name="$(rings_take "${RINGS_TOP}" update "" "")"; then
+        log "could not take a snapshot"
+        rings_umount_top
+        return 1
+    fi
+    rings_umount_top
+    printf '%s\n' "${name}"
+}
+
+# write_result ROOT RESULT [REASON]: REASON is one plain sentence in the
+# system's language, shown by the shell when a scheduled update failed
+# (Nightly 3 Block 0 item 9).
+write_result() {
+    local root="$1" result="$2" reason="${3:-}"
+    install -d -m 0755 "${root}${STATE_DIR}"
+    {
+        printf 'Result=%s\nTime=%s\n' "${result}" "$(date +%s)"
+        [[ -z "${reason}" ]] || printf 'Reason=%s\n' "${reason//$'\n'/ }"
+    } > "${root}${RESULT}.new"
+    chmod 0644 "${root}${RESULT}.new"
+    mv "${root}${RESULT}.new" "${root}${RESULT}"
+}
+
+# Puts the system subvolume back as it was in the snapshot (rings.sh): the
+# running system's subvolume is renamed, a writable copy of the snapshot
+# takes its name, a pending update is removed from it, and the replaced
+# subvolume is deleted at the next start.
+rollback() {
+    local name="$1" reason="$2" root
+    rings_mount_top || return 1
+    if ! rings_replace_root "${RINGS_TOP}" "${name}"; then
+        rings_umount_top
+        return 1
+    fi
+    root="${RINGS_TOP}/${RINGS_ROOT_SV}"
+    write_result "${root}" rolled-back "${reason}"
+    sync -f "${root}"
+    rings_umount_top
+}
+
+# Never an update that takes away a part of @DISTRO_NAME@ (ADR-0711):
+# Settings asks PackageKit before downloading, and this asks APT again,
+# with nothing changed, for exactly the prepared packages. Fails when the
+# update would remove @DISTRO_ID@ or any @DISTRO_ID@-* package.
+keeps_own_packages() {
+    local ids id name version arch native out
+    local -a list specs=()
+    ids="$(sed -n 's/^prepared_ids=//p' "${PK_PREPARED}" 2>/dev/null | head -n 1)"
+    [[ -n "${ids}" ]] || return 0
+    native="$(dpkg --print-architecture)"
+    IFS=',' read -ra list <<< "${ids}"
+    for id in "${list[@]}"; do
+        IFS=';' read -r name version arch _ <<< "${id}"
+        [[ -n "${name}" && -n "${version}" ]] || continue
+        if [[ -z "${arch}" || "${arch}" == all || "${arch}" == "${native}" ]]; then
+            specs+=("${name}=${version}")
+        else
+            specs+=("${name}:${arch}=${version}")
+        fi
+    done
+    (( ${#specs[@]} > 0 )) || return 0
+    # A simulation that fails tells nothing: PackageKit decides, and a
+    # failed installation is rolled back as before.
+    out="$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 install --no-install-recommends "${specs[@]}" 2>&1)" || return 0
+    if grep -Eq '^Remv @DISTRO_ID@(-[^ :]+)?[ :]' <<< "${out}"; then
+        log "the update would remove: $(grep -Eo '^Remv @DISTRO_ID@(-[^ :]+)?' <<< "${out}" | cut -d' ' -f2 | tr '\n' ' ')"
+        return 1
+    fi
+}
+
+# Why PackageKit could not install, in plain words, from the error code it
+# left in its results (pk-enum.c names). TODO(verify): the key ErrorCode in
+# the [PackageKit Offline Update Results] group of PackageKit 1.3.1.
+failure_reason() {
+    local code
+    code="$(sed -n 's/^ErrorCode=//p' "${PK_RESULTS}" 2>/dev/null | head -n 1)"
+    case "${code}" in
+        no-space-on-device)
+            text "There wasn't enough free space to install the update. Remove some files or apps; it will try again later." ;;
+        no-network|package-download-failed|package-corrupt|cannot-fetch-sources)
+            text "Some parts of the update were missing or damaged. They will be downloaded again before the next try." ;;
+        *)
+            text "The installation stopped with an error. It will try again later." ;;
+    esac
+}
+
+finish() {
+    local action="$1" envfile=/boot/efi/EFI/@DISTRO_ID@/grubenv
+    # This start did what it was meant to do and ends by itself: it is not a
+    # start that failed to reach the desktop, so the next start must not
+    # show the boot menu with Safe Graphics selected (ADR-0570).
+    if [[ -e "${envfile}" ]] && command -v grub-editenv >/dev/null 2>&1; then
+        grub-editenv "${envfile}" set boot_pending=0 || log "could not clear the start check in ${envfile}"
+    fi
+    if [[ "${action}" == power-off ]]; then
+        systemctl --no-block poweroff
+    else
+        systemctl --no-block reboot
+    fi
+}
+
+cmd_run() {
+    local link action snapshot="" status=0 failed=0
+    link="$(readlink "${PK_TRIGGER}" 2>/dev/null || true)"
+    # Only PackageKit's own triggers are ours to run; a system upgrade
+    # (prepared-upgrade) is not offered and runs as PackageKit wants.
+    if [[ "${link}" != "${PK_PREPARED}" ]]; then
+        exec "${PK_OFFLINE_UPDATE}"
+    fi
+    action="$(cat "${PK_ACTION}" 2>/dev/null || true)"
+    [[ "${action}" == power-off ]] || action=reboot
+    # pk-offline-update restarts on its own unless the action is "unset";
+    # this script restarts after a rollback instead.
+    printf 'unset' > "${PK_ACTION}"
+
+    set_language
+    splash_texts
+
+    if ! keeps_own_packages; then
+        log "the update was not installed: it would remove parts of the system"
+        rm -f "${PK_TRIGGER}" "${PK_PREPARED}"
+        write_result "" rolled-back "$(text "The update would have removed parts of the system, so it wasn't installed. Your computer wasn't changed.")"
+        splash failed "$(text "The update couldn't be installed. Your computer wasn't changed. We'll try again later.")"
+        sleep 8
+        finish "${action}"
+        return 0
+    fi
+
+    if rings_layout; then
+        # Without its ring the update is not installed: nothing changes
+        # without a way back.
+        if ! snapshot="$(take_snapshot)" || [[ -z "${snapshot}" ]]; then
+            log "the update was not installed: no ring could be made before it"
+            rm -f "${PK_TRIGGER}" "${PK_PREPARED}"
+            write_result "" no-ring
+            splash failed "$(text "The update couldn't be installed. Your computer wasn't changed. We'll try again later.")"
+            sleep 8
+            finish "${action}"
+            return 0
+        fi
+        log "made the ring ${snapshot} before the update"
+        # The apt hook reads it and makes no second ring for this update.
+        install -d -m 0755 "${RINGS_TAKEN_FILE%/*}"
+        printf '%s\n' "${snapshot}" > "${RINGS_TAKEN_FILE}"
+    else
+        log "no snapshot: rings are not possible on this system (${RINGS_REASON})"
+    fi
+
+    rm -f "${PK_RESULTS}"
+    "${PK_OFFLINE_UPDATE}" || status=$?
+    rm -f "${RINGS_TAKEN_FILE}"
+    if (( status != 0 )) || ! grep -qx 'Success=true' "${PK_RESULTS}" 2>/dev/null; then
+        failed=1
+    fi
+
+    local reason=""
+    if (( failed == 0 )); then
+        write_result "" installed
+    elif reason="$(failure_reason)" && [[ -n "${snapshot}" ]] && rollback "${snapshot}" "${reason}"; then
+        log "the update failed; the system was put back as it was in ${snapshot}"
+        splash failed "$(text "The update couldn't be installed. Your computer wasn't changed. We'll try again later.")"
+        sleep 8
+    else
+        log "the update failed and no snapshot could put the system back"
+        # The interrupted installation is completed as far as possible.
+        dpkg --configure -a || true
+        rm -f "${PK_TRIGGER}"
+        write_result "" failed "${reason} $(text "Restart the computer; if something doesn't work, choose the Ring from before the update at startup.")"
+        splash failed "$(text "The update couldn't be installed. We'll try again later.")"
+        sleep 8
+    fi
+    finish "${action}"
+}
+
+cmd_cleanup() {
+    local replaced device top
+    [[ -r "${CLEANUP}" ]] || return 0
+    replaced="$(head -n 1 "${CLEANUP}")"
+    [[ "${replaced}" == /?*-replaced-* && "${replaced}" != */../* ]] || { rm -f "${CLEANUP}"; return 0; }
+    device="$(findmnt -nvo SOURCE /)"
+    top="$(mktemp -d /run/@DISTRO_ID@-update.XXXXXX)"
+    mount -o subvolid=5 "${device}" "${top}" || { rmdir "${top}"; return 1; }
+    if [[ -d "${top}${replaced}" ]]; then
+        btrfs subvolume delete -R "${top}${replaced}" >/dev/null || log "could not delete ${replaced}"
+    fi
+    umount "${top}"
+    rmdir "${top}"
+    rm -f "${CLEANUP}"
+}
+
+case "${1:-}" in
+    run) cmd_run ;;
+    cleanup) cmd_cleanup ;;
+    *)
+        echo "usage: offline-update run|cleanup" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,706 @@
+# Italian translation of @DISTRO_ID@-monitor.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-monitor\n"
+"PO-Revision-Date: 2026-12-04 08:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@item an amount of data per second"
+msgid "%1/s"
+msgstr "%1/s"
+
+msgctxt "@item a percentage"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@item a value that cannot be measured"
+msgid "Not available"
+msgstr "Non disponibile"
+
+msgctxt "@item status of a process"
+msgid "Running"
+msgstr "In esecuzione"
+
+msgctxt "@item status of a process"
+msgid "Paused"
+msgstr "In pausa"
+
+msgctxt "@item status of a process"
+msgid "Ended"
+msgstr "Terminato"
+
+msgctxt "@item status of a process"
+msgid "Waiting for a device"
+msgstr "In attesa di un dispositivo"
+
+msgctxt "@item status of a process"
+msgid "Waiting"
+msgstr "In attesa"
+
+msgctxt "@info"
+msgid "%1 could not be changed. Check that you entered the password, then try again."
+msgstr "Impossibile modificare %1. Controlla di aver inserito la password, poi riprova."
+
+msgctxt "@item a name and how many processes it has"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@title:group"
+msgid "Apps (%1)"
+msgstr "App (%1)"
+
+msgctxt "@title:group"
+msgid "Background processes (%1)"
+msgstr "Processi in background (%1)"
+
+msgctxt "@item priority"
+msgid "Lower"
+msgstr "Bassa"
+
+msgctxt "@item priority"
+msgid "Higher"
+msgstr "Alta"
+
+msgctxt "@item priority"
+msgid "Normal"
+msgstr "Normale"
+
+msgctxt "@item the accounts of the system itself"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@item status of a service"
+msgid "Failed"
+msgstr "Errore"
+
+msgctxt "@item status of a service"
+msgid "Running"
+msgstr "In esecuzione"
+
+msgctxt "@item status of a service"
+msgid "Done"
+msgstr "Completato"
+
+msgctxt "@item status of a service"
+msgid "Stopped"
+msgstr "Fermo"
+
+msgctxt "@item whom a service belongs to"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@item whom a service belongs to"
+msgid "Your session"
+msgstr "La tua sessione"
+
+msgctxt "@item who set up an app to open at sign-in"
+msgid "Added by you"
+msgstr "Aggiunta da te"
+
+msgctxt "@item who set up an app to open at sign-in"
+msgid "Comes with the system"
+msgstr "Inclusa nel sistema"
+
+msgctxt "@item"
+msgid "On"
+msgstr "Attiva"
+
+msgctxt "@item"
+msgid "Off"
+msgstr "Disattivata"
+
+msgctxt "@item status of an app"
+msgid "Open"
+msgstr "Aperta"
+
+msgctxt "@item status of an app"
+msgid "Closed"
+msgstr "Chiusa"
+
+msgctxt "@title the processor"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "@title:group"
+msgid "Use over the last readings"
+msgstr "Utilizzo nelle ultime letture"
+
+msgctxt "@label"
+msgid "Use"
+msgstr "Utilizzo"
+
+msgctxt "@label"
+msgid "Speed"
+msgstr "Velocità"
+
+msgctxt "@item processor speed"
+msgid "%1 GHz"
+msgstr "%1 GHz"
+
+msgctxt "@label"
+msgid "Logical processors"
+msgstr "Processori logici"
+
+msgctxt "@label"
+msgid "Processes"
+msgstr "Processi"
+
+msgctxt "@label processor threads"
+msgid "Threads"
+msgstr "Thread"
+
+msgctxt "@label"
+msgid "Running for"
+msgstr "Acceso da"
+
+msgctxt "@label average number of tasks waiting"
+msgid "Load (1, 5, 15 min)"
+msgstr "Carico (1, 5, 15 min)"
+
+msgctxt "@title"
+msgid "Memory"
+msgstr "Memoria"
+
+msgctxt "@item used of total, percentage"
+msgid "%1 / %2 (%3)"
+msgstr "%1 / %2 (%3)"
+
+msgctxt "@title:group"
+msgid "Memory in use"
+msgstr "Memoria in uso"
+
+msgctxt "@label memory"
+msgid "In use"
+msgstr "In uso"
+
+msgctxt "@label memory"
+msgid "Available"
+msgstr "Disponibile"
+
+msgctxt "@label memory holding recently used files"
+msgid "Cached"
+msgstr "Nella cache"
+
+msgctxt "@label extra memory made by compressing or using disk"
+msgid "Extra memory in use"
+msgstr "Memoria extra in uso"
+
+msgctxt "@item used of total"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+msgctxt "@item"
+msgid "None"
+msgstr "Nessuna"
+
+msgctxt "@title a numbered disk"
+msgid "Disk %1 (%2)"
+msgstr "Disco %1 (%2)"
+
+msgctxt "@title:group"
+msgid "Time busy"
+msgstr "Tempo di attività"
+
+msgctxt "@label"
+msgid "Time busy"
+msgstr "Tempo di attività"
+
+msgctxt "@label"
+msgid "Reading"
+msgstr "Lettura"
+
+msgctxt "@label"
+msgid "Writing"
+msgstr "Scrittura"
+
+msgctxt "@label"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "@label"
+msgid "Removable"
+msgstr "Rimovibile"
+
+msgctxt "@item"
+msgid "Yes"
+msgstr "Sì"
+
+msgctxt "@item"
+msgid "No"
+msgstr "No"
+
+msgctxt "@title a network card"
+msgid "Wi-Fi (%1)"
+msgstr "Wi-Fi (%1)"
+
+msgctxt "@title a network card"
+msgid "Ethernet (%1)"
+msgstr "Ethernet (%1)"
+
+msgctxt "@item data received and sent per second"
+msgid "↓ %1  ↑ %2"
+msgstr "↓ %1  ↑ %2"
+
+msgctxt "@item network card"
+msgid "Not connected"
+msgstr "Non connesso"
+
+msgctxt "@title:group"
+msgid "Received (filled) and sent (line)"
+msgstr "Ricezione (area) e invio (linea)"
+
+msgctxt "@label"
+msgid "Receiving"
+msgstr "In ricezione"
+
+msgctxt "@label"
+msgid "Sending"
+msgstr "In invio"
+
+msgctxt "@label"
+msgid "Received since start-up"
+msgstr "Ricevuti dall’avvio"
+
+msgctxt "@label"
+msgid "Sent since start-up"
+msgstr "Inviati dall’avvio"
+
+msgctxt "@label"
+msgid "Link speed"
+msgstr "Velocità del collegamento"
+
+msgctxt "@item"
+msgid "%1 Mbit/s"
+msgstr "%1 Mbit/s"
+
+msgctxt "@label"
+msgid "Addresses"
+msgstr "Indirizzi"
+
+msgctxt "@title a numbered graphics card"
+msgid "GPU %1"
+msgstr "GPU %1"
+
+msgctxt "@info"
+msgid "The use of this graphics card cannot be measured on this computer."
+msgstr "L’utilizzo di questa scheda grafica non può essere misurato su questo computer."
+
+msgctxt "@label"
+msgid "Graphics memory"
+msgstr "Memoria grafica"
+
+msgctxt "@label"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "@item degrees Celsius"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "@info"
+msgid "%1 keeps your session running. Ending it closes every window at once and signs you out. Unsaved work is lost."
+msgstr "%1 tiene in piedi la tua sessione. Terminandolo si chiudono subito tutte le finestre e vieni disconnesso. Il lavoro non salvato va perso."
+
+msgctxt "@info"
+msgid "%1 draws the desktop. Ending it removes the top bar, the taskbar, the Dock and notifications until it starts again."
+msgstr "%1 disegna la scrivania. Terminandolo spariscono la barra in alto, la barra delle applicazioni, il Dock e le notifiche finché non riparte."
+
+msgctxt "@info"
+msgid "%1 is part of the system. Ending it can stop sound, the network or other things until you restart the computer."
+msgstr "%1 fa parte del sistema. Terminandolo possono smettere di funzionare l’audio, la rete o altro finché non riavvii il computer."
+
+msgctxt "@title:window"
+msgid "End %1?"
+msgstr "Terminare %1?"
+
+msgctxt "@info"
+msgid "%1 could not be ended. You may not have permission: try again and enter the password when asked."
+msgstr "Impossibile terminare %1. Forse non hai il permesso: riprova e inserisci la password quando richiesta."
+
+msgctxt "@info"
+msgid "The priority of %1 could not be changed. Try again and enter the password when asked."
+msgstr "Impossibile cambiare la priorità di %1. Riprova e inserisci la password quando richiesta."
+
+msgctxt "@info"
+msgid "%1 could not be changed. Check that there is free space on the disk."
+msgstr "Impossibile modificare %1. Controlla che ci sia spazio libero sul disco."
+
+msgctxt "@info"
+msgid "\"%1\" could not be opened. Check the name, then try again."
+msgstr "Impossibile aprire \"%1\". Controlla il nome, poi riprova."
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Activity Monitor"
+msgstr "@DISTRO_BRAND@ Monitoraggio attività"
+
+msgctxt "@info"
+msgid "See what is running and how busy the computer is"
+msgstr "Guarda cosa è in esecuzione e quanto è impegnato il computer"
+
+msgctxt "@info:shell"
+msgid "Page to open"
+msgstr "Pagina da aprire"
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "@action:button accessible"
+msgid "Sort by %1"
+msgstr "Ordina per %1"
+
+msgctxt "@info accessible"
+msgid "List"
+msgstr "Elenco"
+
+msgctxt "@info accessible"
+msgid "not available"
+msgstr "non disponibile"
+
+msgctxt "@info accessible"
+msgid "expanded"
+msgstr "espanso"
+
+msgctxt "@info accessible"
+msgid "collapsed"
+msgstr "compresso"
+
+msgctxt "@action:button"
+msgid "Collapse"
+msgstr "Comprimi"
+
+msgctxt "@action:button"
+msgid "Expand"
+msgstr "Espandi"
+
+msgctxt "@info"
+msgid "Nothing matches your search."
+msgstr "Nessun risultato per la ricerca."
+
+msgctxt "@title:window"
+msgid "Activity Monitor"
+msgstr "Monitoraggio attività"
+
+msgctxt "@title page"
+msgid "Processes"
+msgstr "Processi"
+
+msgctxt "@title page"
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgctxt "@title page"
+msgid "App History"
+msgstr "Cronologia app"
+
+msgctxt "@title page"
+msgid "Startup Apps"
+msgstr "App all’avvio"
+
+msgctxt "@title page"
+msgid "Users"
+msgstr "Utenti"
+
+msgctxt "@title page"
+msgid "Details"
+msgstr "Dettagli"
+
+msgctxt "@title page"
+msgid "Services"
+msgstr "Servizi"
+
+msgctxt "@title:column the processor"
+msgid "CPU"
+msgstr "CPU"
+
+msgctxt "@title:column"
+msgid "Memory"
+msgstr "Memoria"
+
+msgctxt "@title:column"
+msgid "Disk"
+msgstr "Disco"
+
+msgctxt "@title:column"
+msgid "Network"
+msgstr "Rete"
+
+msgctxt "@title:column process number"
+msgid "PID"
+msgstr "PID"
+
+msgctxt "@title:column"
+msgid "Status"
+msgstr "Stato"
+
+msgctxt "@title:column"
+msgid "User"
+msgstr "Utente"
+
+msgctxt "@title:column processor threads"
+msgid "Threads"
+msgstr "Thread"
+
+msgctxt "@title:column"
+msgid "Priority"
+msgstr "Priorità"
+
+msgctxt "@title:column"
+msgid "Started as"
+msgstr "Avviato come"
+
+msgctxt "@title:column"
+msgid "Description"
+msgstr "Descrizione"
+
+msgctxt "@title:column whom it belongs to"
+msgid "Belongs to"
+msgstr "Appartiene a"
+
+msgctxt "@title:column"
+msgid "Added by"
+msgstr "Aggiunta da"
+
+msgctxt "@title:column"
+msgid "At sign-in"
+msgstr "All’accesso"
+
+msgctxt "@title:column"
+msgid "Processor time"
+msgstr "Tempo di CPU"
+
+msgctxt "@title:column"
+msgid "Disk read"
+msgstr "Letti da disco"
+
+msgctxt "@title:column"
+msgid "Disk written"
+msgstr "Scritti su disco"
+
+msgctxt "@title:column"
+msgid "Most memory"
+msgstr "Memoria massima"
+
+msgctxt "@info"
+msgid "— means not available: network use of each program cannot be measured here, and disk use only of your own programs."
+msgstr "— significa non disponibile: qui non si può misurare l’uso di rete di ogni programma, e l’uso del disco solo per i tuoi programmi."
+
+msgctxt "@info"
+msgid "Counted since each app was opened, for the apps seen while this window was open. Nothing is recorded while it is closed. Network use is not available."
+msgstr "Conteggiato da quando ogni app è stata aperta, per le app viste mentre questa finestra era aperta. Quando è chiusa non viene registrato nulla. L’uso della rete non è disponibile."
+
+msgctxt "@info"
+msgid "These apps open by themselves when you sign in. Changes apply from the next time you sign in."
+msgstr "Queste app si aprono da sole quando accedi. Le modifiche valgono dal prossimo accesso."
+
+msgctxt "@info"
+msgid "Parts of the system that work in the background. Stopping one can switch off a feature."
+msgstr "Parti del sistema che lavorano dietro le quinte. Fermarne una può disattivare una funzione."
+
+msgctxt "@title:window"
+msgid "Force %1 to stop?"
+msgstr "Forzare l’arresto di %1?"
+
+msgctxt "@info"
+msgid "It stops at once and unsaved work in it is lost."
+msgstr "Si ferma subito e il lavoro non salvato va perso."
+
+msgctxt "@action:button"
+msgid "Force Stop"
+msgstr "Forza arresto"
+
+msgctxt "@action:button"
+msgid "End Anyway"
+msgstr "Termina comunque"
+
+msgctxt "@title:window"
+msgid "Run New Task"
+msgstr "Esegui nuova attività"
+
+msgctxt "@info"
+msgid "Type the name of a program, a folder, a file or a web address."
+msgstr "Scrivi il nome di un programma, di una cartella, di un file o un indirizzo web."
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@info"
+msgid "Nothing with that name was found. Check the spelling, or type the full location of the file."
+msgstr "Non è stato trovato nulla con questo nome. Controlla come è scritto, o scrivi la posizione completa del file."
+
+msgctxt "@info"
+msgid "Features that depend on it can stop working until it runs again."
+msgstr "Le funzioni che ne dipendono possono smettere di funzionare finché non riparte."
+
+msgctxt "@title:window"
+msgid "Stop %1?"
+msgstr "Fermare %1?"
+
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Ferma"
+
+msgctxt "@title:window"
+msgid "Restart %1?"
+msgstr "Riavviare %1?"
+
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "Riavvia"
+
+msgctxt "@title:window"
+msgid "Something went wrong"
+msgstr "Qualcosa è andato storto"
+
+msgctxt "@title:window"
+msgid "%1 did not close"
+msgstr "%1 non si è chiuso"
+
+msgctxt "@info"
+msgid "You can force it to stop. Unsaved work in it is lost."
+msgstr "Puoi forzarne l’arresto. Il lavoro non salvato va perso."
+
+msgctxt "@info accessible"
+msgid "Pages"
+msgstr "Pagine"
+
+msgctxt "@info:placeholder"
+msgid "Type a name or PID"
+msgstr "Scrivi un nome o un PID"
+
+msgctxt "@info:placeholder"
+msgid "Type a name"
+msgstr "Scrivi un nome"
+
+msgctxt "@info accessible"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "@action:button"
+msgid "Run New Task"
+msgstr "Esegui nuova attività"
+
+msgctxt "@action:button"
+msgid "End Task"
+msgstr "Termina attività"
+
+msgctxt "@action:button"
+msgid "Normal Priority"
+msgstr "Priorità normale"
+
+msgctxt "@action:button"
+msgid "Lower Priority"
+msgstr "Priorità bassa"
+
+msgctxt "@action:button"
+msgid "Turn On"
+msgstr "Attiva"
+
+msgctxt "@action:button"
+msgid "Turn Off"
+msgstr "Disattiva"
+
+msgctxt "@action:button"
+msgid "Start"
+msgstr "Avvia"
+
+msgctxt "@action:button accessible"
+msgid "More options"
+msgstr "Altre opzioni"
+
+msgctxt "@info"
+msgid "No apps have been seen yet."
+msgstr "Non è ancora stata vista nessuna app."
+
+msgctxt "@info"
+msgid "No apps open at sign-in."
+msgstr "Nessuna app si apre all’accesso."
+
+msgctxt "@info"
+msgid "Reading…"
+msgstr "Lettura in corso…"
+
+msgctxt "@action:button"
+msgid "Login Items Settings"
+msgstr "Impostazioni elementi di accesso"
+
+msgctxt "@title:menu"
+msgid "Update Speed"
+msgstr "Frequenza di aggiornamento"
+
+msgctxt "@option:radio"
+msgid "Update every second"
+msgstr "Aggiorna ogni secondo"
+
+msgctxt "@option:radio"
+msgid "Update every 2 seconds"
+msgstr "Aggiorna ogni 2 secondi"
+
+msgctxt "@option:radio"
+msgid "Update every 5 seconds"
+msgstr "Aggiorna ogni 5 secondi"
+
+msgctxt "@action:inmenu"
+msgid "End Task"
+msgstr "Termina attività"
+
+msgctxt "@action:inmenu"
+msgid "Force Stop…"
+msgstr "Forza arresto…"
+
+msgctxt "@action:inmenu"
+msgid "Normal Priority"
+msgstr "Priorità normale"
+
+msgctxt "@action:inmenu"
+msgid "Lower Priority"
+msgstr "Priorità bassa"
+
+msgctxt "@action:inmenu"
+msgid "Turn On"
+msgstr "Attiva"
+
+msgctxt "@action:inmenu"
+msgid "Turn Off"
+msgstr "Disattiva"
+
+msgctxt "@action:inmenu"
+msgid "Stop…"
+msgstr "Ferma…"
+
+msgctxt "@action:inmenu"
+msgid "Start"
+msgstr "Avvia"
+
+msgctxt "@action:inmenu"
+msgid "Copy Name"
+msgstr "Copia nome"
+
+msgctxt "@info accessible"
+msgid "Resources"
+msgstr "Risorse"
+
+msgctxt "@option:check"
+msgid "Each processor"
+msgstr "Ogni processore"
+
+msgctxt "@item processor number and use"
+msgid "%1: %2%"
+msgstr "%1: %2%"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Chiudi"

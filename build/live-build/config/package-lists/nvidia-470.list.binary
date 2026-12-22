@@ -1,0 +1,18 @@
+# Packages on the live medium, not in the live system (ADR-0310): the parts
+# of Debian 13 that NVIDIA's 470 driver needs and the live system lacks, so
+# the installer installs it on Kepler computers without a network. The 470
+# packages themselves (Debian unstable, ADR-0258) are added to the medium's
+# pool by build-iso.sh and 0160-@DISTRO_ID@-driver-pool.hook.binary.
+#if ARCHITECTURES amd64
+update-glx
+glx-alternative-mesa
+glx-alternative-nvidia
+glx-diversions
+nvidia-installer-cleanup
+nvidia-support
+nvidia-kernel-common
+nvidia-modprobe
+nvidia-egl-common
+nvidia-vulkan-common
+libnvidia-egl-wayland1
+#endif

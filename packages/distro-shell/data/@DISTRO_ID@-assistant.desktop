@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=@DISTRO_BRAND@ Assistant
+GenericName=AI Assistant
+Comment=Ask questions with an optional AI provider
+Exec=@DISTRO_ID@-assistant
+Icon=help-browser
+Terminal=false
+Categories=Utility;
+Keywords=assistant;chat;AI;Selvara;
+StartupNotify=true

@@ -1,0 +1,214 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: channel list | status | set CHANNEL      (set: through pkexec)
+# The update channel switch of Settings > Software Update. Channels go from
+# the least steady to the steadiest: nightly, beta, stable. A computer only
+# keeps the newer versions it already has, whichever way it moves: it never
+# installs an older version of a package:
+#  - Nightly is the nightly source next to the shipped one (see
+#    @DISTRO_ID@-nightly); leaving it removes that file.
+#  - Stable is one more source of the same address and key, suite "stable".
+#    The Beta source the system ships is a conffile of @DISTRO_ID@-apt-source
+#    and is not edited; instead a preferences file gives the Beta and the
+#    nightly suites priority 1, so APT takes the stable suite's versions.
+#    APT never installs an older version of a package unless its priority is
+#    above 1000 (apt_preferences(5)), and no priority above 1000 is ever
+#    written: what is newer than the stable suite stays until it catches up.
+# Which channels exist is read from the lists APT already fetched with the
+# normal update check (the suite lists @DISTRO_ID@-base); nothing is
+# downloaded here.
+# "list" prints one line per channel the computer can show, the current one
+# and the others that exist (steadier or less steady, Nightly 4 item 35: a
+# computer that went to Beta can go back to Nightly): "<channel>
+# current|next|earlier behind|level".
+# "behind" means the channel's version of @DISTRO_ID@-base is older than the
+# installed one, so the computer waits for the channel to catch up.
+set -eu
+
+TEXTDOMAIN=@DISTRO_ID@-nightly
+TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN TEXTDOMAINDIR
+
+dir=/etc/apt/sources.list.d
+shipped=${dir}/@DISTRO_ID@.sources
+nightly=${dir}/@DISTRO_ID@-nightly.sources
+stable=${dir}/@DISTRO_ID@-stable.sources
+pref=/etc/apt/preferences.d/@DISTRO_ID@-channel.pref
+base=@DISTRO_ID@-base
+order="nightly beta stable"
+
+say() {
+    gettext "$1"
+    printf '\n'
+}
+
+field() {
+    sed -n "s/^$1: *//p" "$2" | head -n 1
+}
+
+active() {
+    [ -f "$1" ] && ! grep -q '^Enabled: *no' "$1"
+}
+
+# The first part of the Beta suite's name, "canopy" in "canopy-beta".
+codename() {
+    suites=$(field Suites "$shipped" 2>/dev/null || true)
+    case "$suites" in
+        *-beta) printf '%s' "${suites%-beta}" ;;
+    esac
+}
+
+suite_of() {
+    case "$1" in
+        nightly) printf '%s-nightly' "$(codename)" ;;
+        beta) printf '%s-beta' "$(codename)" ;;
+        stable) printf 'stable' ;;
+    esac
+}
+
+current() {
+    if active "$nightly" && grep -q '^Suites: .*-nightly' "$nightly"; then
+        echo nightly
+    elif active "$stable"; then
+        echo stable
+    else
+        case "$(field Suites "$shipped" 2>/dev/null || true)" in
+            *-beta) echo beta ;;
+            stable) echo stable ;;
+            *) echo unknown ;;
+        esac
+    fi
+}
+
+rank() {
+    n=0
+    for c in $order; do
+        [ "$c" = "$1" ] && { echo "$n"; return; }
+        n=$((n + 1))
+    done
+    echo -1
+}
+
+# The newest version of the base package the lists have for a suite, empty
+# when the suite's lists are not there or do not have it. LC_ALL=C keeps the
+# output format of apt-cache.
+version_in() {
+    [ -n "$1" ] || return 0
+    LC_ALL=C apt-cache madison "$base" 2>/dev/null | awk -F ' *\\| *' -v suite="$1" '
+        { split($3, part, " "); split(part[2], s, "/")
+          if (s[1] == suite) { print $2; exit } }'
+}
+
+installed_version() {
+    dpkg-query -W -f '${Version}' "$base" 2>/dev/null || true
+}
+
+is_behind() {
+    have=$(installed_version)
+    there=$(version_in "$(suite_of "$1")")
+    [ -n "$have" ] && [ -n "$there" ] && dpkg --compare-versions "$have" gt "$there"
+}
+
+do_list() {
+    cur=$(current)
+    [ "$cur" != unknown ] || exit 1
+    cur_rank=$(rank "$cur")
+    for c in $order; do
+        if [ "$c" = "$cur" ]; then
+            kind=current
+        elif [ "$(rank "$c")" -gt "$cur_rank" ] && [ -n "$(version_in "$(suite_of "$c")")" ]; then
+            kind=next
+        elif [ "$(rank "$c")" -lt "$cur_rank" ] && [ -n "$(codename)" ]; then
+            # An earlier channel is always offered: its lists are not fetched
+            # while it is off (APT drops the lists of a source that is gone),
+            # so they cannot be the test; the next update check fetches them.
+            kind=earlier
+        else
+            continue
+        fi
+        if is_behind "$c"; then state=behind; else state=level; fi
+        printf '%s %s %s\n' "$c" "$kind" "$state"
+    done
+}
+
+do_set() {
+    target=${1:-}
+    if [ "$(id -u)" != 0 ]; then
+        say "This needs administrator rights. You may be asked for your password."
+        exit 1
+    fi
+    if [ "$(rank "$target")" -lt 0 ]; then
+        say "That channel doesn't exist. Nothing was changed."
+        exit 2
+    fi
+    cur=$(current)
+    if [ "$cur" = unknown ]; then
+        say "This computer doesn't follow a channel that can be changed. Nothing was changed."
+        exit 1
+    fi
+    if [ "$target" = "$cur" ]; then
+        say "You are already on this channel."
+        return 0
+    fi
+    if [ "$(rank "$target")" -gt "$(rank "$cur")" ] && [ -z "$(version_in "$(suite_of "$target")")" ]; then
+        say "That channel isn't ready yet. Nothing was changed."
+        exit 1
+    fi
+    case "$target" in
+        nightly)
+            # Back to the earliest channel: the stable source and its
+            # preferences go, the nightly source is written next to the
+            # shipped one.
+            rm -f "$stable" "$pref"
+            suites=$(field Suites "$shipped")
+            {
+                printf '# Written by @DISTRO_ID@ (update channel). Not edited by hand.\n'
+                printf 'Types: deb\n'
+                printf 'URIs: %s\n' "$(field URIs "$shipped")"
+                printf 'Suites: %s-nightly\n' "${suites%-beta}"
+                printf 'Components: %s\n' "$(field Components "$shipped")"
+                printf 'Signed-By: %s\n' "$(field Signed-By "$shipped")"
+            } > "$nightly.new"
+            mv "$nightly.new" "$nightly"
+            ;;
+        beta)
+            rm -f "$nightly" "$stable" "$pref"
+            ;;
+        stable)
+            {
+                printf '# Written by @DISTRO_ID@ (update channel). Not edited by hand.\n'
+                printf 'Types: deb\n'
+                printf 'URIs: %s\n' "$(field URIs "$shipped")"
+                printf 'Suites: stable\n'
+                printf 'Components: %s\n' "$(field Components "$shipped")"
+                printf 'Signed-By: %s\n' "$(field Signed-By "$shipped")"
+            } > "$stable.new"
+            mv "$stable.new" "$stable"
+            {
+                printf '# Written by @DISTRO_ID@ (update channel). Not edited by hand.\n'
+                printf '# Priority 1: the earlier channels are used only for what the stable\n'
+                printf '# one does not have. Never above 1000, so nothing is made older.\n'
+                for c in nightly beta; do
+                    s=$(suite_of "$c")
+                    [ "$s" != "-$c" ] || continue
+                    printf '\nPackage: *\nPin: release n=%s\nPin-Priority: 1\n' "$s"
+                done
+            } > "$pref.new"
+            mv "$pref.new" "$pref"
+            rm -f "$nightly"
+            ;;
+    esac
+    say "The update channel was changed."
+}
+
+case "${1:-}" in
+    list) do_list ;;
+    status) current ;;
+    set) do_set "${2:-}" ;;
+    *)
+        # shellcheck disable=SC2059
+        printf "$(gettext "Usage: %s list | status | set CHANNEL")\n" channel >&2
+        exit 2
+        ;;
+esac

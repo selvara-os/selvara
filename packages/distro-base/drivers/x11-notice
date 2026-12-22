@@ -1,0 +1,106 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# At every login in the X11 session (ADR-0209): says that this is the
+# compatibility mode, what it limits and why it is in use. A click opens
+# Settings > About > X11 compatibility mode; "Don't show again" hides the
+# notification, never the page.
+set -u
+
+[ "${XDG_SESSION_TYPE:-}" = x11 ] || exit 0
+# The basic graphics start has its own notice (graphics-check, ADR-0570).
+grep -qw nomodeset /proc/cmdline 2>/dev/null && exit 0
+conf=@DISTRO_ID@rc
+[ "$(kreadconfig6 --file "${conf}" --group X11Notice --key Hide)" = true ] && exit 0
+
+gpu=""
+emergency=""
+if [ -r /etc/@DISTRO_ID@/x11-reason ]; then
+    gpu="$(sed -n 's/^gpu=//p' /etc/@DISTRO_ID@/x11-reason | head -n1 | tr -cd '[:print:]')"
+    # The emergency fallback (graphics-session, ADR-0209).
+    emergency="$(sed -n 's/^emergency=//p' /etc/@DISTRO_ID@/x11-reason | head -n1 | tr -cd 'a-z-')"
+fi
+
+lang="${LANGUAGE:-${LANG:-en}}"
+case "${lang}" in
+    it*)
+        title="Stai usando la modalità di compatibilità X11"
+        body="Il supporto X11 è in beta: alcune protezioni della privacy, i gesti del touchpad e la scala per ogni monitor sono limitati."
+        auto="Motivo: scheda grafica non supportata dal sistema grafico moderno (%s)"
+        manual="Motivo: scelto all'accesso"
+        soft="Motivo: la modalità normale funzionava senza la scheda grafica (%s). Torna da sola appena cambia il driver grafico, per esempio dopo un aggiornamento."
+        failed="Motivo: la modalità normale non riusciva ad avviarsi con questa scheda grafica (%s). Torna da sola appena cambia il driver grafico, per esempio dopo un aggiornamento."
+        open="Spiegazione"
+        hide="Non mostrare più"
+        ;;
+    fr*)
+        title="Vous utilisez le mode de compatibilité X11"
+        body="La prise en charge de X11 est en bêta : certaines protections de la vie privée, les gestes du pavé tactile et l'échelle par écran sont limités."
+        auto="Raison : carte graphique non prise en charge par le système d'affichage moderne (%s)"
+        manual="Raison : choisi à la connexion"
+        soft="Raison : le mode habituel fonctionnait sans la carte graphique (%s). Il revient de lui-même dès que le pilote graphique change, par exemple après une mise à jour."
+        failed="Raison : le mode habituel ne pouvait pas démarrer avec cette carte graphique (%s). Il revient de lui-même dès que le pilote graphique change, par exemple après une mise à jour."
+        open="Explication"
+        hide="Ne plus afficher"
+        ;;
+    de*)
+        title="Du verwendest den X11-Kompatibilitätsmodus"
+        body="Die X11-Unterstützung ist in der Beta: Einige Datenschutzfunktionen, Touchpad-Gesten und die Skalierung pro Bildschirm sind eingeschränkt."
+        auto="Grund: Grafikkarte wird vom modernen Anzeigesystem nicht unterstützt (%s)"
+        manual="Grund: bei der Anmeldung gewählt"
+        soft="Grund: Der normale Modus lief ohne die Grafikkarte (%s). Er kommt von selbst zurück, sobald sich der Grafiktreiber ändert, zum Beispiel nach einem Update."
+        failed="Grund: Der normale Modus konnte mit dieser Grafikkarte nicht starten (%s). Er kommt von selbst zurück, sobald sich der Grafiktreiber ändert, zum Beispiel nach einem Update."
+        open="Erklärung"
+        hide="Nicht mehr anzeigen"
+        ;;
+    es*)
+        title="Estás usando el modo de compatibilidad X11"
+        body="La compatibilidad con X11 está en beta: algunas protecciones de privacidad, los gestos del panel táctil y la escala por monitor son limitados."
+        auto="Motivo: tarjeta gráfica no compatible con el sistema gráfico moderno (%s)"
+        manual="Motivo: elegido al iniciar sesión"
+        soft="Motivo: el modo habitual funcionaba sin la tarjeta gráfica (%s). Vuelve solo en cuanto cambie el controlador gráfico, por ejemplo tras una actualización."
+        failed="Motivo: el modo habitual no podía iniciarse con esta tarjeta gráfica (%s). Vuelve solo en cuanto cambie el controlador gráfico, por ejemplo tras una actualización."
+        open="Explicación"
+        hide="No volver a mostrar"
+        ;;
+    nl*)
+        title="Je gebruikt de X11-compatibiliteitsmodus"
+        body="X11-ondersteuning is in bèta: sommige privacybescherming, touchpadgebaren en schaling per beeldscherm zijn beperkt."
+        auto="Reden: grafische kaart niet ondersteund door het moderne weergavesysteem (%s)"
+        manual="Reden: gekozen bij het aanmelden"
+        soft="Reden: de gewone modus draaide zonder de videokaart (%s). Hij komt vanzelf terug zodra het grafische stuurprogramma verandert, bijvoorbeeld na een update."
+        failed="Reden: de gewone modus kon niet starten met deze videokaart (%s). Hij komt vanzelf terug zodra het grafische stuurprogramma verandert, bijvoorbeeld na een update."
+        open="Uitleg"
+        hide="Niet meer tonen"
+        ;;
+    *)
+        title="You are using the X11 compatibility mode"
+        body="X11 support is in beta; some privacy protections, touchpad gestures and per-monitor scaling are limited."
+        auto="Reason: graphics card not supported by the modern display system (%s)"
+        manual="Reason: chosen at login"
+        soft="Reason: the usual mode ran without the graphics card (%s). It comes back by itself as soon as the graphics driver changes, for example after an update."
+        failed="Reason: the usual mode could not start on this graphics card (%s). It comes back by itself as soon as the graphics driver changes, for example after an update."
+        open="Explanation"
+        hide="Don't show again"
+        ;;
+esac
+case "${emergency}" in
+    no-acceleration) auto="${soft}" ;;
+    wayland-failed) auto="${failed}" ;;
+esac
+if [ -n "${gpu}" ]; then
+    # shellcheck disable=SC2059
+    reason="$(printf "${auto}" "${gpu}")"
+else
+    reason="${manual}"
+fi
+
+choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=video-display \
+    --action=default="${open}" --action=open="${open}" --action=hide="${hide}" \
+    --wait "${title}" "${body}
+${reason}" 2>/dev/null)"
+case "${choice}" in
+    default|open) exec @DISTRO_ID@-settings kcm_@DISTRO_ID@_x11 ;;
+    hide) kwriteconfig6 --file "${conf}" --group X11Notice --key Hide --type bool true ;;
+esac
+exit 0

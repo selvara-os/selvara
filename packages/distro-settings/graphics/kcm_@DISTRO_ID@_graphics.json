@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Which graphics card each app uses",
+        "Description[de]": "Welche Grafikkarte jede App verwendet",
+        "Description[es]": "Qué tarjeta gráfica usa cada aplicación",
+        "Description[fr]": "Quelle carte graphique chaque application utilise",
+        "Description[it]": "Quale scheda video usa ogni app",
+        "Description[nl]": "Welke videokaart elke app gebruikt",
+        "Icon": "video-display",
+        "Name": "Graphics",
+        "Name[de]": "Grafik",
+        "Name[es]": "Gráficos",
+        "Name[fr]": "Graphismes",
+        "Name[it]": "Grafica",
+        "Name[nl]": "Grafisch"
+    },
+    "X-KDE-Keywords": "graphics,graphics card,gpu,dedicated,integrated,performance,power saving,games",
+    "X-KDE-Keywords[it]": "grafica,scheda video,gpu,dedicata,integrata,prestazioni,risparmio energetico,giochi",
+    "X-KDE-System-Settings-Parent-Category": "hardware",
+    "X-KDE-Weight": 35
+}

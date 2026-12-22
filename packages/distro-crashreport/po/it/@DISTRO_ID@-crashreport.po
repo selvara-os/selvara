@@ -1,0 +1,90 @@
+# Italian translation of the @DISTRO_NAME@ crash reports.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-crashreport\n"
+"PO-Revision-Date: 2026-11-12 05:15+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title application name"
+msgid "Crash Reports"
+msgstr "Segnalazione crash"
+
+msgctxt "@title %1 is a program name"
+msgid "%1 quit unexpectedly"
+msgstr "%1 si è chiuso inaspettatamente"
+
+msgctxt "@info"
+msgid "You can look at the report and decide whether to send it to the developers."
+msgstr "Puoi guardare il rapporto e decidere se inviarlo agli sviluppatori."
+
+msgctxt "@action:button"
+msgid "Review Report…"
+msgstr "Rivedi rapporto…"
+
+msgctxt "@info"
+msgid "No stack trace was recorded for this crash."
+msgstr "Per questo crash non è stato registrato alcuno stack trace."
+
+msgctxt "@title %1 is a program name, %2 a signal name such as SIGSEGV"
+msgid "Crash: %1 (%2)"
+msgstr "Crash: %1 (%2)"
+
+msgctxt "@info"
+msgid "not from a package"
+msgstr "non proviene da un pacchetto"
+
+msgctxt "@info"
+msgid "(The report was shortened to fit.)"
+msgstr "(Il rapporto è stato accorciato per starci.)"
+
+msgctxt "@title:window"
+msgid "Crash Report"
+msgstr "Rapporto di crash"
+
+msgctxt "@info"
+msgid "This is everything the report contains. Remove anything you do not want to share. Open in Browser shows it as a new issue on the project's tracker, where you can still change it before submitting; nothing is sent from here."
+msgstr "Questo è tutto ciò che il rapporto contiene. Togli quello che non vuoi condividere. Apri nel browser lo mostra come nuova segnalazione sul tracker del progetto, dove puoi ancora modificarlo prima di inviarlo; da qui non viene inviato nulla."
+
+msgctxt "@label accessible name"
+msgid "Report title"
+msgstr "Titolo del rapporto"
+
+msgctxt "@label accessible name"
+msgid "Report text"
+msgstr "Testo del rapporto"
+
+msgctxt "@action:button"
+msgid "Don't Send"
+msgstr "Non inviare"
+
+msgctxt "@action:button"
+msgid "Open in Browser"
+msgstr "Apri nel browser"
+
+msgctxt "@info"
+msgid "Reading the crash details…"
+msgstr "Lettura dei dettagli del crash…"
+
+msgctxt "@info"
+msgid "The function names could not be added. Check the internet connection and try again."
+msgstr "Non è stato possibile aggiungere i nomi delle funzioni. Controlla la connessione a internet e riprova."
+
+msgctxt "@info"
+msgid "The report shows only addresses where the program has no function names. Adding them downloads a small set of files from the update site, once, and only if you press the button."
+msgstr "Il rapporto mostra solo indirizzi dove il programma non ha i nomi delle funzioni. Aggiungerli scarica una piccola serie di file dal sito degli aggiornamenti, una sola volta e solo se premi il pulsante."
+
+msgctxt "@action:button"
+msgid "Adding Function Names…"
+msgstr "Aggiunta dei nomi delle funzioni…"
+
+msgctxt "@action:button"
+msgid "Add Function Names"
+msgstr "Aggiungi i nomi delle funzioni"

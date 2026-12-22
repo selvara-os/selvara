@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=@DISTRO_NAME@
+Comment=@DISTRO_NAME@ desktop
+# Plasma's own startup with our shell instead of plasmashell: SDDM sets
+# DESKTOP_SESSION to this file's name, which the shell unit and the
+# plasmashell drop-in check (ADR-0109).
+Exec=/usr/lib/@CMAKE_LIBRARY_ARCHITECTURE@/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+TryExec=/usr/bin/startplasma-wayland
+DesktopNames=KDE

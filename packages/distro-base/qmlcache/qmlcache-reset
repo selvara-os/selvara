@@ -1,0 +1,37 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Run by @DISTRO_ID@-qmlcache.service at the start of every session and
+# whenever the installed packages change (Nightly 2.1). Qt keeps compiled QML
+# in ~/.cache/<app>/qmlcache, keyed on the source path, its mtime and size.
+# Debian builds clamp file mtimes (SOURCE_DATE_EPOCH), so after an update the
+# key can still match and a stale compiled unit is loaded: the app crashes
+# on opening. When the installed @DISTRO_NAME@ packages differ from the
+# stamp left by the last run, every QML cache in ~/.cache is deleted before
+# any app starts: KDE processes (KWin, the logout and lock screens, the portal
+# dialogs) load @DISTRO_NAME@ QML too, so their caches can be stale as well.
+# Qt rebuilds each cache on the next start.
+set -eu
+
+id=@DISTRO_ID@
+cache=${XDG_CACHE_HOME:-${HOME}/.cache}
+stampfile=${cache}/${id}-qmlcache-stamp
+
+# dpkg rewrites the .list file of a package each time it is installed, so
+# the modification times change with any update of any of our packages.
+current=$(stat -c %Y /var/lib/dpkg/info/"${id}"-*.list /usr/lib/os-release 2>/dev/null | cksum)
+
+old=
+if [ -r "${stampfile}" ]; then
+    IFS= read -r old < "${stampfile}" || true
+fi
+[ "${old}" = "${current}" ] && exit 0
+
+for dir in "${cache}"/*/qmlcache; do
+    [ -d "${dir}" ] && rm -rf "${dir}"
+done
+
+mkdir -p "${cache}"
+printf '%s\n' "${current}" > "${stampfile}.new"
+mv -f "${stampfile}.new" "${stampfile}"

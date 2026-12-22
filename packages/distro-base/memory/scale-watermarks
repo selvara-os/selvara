@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Keeps the kernel's reclaim watermarks as far apart as on a 4 GiB machine
+# (ADR-0650). vm.watermark_scale_factor sets the distance between the min,
+# low and high watermarks in ten-thousandths of the memory; 125 (in
+# 60-@DISTRO_ID@-memory.conf, ADR-0173) was measured on 4 GB: about 50 MiB
+# per step. The same fraction on 32 GB is 400 MiB per step, kept free by
+# kswapd and never counted as available, so on more memory the factor
+# shrinks to keep the 4 GiB distance: 125 * 4 GiB / MemTotal, within the
+# kernel's default of 10 and 125. Machines of 4 GB and less keep 125.
+#
+# Usage: scale-watermarks          sets the factor (as root, at boot)
+#        scale-watermarks --print  prints it only
+# For tests, SCALE_WATERMARKS_MEMINFO names a file read instead of
+# /proc/meminfo.
+set -euo pipefail
+
+BASE=125
+FLOOR=10
+REFERENCE_KB=$((4 * 1024 * 1024))
+
+mem_kb="$(awk '/^MemTotal:/ {print $2}' "${SCALE_WATERMARKS_MEMINFO:-/proc/meminfo}")"
+if ! [[ "${mem_kb}" =~ ^[0-9]+$ ]] || (( mem_kb == 0 )); then
+    echo "scale-watermarks: no MemTotal" >&2
+    exit 1
+fi
+factor=$(( BASE * REFERENCE_KB / mem_kb ))
+(( factor <= BASE )) || factor=${BASE}
+(( factor >= FLOOR )) || factor=${FLOOR}
+
+if [[ "${1:-}" == --print ]]; then
+    echo "${factor}"
+    exit 0
+fi
+echo "${factor}" > /proc/sys/vm/watermark_scale_factor
+echo "scale-watermarks: vm.watermark_scale_factor=${factor} for MemTotal ${mem_kb} kB"

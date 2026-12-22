@@ -1,0 +1,9 @@
+# Packages on the live medium, not in the live system (ADR-0938): Broadcom's
+# Wi-Fi driver and what building it needs and the live system lacks, so the
+# installer can install it, without a network, on a computer with an adapter
+# that only this driver supports (wifi-install). It is built there for kernel
+# 6.12 only; it does not build for the newer kernel of the image.
+#if ARCHITECTURES amd64
+broadcom-sta-dkms
+dkms
+#endif

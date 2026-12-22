@@ -1,0 +1,74 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: set-browser ROOT APP-ID
+# Makes APP-ID the web browser of the system installed in ROOT (ADR-0206).
+# LibreWolf comes with the image. Another browser is installed from Flathub
+# into ROOT's system Flatpak installation, made the default, and LibreWolf
+# is removed; without a connection LibreWolf stays and remains the default,
+# so the new system always has a browser. Never fails the installation.
+set -u
+
+root="$1"
+app="$2"
+librewolf=io.gitlab.librewolf-community
+log() { echo "set-browser: $*"; }
+
+set_default() {
+    mkdir -p "${root}/etc/xdg"
+    cat > "${root}/etc/xdg/mimeapps.list" <<LIST
+[Default Applications]
+x-scheme-handler/http=$1.desktop
+x-scheme-handler/https=$1.desktop
+text/html=$1.desktop
+application/xhtml+xml=$1.desktop
+LIST
+}
+
+if [ "${app}" = "${librewolf}" ]; then
+    set_default "${librewolf}"
+    exit 0
+fi
+
+if [ "${app}" = "google-chrome" ]; then
+    arch="$(dpkg --print-architecture 2>/dev/null || true)"
+    case "${arch}" in
+        amd64|arm64) ;;
+        *)
+            set_default "${librewolf}"
+            log "Google Chrome is not available for ${arch:-unknown}; LibreWolf stays the browser"
+            exit 0
+            ;;
+    esac
+
+    package="google-chrome-stable_current_${arch}.deb"
+    if ! curl --fail --location --silent --show-error --retry 2 \
+        --output "${root}/tmp/${package}" "https://dl.google.com/linux/direct/${package}"; then
+        rm -f "${root}/tmp/${package}"
+        set_default "${librewolf}"
+        log "could not download Google Chrome; LibreWolf stays the browser"
+        exit 0
+    fi
+
+    if chroot "${root}" apt-get install --yes "/tmp/${package}"; then
+        rm -f "${root}/tmp/${package}"
+        set_default "google-chrome"
+        log "installed Google Chrome for ${arch} from Google's Debian package"
+    else
+        rm -f "${root}/tmp/${package}"
+        set_default "${librewolf}"
+        log "Google Chrome installation failed; LibreWolf stays the browser"
+    fi
+    exit 0
+fi
+
+export FLATPAK_SYSTEM_DIR="${root}/var/lib/flatpak"
+if flatpak install --system --noninteractive --assumeyes flathub "${app}"; then
+    set_default "${app}"
+    flatpak uninstall --system --noninteractive --assumeyes "${librewolf}" || log "LibreWolf could not be removed"
+    log "installed ${app}"
+else
+    set_default "${librewolf}"
+    log "could not download ${app}; LibreWolf stays the browser"
+fi
+exit 0

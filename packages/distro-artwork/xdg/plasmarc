@@ -1,0 +1,6 @@
+# Installed by @DISTRO_ID@-artwork: the Plasma style KWin draws the window
+# switcher, the overview, the snap outline and on-screen messages with, the
+# same in the light and the dark appearance (ADR-0360). Plasma's own styles
+# are not installed.
+[Theme]
+name=@DISTRO_ID@

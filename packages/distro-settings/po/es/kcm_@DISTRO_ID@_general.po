@@ -1,0 +1,59 @@
+# Spanish translation of kcm_@DISTRO_ID@_general.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_general\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Clicking"
+msgstr "Clic"
+
+msgctxt "@label"
+msgid "Open files and folders with"
+msgstr "Abrir archivos y carpetas con"
+
+msgctxt "@item:inlistbox"
+msgid "A double click"
+msgstr "Un doble clic"
+
+msgctxt "@item:inlistbox"
+msgid "A single click"
+msgstr "Un solo clic"
+
+msgctxt "@label"
+msgid "Paste the selected text with a middle click"
+msgstr "Pegar el texto seleccionado con el clic central"
+
+msgctxt "@info"
+msgid "Applies to applications started afterwards."
+msgstr "Se aplica a las aplicaciones que se abran después."
+
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Desplazamiento"
+
+msgctxt "@label"
+msgid "Click in the scroll bar to"
+msgstr "Clic en la barra de desplazamiento para"
+
+msgctxt "@item:inlistbox"
+msgid "Jump to the spot that's clicked"
+msgstr "Saltar al punto pulsado"
+
+msgctxt "@item:inlistbox"
+msgid "Jump to the next page"
+msgstr "Saltar a la página siguiente"
+
+msgctxt "@label"
+msgid "Smooth scrolling"
+msgstr "Desplazamiento suave"

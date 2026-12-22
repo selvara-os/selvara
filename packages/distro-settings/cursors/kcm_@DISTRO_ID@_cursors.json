@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "The pointer of @DISTRO_NAME@ or an optional downloaded one",
+        "Description[de]": "Der Zeiger von @DISTRO_NAME@ oder ein optional heruntergeladener",
+        "Description[es]": "El puntero de @DISTRO_NAME@ u otro opcional que se descarga",
+        "Description[fr]": "Le pointeur de @DISTRO_NAME@ ou un pointeur facultatif à télécharger",
+        "Description[it]": "Il puntatore di @DISTRO_NAME@ o uno opzionale da scaricare",
+        "Description[nl]": "De aanwijzer van @DISTRO_NAME@ of een optionele gedownloade",
+        "Icon": "preferences-cursors",
+        "Name": "Pointer Style",
+        "Name[de]": "Zeigerstil",
+        "Name[es]": "Estilo del puntero",
+        "Name[fr]": "Style du pointeur",
+        "Name[it]": "Stile del puntatore",
+        "Name[nl]": "Aanwijzerstijl"
+    },
+    "X-KDE-Keywords": "cursor,pointer,mouse,theme,download",
+    "X-KDE-Keywords[it]": "cursore,puntatore,mouse,tema,scarica",
+    "X-KDE-System-Settings-Parent-Category": "appearance",
+    "X-KDE-Weight": 4
+}

@@ -1,0 +1,98 @@
+# Installed by @DISTRO_ID@-base: the window buttons sit on the right in the
+# order minimise, maximise, close. The Welcome app and Settings > Appearance
+# move them to the left (close, minimise, maximise). A user who never chose a
+# side follows this file.
+[org.kde.kdecoration2]
+ButtonsOnLeft=
+ButtonsOnRight=IAX
+# The @DISTRO_NAME@ decoration (@DISTRO_ID@-decoration: glass title bar,
+# dot-matrix buttons that light up under the pointer, ADR-0458) from the
+# first start, whether or not the global theme has been applied yet:
+# Breeze's decoration is not installed (ADR-0350). It follows the light and
+# dark colour scheme by itself.
+library=org.@DISTRO_ID@.decoration
+
+# Windows open, close, minimise and restore with the window motion of
+# @DISTRO_ID@-window-motion (ADR-0400): a kwinrc of that package, read
+# before this one, turns it on and turns off the scale and magic lamp
+# effects below. They are what is left when that package is removed:
+# minimizing draws the window into the dock with the magic lamp instead
+# of Plasma's squash (ADR-0137), and windows open from slightly smaller
+# and close to slightly smaller while they fade, without blur
+# (docs/beta1-spec.md 7.3: 0.92 in, 0.94 out).
+[Plugins]
+magiclampEnabled=true
+squashEnabled=false
+
+[Effect-scale]
+InScale=0.92
+OutScale=0.94
+
+# Hot corners (Nightly 2, F4; ADR-0378 is replaced by the ADR of the hot
+# corners). The pointer in the top left corner opens the overview (all
+# windows), in the bottom right corner shows the desktop; Settings > Dock
+# and Launcher changes them. KWin's ElectricBorder values are 0 top,
+# 1 top right, 2 right, 3 bottom right, 4 bottom, 5 bottom left, 6 left,
+# 7 top left and 9 none (src/effect/globals.h, KWin 6.3.6). The overview
+# also opens with Meta+W and the four-finger swipe up. It is KWin's own
+# here; @DISTRO_ID@-panorama takes its place, its shortcut and its swipe,
+# turns it off from its own kwinrc and reads its corner from its own group
+# below (ADR-0417 item 1). The desktop is shown by KWin itself.
+[Effect-overview]
+BorderActivate=7
+
+[Effect-@DISTRO_ID@_panorama]
+BorderActivate=7
+
+[ElectricBorders]
+BottomRight=ShowDesktop
+
+# Rounded window corners on all four sides (ADR-0179), by the effect in
+# @DISTRO_ID@-rounded-corners. The radius is the window radius of the
+# design (12 logical pixels, docs/beta1-spec.md 6.7), the radius of the
+# decoration's top corners; the
+# effect scales it with the screen. A 1 px outline in the theme's text
+# colour (palette role 0, WindowText) at low opacity follows the shape and
+# adapts to light and dark; the second, inner outline is off. Maximised,
+# tiled and full-screen windows keep square corners and no outline.
+# The shell is excluded as well. Its layer surfaces have scopes KWin
+# types as desktop, dock, notification, on-screen display and utility
+# (ADR-0181), which the effect leaves alone; the exclusion keeps a surface
+# that ends up typed as a normal window from being rounded and drawn
+# through an offscreen copy on every frame.
+[Round-Corners]
+Exclusions=@DISTRO_ID@-shell
+Size=12
+InactiveCornerRadius=12
+OutlineThickness=1
+InactiveOutlineThickness=1
+ActiveOutlineUsePalette=true
+ActiveOutlinePalette=0
+ActiveOutlineAlpha=46
+InactiveOutlineUsePalette=true
+InactiveOutlinePalette=0
+InactiveOutlineAlpha=30
+SecondOutlineThickness=0
+InactiveSecondOutlineThickness=0
+DisableRoundMaximize=true
+DisableOutlineMaximize=true
+DisableRoundTile=true
+DisableOutlineTile=true
+DisableRoundFullScreen=true
+DisableOutlineFullScreen=true
+
+# Never let a full-screen app tear the screen (ADR-0251): every frame is
+# shown whole, in sync with the display.
+[Compositing]
+AllowTearing=false
+
+# The blur of glass at the default tint (the Glass slider in Settings >
+# Appearance moves it between 3, clear, and 15, tinted).
+[Effect-blur]
+BlurStrength=9
+
+# Night Light (off until the user turns it on) follows sunset and sunrise
+# at fixed coordinates, which the shell sets from the time zone: KWin's
+# automatic mode would ask a location service on the internet (ADR-0365).
+[NightColor]
+Mode=Location

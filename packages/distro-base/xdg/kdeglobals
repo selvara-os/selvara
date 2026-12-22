@@ -1,0 +1,66 @@
+# Installed by @DISTRO_ID@-base. Dark is the default theme (ADR-0033):
+# startplasma applies the defaults of this look-and-feel package
+# (@DISTRO_ID@-artwork: WhiteSur icons, @DISTRO_NAME@ cursors, Grafite
+# wallpaper) to every user who has not chosen otherwise (ADR-0132).
+[KDE]
+LookAndFeelPackage=org.@DISTRO_ID@.dark.desktop
+# The widget style of Qt applications: Kvantum with the @DISTRO_NAME@ theme
+# (@DISTRO_ID@-artwork, ADR-0350), never Breeze.
+widgetStyle=kvantum
+# The light and dark themes KDE switches between.
+DefaultLightLookAndFeel=org.@DISTRO_ID@.light.desktop
+DefaultDarkLookAndFeel=org.@DISTRO_ID@.dark.desktop
+
+# Settings pages hidden from System Settings (ADR-0154): Plasma parts that
+# do not exist in the @DISTRO_NAME@ session (Activities, Plasma Style, the
+# splash screen, KWin scripts) or that @DISTRO_NAME@'s own pages replace
+# with plain names (General Behavior by General, Global Theme by
+# Appearance, the login screen chooser by the fixed login screen, Plasma
+# Search). Plasma's start page is excluded and replaced by General. A user can still bring one back by setting it to
+# true in ~/.config/kdeglobals.
+[KDE Control Module Restrictions]
+kcm_activities=false
+kcm_desktoptheme=false
+kcm_splashscreen=false
+kcm_kwin_scripts=false
+kcm_workspace=false
+kcm_lookandfeel=false
+kcm_sddm=false
+kcm_plasmasearch=false
+# KDE's Users page, with the stock avatars: replaced by Settings > Users.
+kcm_users=false
+
+# Geist as the interface font and Geist Mono as the fixed-width font
+# (beta1-spec section 6.3, ADR-0330 to 0334), rendered like macOS: grayscale
+# antialiasing (Plasma's default is subpixel RGB), slight hinting (ADR-0180).
+# GTK applications follow through kde-gtk-config.
+[General]
+# Programs that run outside a user session (the installer as root) get the
+# dark scheme and icons; users get them from the global theme.
+ColorScheme=@DISTRO_NAME@Dark
+# kitty, shown as the @DISTRO_BRAND@ Terminal, is the terminal (ADR-0942);
+# the Welcome app switches to Alacritty or Konsole at the first login when
+# the graphics cannot run it (ADR-0139).
+TerminalApplication=/usr/libexec/@DISTRO_ID@/terminal
+TerminalService=kitty.desktop
+font=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Geist,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=none
+
+[WM]
+activeFont=Geist,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
+
+[Icons]
+Theme=WhiteSur-dark
+
+# The @DISTRO_NAME@ sound set (ADR-0260), with no fallback to another set.
+# Event sounds stay off until Davide approves the set by ear (ADR-0350):
+# KNotifications plays nothing while Enable is false.
+[Sounds]
+Theme=@DISTRO_ID@
+Enable=false

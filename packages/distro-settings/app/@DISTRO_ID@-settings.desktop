@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[it]=Impostazioni
+Name[de]=Einstellungen
+Name[es]=Ajustes
+Name[fr]=Paramètres
+Name[nl]=Instellingen
+GenericName=System Settings
+GenericName[it]=Impostazioni di sistema
+GenericName[de]=Systemeinstellungen
+GenericName[es]=Ajustes del sistema
+GenericName[fr]=Paramètres du système
+GenericName[nl]=Systeeminstellingen
+Comment=Settings of @DISTRO_NAME@
+Comment[it]=Impostazioni di @DISTRO_NAME@
+Comment[de]=Einstellungen von @DISTRO_NAME@
+Comment[es]=Ajustes de @DISTRO_NAME@
+Comment[fr]=Paramètres de @DISTRO_NAME@
+Comment[nl]=Instellingen van @DISTRO_NAME@
+Exec=@DISTRO_ID@-settings %u
+Icon=@DISTRO_ID@-settings
+Categories=Qt;KDE;Settings;
+Keywords=settings;preferences;configuration;
+Keywords[it]=impostazioni;preferenze;configurazione;
+StartupNotify=true

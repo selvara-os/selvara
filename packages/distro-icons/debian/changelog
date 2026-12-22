@@ -1,0 +1,13 @@
+@DISTRO_ID@-icons (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * The Templates folder is drawn with a page of our own, in every theme,
+    colour and size, in place of the mark of Apple's applications folder.
+
+ -- @DISTRO_MAINTAINER@  Sat, 05 Dec 2026 18:00:00 +0100
+
+@DISTRO_ID@-icons (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: WhiteSur icon theme 2026-09-10 with the Apple logo
+    replaced by the @DISTRO_NAME@ logo and Papirus as fallback.
+
+ -- @DISTRO_MAINTAINER@  Thu, 12 Nov 2026 04:00:00 +0100

@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# LibreWolf from Flathub comes with the image and is the default browser
+# (ADR-0157, ADR-0206). It is an ordinary system Flatpak: the installer
+# replaces it with the browser the user picks, and it can be removed like
+# any other app. Only the build connects to Flathub; the image does not.
+set -eu
+
+app=io.gitlab.librewolf-community
+# Only the generic graphics extension (the build machine's own NVIDIA
+# driver must not pull in its extension) and only the six languages of
+# @DISTRO_NAME@ (ADR-0264).
+export FLATPAK_GL_DRIVERS=default
+flatpak config --system --set languages "en;it;fr;de;es;nl"
+flatpak remote-add --system --if-not-exists flathub /usr/share/flatpak/remotes.d/flathub.flatpakrepo
+flatpak install --system --noninteractive --assumeyes flathub "${app}"
+flatpak info --system "${app}" >/dev/null
+
+# The default web browser for every new user.
+mkdir -p /etc/xdg
+cat > /etc/xdg/mimeapps.list <<LIST
+[Default Applications]
+x-scheme-handler/http=${app}.desktop
+x-scheme-handler/https=${app}.desktop
+text/html=${app}.desktop
+application/xhtml+xml=${app}.desktop
+LIST

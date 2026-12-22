@@ -1,0 +1,20 @@
+#!/bin/sh
+# Calamares job (ADR-0197, ADR-0320), after the boot loader is installed.
+# Another boot manager of this computer (OpenCore, Windows Boot Manager)
+# stays first in the firmware's boot order, and the removable media path is
+# written only when no other system uses it (boot-entries). Debian's
+# signed GRUB, which Secure Boot needs, reads its first configuration from
+# /EFI/debian/grub.cfg on the EFI partition whatever name it was installed
+# under; the installer installs it as /EFI/@DISTRO_ID@, so the same small
+# file (it points GRUB at /boot/grub) is put where the signed GRUB looks.
+set -eu
+
+target="$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g')"
+esp="${target}/boot/efi/EFI"
+
+if [ -f "${esp}/@DISTRO_ID@/grub.cfg" ]; then
+    mkdir -p "${esp}/debian"
+    cp "${esp}/@DISTRO_ID@/grub.cfg" "${esp}/debian/grub.cfg"
+fi
+
+/usr/share/@DISTRO_ID@/installer/boot-entries apply "${target}"

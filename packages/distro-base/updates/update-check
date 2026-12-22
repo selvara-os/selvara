@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: update-check
+# The daily check for updates (ADR-0455), run by the user's
+# @DISTRO_ID@-update-check timer. It does nothing unless "Check for updates
+# once a day" is on in Settings or the Welcome app
+# (@DISTRO_ID@rc [Updates] CheckDaily); when it is on, it downloads the list of
+# updates Flatpak has for the apps, and nothing else: no update is
+# installed. The Debian packages' list is refreshed by apt's own daily timer,
+# which the same switch turns on (auto-updates check). Then it tells the
+# session, which counts again and, if there is something new, says so quietly.
+set -eu
+
+on=$(kreadconfig6 --file @DISTRO_ID@rc --group Updates --key CheckDaily --default false)
+[ "${on}" = true ] || exit 0
+
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak remote-ls --updates --columns=ref >/dev/null 2>&1 || true
+fi
+
+cache="${XDG_CACHE_HOME:-${HOME}/.cache}/@DISTRO_ID@"
+mkdir -p "${cache}"
+date +%s > "${cache}/updates-stamp"

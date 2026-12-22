@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "@DISTRO_ID@-sources-media-unmount"
+interface:  "process"
+command:    "/usr/share/@DISTRO_ID@/installer/sources-media -u"
+timeout:    600

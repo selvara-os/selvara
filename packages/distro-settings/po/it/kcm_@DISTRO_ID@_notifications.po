@@ -1,0 +1,86 @@
+# Italian translation of kcm_@DISTRO_ID@_notifications.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_notifications\n"
+"PO-Revision-Date: 2026-11-17 13:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Do Not Disturb"
+msgstr "Non disturbare"
+
+msgctxt "@info"
+msgid "Do Not Disturb turns on and off by itself in these hours. You can still turn it off by hand in the Control Center."
+msgstr "Non disturbare si attiva e si disattiva da solo in questi orari. Puoi sempre disattivarlo a mano dal Centro di controllo."
+
+msgctxt "@info"
+msgid "Turn it on by hand in the Control Center, or choose hours here."
+msgstr "Attivalo a mano dal Centro di controllo, oppure scegli qui gli orari."
+
+msgctxt "@option:check"
+msgid "Turn on at set hours"
+msgstr "Attiva negli orari scelti"
+
+msgctxt "@label:spinbox"
+msgid "From"
+msgstr "Dalle"
+
+msgctxt "@label:spinbox"
+msgid "To"
+msgstr "Alle"
+
+msgctxt "@label"
+msgid "On these days"
+msgstr "In questi giorni"
+
+msgctxt "@title:group"
+msgid "Applications"
+msgstr "Applicazioni"
+
+msgctxt "@info"
+msgid "Allowed shows a banner. Silent keeps the notification in the history without a banner or a sound. Blocked hides it everywhere. Applications appear here after their first notification."
+msgstr "Consentite mostra un avviso. Silenziose tiene la notifica nella cronologia, senza avviso né suono. Bloccate la nasconde ovunque. Le applicazioni compaiono qui dopo la loro prima notifica."
+
+msgctxt "@info"
+msgid "No application has sent a notification yet."
+msgstr "Nessuna applicazione ha ancora inviato una notifica."
+
+msgctxt "@item:inlistbox notifications of an application"
+msgid "Allowed"
+msgstr "Consentite"
+
+msgctxt "@item:inlistbox notifications of an application"
+msgid "Silent"
+msgstr "Silenziose"
+
+msgctxt "@item:inlistbox notifications of an application"
+msgid "Blocked"
+msgstr "Bloccate"
+
+msgctxt "@label accessible name %1 is an application"
+msgid "Notifications from %1"
+msgstr "Notifiche di %1"
+
+msgctxt "@option:check"
+msgid "Show on the lock screen"
+msgstr "Mostra nella schermata di blocco"
+
+msgctxt "@option:check accessible name %1 is an application"
+msgid "Show notifications from %1 on the lock screen"
+msgstr "Mostra le notifiche di %1 nella schermata di blocco"
+
+msgctxt "@label"
+msgid "Banner position, sounds of single events"
+msgstr "Posizione degli avvisi, suoni dei singoli eventi"
+
+msgctxt "@action:button"
+msgid "More Options"
+msgstr "Altre opzioni"

@@ -1,0 +1,10 @@
+# Rings (ADR-0467): when the rings' state changes during the session, the
+# notice looks whether the user should be told.
+[Unit]
+Description=Watch the rings' state
+
+[Path]
+PathChanged=/run/@DISTRO_ID@/rings/status
+
+[Install]
+WantedBy=default.target

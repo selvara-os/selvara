@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# initramfs-tools hook of @DISTRO_ID@-base (ADR-0466): what the boot script
+# needs to start a ring from the boot menu (the overlay module), and a
+# stamp that this kernel's initramfs can do it, read when a ring is listed
+# in the boot menu.
+PREREQ=""
+prereqs() {
+    echo "${PREREQ}"
+}
+case "${1:-}" in
+    prereqs)
+        prereqs
+        exit 0
+        ;;
+esac
+
+# shellcheck disable=SC1091
+. /usr/share/initramfs-tools/hook-functions
+manual_add_modules overlay
+# klibc's tools have no rm; busybox is not always there.
+copy_exec /usr/bin/rm /bin/rm
+# The stamp for this kernel version, read by the rings helper.
+# shellcheck disable=SC2154
+if [ -n "${version:-}" ]; then
+    mkdir -p /var/lib/@DISTRO_ID@/rings-initramfs
+    : > "/var/lib/@DISTRO_ID@/rings-initramfs/${version}"
+fi
+exit 0

@@ -1,0 +1,20 @@
+[Unit]
+Description=@DISTRO_NAME@ processor scheduler for a responsive desktop (scx_lavd)
+Documentation=https://github.com/sched-ext/scx
+# Only where the kernel has sched_ext, and never in the live session or the
+# installer (ADR-0940): the scheduler matters on an installed computer.
+ConditionPathExists=/sys/kernel/sched_ext
+# scx 1.1.5 was tried with kernel 7.3, not with the kernel 6.12 a computer is
+# held on when a driver needs it (ADR-0940): there the kernel's scheduler runs.
+ConditionKernelVersion=>= 7.3
+ConditionKernelCommandLine=!boot=live
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+ExecStart=/usr/lib/@DISTRO_ID@/scx/scx_lavd --autopower --log-level warn
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

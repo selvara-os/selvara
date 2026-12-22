@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Settings > Users: what the page needs permission for.
+#
+# Usage: users-helper autologin on     log the person who started it in
+#                                      automatically at the login screen
+#        users-helper autologin off    stop doing so
+#
+# Run through pkexec, as root. The account is always the one that asked
+# (PKEXEC_UID), never a name given on the command line, and never root or a
+# system account. SDDM reads /etc/sddm.conf.d, so nothing else is touched.
+#
+# Exit status: 0 done, 2 a use the page never sends.
+set -euo pipefail
+export LC_ALL=C
+
+conf="/etc/sddm.conf.d/zz-@DISTRO_ID@-autologin.conf"
+
+usage() {
+    printf 'usage: users-helper autologin on|off\n' >&2
+    exit 2
+}
+
+[[ $# -eq 2 && $1 == autologin ]] || usage
+mode="$2"
+
+uid="${PKEXEC_UID:-}"
+[[ $uid =~ ^[0-9]+$ ]] || usage
+((uid >= 1000 && uid < 60000)) || usage
+name="$(getent passwd "$uid" | cut -d: -f1)"
+# A plain login name, never a path or an option.
+[[ $name =~ ^[a-z_][a-z0-9_-]*$ ]] || usage
+
+case "$mode" in
+on)
+    install -d -m 0755 /etc/sddm.conf.d
+    tmp="$(mktemp "${conf}.XXXXXX")"
+    printf '[Autologin]\nUser=%s\nSession=@DISTRO_ID@.desktop\nRelogin=false\n' "$name" >"$tmp"
+    chmod 0644 "$tmp"
+    mv -f "$tmp" "$conf"
+    ;;
+off)
+    rm -f "$conf"
+    ;;
+*) usage ;;
+esac

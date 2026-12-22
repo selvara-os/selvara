@@ -1,0 +1,246 @@
+# Italian translation of kcm_@DISTRO_ID@_shortcuts.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_shortcuts\n"
+"PO-Revision-Date: 2026-11-12 06:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@option:radio"
+msgid "macOS"
+msgstr "macOS"
+
+msgctxt "@info"
+msgid "The key next to the space bar works as Command: Command+C, Command+V, Command+Z, Command+W, Command+Q and Command+Space for Search. The Ctrl key works as Option, and Option+Tab switches windows. Command+Tab and Command+Left/Right do not do what they do on a Mac yet: they act as Ctrl+Tab and Ctrl+Left/Right."
+msgstr "Il tasto accanto alla barra spaziatrice fa da Comando: Comando+C, Comando+V, Comando+Z, Comando+W, Comando+Q e Comando+Spazio per Cerca. Il tasto Ctrl fa da Opzione, e Opzione+Tab cambia finestra. Comando+Tab e Comando+Sinistra/Destra non fanno ancora quello che fanno su Mac: agiscono come Ctrl+Tab e Ctrl+Sinistra/Destra."
+
+msgctxt "@option:radio"
+msgid "Linux"
+msgstr "Linux"
+
+msgctxt "@info"
+msgid "Ctrl for application shortcuts (Ctrl+C, Ctrl+V), the Super key for the desktop (Super+Space opens Search), Alt+Tab to switch windows."
+msgstr "Ctrl per le scorciatoie delle applicazioni (Ctrl+C, Ctrl+V), il tasto Super per il desktop (Super+Spazio apre Cerca), Alt+Tab per cambiare finestra."
+
+msgctxt "@label:listbox"
+msgid "Press the Super key to open"
+msgstr "Premendo il tasto Super si apre"
+
+msgctxt "@info"
+msgid "The key with the logo of your computer or a window, pressed and let go on its own."
+msgstr "Il tasto con il logo del computer o di una finestra, premuto e rilasciato da solo."
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "Applications"
+msgstr "Applicazioni"
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "An application of my choice"
+msgstr "Un'applicazione a scelta"
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "Nothing"
+msgstr "Niente"
+
+msgctxt "@label:listbox"
+msgid "Application"
+msgstr "Applicazione"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Turn tiled windows on or off"
+msgstr "Attiva o disattiva le finestre affiancate"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Focus the window on the left"
+msgstr "Attiva la finestra a sinistra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Focus the window on the right"
+msgstr "Attiva la finestra a destra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Focus the window above"
+msgstr "Attiva la finestra sopra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Focus the window below"
+msgstr "Attiva la finestra sotto"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window left"
+msgstr "Sposta la finestra a sinistra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window right"
+msgstr "Sposta la finestra a destra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window up"
+msgstr "Sposta la finestra in alto"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window down"
+msgstr "Sposta la finestra in basso"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Put the window along the left side"
+msgstr "Metti la finestra lungo il lato sinistro"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Put the window along the right side"
+msgstr "Metti la finestra lungo il lato destro"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Put the window along the top"
+msgstr "Metti la finestra lungo il lato superiore"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Put the window along the bottom"
+msgstr "Metti la finestra lungo il lato inferiore"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Make the window narrower"
+msgstr "Riduci la larghezza della finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Make the window wider"
+msgstr "Aumenta la larghezza della finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Make the window shorter"
+msgstr "Riduci l'altezza della finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Make the window taller"
+msgstr "Aumenta l'altezza della finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Let the window float or tile it again"
+msgstr "Lascia la finestra libera o riaffiancala"
+
+msgctxt "@title:group"
+msgid "Tiled Windows"
+msgstr "Finestre affiancate"
+
+msgctxt "@info"
+msgid "These keys work while tiled windows are on, in Settings > General or in the Control Center."
+msgstr "Questi tasti funzionano quando le finestre affiancate sono attive, in Impostazioni > Generale o nel Centro di controllo."
+
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Ripristina"
+
+msgctxt "@action:button %1 is a shortcut's name"
+msgid "Reset %1"
+msgstr "Ripristina %1"
+
+msgctxt "@info key name"
+msgid "Control"
+msgstr "Control"
+
+msgctxt "@info key name"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "@item:inlistbox what the Super key opens"
+msgid "Start Menu"
+msgstr "Menu Start"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Turn the split"
+msgstr "Ruota la divisione"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Full screen"
+msgstr "Schermo intero"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Show one window at a time"
+msgstr "Mostra una finestra alla volta"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Close the window"
+msgstr "Chiudi la finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Show or hide the scratchpad"
+msgstr "Mostra o nascondi il blocco temporaneo"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window to the scratchpad or back"
+msgstr "Sposta la finestra nel blocco temporaneo o riportala"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Focus another window"
+msgstr "Passa a un'altra finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window"
+msgstr "Sposta la finestra"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Change the size"
+msgstr "Cambia la dimensione"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Open the terminal"
+msgstr "Apri il terminale"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Open the file manager"
+msgstr "Apri il gestore di file"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Go to desktop 1 to 10"
+msgstr "Vai alle scrivanie da 1 a 10"
+
+msgctxt "@label tiled windows shortcut"
+msgid "Move the window to desktop 1 to 10"
+msgstr "Sposta la finestra sulle scrivanie da 1 a 10"
+
+msgctxt "@title:group"
+msgid "Keys for Tiled Windows"
+msgstr "Tasti per le finestre affiancate"
+
+msgctxt "@info"
+msgid "Hyprland's keys apply only while tiled windows are on. Keys they borrow come back when you turn them off."
+msgstr "I tasti di Hyprland valgono solo con le finestre affiancate attive. Quelli presi in prestito tornano quando le disattivi."
+
+msgctxt "@label:listbox"
+msgid "Shortcut set"
+msgstr "Gruppo di scorciatoie"
+
+msgctxt "@info"
+msgid "With the macOS keys, Hyprland's set uses the Control key and takes over some of its shortcuts."
+msgstr "Con i tasti di macOS, il gruppo di Hyprland usa il tasto Control e prende il posto di alcune sue scorciatoie."
+
+msgctxt "@item:inlistbox shortcut set"
+msgid "@DISTRO_NAME@ only"
+msgstr "Solo @DISTRO_NAME@"
+
+msgctxt "@item:inlistbox shortcut set"
+msgid "Hyprland"
+msgstr "Hyprland"
+
+msgctxt "@title:group"
+msgid "Moved Aside While Tiled Windows Are On"
+msgstr "Messe da parte con le finestre affiancate"

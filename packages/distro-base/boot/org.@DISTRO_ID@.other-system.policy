@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Restart into another system once (ADR-0481): choosing which of the
+     systems already on this computer starts next time, once. Allowed
+     without a password to whoever sits at the computer (the active local
+     session: the desktop or the login screen), as restarting is; never to
+     a remote or inactive session. The helper only accepts a system it
+     found itself and never changes the default. Non-English, non-Italian
+     messages: machine-translated, to be reviewed. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.other-system.restart-into">
+    <description>Start another system of this computer once</description>
+    <description xml:lang="it">Avviare una volta un altro sistema di questo computer</description>
+    <description xml:lang="fr">Démarrer une fois un autre système de cet ordinateur</description>
+    <description xml:lang="de">Ein anderes System dieses Computers einmal starten</description>
+    <description xml:lang="es">Iniciar una vez otro sistema de este ordenador</description>
+    <description xml:lang="nl">Een ander systeem van deze computer één keer starten</description>
+    <message>Choosing the system that starts next time needs your permission.</message>
+    <message xml:lang="it">Per scegliere il sistema che si avvia la prossima volta serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Choisir le système qui démarre la prochaine fois nécessite votre autorisation.</message>
+    <message xml:lang="de">Für die Wahl des Systems, das beim nächsten Mal startet, ist deine Zustimmung nötig.</message>
+    <message xml:lang="es">Para elegir el sistema que se inicia la próxima vez se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het kiezen van het systeem dat de volgende keer start is je toestemming nodig.</message>
+    <icon_name>system-reboot</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/other-system</annotate>
+  </action>
+</policyconfig>

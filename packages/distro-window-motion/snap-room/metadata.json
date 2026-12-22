@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "@DISTRO_ID@_snap_room",
+        "Name": "Snapped windows stay in the free area",
+        "Description": "A snapped window that cannot become as small as its place is kept clear of the taskbar",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# After an upgrade every running session starts the new shell at once: the
+# old one would keep the old bar and Dock until the next log-in (Nightly 4).
+# The unit starts only in @DISTRO_NAME@ sessions (its ConditionEnvironment),
+# and Software Update's own "Restart and Update" runs with no session. The
+# window decoration and the other parts KWin loaded need a new log-in.
+if [ "$1" = "configure" ] && [ -n "$2" ] && [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+    deb-systemd-invoke --user daemon-reload >/dev/null 2>&1 || true
+    deb-systemd-invoke --user restart @DISTRO_ID@-shell.service >/dev/null 2>&1 || true
+    echo "@DISTRO_NAME@: the bar and the Dock now run the new version. Log out and back in to finish the update."
+fi
+
+exit 0

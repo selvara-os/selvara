@@ -1,0 +1,11 @@
+{
+  "installedLabel": "Canopy Beta 1 Nightly 2.2",
+  "candidateLabel": "Canopy Beta 1 Nightly 2.2.1",
+  "entries": [
+    {"name": "selvara-base", "arch": "all", "source": "selvara-base", "installed": "0.1.0~beta1+n202611201400", "candidate": "0.1.0~beta1+n202611211700", "origin": "selvara", "size": 61440},
+    {"name": "selvara-decoration", "arch": "amd64", "source": "selvara-decoration", "installed": "0.1.0~beta1+n202611201400", "candidate": "0.1.0~beta1+n202611211700", "origin": "selvara", "size": 212992},
+    {"name": "selvara-rounded-corners", "arch": "amd64", "source": "selvara-rounded-corners", "installed": "0.1.0~beta1+n202611201400", "candidate": "0.1.0~beta1+n202611211700", "origin": "selvara", "size": 98304},
+    {"name": "selvara-window-motion", "arch": "amd64", "source": "selvara-window-motion", "installed": "0.1.0~beta1+n202611201400", "candidate": "0.1.0~beta1+n202611211700", "origin": "selvara", "size": 131072},
+    {"name": "selvara-settings", "arch": "amd64", "source": "selvara-settings", "installed": "0.1.0~beta1+n202611201400", "candidate": "0.1.0~beta1+n202611211700", "origin": "selvara", "size": 1048576}
+  ]
+}

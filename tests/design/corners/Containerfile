@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The image of the corner check (tests/design/corners/check.sh): Debian
+# trixie with the Qt Quick and KDE Frameworks run-time pieces our design
+# system, Settings and the shell load, the Kvantum widget style (it draws
+# the controls our style leaves to KDE's desktop style), an X server in memory with Mesa's
+# OpenGL drawn by the processor (the OpenGL path of a real session, not
+# Qt's software renderer), and the tools that build the probe.
+FROM docker.io/library/debian:trixie
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        dbus dbus-x11 xvfb xauth libgl1-mesa-dri libegl-mesa0 libglx-mesa0 \
+        locales fonts-inter g++ pkg-config qt6-base-dev qt6-declarative-dev \
+        qml6-module-qtquick qml6-module-qtquick-templates qml6-module-qtquick-controls \
+        qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-effects \
+        qml6-module-qtquick-shapes qml6-module-qtquick-dialogs qml6-module-qtqml-workerscript \
+        qml6-module-qt5compat-graphicaleffects \
+        qml6-module-org-kde-kirigami qml6-module-org-kde-desktop qml6-module-org-kde-kcmutils \
+        qml6-module-org-kde-kquickcontrols qml6-module-org-kde-kitemmodels \
+        libkf6configcore6 libkf6windowsystem6 libkf6coreaddons6 libkf6dbusaddons6 libkf6i18n6 \
+        libkf6kcmutils6 libkf6kcmutilscore6 libkf6kcmutilsquick6 libkf6kiogui6 libkf6service6 \
+        libkf6service-bin libkf6wallet6 libpackagekitqt6-1 libqt6network6 libqt6widgets6 \
+        gsettings-desktop-schemas libglib2.0-bin qt6-wayland qt6-style-kvantum \
+    && sed -i 's/^# *\(en_US.UTF-8\|it_IT.UTF-8\)/\1/' /etc/locale.gen && locale-gen \
+    && rm -rf /var/lib/apt/lists/*
+
+# KDE's platform theme: it applies the session's widget style (Kvantum, from
+# kdeglobals) and colours, as in a real session.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends plasma-integration \
+    && rm -rf /var/lib/apt/lists/*

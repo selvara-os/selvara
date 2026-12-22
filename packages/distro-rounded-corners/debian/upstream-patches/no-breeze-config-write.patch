@@ -1,0 +1,33 @@
+Description: Do not write Breeze's configuration when the effect loads and unloads
+ Upstream turns the Breeze decoration's outline off in breezerc when the
+ effect loads, turns it back on when it unloads, and after each write asks
+ KWin to reload its whole configuration. That is a file write with fdatasync
+ and fsync, then a full KWin reconfigure, on KWin's main thread at every
+ KWin start and exit, in the session and on the login screen; on slow
+ storage the main thread blocked there (measured with
+ tests/vm/kwin-stall-probe.py). SelvaraOS does not install the Breeze
+ decoration (distro-base dpkg excludes), so the setting changed nothing.
+Forwarded: not-needed
+--- a/src/Effect.cpp
++++ b/src/Effect.cpp
+@@ -92,8 +92,6 @@
+ 
+     // If the shader is valid, create the window manager and connect the windowAdded signal.
+     if (m_shaderManager.IsValid()) {
+-        // Disable Breeze window outline when this effect loads:
+-        WriteBreezeConfig(true);
+         // Create the window manager with the inactive configuration.
+         m_windowManager = std::make_unique<WindowManager>();
+         // Connect the windowAdded signal to handle new windows.
+@@ -103,11 +101,6 @@
+ 
+ ShapeCorners::Effect::~Effect()
+ {
+-    // If the shader manager is valid, then the effect has been active, so some cleanup is needed.
+-    if (m_shaderManager.IsValid()) {
+-        // Restore Breeze outline setting when effect is unloaded:
+-        WriteBreezeConfig(false);
+-    }
+ };
+ 
+ void ShapeCorners::Effect::reconfigure(const ReconfigureFlags flags)

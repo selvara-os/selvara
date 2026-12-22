@@ -1,0 +1,51 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs as root before the login manager starts (sddm.service drop-in,
+# ADR-0521). The login screen's KWin reads the keyboard layouts from the
+# login manager's own kxkbrc: the system's layouts (/etc/default/keyboard,
+# the ones chosen in the installer, also used by the session), then English
+# (US) when it is not one of them, so a password typed with the US layout
+# (the live system's) can still be entered: the login screen shows the
+# active layout in the password field and lists them there. No macOS key
+# swap of /etc/xdg/kxkbrc here: only the system's own options.
+set -u
+
+home="$(getent passwd sddm | cut -d: -f6)"
+[ -n "${home}" ] && [ -d "${home}" ] && [ ! -L "${home}" ] || exit 0
+config="${home}/.config"
+# Never follow a link the login manager's user could have put there.
+[ -L "${config}" ] && exit 0
+
+XKBMODEL=pc105
+XKBLAYOUT=us
+XKBVARIANT=
+XKBOPTIONS=
+# shellcheck disable=SC1091
+[ -r /etc/default/keyboard ] && . /etc/default/keyboard
+
+layouts="${XKBLAYOUT:-us}"
+variants="${XKBVARIANT:-}"
+# One variant for each layout, empty ones included.
+count="$(printf '%s' "${layouts}" | tr -cd ',' | wc -c)"
+have="$(printf '%s' "${variants}" | tr -cd ',' | wc -c)"
+while [ "${have}" -lt "${count}" ]; do
+    variants="${variants},"
+    have=$((have + 1))
+done
+case ",${layouts}," in
+    *,us,*) ;;
+    *)
+        layouts="${layouts},us"
+        variants="${variants},"
+        ;;
+esac
+
+install -d -o sddm -g sddm -m 0755 "${config}" || exit 0
+tmp="$(mktemp "${config}/.kxkbrc.XXXXXX")" || exit 0
+printf '[Layout]\nUse=true\nModel=%s\nLayoutList=%s\nVariantList=%s\nOptions=%s\nResetOldOptions=true\n' \
+    "${XKBMODEL:-pc105}" "${layouts}" "${variants}" "${XKBOPTIONS:-}" > "${tmp}"
+chmod 0644 "${tmp}"
+chown sddm:sddm "${tmp}"
+mv -f "${tmp}" "${config}/kxkbrc"
+exit 0

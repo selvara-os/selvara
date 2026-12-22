@@ -1,0 +1,20 @@
+Source: @DISTRO_ID@-icons
+Section: graphics
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/vinceliuice/WhiteSur-icon-theme
+
+Package: @DISTRO_ID@-icons
+Architecture: all
+Multi-Arch: foreign
+Depends: papirus-icon-theme,
+         ${misc:Depends}
+Recommends: @DISTRO_ID@-artwork
+Description: WhiteSur icon theme for @DISTRO_NAME@
+ The WhiteSur icon theme by vinceliuice (release 2026-09-10) in its light
+ (WhiteSur, WhiteSur-light) and dark (WhiteSur-dark) variants, the default
+ icons of @DISTRO_NAME@. The Apple logo icons are replaced by the
+ @DISTRO_NAME@ logo, and icons the theme does not have come from Papirus.

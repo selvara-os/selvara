@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Windows App
+Name[it]=App Windows
+Name[fr]=App Windows
+Name[de]=Windows-App
+Name[es]=App de Windows
+Name[nl]=Windows-app
+Comment=Opens Windows programs
+Comment[it]=Apre i programmi per Windows
+Comment[fr]=Ouvre les programmes Windows
+Comment[de]=Öffnet Windows-Programme
+Comment[es]=Abre programas de Windows
+Comment[nl]=Opent Windows-programma's
+Exec=@DISTRO_ID@-windows-app %f
+Icon=@DISTRO_ID@-windows-app
+NoDisplay=true
+Terminal=false
+MimeType=application/x-@DISTRO_ID@-windows-program;application/x-ms-dos-executable;application/x-msdos-program;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/x-ms-installer;application/x-wine-extension-msp;

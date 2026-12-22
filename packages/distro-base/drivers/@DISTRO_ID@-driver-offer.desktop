@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Driver offer
+Exec=/usr/libexec/@DISTRO_ID@/driver-offer
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

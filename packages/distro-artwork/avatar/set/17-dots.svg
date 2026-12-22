@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>A grid of dots</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3E"/><stop offset="1" stop-color="#1C1C1E"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="160" cy="160" r="30" fill="#FFFFFF" fill-opacity="0.95"/><circle cx="256" cy="160" r="30" fill="#2FAE85" fill-opacity="0.95"/><circle cx="352" cy="160" r="30" fill="#FFFFFF" fill-opacity="0.95"/><circle cx="160" cy="256" r="30" fill="#2FAE85" fill-opacity="0.95"/><circle cx="256" cy="256" r="30" fill="#FFFFFF" fill-opacity="0.95"/><circle cx="352" cy="256" r="30" fill="#2FAE85" fill-opacity="0.95"/><circle cx="160" cy="352" r="30" fill="#FFFFFF" fill-opacity="0.95"/><circle cx="256" cy="352" r="30" fill="#2FAE85" fill-opacity="0.95"/><circle cx="352" cy="352" r="30" fill="#FFFFFF" fill-opacity="0.95"/>
+</svg>

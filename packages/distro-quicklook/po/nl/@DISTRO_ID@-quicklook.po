@@ -1,0 +1,89 @@
+# Dutch translation of @DISTRO_ID@-quicklook.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-quicklook\n"
+"PO-Revision-Date: 2026-11-17 13:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Quick Look"
+msgstr "@DISTRO_BRAND@ Snelle weergave"
+
+msgctxt "@info"
+msgid "Look at a file without opening it"
+msgstr "Een bestand bekijken zonder het te openen"
+
+msgctxt "@info:shell"
+msgid "File or folder to show"
+msgstr "Te tonen bestand of map"
+
+msgctxt "@info:shell"
+msgid "Read the files to move through from standard input"
+msgstr "De bestanden om doorheen te gaan van de standaardinvoer lezen"
+
+msgctxt "@info:shell"
+msgid "Also move with the up and down keys"
+msgstr "Ook bewegen met de pijltjestoetsen omhoog en omlaag"
+
+msgctxt "@info a folder with nothing inside"
+msgid "Empty folder"
+msgstr "Lege map"
+
+msgctxt "@info the number of items in a folder and their total size"
+msgid "%1 item, %2"
+msgid_plural "%1 items, %2"
+msgstr[0] "%1 item, %2"
+msgstr[1] "%1 items, %2"
+
+msgctxt "@info while a folder is being measured"
+msgid "Counting…"
+msgstr "Bezig met tellen…"
+
+msgctxt "@info screen reader: position in the files Quick Look moves through"
+msgid "File %1 of %2"
+msgstr "Bestand %1 van %2"
+
+msgctxt "@info screen reader: a page of a PDF document"
+msgid "Page %1 of %2"
+msgstr "Pagina %1 van %2"
+
+msgctxt "@info"
+msgid "This file could not be shown. Open it to see what is inside."
+msgstr "Dit bestand kon niet worden getoond. Open het om te zien wat erin staat."
+
+msgctxt "@info"
+msgid "There is no preview for this kind of file."
+msgstr "Voor dit soort bestand is geen voorvertoning."
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgctxt "@action:button"
+msgid "Play"
+msgstr "Afspelen"
+
+msgctxt "@info:tooltip"
+msgid "Position"
+msgstr "Positie"
+
+msgctxt "@info"
+msgid "Showing the start of the file only."
+msgstr "Alleen het begin van het bestand wordt getoond."
+
+msgctxt "@action:button %1 is the name of an app"
+msgid "Open with %1"
+msgstr "Openen met %1"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Openen"

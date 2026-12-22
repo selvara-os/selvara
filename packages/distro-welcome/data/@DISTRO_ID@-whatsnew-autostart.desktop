@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=What's New
+Name[it]=Novità
+Exec=@DISTRO_ID@-welcome --whats-new-login
+Icon=@DISTRO_ID@-welcome
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

@@ -1,0 +1,103 @@
+# Dutch translation of kcm_@DISTRO_ID@_x11.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_x11\n"
+"PO-Revision-Date: 2026-11-13 01:53+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info %1 is the name of the older display system"
+msgid "This computer uses the compatibility mode (%1)."
+msgstr "Deze computer gebruikt de compatibiliteitsmodus (%1)."
+
+msgctxt "@info %1 is the name of the modern display system"
+msgid "This computer uses the modern display system (%1). Nothing is limited."
+msgstr "Deze computer gebruikt het moderne weergavesysteem (%1). Er is niets beperkt."
+
+msgctxt "@title:group"
+msgid "Reason"
+msgstr "Reden"
+
+msgctxt "@info %1 is the name of a graphics card"
+msgid "The graphics card (%1) is not supported by the modern display system."
+msgstr "De videokaart (%1) wordt niet ondersteund door het moderne weergavesysteem."
+
+msgctxt "@info"
+msgid "The graphics card is not supported by the modern display system."
+msgstr "De videokaart wordt niet ondersteund door het moderne weergavesysteem."
+
+msgctxt "@info"
+msgid "Chosen at login."
+msgstr "Gekozen bij het inloggen."
+
+msgctxt "@title:group"
+msgid "Two ways to draw the screen"
+msgstr "Twee manieren om het scherm te tekenen"
+
+msgctxt "@info %1 is the name of the modern display system"
+msgid "%1 is the modern way the system draws windows on the screen: safer and smoother."
+msgstr "%1 is de moderne manier waarop het systeem vensters op het scherm tekent: veiliger en soepeler."
+
+msgctxt "@info %1 is the name of the older display system"
+msgid "%1 is the older way, kept for computers whose graphics cannot use the modern one."
+msgstr "%1 is de oudere manier, behouden voor computers waarvan de videokaart de moderne niet kan gebruiken."
+
+msgctxt "@title:group"
+msgid "Why this computer uses it"
+msgstr "Waarom deze computer deze modus gebruikt"
+
+msgctxt "@info"
+msgid "The driver this graphics card needs works only with the older display system. @DISTRO_NAME@ starts in compatibility mode so the card runs at full speed."
+msgstr "Het stuurprogramma dat deze videokaart nodig heeft, werkt alleen met het oudere weergavesysteem. @DISTRO_NAME@ start in de compatibiliteitsmodus zodat de kaart op volle snelheid draait."
+
+msgctxt "@info"
+msgid "The system switched to the compatibility mode by itself because the modern mode could not start properly on this computer. It switches back by itself as soon as the graphics driver changes, for example after an update."
+msgstr "Het systeem is zelf overgeschakeld naar de compatibiliteitsmodus omdat de moderne modus op deze computer niet goed kon starten. Hij komt vanzelf terug zodra het grafische stuurprogramma verandert, bijvoorbeeld na een update."
+
+msgctxt "@title:group"
+msgid "What is different"
+msgstr "Wat er anders is"
+
+msgctxt "@info"
+msgid "Apps can see what you type in other apps, and can capture the screen without asking."
+msgstr "Apps kunnen zien wat je in andere apps typt en kunnen het scherm vastleggen zonder te vragen."
+
+msgctxt "@info"
+msgid "Touchpad gestures are limited."
+msgstr "Trackpadgebaren zijn beperkt."
+
+msgctxt "@info"
+msgid "Each display cannot have its own size for text and windows."
+msgstr "Beeldschermen kunnen niet elk een eigen grootte voor tekst en vensters hebben."
+
+msgctxt "@info"
+msgid "Touchscreens, HDR and variable refresh rate are limited or missing."
+msgstr "Touchscreens, HDR en variabele verversingssnelheid zijn beperkt of ontbreken."
+
+msgctxt "@title:group"
+msgid "In beta"
+msgstr "In bèta"
+
+msgctxt "@info"
+msgid "The compatibility mode is in beta: some parts of @DISTRO_NAME@ may look or work differently in it."
+msgstr "De compatibiliteitsmodus is in bèta: sommige delen van @DISTRO_NAME@ kunnen er anders uitzien of anders werken."
+
+msgctxt "@title:group"
+msgid "Going back to the modern mode"
+msgstr "Terug naar de moderne modus"
+
+msgctxt "@info"
+msgid "Restart the computer. The modern mode starts again by itself as soon as the graphics driver changes, for example after an update."
+msgstr "Start de computer opnieuw op. De moderne modus start vanzelf weer zodra het grafische stuurprogramma verandert, bijvoorbeeld na een update."
+
+msgctxt "@info"
+msgid "The modern mode needs a newer graphics card or driver, so on this computer switching may not work."
+msgstr "De moderne modus heeft een nieuwere videokaart of een nieuwer stuurprogramma nodig, dus op deze computer werkt overschakelen misschien niet."

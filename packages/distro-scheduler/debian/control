@@ -1,0 +1,29 @@
+Source: @DISTRO_ID@-scheduler
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends:
+ clang,
+ debhelper-compat (= 13),
+ libelf-dev,
+ libseccomp-dev,
+ llvm,
+ pkgconf,
+ protobuf-compiler,
+ python3,
+ cargo (>= 1.91),
+ rustc (>= 1.91),
+ zlib1g-dev,
+ libzstd-dev,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-scheduler
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Responsive processor scheduler of @DISTRO_NAME@
+ Runs scx_lavd, a scheduler loaded into the kernel (sched_ext), while the
+ computer is on, which keeps the desktop answering under load. It follows the
+ power profile. It runs only where the kernel supports it, never in the live
+ session, and stopping the service returns to the kernel's own scheduler.
+ Nothing leaves the computer.

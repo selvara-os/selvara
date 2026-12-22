@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+THEMES := build/icons
+
+%:
+	dh $@
+
+# upstream/ is the WhiteSur release unpacked by the build (ADR-0132).
+# -a: upstream's alternative file manager and software centre icons (a
+# folder and a bag) instead of imitations of Apple's Finder and App Store.
+# install.sh ends with gtk-update-icon-cache: the caches are built on the
+# installed system by the icon cache trigger, so the build skips them.
+override_dh_auto_build:
+	mkdir -p $(THEMES) build/bin
+	printf '#!/bin/sh\nexit 0\n' > build/bin/gtk-update-icon-cache
+	chmod +x build/bin/gtk-update-icon-cache
+	cd upstream && PATH="$(CURDIR)/build/bin:$$PATH" DESKTOP_SESSION= bash ./install.sh -d $(CURDIR)/$(THEMES) -t default -a
+	sh debian/adapt-themes.sh $(THEMES) @DISTRO_ID@-logo
+	# Our system apps' icons, light and dark (docs/beta1-spec.md 9.1).
+	python3 debian/app-icons.py $(THEMES)
+
+override_dh_auto_clean:
+	rm -rf build

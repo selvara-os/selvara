@@ -1,0 +1,7 @@
+@DISTRO_ID@-appchooser (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: the portal's application chooser, answering with the
+    @DISTRO_NAME@ default for Windows programs, install files and store
+    links, and asking in the @DISTRO_NAME@ look when it must.
+
+ -- @DISTRO_MAINTAINER@  Sat, 21 Nov 2026 23:00:00 +0100

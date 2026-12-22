@@ -1,0 +1,36 @@
+Source: @DISTRO_ID@-tiling
+Section: x11
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               libkf6service-dev (>= 6.10),
+               libxkbcommon-dev,
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qml-qt6 <!nocheck>,
+               qml6-module-qtqml <!nocheck>
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-tiling
+Architecture: any
+# A KWin declarative script and a JavaScript effect (KWin 6.3 scripting
+# API, src/scripting/): no library of KWin is linked, so any KWin 6.3
+# runs them. The program of the shortcut sets uses Qt and KF6 only.
+Depends: kwin-wayland (>= 4:6.3.6),
+         kwin-wayland (<< 4:6.4),
+         ${shlibs:Depends},
+         ${misc:Depends}
+Description: tiled windows for @DISTRO_NAME@
+ An option, off by default, that arranges the windows of each screen and
+ desktop side by side with a gap, optionally with Hyprland's keys, and lets the keyboard move the focus
+ and the windows between them, put a window along a side, change the
+ size of the tiles and let a window float. Windows glide to their new
+ place, following the animation level of @DISTRO_NAME@. It is turned on
+ in Settings > General or in the Control Center.

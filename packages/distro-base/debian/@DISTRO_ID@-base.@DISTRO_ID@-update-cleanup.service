@@ -1,0 +1,16 @@
+[Unit]
+Description=Remove the system replaced by an update rollback
+Documentation=file:/usr/libexec/@DISTRO_ID@/offline-update
+ConditionPathExists=/var/lib/@DISTRO_ID@/rollback-cleanup
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/offline-update cleanup
+Nice=10
+IOSchedulingClass=idle
+# Only spare CPU time: the session stays smooth while it runs (ADR-0172).
+CPUWeight=idle
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+@DISTRO_ID@-welcome (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: the first-login Welcome app.
+
+ -- @DISTRO_MAINTAINER@  Thu, 12 Nov 2026 04:30:00 +0100

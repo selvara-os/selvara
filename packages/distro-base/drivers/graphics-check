@@ -1,0 +1,331 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs at login (ADR-0207). On graphics without acceleration it says so
+# once per graphics card and offers to reduce motion and glass; it never
+# lowers them on its own (ADR-0172, Nightly 3), and effects an earlier
+# version reduced automatically come back.
+# Weak means: an NVIDIA card of the Kepler generation or older driven by
+# nouveau that starts the computer, or a real computer without graphics
+# acceleration. Every Intel and AMD card on Mesa keeps the full effects
+# (spec 19.1, ADR-0314), also when it runs the desktop next to a Kepler
+# card. Virtual machines keep the full effects (they are where the effects
+# are measured).
+#
+# Before that, at every login (Nightly 2, ADR-0209), it checks that the
+# desktop really uses the graphics card:
+#   - when parts of NVIDIA's driver are missing (driver-install missing), it
+#     offers to install them, then a restart;
+#   - when the Wayland session draws in software (llvmpipe, softpipe or
+#     KWin's QPainter mode) on a real computer whose graphics card has a
+#     driver, it switches the login screen to the compatibility mode for the
+#     next login (graphics-session emergency) and says why and what to do.
+# Reaching this script also tells @DISTRO_ID@-session-watch.sh that this
+# Wayland start reached the desktop.
+set -u
+
+conf=@DISTRO_ID@rc
+libexec=/usr/libexec/@DISTRO_ID@
+# For the unit test (tests/drivers): a fake tree holding sys/.
+root=""
+[ "$(id -u)" != 0 ] && root="${GPU_DETECT_TEST_ROOT:-}"
+
+boot_card() {
+    for dev in "${root}"/sys/class/drm/card[0-9]*/device; do
+        [ -e "${dev}/boot_vga" ] && [ "$(cat "${dev}/boot_vga" 2>/dev/null)" = 1 ] && { echo "${dev}"; return; }
+    done
+    for dev in "${root}"/sys/class/drm/card[0-9]*/device; do
+        [ -e "${dev}" ] && { echo "${dev}"; return; }
+    done
+}
+
+# How KWin draws: "software" when it renders without the graphics card.
+kwin_rendering() {
+    info="$(busctl --user call org.kde.KWin /KWin org.kde.KWin supportInformation 2>/dev/null)"
+    [ -n "${info}" ] || { echo unknown; return; }
+    case "${info}" in
+        *"OpenGL renderer string: llvmpipe"*|*"OpenGL renderer string: softpipe"*|*"Software Rasterizer"*|*"Compositing Type: QPainter"*)
+            echo software ;;
+        *) echo hardware ;;
+    esac
+}
+
+# A graphics card with a real driver: not a virtual machine (where software
+# rendering is normal) and not only the firmware's framebuffer.
+real_gpu() {
+    [ "$(systemd-detect-virt 2>/dev/null)" = none ] || return 1
+    for card in "${root}"/sys/class/drm/card[0-9]*/device; do
+        [ -e "${card}/driver" ] || continue
+        case "$(basename "$(readlink -f "${card}/driver")")" in
+            simpledrm|efifb|vesafb|ofdrm) ;;
+            *) return 0 ;;
+        esac
+    done
+    return 1
+}
+
+restart_computer() {
+    busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot >/dev/null 2>&1 \
+        || systemctl reboot
+}
+
+health_texts() {
+    case "${lang}" in
+        it)
+            basic_title="Avviato con la Grafica sicura"
+            basic_body="Il computer è stato avviato con la Grafica sicura, quindi lo schermo è semplice e più lento. È sicuro usarlo così. Al prossimo riavvio il computer torna alla grafica normale. Se con quella lo schermo resta nero, spegni e riaccendi: il menu di avvio si apre da solo (sui computer con BIOS tieni premuto Maiusc) e la Grafica sicura funziona sempre. Per risolvere, installa il driver grafico da Driver di sistema, oppure segnala questo computer."
+            basic_action="Apri Driver di sistema"
+            part_title="Completa l'installazione del driver grafico"
+            part_body="Manca una parte del driver NVIDIA, quindi la grafica è lenta. Viene scaricata da Internet e poi serve un riavvio."
+            part_action="Installa"
+            soft_title="La scheda grafica non viene usata"
+            soft_body="Il desktop disegna senza la scheda grafica, quindi tutto è lento. Dal prossimo riavvio il computer usa la modalità di compatibilità, che la usa."
+            restart_title="Riavvia per completare l'installazione del driver grafico"
+            restart_body="La parte mancante del driver è installata."
+            fail_body="La parte mancante del driver non è stata installata. Controlla la connessione a Internet e riprova da Impostazioni > Driver di sistema."
+            restart_action="Riavvia ora" ;;
+        fr)
+            basic_title="Démarré avec l'affichage de base"
+            basic_body="L'ordinateur a démarré avec l'affichage de base : l'écran est simple et plus lent. Vous pouvez l'utiliser ainsi sans risque. Pour revenir à l'affichage normal, redémarrez et choisissez la première entrée. Si l'écran reste noir avec celle-ci, installez le pilote graphique depuis Pilotes du système, ou signalez cet ordinateur."
+            basic_action="Ouvrir Pilotes du système"
+            part_title="Terminer l'installation du pilote graphique"
+            part_body="Une partie du pilote NVIDIA manque, l'affichage est donc lent. Elle est téléchargée depuis Internet, puis un redémarrage est nécessaire."
+            part_action="Installer"
+            soft_title="La carte graphique n'est pas utilisée"
+            soft_body="Le bureau s'affiche sans la carte graphique, tout est donc lent. Au prochain redémarrage, l'ordinateur utilise le mode de compatibilité, qui l'utilise."
+            restart_title="Redémarrez pour terminer l'installation du pilote graphique"
+            restart_body="La partie manquante du pilote est installée."
+            fail_body="La partie manquante du pilote n'a pas été installée. Vérifiez la connexion à Internet et réessayez depuis Réglages > Pilotes du système."
+            restart_action="Redémarrer" ;;
+        de)
+            basic_title="Mit Basisgrafik gestartet"
+            basic_body="Der Computer wurde mit der Basisgrafik gestartet, daher ist der Bildschirm einfach und langsamer. Du kannst ihn so sicher verwenden. Um zur normalen Grafik zurückzukehren, starte neu und wähle den ersten Eintrag. Bleibt der Bildschirm damit schwarz, installiere den Grafiktreiber unter Systemtreiber oder melde diesen Computer."
+            basic_action="Systemtreiber öffnen"
+            part_title="Installation des Grafiktreibers abschließen"
+            part_body="Ein Teil des NVIDIA-Treibers fehlt, deshalb ist die Grafik langsam. Er wird aus dem Internet geladen, danach ist ein Neustart nötig."
+            part_action="Installieren"
+            soft_title="Die Grafikkarte wird nicht verwendet"
+            soft_body="Der Schreibtisch wird ohne die Grafikkarte gezeichnet, deshalb ist alles langsam. Ab dem nächsten Neustart verwendet der Computer den Kompatibilitätsmodus, der sie nutzt."
+            restart_title="Neu starten, um die Installation des Grafiktreibers abzuschließen"
+            restart_body="Der fehlende Teil des Treibers ist installiert."
+            fail_body="Der fehlende Teil des Treibers wurde nicht installiert. Prüfe die Internetverbindung und versuche es erneut unter Einstellungen > Systemtreiber."
+            restart_action="Jetzt neu starten" ;;
+        es)
+            basic_title="Iniciado con gráficos básicos"
+            basic_body="El ordenador se ha iniciado con gráficos básicos, así que la pantalla es sencilla y más lenta. Puedes usarlo así sin riesgo. Para volver a los gráficos normales, reinicia y elige la primera opción. Si con esa la pantalla se queda en negro, instala el controlador gráfico en Controladores del sistema o informa de este ordenador."
+            basic_action="Abrir Controladores del sistema"
+            part_title="Terminar de instalar el controlador gráfico"
+            part_body="Falta una parte del controlador de NVIDIA, por eso los gráficos van lentos. Se descarga de Internet y después hay que reiniciar."
+            part_action="Instalar"
+            soft_title="No se está usando la tarjeta gráfica"
+            soft_body="El escritorio se dibuja sin la tarjeta gráfica, por eso todo va lento. Desde el próximo reinicio el ordenador usa el modo de compatibilidad, que sí la usa."
+            restart_title="Reinicia para terminar de instalar el controlador gráfico"
+            restart_body="La parte que faltaba del controlador está instalada."
+            fail_body="La parte que falta del controlador no se ha instalado. Comprueba la conexión a Internet y vuelve a intentarlo en Ajustes > Controladores del sistema."
+            restart_action="Reiniciar ahora" ;;
+        nl)
+            basic_title="Gestart met basisgrafiek"
+            basic_body="De computer is gestart met de basisgrafiek, daarom is het scherm eenvoudig en trager. Je kunt hem zo veilig gebruiken. Om terug te gaan naar de normale grafiek, start je opnieuw op en kies je het eerste item. Blijft het scherm daarmee zwart, installeer dan het grafische stuurprogramma via Systeemstuurprogramma's of meld deze computer."
+            basic_action="Systeemstuurprogramma's openen"
+            part_title="Installatie van het grafische stuurprogramma voltooien"
+            part_body="Een deel van het NVIDIA-stuurprogramma ontbreekt, daardoor is het beeld traag. Het wordt van internet gedownload, daarna is een herstart nodig."
+            part_action="Installeren"
+            soft_title="De videokaart wordt niet gebruikt"
+            soft_body="Het bureaublad wordt getekend zonder de videokaart, daardoor is alles traag. Vanaf de volgende herstart gebruikt de computer de compatibiliteitsmodus, die haar wel gebruikt."
+            restart_title="Start opnieuw op om het installeren van het grafische stuurprogramma te voltooien"
+            restart_body="Het ontbrekende deel van het stuurprogramma is geïnstalleerd."
+            fail_body="Het ontbrekende deel van het stuurprogramma is niet geïnstalleerd. Controleer de internetverbinding en probeer het opnieuw via Instellingen > Systeemstuurprogramma's."
+            restart_action="Nu herstarten" ;;
+        *)
+            basic_title="Started with Safe Graphics"
+            basic_body="The computer was started with Safe Graphics, so the screen looks plain and runs slower. It is safe to use like this. At the next restart the computer goes back to normal graphics. If the screen stays black with that, turn it off and on again: the boot menu opens by itself (on computers with BIOS, hold Shift) and Safe Graphics always works. To fix it, install the graphics driver from System Drivers, or report this computer."
+            basic_action="Open System Drivers"
+            part_title="Finish installing the graphics driver"
+            part_body="Part of the NVIDIA driver is missing, so graphics are slow. It is downloaded from the internet, then the computer needs a restart."
+            part_action="Install"
+            soft_title="The graphics card is not being used"
+            soft_body="The desktop is drawn without the graphics card, so everything is slow. From the next restart the computer uses the compatibility mode, which uses it."
+            restart_title="Restart to finish installing the graphics driver"
+            restart_body="The missing part of the driver is installed."
+            fail_body="The missing part of the driver was not installed. Check the internet connection, then try again in Settings > System Drivers."
+            restart_action="Restart now" ;;
+    esac
+    # The graphics part of NVIDIA's driver for apps from Flathub
+    # (apps-graphics); new texts are in English and Italian only.
+    case "${lang}" in
+        it)
+            apps_title="Le app non possono ancora usare la scheda grafica"
+            apps_body="Alle app dello Store manca la parte del driver NVIDIA per questa versione, quindi possono essere lente o non aprirsi. Viene scaricata da Internet (circa 250 MB, 450 MB con le app a 32 bit)."
+            apps_action="Installa"
+            apps_busy_title="Installazione della grafica per le app"
+            apps_busy_body="Può richiedere alcuni minuti. Puoi continuare a lavorare."
+            apps_done_title="Le app possono usare la scheda grafica"
+            apps_done_body="Chiudi e riapri le app già aperte."
+            apps_fail_body="La parte del driver per le app non è stata installata. Controlla la connessione a Internet: te lo chiederemo di nuovo al prossimo accesso." ;;
+        *)
+            apps_title="Apps can't use the graphics card yet"
+            apps_body="Apps from the Store lack the part of the NVIDIA driver for this version, so they may be slow or not open. It is downloaded from the internet (about 250 MB, 450 MB with 32-bit apps)."
+            apps_action="Install"
+            apps_busy_title="Installing graphics for apps"
+            apps_busy_body="This can take a few minutes. You can keep working."
+            apps_done_title="Apps can use the graphics card"
+            apps_done_body="Close and open again the apps that are open."
+            apps_fail_body="The part of the driver for apps was not installed. Check the internet connection: you are asked again at the next login." ;;
+    esac
+}
+
+# Apps from Flathub need the GL extension of the loaded NVIDIA driver
+# (apps-graphics; missing after the driver is installed or updated). The
+# check reads only local files; the download starts only from the button.
+apps_graphics_offer() {
+    system="$("${libexec}/apps-graphics" missing 2>/dev/null)"
+    user="$("${libexec}/apps-graphics" missing --user 2>/dev/null)"
+    [ -n "${system}${user}" ] || return 0
+    "${libexec}/drivers-log" session "apps lack the driver's graphics part: $(printf '%s\n%s\n' "${system}" "${user}" | cut -d' ' -f2 | tr '\n' ' ')"
+    choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display \
+        --action=install="${apps_action}" --wait "${apps_title}" "${apps_body}" 2>/dev/null)"
+    [ "${choice}" = install ] || return 0
+    id="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display --print-id \
+        "${apps_busy_title}" "${apps_busy_body}" 2>/dev/null)"
+    ok=1
+    if [ -n "${system}" ] && ! pkexec "${libexec}/driver-install" apps-graphics >/dev/null 2>&1; then
+        ok=0
+    fi
+    if [ -n "${user}" ] && ! "${libexec}/apps-graphics" install --user >/dev/null 2>&1; then
+        ok=0
+    fi
+    replace=""
+    [ -n "${id}" ] && replace="--replace-id=${id}"
+    if [ "${ok}" = 1 ]; then
+        "${libexec}/drivers-log" session "apps graphics part installed"
+        notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display ${replace:+"${replace}"} \
+            "${apps_done_title}" "${apps_done_body}" 2>/dev/null
+    else
+        "${libexec}/drivers-log" session "apps graphics part not installed"
+        notify-send --app-name="@DISTRO_NAME@" --icon=dialog-warning ${replace:+"${replace}"} \
+            "${apps_title}" "${apps_fail_body}" 2>/dev/null
+    fi
+    return 0
+}
+
+graphics_health() {
+    health_texts
+    # The boot menu's "(Safe Graphics)" entry (ADR-0570): what this mode
+    # is and what to do. Reduced effects follow from graphics-check below.
+    if grep -qw nomodeset /proc/cmdline 2>/dev/null; then
+        "${libexec}/drivers-log" session "login (${XDG_SESSION_TYPE:-unknown}): basic graphics (nomodeset)"
+        choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display \
+            --action=drivers="${basic_action}" --wait "${basic_title}" "${basic_body}" 2>/dev/null)"
+        [ "${choice}" = drivers ] && @DISTRO_ID@-settings kcm_@DISTRO_ID@_drivers
+        return 0
+    fi
+    missing="$("${libexec}/driver-install" missing 2>/dev/null)"
+    rendering=unknown
+    [ "${XDG_SESSION_TYPE:-}" = wayland ] && rendering="$(kwin_rendering)"
+    "${libexec}/drivers-log" session "login (${XDG_SESSION_TYPE:-unknown}): rendering ${rendering}${missing:+, missing $(echo "${missing}" | tr '\n' ' ')}"
+    if [ "${rendering}" = software ] && real_gpu; then
+        # The next login uses the compatibility mode, whatever happens here.
+        pkexec "${libexec}/graphics-session" emergency no-acceleration >/dev/null 2>&1
+    fi
+    if [ -n "${missing}" ]; then
+        choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display \
+            --action=install="${part_action}" --wait "${part_title}" "${part_body}" 2>/dev/null)"
+        [ "${choice}" = install ] || return 0
+        if pkexec "${libexec}/driver-install" complete; then
+            choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=system-reboot \
+                --action=restart="${restart_action}" --wait "${restart_title}" "${restart_body}" 2>/dev/null)"
+            [ "${choice}" = restart ] && restart_computer
+        else
+            notify-send --app-name="@DISTRO_NAME@" --icon=dialog-warning "${part_title}" "${fail_body}" 2>/dev/null
+        fi
+        return 0
+    fi
+    apps_graphics_offer
+    if [ "${rendering}" = software ] && real_gpu; then
+        choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=dialog-warning \
+            --action=restart="${restart_action}" --wait "${soft_title}" "${soft_body}" 2>/dev/null)"
+        [ "${choice}" = restart ] && restart_computer
+    fi
+    return 0
+}
+
+dev="$(boot_card)"
+vendor=""; device=""; driver="none"
+if [ -n "${dev}" ]; then
+    vendor="$(cat "${dev}/vendor" 2>/dev/null)"
+    device="$(cat "${dev}/device" 2>/dev/null)"
+    [ -e "${dev}/driver" ] && driver="$(basename "$(readlink -f "${dev}/driver")")"
+fi
+id="${vendor}:${device}:${driver}"
+
+lang="${LANGUAGE:-${LANG:-en}}"
+lang="${lang%%[_.:]*}"
+# This login reached the desktop (@DISTRO_ID@-session-watch.sh).
+[ -z "${root}" ] && rm -f "${XDG_STATE_HOME:-${HOME}/.local/state}/@DISTRO_ID@/wayland-start"
+# In the background: its notifications wait for the user.
+if [ -z "${root}" ]; then
+    graphics_health &
+    trap wait EXIT
+fi
+
+checked="$(kreadconfig6 --file "${conf}" --group Graphics --key CheckedGpu)"
+[ "${checked}" = "${id}" ] && exit 0
+kwriteconfig6 --file "${conf}" --group Graphics --key CheckedGpu "${id}"
+
+reason=""
+kepler_reason() {
+    case "${lang}" in
+        it) echo "La scheda grafica NVIDIA di questo computer funziona con il driver libero, che la tiene a bassa velocità." ;;
+        fr) echo "La carte graphique NVIDIA de cet ordinateur utilise le pilote libre, qui la maintient à basse vitesse." ;;
+        de) echo "Die NVIDIA-Grafikkarte dieses Computers läuft mit dem freien Treiber, der sie langsam hält." ;;
+        es) echo "La tarjeta gráfica NVIDIA de este ordenador usa el controlador libre, que la mantiene a baja velocidad." ;;
+        nl) echo "De NVIDIA-videokaart van deze computer draait op het vrije stuurprogramma, dat haar traag houdt." ;;
+        *) echo "This computer's NVIDIA graphics card runs on the free driver, which keeps it at low speed." ;;
+    esac
+}
+software_reason() {
+    case "${lang}" in
+        it) echo "Questo computer non ha l'accelerazione grafica attiva." ;;
+        fr) echo "L'accélération graphique n'est pas disponible sur cet ordinateur." ;;
+        de) echo "Auf diesem Computer ist keine Grafikbeschleunigung verfügbar." ;;
+        es) echo "La aceleración gráfica no está disponible en este ordenador." ;;
+        nl) echo "Grafische versnelling is niet beschikbaar op deze computer." ;;
+        *) echo "Graphics acceleration is not available on this computer." ;;
+    esac
+}
+if [ "${vendor}" = 0x10de ] && [ "${driver}" = nouveau ]; then
+    # Kepler and older NVIDIA chips have PCI device ids below 0x1340
+    # (Maxwell GM107/GM108 start there); nouveau runs them at boot clocks.
+    if [ $((device)) -lt $((0x1340)) ]; then
+        reason="$(kepler_reason)"
+        kind=nvidia-free-driver
+    fi
+elif [ "$(systemd-detect-virt 2>/dev/null)" = none ] && { [ -z "${dev}" ] || [ "${driver}" = simpledrm ] || [ "${driver}" = efifb ] || [ "${driver}" = vesafb ]; }; then
+    reason="$(software_reason)"
+    kind=no-acceleration
+fi
+# The animation level is never lowered automatically (CLAUDE.md 5.10,
+# ADR-0172; Nightly 3 directive, locked rules): effects that an earlier
+# version reduced on its own come back, effects the user reduced stay.
+if [ "$(kreadconfig6 --file "${conf}" --group Graphics --key AutoReduced)" = true ]; then
+    kwriteconfig6 --file "${conf}" --group Appearance --key AnimationLevel Full --notify
+    kwriteconfig6 --file "${conf}" --group Appearance --key ReduceTransparency --type bool false --notify
+    kwriteconfig6 --file "${conf}" --group Graphics --key AutoReduced --type bool false
+fi
+kwriteconfig6 --file "${conf}" --group Graphics --key Reason "${reason}"
+kwriteconfig6 --file "${conf}" --group Graphics --key ReasonKind "${kind:-}"
+# A Kepler card on the free driver is explained once by driver-offer
+# (Nightly 3, Block 2 item 13); without a reason there is nothing to say.
+[ -n "${reason}" ] && [ "${kind}" != nvidia-free-driver ] || exit 0
+
+# Said once per graphics card; reducing the effects is the user's choice.
+case "${lang}" in
+    it) title="Grafica senza accelerazione"; body="${reason} Se qualcosa va a scatti, puoi ridurre movimenti e trasparenze, anche dopo in Impostazioni > Aspetto."; action="Riduci gli effetti" ;;
+    *) title="Graphics without acceleration"; body="${reason} If something is lagging, you can reduce motion and transparency, now or later in Settings > Appearance."; action="Reduce effects" ;;
+esac
+choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-effects --action=reduce="${action}" --wait "${title}" "${body}" 2>/dev/null)"
+if [ "${choice}" = reduce ]; then
+    kwriteconfig6 --file "${conf}" --group Appearance --key AnimationLevel Reduced --notify
+    kwriteconfig6 --file "${conf}" --group Appearance --key ReduceTransparency --type bool true --notify
+fi
+exit 0

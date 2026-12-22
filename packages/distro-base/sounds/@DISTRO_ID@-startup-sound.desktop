@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Startup sound
+Exec=/usr/libexec/@DISTRO_ID@/startup-sound
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

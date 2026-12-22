@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-looknfeel;",
+    "KPlugin": {
+        "Description": "Choose the desktop picture",
+        "Description[de]": "Bild für die Arbeitsfläche wählen",
+        "Description[es]": "Elegir la imagen del escritorio",
+        "Description[fr]": "Choisir l'image du bureau",
+        "Description[it]": "Scegli l'immagine della scrivania",
+        "Description[nl]": "De afbeelding van het bureaublad kiezen",
+        "Icon": "preferences-desktop-wallpaper",
+        "Name": "Wallpaper",
+        "Name[de]": "Hintergrundbild",
+        "Name[es]": "Fondo de pantalla",
+        "Name[fr]": "Fond d'écran",
+        "Name[it]": "Sfondo",
+        "Name[nl]": "Achtergrond"
+    },
+    "X-KDE-Keywords": "wallpaper,background,desktop,picture,image,photo,light,dark,desktop icons,show desktop icons,show on desktop,trash,home folder,drives,disks,usb,icon size,sort by",
+    "X-KDE-Keywords[it]": "sfondo,scrivania,immagine,foto,chiaro,scuro,icone sulla scrivania,mostra le icone,mostra sulla scrivania,cestino,cartella home,dischi,unità,usb,dimensione icone,ordina per",
+    "X-KDE-System-Settings-Parent-Category": "appearance",
+    "X-KDE-Weight": 10
+}

@@ -1,0 +1,38 @@
+Source: @DISTRO_ID@-monitor
+Section: utils
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6dbusaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               libkf6service-dev (>= 6.10),
+               libkf6windowsystem-dev (>= 6.10),
+               libksysguard-dev (>= 4:6.3),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-monitor
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         libksysguard-bin,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-shapes,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: See what is running and how busy the computer is
+ Apps and background processes with the processor, memory and disk they
+ use, live graphs of the processor, memory, disks, network and graphics,
+ what opens at sign-in, users, services, and ending a program that stopped
+ responding. Opens with Ctrl+Shift+Esc. It reads only while its window is
+ visible and records nothing.

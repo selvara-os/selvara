@@ -1,0 +1,195 @@
+# Spanish translation of kcm_@DISTRO_ID@_appearance.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_appearance\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info reason for reduced effects"
+msgid "This computer's NVIDIA graphics card runs on the free driver, which keeps it at low speed."
+msgstr "La tarjeta gráfica NVIDIA de este ordenador usa el controlador libre, que la mantiene a baja velocidad."
+
+msgctxt "@info reason for reduced effects"
+msgid "Graphics acceleration is not available on this computer."
+msgstr "La aceleración gráfica no está disponible en este ordenador."
+
+msgctxt "@info %1 is the reason"
+msgid "Motion and glass are reduced to keep this computer smooth. %1"
+msgstr "El movimiento y el cristal se han reducido para que este ordenador vaya fluido. %1"
+
+msgctxt "@info"
+msgid "Motion and glass are reduced to keep this computer smooth."
+msgstr "El movimiento y el cristal se han reducido para que este ordenador vaya fluido."
+
+msgctxt "@action:button"
+msgid "Use Full Effects"
+msgstr "Usar todos los efectos"
+
+msgctxt "@title:group"
+msgid "Color"
+msgstr "Color"
+
+msgctxt "@label"
+msgid "Light or dark"
+msgstr "Claro u oscuro"
+
+msgctxt "@option:radio appearance"
+msgid "Light"
+msgstr "Claro"
+
+msgctxt "@option:radio appearance"
+msgid "Dark"
+msgstr "Oscuro"
+
+msgctxt "@label"
+msgid "Accent color"
+msgstr "Color de acento"
+
+msgctxt "@option:radio accent color"
+msgid "Selvara Green"
+msgstr "Verde Selvara"
+
+msgctxt "@option:radio accent color"
+msgid "Blue"
+msgstr "Azul"
+
+msgctxt "@option:radio accent color"
+msgid "Purple"
+msgstr "Morado"
+
+msgctxt "@option:radio accent color"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@option:radio accent color"
+msgid "Red"
+msgstr "Rojo"
+
+msgctxt "@option:radio accent color"
+msgid "Orange"
+msgstr "Naranja"
+
+msgctxt "@option:radio accent color"
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgctxt "@option:radio accent color"
+msgid "Graphite"
+msgstr "Grafito"
+
+msgctxt "@title:group"
+msgid "Glass"
+msgstr "Cristal"
+
+msgctxt "@info"
+msgid "The window manager is not blurring on this computer (blur is off in Desktop Effects, or the graphics run in software), so surfaces are shown solid."
+msgstr "El gestor de ventanas no aplica desenfoque en este ordenador (el desenfoque está desactivado en Efectos del escritorio o los gráficos funcionan por software), así que las superficies se muestran sólidas."
+
+msgctxt "@info accessible name"
+msgid "Preview of a panel over the wallpaper"
+msgstr "Vista previa de un panel sobre el fondo de pantalla"
+
+msgctxt "@info sample title in the preview"
+msgid "Control Center"
+msgstr "Centro de control"
+
+msgctxt "@info sample text in the preview"
+msgid "Text stays readable over any wallpaper."
+msgstr "El texto sigue siendo legible sobre cualquier fondo."
+
+msgctxt "@label:slider"
+msgid "Glass"
+msgstr "Cristal"
+
+msgctxt "@item:inrange the clear end of the glass tint slider"
+msgid "Clear"
+msgstr "Transparente"
+
+msgctxt "@label accessible name"
+msgid "Glass tint, from clear to tinted"
+msgstr "Tinte del cristal, de transparente a tintado"
+
+msgctxt "@item:inrange the tinted end of the glass tint slider"
+msgid "Tinted"
+msgstr "Tintado"
+
+msgctxt "@option:check"
+msgid "Reduce transparency"
+msgstr "Reducir transparencia"
+
+msgctxt "@title:group"
+msgid "Motion"
+msgstr "Movimiento"
+
+msgctxt "@info"
+msgid "Every animation and effect."
+msgstr "Todas las animaciones y efectos."
+
+msgctxt "@info"
+msgid "Shorter animations without bounce."
+msgstr "Animaciones más cortas, sin rebote."
+
+msgctxt "@info"
+msgid "No animations."
+msgstr "Sin animaciones."
+
+msgctxt "@label"
+msgid "Animations"
+msgstr "Animaciones"
+
+msgctxt "@option:radio animation level"
+msgid "Full"
+msgstr "Completas"
+
+msgctxt "@option:radio animation level"
+msgid "Reduced"
+msgstr "Reducidas"
+
+msgctxt "@option:radio animation level"
+msgid "Minimal"
+msgstr "Mínimas"
+
+msgctxt "@title:group"
+msgid "Windows"
+msgstr "Ventanas"
+
+msgctxt "@label"
+msgid "Window buttons"
+msgstr "Botones de las ventanas"
+
+msgctxt "@info"
+msgid "Where close, minimize and zoom sit in every window."
+msgstr "Dónde están cerrar, minimizar y maximizar en cada ventana."
+
+msgctxt "@option:radio window buttons"
+msgid "Left"
+msgstr "A la izquierda"
+
+msgctxt "@option:radio window buttons"
+msgid "Right"
+msgstr "A la derecha"
+
+msgctxt "@label"
+msgid "Lagging?"
+msgstr "¿Va lento?"
+
+msgctxt "@info"
+msgid "Animations and see-through glass both ask work of the graphics card. Turning one off makes an older computer smoother."
+msgstr "Las animaciones y el cristal transparente exigen trabajo a la tarjeta gráfica. Desactivar uno hace que un ordenador antiguo vaya más fluido."
+
+msgctxt "@action:button"
+msgid "Turn Off Animations"
+msgstr "Desactivar animaciones"
+
+msgctxt "@action:button"
+msgid "Reduce Transparency"
+msgstr "Reducir transparencia"

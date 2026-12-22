@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+# The notice (ADR-0204) and Disk (ADR-0410) view modules are built against the installed
+# Calamares; the rest of the package is configuration and scripts.
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release
+
+override_dh_auto_test:
+	tests/chrome-browser.sh
+	python3 -I tests/slides.py

@@ -1,0 +1,49 @@
+Description: Wait for the switch to the session's VT for 2 s at most
+ After VT_ACTIVATE the session's child (the process that runs exec() for the
+ Wayland session) called VT_WAITACTIVE, which returns only when the kernel
+ has switched. On a computer with the NVIDIA driver the switch did not
+ complete for 30 s in three of five logins in a row (trace of 25 Nov 2026:
+ the child asleep in vt_waitactive, kernel stack vt_waitactive, tty_ioctl,
+ __x64_sys_ioctl). sddm then gave up on the session (QProcess
+ waitForStarted(), 30 s, "Session started false"), sent SIGTERM, and killed
+ the session 60 s later (UserSession::stop(), waitForFinished(60000),
+ "exited with 2"): a black screen for 30 s and a logout a minute after the
+ desktop came up. After the interrupt the session started and KWin took the
+ VT through logind within a second, so the wait is not needed for the
+ session to work.
+ .
+ The child now polls VT_GETSTATE for the switch every 10 ms for 2 s at most,
+ logs a warning if it did not happen, and goes on.
+Author: Davide <selvara-os@users.noreply.github.com>
+Forwarded: no
+Last-Update: 2026-11-25
+---
+--- a/src/common/VirtualTerminal.cpp
++++ b/src/common/VirtualTerminal.cpp
+@@ -273,8 +273,24 @@
+                     break;
+                 }
+ 
+-                if (ioctl(fd, VT_WAITACTIVE, vt) < 0 && errno != EINTR)
+-                    qWarning("Couldn't finalize jump to VT %d: %s", vt, strerror(errno));
++                // VT_WAITACTIVE blocks for as long as the kernel does not
++                // switch: 30 s were seen on a computer with the NVIDIA driver
++                // (the session child asleep in vt_waitactive until sddm gave
++                // up on it and ended the session 60 s later). Wait for the
++                // switch for 2 s at most and go on: the compositor takes the
++                // VT through logind and the switch completes then.
++                bool active = false;
++                for (int waited = 0; waited < 200; ++waited) {
++                    vt_stat state {};
++                    if (ioctl(fd, VT_GETSTATE, &state) == 0 && state.v_active == vt) {
++                        active = true;
++                        break;
++                    }
++                    usleep(10000);
++                }
++                errno = 0;
++                if (!active)
++                    qWarning("VT %d did not become active in 2 s, going on", vt);
+ 
+             } while (errno == EINTR);
+ 

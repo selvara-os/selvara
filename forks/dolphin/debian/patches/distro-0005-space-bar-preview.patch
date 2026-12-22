@@ -1,0 +1,127 @@
+Description: The space bar opens the selected picture or PDF document in
+ @DISTRO_BRAND@ Preview; selection mode keeps its button and menu item, and
+ in selection mode the space bar still selects.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+index 46aee6a..7daba21 100644
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -44,6 +44,7 @@
+ #include <KDialogJobUiDelegate>
+ #include <KDualAction>
+ #include <KFileItemListProperties>
++#include <KIO/ApplicationLauncherJob>
+ #include <KIO/CommandLauncherJob>
+ #include <KIO/JobUiDelegateFactory>
+ #include <KIO/OpenFileManagerWindowJob>
+@@ -58,6 +59,7 @@
+ #include <KShell>
+ #include <KShortcutsDialog>
+ #include <KStandardAction>
++#include <KService>
+ #include <KSharedConfig>
+ #include <KSycoca>
+ #include <KTerminalLauncherJob>
+@@ -82,6 +84,7 @@
+ #include <QFontDatabase>
+ #include <QLineEdit>
+ #include <QMenuBar>
++#include <QMimeType>
+ #include <QPaintEvent>
+ #include <QPainter>
+ #include <QPushButton>
+@@ -620,7 +623,10 @@ bool DolphinMainWindow::event(QEvent *event)
+ {
+     if (event->type() == QEvent::ShortcutOverride) {
+         const QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+-        if (keyEvent->key() == Qt::Key_Space && m_activeViewContainer->view()->handleSpaceAsNormalKey()) {
++        // In selection mode the space bar selects the current item; elsewhere
++        // in the view it opens Preview.
++        if (keyEvent->key() == Qt::Key_Space
++            && (m_activeViewContainer->view()->handleSpaceAsNormalKey() || m_activeViewContainer->isSelectionModeEnabled())) {
+             event->accept();
+             return true;
+         }
+@@ -1209,6 +1215,43 @@ void DolphinMainWindow::disableStopAction()
+     actionCollection()->action(QStringLiteral("stop"))->setEnabled(false);
+ }
+ 
++void DolphinMainWindow::previewSelectedFile()
++{
++    KFileItem file;
++    const KFileItemList items = m_activeViewContainer->view()->selectedItems();
++    for (const KFileItem &item : items) {
++        if (!item.isDir()) {
++            file = item;
++            break;
++        }
++    }
++    if (file.isNull()) {
++        return;
++    }
++
++    const KService::Ptr preview = KService::serviceByDesktopName(QStringLiteral("@DISTRO_ID@-preview"));
++    if (!preview) {
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Preview is not installed. You can add it from the Store."), KMessageWidget::Information);
++        return;
++    }
++    const QMimeType mimeType = file.determineMimeType();
++    const QStringList shown = preview->mimeTypes();
++    const bool supported = std::any_of(shown.cbegin(), shown.cend(), [&mimeType](const QString &name) {
++        return mimeType.inherits(name);
++    });
++    if (!supported) {
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Preview shows pictures and PDF documents. To open this file, double-click it."),
++                                           KMessageWidget::Information);
++        return;
++    }
++
++    // Opened from here, Preview closes again with the space bar.
++    auto *job = new KIO::CommandLauncherJob(QStringLiteral("@DISTRO_ID@-preview"), {QStringLiteral("--quick-look"), file.mostLocalUrl().toString(QUrl::PreferLocalFile)});
++    job->setDesktopName(preview->desktopEntryName());
++    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, this));
++    job->start();
++}
++
+ void DolphinMainWindow::toggleSelectionMode()
+ {
+     const bool checked = !m_activeViewContainer->isSelectionModeEnabled();
+@@ -1988,9 +2031,17 @@ void DolphinMainWindow::setupActions()
+         "</para>"));
+     toggleSelectionModeAction->setIcon(QIcon::fromTheme(QStringLiteral("quickwizard")));
+     toggleSelectionModeAction->setCheckable(true);
+-    actionCollection()->setDefaultShortcut(toggleSelectionModeAction, Qt::Key_Space);
++    // The space bar opens Preview in @DISTRO_BRAND@ Files (below); selection
++    // mode keeps its button and menu item.
+     connect(toggleSelectionModeAction, &QAction::triggered, this, &DolphinMainWindow::toggleSelectionMode);
+ 
++    QAction *previewAction = actionCollection()->addAction(QStringLiteral("preview_selected_file"));
++    previewAction->setText(i18nd("@DISTRO_ID@-files", "Preview"));
++    previewAction->setToolTip(i18nd("@DISTRO_ID@-files", "Show the selected picture or PDF document in Preview"));
++    previewAction->setIcon(QIcon::fromTheme(QStringLiteral("@DISTRO_ID@-preview")));
++    actionCollection()->setDefaultShortcut(previewAction, Qt::Key_Space);
++    connect(previewAction, &QAction::triggered, this, &DolphinMainWindow::previewSelectedFile);
++
+     // A special version of the toggleSelectionModeAction for the toolbar that also contains a menu
+     // with the selectAllAction and invertSelectionAction.
+     auto *toggleSelectionModeToolBarAction =
+diff --git a/src/dolphinmainwindow.h b/src/dolphinmainwindow.h
+index a895640..8fccbfe 100644
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -391,6 +391,12 @@ private Q_SLOTS:
+ 
+     void toggleSelectionMode();
+ 
++    /**
++     * Opens the selected file in @DISTRO_BRAND@ Preview (the space bar), or
++     * says in the view which files Preview shows.
++     */
++    void previewSelectedFile();
++
+     void showFilterBar();
+     void toggleFilterBar();
+ 

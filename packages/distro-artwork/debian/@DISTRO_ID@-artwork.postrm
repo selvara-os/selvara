@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# Give /usr/share/plymouth/plymouthd.defaults back to plymouth.
+case "$1" in
+    remove|abort-install|disappear)
+        dpkg-divert --package @DISTRO_ID@-artwork --remove --rename \
+            --divert /usr/share/plymouth/plymouthd.defaults.debian /usr/share/plymouth/plymouthd.defaults
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

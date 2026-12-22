@@ -1,0 +1,362 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Stress test of the 4 GB VM (Nightly 3 Block 2 item 6): a busy desktop, with
+# the input, frame pacing, app switching and memory behaviour measured, then
+# pushed beyond memory until the desktop is under real pressure, then checked
+# for recovery without a reboot.
+#
+# Usage (build host):
+#   DEVVM_GPU=virgl|software build/scripts/vm-slot.sh tests/perf/stress-4gb vm VMDIR OUTDIR
+#     VMDIR holds a copy of disk.qcow2 and efivars.fd (the run changes it).
+#     Writes OUTDIR/stress.md and stress.json, with the frame-time harness
+#     files (frames.md, frames.json, marks.txt, ...) beside them.
+#   tests/perf/stress-4gb report OUTDIR [BASELINE.json]
+#     Analyses a finished run again (no VM).
+# Environment: STRESS_TAB_MB (80), STRESS_TABS (15), STRESS_SETTLE_S (120),
+#   STRESS_INPUT_CYCLES (20), STRESS_SWITCHES (12), STRESS_ALT_TABS (5),
+#   STRESS_HOG_STEP_MB (64), STRESS_HOG_INTERVAL_S (2), STRESS_HOG_CAP_MB
+#   (9000), STRESS_HOG_HOLD_S (60), STRESS_PUSH_MAX_S (900).
+#
+# How it runs: frames.sh (the frame-time harness: VM start, reboot with
+# KWin's frame log, the scripted animation steps, the analysis) with two
+# hooks that this script provides. "load" starts the workload and measures
+# input and app switching under it; frames.sh then runs every animation
+# step under the load; "after" pushes beyond memory, waits for recovery and
+# measures again. The VM has 4 GB, 2 vCPU and no internet.
+#
+# The workload, and what stands in for what the VM cannot have:
+#   Firefox, 15 tabs     LibreWolf (a Firefox build, the browser on the disk,
+#                        Flatpak) with 15 tabs of local pages served from the
+#                        VM itself on 127.0.0.1: one video tab and 14 pages of
+#                        STRESS_TAB_MB each (stress-4gb.d/tab.html).
+#   YouTube              the video tab: a looping 1080p VP9 video decoded in
+#                        software next to a canvas animation. The video is
+#                        made on the host with ffmpeg; without ffmpeg the tab
+#                        has the canvas only (the run says so).
+#   Discord              not installed, and no Electron or Chromium-class
+#                        app is on the disk. A second LibreWolf instance with
+#                        its own profile shows a long chat page that grows
+#                        twice a second (stress-4gb.d/chat.html). TODO(verify):
+#                        a real Electron app would use more memory.
+#   Store, Settings      the real selvara-store and selvara-settings.
+#   terminal             Alacritty printing a line a second, with its own window
+#                        class: the animation steps of frames.sh close every
+#                        window of class Alacritty (window-close), and the
+#                        first baseline lost the workload terminal that way.
+#   music                VLC (qvlc, looping) on a generated 30 second WAV; the
+#                        VM may have no audio device, the decoder runs anyway.
+#
+# Measurements (pass rules from the directive):
+#   input stall         the shell's perf probe: a key reaching a shell window
+#                       to the shell's next frame ("input latency"), the main
+#                       thread blocked over 100 ms, and the longest wait of a
+#                       plain process for the CPU (sampler). Pass: none over
+#                       100 ms in the measured phases.
+#   animation pacing    every animation step of frames.sh under the load;
+#                       compared with the idle baseline of the same GPU
+#                       profile (docs/research/perf/baseline-2.2.1.json).
+#   app switching       KWin activating each window in turn, and Alt+Tab;
+#                       trigger to the first page flip. Rule used here:
+#                       "instant" is under 100 ms.
+#   killed apps         the kernel OOM killer, systemd-oomd and the
+#                       survival of the workload's windows and of KWin and
+#                       the shell (same process ids at the end).
+# The push-beyond phase only reports: it never "passes" by killing the
+# desktop, and a shell or KWin restart is a failure.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PAGES="${HERE}/stress-4gb.d"
+TABS="${STRESS_TABS:-15}"
+TAB_MB="${STRESS_TAB_MB:-80}"
+SETTLE_S="${STRESS_SETTLE_S:-120}"
+INPUT_CYCLES="${STRESS_INPUT_CYCLES:-20}"
+SWITCHES="${STRESS_SWITCHES:-12}"
+ALT_TABS="${STRESS_ALT_TABS:-5}"
+HOG_STEP_MB="${STRESS_HOG_STEP_MB:-64}"
+HOG_INTERVAL_S="${STRESS_HOG_INTERVAL_S:-2}"
+HOG_CAP_MB="${STRESS_HOG_CAP_MB:-9000}"
+HOG_HOLD_S="${STRESS_HOG_HOLD_S:-60}"
+PUSH_MAX_S="${STRESS_PUSH_MAX_S:-900}"
+BASE_URL="http://127.0.0.1:18080"
+LIBREWOLF="io.gitlab.librewolf-community"
+REQUIRED_WINDOWS="librewolf store settings stress-terminal vlc"
+
+# --- on the host, inside the hooks ---------------------------------------------
+
+hook_init() {
+    # shellcheck source=../../build/scripts/lib.sh
+    . "${HERE}/../../build/scripts/lib.sh"
+    load_config
+    DEVVM="${PERF_DEVVM:?the hooks run from frames.sh}"
+    GDIR="${PERF_GDIR:?}"
+    OUT="${PERF_OUT:?}"
+    SEQ="${GDIR}/sequence.sh"
+    vm() { timeout 300 "${DEVVM}" ssh "$@"; }
+    vmq() { timeout 40 "${DEVVM}" ssh "$@"; }
+    session() { vm "export XDG_RUNTIME_DIR=/run/user/\$(id -u) WAYLAND_DISPLAY=wayland-0; $*"; }
+    sessionq() { vmq "export XDG_RUNTIME_DIR=/run/user/\$(id -u) WAYLAND_DISPLAY=wayland-0; $*"; }
+}
+
+# mark FILE NAME begin|end: a mark in the guest's clock, in one of the mark files.
+mark() { session "${SEQ} ${GDIR}/$1 mark $2 $3"; }
+
+# Runs a KWin script in the guest and prints the lines it printed (tag first).
+kwin_script() {
+    local tag="$1" js="$2"
+    session "cat > /tmp/${tag}.js <<'JS'
+${js}
+JS
+since=\$(date '+%Y-%m-%d %H:%M:%S')
+id=\$(busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss /tmp/${tag}.js ${tag} | awk '{print \$2}')
+busctl --user call org.kde.KWin /Scripting/Script\$id org.kde.kwin.Script run >/dev/null
+sleep 1
+busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s ${tag} >/dev/null
+rm -f /tmp/${tag}.js
+journalctl --user --since \"\$since\" -o cat --no-pager | { grep '^js: ${tag}' || true; }"
+}
+
+list_windows() {
+    kwin_script "$1" "var l = workspace.windowList().filter(function (w) { return w.normalWindow; });
+print('$1 count ' + l.length);
+l.forEach(function (w) { print('$1 win ' + w.resourceClass + ' | ' + w.caption); });"
+}
+
+# One key cycle that reaches the shell's own window: Spotlight opened by its
+# shortcut, three letters typed into it, closed with Escape. The letters and
+# the Escape are the key presses the shell's probe measures.
+key_cycle() {
+    "${DEVVM}" key alt-spc
+    sleep 1.5
+    local k
+    for k in a b c; do
+        "${DEVVM}" key "${k}"
+        sleep 0.3
+    done
+    sleep 0.6
+    "${DEVVM}" key esc
+    sleep 1.5
+}
+
+start_app() { # UNIT COMMAND...
+    local unit="$1"
+    shift
+    session "systemd-run --user --collect --quiet --unit=${unit} -E WAYLAND_DISPLAY=wayland-0 $*"
+}
+
+load_hook() {
+    hook_init
+    local video="${OUT}/stress-video.webm" urls="" i
+    log "stress: preparing the pages"
+    if [[ ! -s "${video}" ]]; then
+        local codec
+        for codec in libvpx-vp9 libvpx; do
+            if ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 8 -c:v "${codec}" \
+                -b:v 3M -deadline realtime -cpu-used 8 -pix_fmt yuv420p "${video}" 2>/dev/null; then
+                break
+            fi
+            rm -f "${video}"
+        done
+    fi
+    if [[ -s "${video}" ]]; then
+        echo "video: ${video} ($(stat -c %s "${video}") bytes)" >"${OUT}/stress-load.txt"
+    else
+        echo "video: none (no ffmpeg or no VP9 encoder on the host): the video tab has the canvas animation only" >"${OUT}/stress-load.txt"
+    fi
+    tar -C "${PAGES}" -cf - . | vm "rm -rf ~/stress-pages && mkdir -p ~/stress-pages && tar -C ~/stress-pages -xf -"
+    if [[ -s "${video}" ]]; then
+        vm "cat > ~/stress-pages/video.webm" <"${video}"
+    fi
+    vm "python3 ~/stress-pages/music.py ~/stress-pages/music.wav"
+    start_app stress-http "--working-directory=\$HOME/stress-pages python3 -m http.server 18080 --bind 127.0.0.1"
+    # The sampler runs from the start: memory, pressure and CPU waits.
+    start_app stress-sampler "python3 \$HOME/stress-pages/sampler.py ${GDIR}/sampler.log"
+    session "pgrep -x kwin_wayland; pgrep -x ${DISTRO_ID}-shell" >"${OUT}/pids-start.txt"
+    sleep 2
+
+    log "stress: starting the workload"
+    urls="${BASE_URL}/video.html"
+    for ((i = 1; i < TABS; ++i)); do
+        urls+=" '${BASE_URL}/tab.html?id=${i}&mb=${TAB_MB}'"
+    done
+    start_app stress-browser "flatpak run ${LIBREWOLF} --new-window ${urls}"
+    sleep 45
+    session "mkdir -p \$HOME/.var/app/${LIBREWOLF}/stress-chat"
+    start_app stress-chat "flatpak run ${LIBREWOLF} --no-remote --profile \$HOME/.var/app/${LIBREWOLF}/stress-chat --new-window ${BASE_URL}/chat.html"
+    start_app stress-store "${DISTRO_ID}-store"
+    start_app stress-settings "${DISTRO_ID}-settings"
+    start_app stress-terminal "alacritty --class stress-terminal,stress-terminal -e sh -c 'while :; do date; free -m | sed -n 2p; sleep 1; done'"
+    start_app stress-music "qvlc --no-qt-privacy-ask --no-metadata-network-access --loop \$HOME/stress-pages/music.wav"
+    log "stress: letting the load settle for ${SETTLE_S} s"
+    sleep "${SETTLE_S}"
+
+    list_windows swl >"${OUT}/windows-load.txt"
+    # A picture of the settled desktop, for the reader: only the software GPU
+    # profile can be photographed (virgl gives "no surface").
+    "${DEVVM}" screenshot "${OUT}/load.png" >/dev/null 2>&1 || log "stress: no screenshot (virgl cannot take one)"
+    session "free -m; echo; cat /proc/swaps; echo; cat /proc/pressure/memory; echo; ps -eo rss,comm --sort=-rss | head -16" >"${OUT}/state-load.txt"
+    local want
+    for want in ${REQUIRED_WINDOWS}; do
+        grep -qi "${want}" "${OUT}/windows-load.txt" || die "the workload is not complete: no ${want} window (see ${OUT}/windows-load.txt)"
+    done
+    # The Welcome app or a browser first-run page in front of the others would
+    # make the numbers about something else: the list is kept for the reader.
+
+    log "stress: input under load (${INPUT_CYCLES} cycles)"
+    mark marks.txt input-under-load begin
+    for ((i = 0; i < INPUT_CYCLES; ++i)); do
+        key_cycle
+    done
+    mark marks.txt input-under-load end
+
+    log "stress: app switching (${SWITCHES} activations)"
+    local js
+    for ((i = 1; i <= SWITCHES; ++i)); do
+        js="var l = workspace.windowList().filter(function (w) { return w.normalWindow; });
+var w = l[${i} % l.length]; workspace.activeWindow = w; print('swa ' + ${i} + ' ' + w.resourceClass);"
+        session "cat > /tmp/swa${i}.js <<'JS'
+${js}
+JS"
+    done
+    for ((i = 1; i <= SWITCHES; ++i)); do
+        local name
+        name="$(printf 'app-switch-%02d' "${i}")"
+        session "${SEQ} ${GDIR}/marks.txt mark ${name} begin
+id=\$(busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss /tmp/swa${i}.js swa${i} | awk '{print \$2}')
+busctl --user call org.kde.KWin /Scripting/Script\$id org.kde.kwin.Script run >/dev/null
+sleep 2.2
+${SEQ} ${GDIR}/marks.txt mark ${name} end
+busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s swa${i} >/dev/null"
+    done
+    session "journalctl --user -o cat --no-pager --since=-10min | { grep '^js: swa' || true; }" >"${OUT}/app-switch-targets.txt"
+
+    log "stress: Alt+Tab (${ALT_TABS} times)"
+    : >"${OUT}/alt-tab.txt"
+    local before after
+    for ((i = 1; i <= ALT_TABS; ++i)); do
+        before="$(kwin_script atb "print('atb ' + (workspace.activeWindow ? workspace.activeWindow.resourceClass : 'none'));")"
+        name="$(printf 'alt-tab-%02d' "${i}")"
+        mark marks.txt "${name}" begin
+        "${DEVVM}" key alt-tab
+        sleep 2.2
+        mark marks.txt "${name}" end
+        after="$(kwin_script ata "print('ata ' + (workspace.activeWindow ? workspace.activeWindow.resourceClass : 'none'));")"
+        printf '%s | %s | %s\n' "${name}" "${before}" "${after}" >>"${OUT}/alt-tab.txt"
+    done
+    "${DEVVM}" key esc
+}
+
+push_hook() {
+    hook_init
+    local t0 n=0 state rtt a b
+    log "stress: pushing beyond memory (+${HOG_STEP_MB} MB every ${HOG_INTERVAL_S} s up to ${HOG_CAP_MB} MB)"
+    session "systemd-run --user --collect --quiet --unit=stress-hog python3 \$HOME/stress-pages/hog.py ${HOG_STEP_MB} ${HOG_INTERVAL_S} ${HOG_CAP_MB} ${HOG_HOLD_S} ${GDIR}/hog.log"
+    : >"${OUT}/push.log"
+    t0="${SECONDS}"
+    while ((SECONDS - t0 < PUSH_MAX_S)); do
+        n=$((n + 1))
+        a="$(date +%s.%N)"
+        if state="$(vmq "systemctl --user is-active stress-hog" 2>/dev/null)"; then :; else state="${state:-unreachable-or-inactive}"; fi
+        b="$(date +%s.%N)"
+        rtt="$(awk -v a="${a}" -v b="${b}" 'BEGIN { printf "%.2f", b - a }')"
+        printf '%s iteration %d hog=%s ssh_round_trip_s=%s\n' "$(date +%T)" "${n}" "${state}" "${rtt}" >>"${OUT}/push.log"
+        if [[ "${state}" != active ]]; then
+            break
+        fi
+        if ((n % 3 == 0)); then
+            local name
+            name="$(printf 'push-probe-%02d' "${n}")"
+            if mark marks.txt "${name}" begin 2>/dev/null; then
+                key_cycle
+                mark marks.txt "${name}" end 2>/dev/null || echo "$(date +%T) end mark of ${name} failed: the guest did not answer" >>"${OUT}/push.log"
+            else
+                echo "$(date +%T) begin mark of ${name} failed: the guest did not answer (keys sent anyway)" >>"${OUT}/push.log"
+                key_cycle
+            fi
+        else
+            sleep 6
+        fi
+    done
+    echo "$(date +%T) push phase over after $((SECONDS - t0)) s, hog state ${state:-unknown}" >>"${OUT}/push.log"
+    sessionq "systemctl --user show stress-hog -p Result -p ExecMainStatus -p ActiveState; systemctl --user stop stress-hog" >"${OUT}/hog-result.txt" 2>&1 || echo "hog result not readable" >>"${OUT}/hog-result.txt"
+
+    log "stress: waiting for recovery"
+    local r0="${SECONDS}" recovered=no last
+    while ((SECONDS - r0 < 300)); do
+        if last="$(vmq "tail -n1 ${GDIR}/sampler.log" 2>/dev/null)" && [[ -n "${last}" ]]; then
+            if awk -v l="${last}" 'BEGIN { split(l, f, " "); exit !(f[4] < 5.0 && f[2] > 300) }'; then
+                recovered=yes
+                break
+            fi
+        fi
+        sleep 3
+    done
+    printf 'recovered=%s seconds=%d\n' "${recovered}" "$((SECONDS - r0))" >"${OUT}/recovery.txt"
+
+    log "stress: measuring after the push"
+    : >"${OUT}/marks-recover-note.txt"
+    session ": > ${GDIR}/marks-recover.txt; ${SEQ} ${GDIR}/marks-recover.txt window island spotlight" || echo "the animation steps after the push failed" >>"${OUT}/marks-recover-note.txt"
+    mark marks-recover.txt input-after-push begin
+    local i
+    for ((i = 0; i < 5; ++i)); do
+        key_cycle
+    done
+    mark marks-recover.txt input-after-push end
+
+    log "stress: collecting"
+    vm "cat ${GDIR}/marks-recover.txt" >"${OUT}/marks-recover.txt"
+    vm "cat ${GDIR}/sampler.log" >"${OUT}/sampler.log"
+    vm "cat ${GDIR}/hog.log" >"${OUT}/hog.log"
+    vm "journalctl --user -b -u ${DISTRO_ID}-shell -o short-monotonic --no-pager" >"${OUT}/shell-journal-full.txt" 2>&1 || true
+    session "pgrep -x kwin_wayland; pgrep -x ${DISTRO_ID}-shell" >"${OUT}/pids-end.txt"
+    list_windows swl >"${OUT}/windows-end.txt"
+    {
+        echo "== kernel: out of memory and kills"
+        vm "sudo journalctl -k -b -o short-monotonic --no-pager | { grep -iE 'out of memory|oom-kill|Killed process' || true; }"
+        echo "== systemd-oomd"
+        vm "sudo journalctl -b -u systemd-oomd -o short-monotonic --no-pager | tail -n 30"
+        echo "== oomd or kill lines of the user manager"
+        vm "journalctl --user -b -o short-monotonic --no-pager | { grep -iE 'oomd|killed|out of memory' || true; } | tail -n 30"
+        echo "== crashes"
+        vm "coredumpctl list --no-pager 2>&1 | tail -n 15"
+        echo "== failed user units"
+        vm "systemctl --user --failed --no-legend"
+        echo "== workload units at the end"
+        vm "systemctl --user list-units 'stress-*' --all --no-legend --no-pager; for u in stress-terminal stress-browser stress-music stress-store stress-settings stress-chat; do systemctl --user show \$u -p Id -p ActiveState -p Result -p ExecMainStatus -p ExecMainCode | paste -sd' '; done"
+        echo "== exits of the workload units"
+        vm "journalctl --user -b -o short-monotonic --no-pager | { grep -E 'stress-(terminal|browser|music|store|settings|chat)\\.service' || true; } | tail -n 30"
+        echo "== memory at the end"
+        vm "free -m; cat /proc/pressure/memory"
+    } >"${OUT}/oom-report.txt" 2>&1
+    session "systemctl --user stop stress-browser stress-chat stress-store stress-settings stress-terminal stress-music stress-http stress-sampler" >/dev/null 2>&1 || log "stress: some workload units were already gone"
+}
+
+# --- entry -----------------------------------------------------------------------
+
+case "${1:-}" in
+    load)
+        load_hook
+        ;;
+    after)
+        push_hook
+        ;;
+    vm)
+        vmdir="${2:?usage: stress-4gb vm VMDIR OUTDIR}"
+        out="${3:?usage: stress-4gb vm VMDIR OUTDIR}"
+        mkdir -p "${out}"
+        out="$(cd "${out}" && pwd)"
+        export PERF_HOOK_LOAD="${HERE}/stress-4gb" PERF_HOOK_AFTER="${HERE}/stress-4gb" PERF_JOURNAL_SINCE="-6hours"
+        # The load lasts several minutes: the harness's default of one step
+        # list is kept, so every animation is measured under the load.
+        "${HERE}/frames.sh" vm "${vmdir}" "${out}"
+        python3 -I "${HERE}/stress.py" "${out}" "${HERE}/../../docs/research/perf/baseline-2.2.1.json"
+        ;;
+    report)
+        python3 -I "${HERE}/stress.py" "${2:?usage: stress-4gb report OUTDIR [BASELINE.json]}" "${3:-${HERE}/../../docs/research/perf/baseline-2.2.1.json}"
+        ;;
+    *)
+        sed -n '/^# Usage/,/^# Environment/p' "$0" | sed '$d; s/^# \{0,1\}//' >&2
+        exit 2
+        ;;
+esac

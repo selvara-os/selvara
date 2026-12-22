@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Windows programs as their own file type. shared-mime-info makes
+     application/vnd.microsoft.portable-executable a kind of Linux program,
+     so KDE asks to run the file itself and never reaches the Windows apps
+     handler (Nightly 4, item 80). This type is not a kind of program. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-@DISTRO_ID@-windows-program">
+    <comment>Windows program</comment>
+    <comment xml:lang="it">Programma per Windows</comment>
+    <comment xml:lang="fr">Programme Windows</comment>
+    <comment xml:lang="de">Windows-Programm</comment>
+    <comment xml:lang="es">Programa de Windows</comment>
+    <comment xml:lang="nl">Windows-programma</comment>
+    <icon name="application-x-ms-dos-executable"/>
+    <!-- Above the content rule of portable-executable (priority 80),
+         which would otherwise decide for every .exe. A .dll keeps its own
+         type: its name matches another type. -->
+    <magic priority="90">
+      <match type="string" offset="0" value="MZ"/>
+    </magic>
+    <glob pattern="*.exe" weight="80"/>
+  </mime-type>
+</mime-info>

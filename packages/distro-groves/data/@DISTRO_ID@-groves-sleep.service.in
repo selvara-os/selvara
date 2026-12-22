@@ -1,0 +1,16 @@
+[Unit]
+Description=Sleeping apps of the Groves not in use
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.@DISTRO_ID@.Groves.Sleep
+ExecStart=@SLEEP_EXECUTABLE@
+# After a crash, or a stop that did not run the service's own wake-up,
+# every app it put to sleep is woken from the record in the runtime
+# directory.
+ExecStopPost=@SLEEP_EXECUTABLE@ --wake-recorded
+Restart=on-failure
+Slice=session.slice
+# Part of the desktop: never ended to relieve memory (ADR-0418).
+ManagedOOMPreference=omit

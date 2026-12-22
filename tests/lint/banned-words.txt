@@ -1,0 +1,58 @@
+# Words that must not appear in any interface string (ADR-0171): system
+# jargon a newcomer does not know. One word or phrase per line, matched as
+# a whole word, ignoring case. English first, then Italian.
+
+# English
+sudo
+root
+package
+packages
+repository
+repositories
+repo
+apt
+dpkg
+mount
+mounted
+mounting
+unmount
+kernel
+daemon
+daemons
+systemd
+d-bus
+dbus
+polkit
+pam
+x11
+wayland
+compositor
+kwin
+kcm
+grub
+bootloader
+initramfs
+shell
+executable
+binary
+chmod
+config file
+configuration file
+flatpak
+pipewire
+pulseaudio
+ssh
+uid
+KDE
+Plasma
+
+# Italian
+pacchetto
+pacchetti
+montare
+montato
+montaggio
+smontare
+demone
+demoni
+superutente

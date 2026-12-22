@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Display system notice
+Exec=/usr/libexec/@DISTRO_ID@/x11-notice
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

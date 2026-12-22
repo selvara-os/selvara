@@ -1,0 +1,627 @@
+# German translation of @DISTRO_ID@-migration.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-migration\n"
+"PO-Revision-Date: 2026-11-16 08:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label name of a folder"
+msgid "Documents"
+msgstr "Dokumente"
+
+msgctxt "@label name of a folder"
+msgid "Pictures"
+msgstr "Bilder"
+
+msgctxt "@label name of a folder"
+msgid "Music"
+msgstr "Musik"
+
+msgctxt "@label name of a folder"
+msgid "Videos"
+msgstr "Videos"
+
+msgctxt "@label name of a folder"
+msgid "Downloads"
+msgstr "Downloads"
+
+msgctxt "@label name of a folder"
+msgid "Desktop"
+msgstr "Schreibtisch"
+
+msgctxt "@label browser and profile name"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info disk name and size"
+msgid "On disk %1, %2"
+msgstr "Auf Datenträger %1, %2"
+
+msgctxt "@info"
+msgid "The disks of this computer cannot be looked at right now."
+msgstr "Die Datenträger dieses Computers können gerade nicht angesehen werden."
+
+msgctxt "@info"
+msgid "No other system was found on this computer."
+msgstr "Auf diesem Computer wurde kein anderes System gefunden."
+
+msgctxt "@info"
+msgid "One disk is locked with a password. Unlock it in Disk Utility, then look again."
+msgid_plural "%1 disks are locked with a password. Unlock them in Disk Utility, then look again."
+msgstr[0] "Ein Datenträger ist mit einem Passwort gesperrt. Entsperre ihn im Festplattendienstprogramm und suche dann erneut."
+msgstr[1] "%1 Datenträger sind mit einem Passwort gesperrt. Entsperre sie im Festplattendienstprogramm und suche dann erneut."
+
+msgctxt "@info number of files and their size"
+msgid "%1 file, %2"
+msgid_plural "%1 files, %2"
+msgstr[0] "%1 Datei, %2"
+msgstr[1] "%1 Dateien, %2"
+
+msgctxt "@info where an app comes from"
+msgid "From Flathub"
+msgstr "Von Flathub"
+
+msgctxt "@info where an app comes from"
+msgid "From the system's own app list"
+msgstr "Aus der App-Liste des Systems"
+
+msgctxt "@label name of the folder that holds what was copied, %1 is the other system"
+msgid "Imported from %1"
+msgstr "Importiert von %1"
+
+msgctxt "@info list separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info summary line"
+msgid "Bring %1 bookmark of %2."
+msgid_plural "Bring %1 bookmarks of %2."
+msgstr[0] "%1 Lesezeichen von %2 übernehmen."
+msgstr[1] "%1 Lesezeichen von %2 übernehmen."
+
+msgctxt "@info summary line"
+msgid "Bring %1 saved password of %2."
+msgid_plural "Bring %1 saved passwords of %2."
+msgstr[0] "%1 gespeichertes Passwort von %2 übernehmen."
+msgstr[1] "%1 gespeicherte Passwörter von %2 übernehmen."
+
+msgctxt "@info summary line"
+msgid "Bring %1 extension of %2."
+msgid_plural "Bring %1 extensions of %2."
+msgstr[0] "%1 Erweiterung von %2 übernehmen."
+msgstr[1] "%1 Erweiterungen von %2 übernehmen."
+
+msgctxt "@info summary line"
+msgid "Bring the saved Wi-Fi networks and their passwords. Your password is needed to read them."
+msgstr "Die gespeicherten WLAN-Netzwerke und ihre Passwörter übernehmen. Zum Lesen wird dein Passwort benötigt."
+
+msgctxt "@info summary line"
+msgid "Download and install %1 app. This uses the internet."
+msgid_plural "Download and install %1 apps. This uses the internet."
+msgstr[0] "%1 App herunterladen und installieren. Dafür wird das Internet genutzt."
+msgstr[1] "%1 Apps herunterladen und installieren. Dafür wird das Internet genutzt."
+
+msgctxt "@info progress"
+msgid "Starting…"
+msgstr "Wird gestartet …"
+
+msgctxt "@info"
+msgid "Stopped. What was already copied stays where it is."
+msgstr "Angehalten. Was schon kopiert wurde, bleibt, wo es ist."
+
+msgctxt "@info progress"
+msgid "Copying your files…"
+msgstr "Deine Dateien werden kopiert …"
+
+msgctxt "@info"
+msgid "There is not enough free space on this computer for your files, so none were copied. Free some space and try again."
+msgstr "Auf diesem Computer ist nicht genug freier Speicher für deine Dateien, daher wurde nichts kopiert. Schaffe Platz und versuche es erneut."
+
+msgctxt "@info result, %2 is a folder name, %3 a size, %4 a place"
+msgid "%2: %1 file copied (%3) to %4."
+msgid_plural "%2: %1 files copied (%3) to %4."
+msgstr[0] "%2: %1 Datei kopiert (%3) nach %4."
+msgstr[1] "%2: %1 Dateien kopiert (%3) nach %4."
+
+msgctxt "@info"
+msgid "%2: %1 shortcut was left out."
+msgid_plural "%2: %1 shortcuts were left out."
+msgstr[0] "%2: %1 Verknüpfung wurde ausgelassen."
+msgstr[1] "%2: %1 Verknüpfungen wurden ausgelassen."
+
+msgctxt "@info"
+msgid "%2: %1 file could not be read and was left out."
+msgid_plural "%2: %1 files could not be read and were left out."
+msgstr[0] "%2: %1 Datei konnte nicht gelesen werden und wurde ausgelassen."
+msgstr[1] "%2: %1 Dateien konnten nicht gelesen werden und wurden ausgelassen."
+
+msgctxt "@info"
+msgid "The disk of this computer became full. The copy stopped."
+msgstr "Der Datenträger dieses Computers ist voll. Das Kopieren wurde angehalten."
+
+msgctxt "@info progress"
+msgid "Bringing your browser data…"
+msgstr "Deine Browserdaten werden übernommen …"
+
+msgctxt "@info"
+msgid "your browser"
+msgstr "deinen Browser"
+
+msgctxt "@info, %1 is a browser"
+msgid "%1 is open on this computer. Close it and import again; nothing was changed."
+msgstr "%1 ist auf diesem Computer geöffnet. Schließe es und importiere erneut; es wurde nichts geändert."
+
+msgctxt "@info"
+msgid "%1: no bookmarks were found to bring."
+msgstr "%1: Es wurden keine Lesezeichen zum Übernehmen gefunden."
+
+msgctxt "@info"
+msgid "%2: %1 bookmark will appear in %3 the next time you open it."
+msgid_plural "%2: %1 bookmarks will appear in %3 the next time you open it."
+msgstr[0] "%2: %1 Lesezeichen erscheint beim nächsten Öffnen in %3."
+msgstr[1] "%2: %1 Lesezeichen erscheinen beim nächsten Öffnen in %3."
+
+msgctxt "@info, %2 is a browser, %3 a browser, %4 a file"
+msgid "%2: %1 bookmark saved as a file: %4. In %3, open the bookmarks window and choose to import from a file."
+msgid_plural "%2: %1 bookmarks saved as a file: %4. In %3, open the bookmarks window and choose to import from a file."
+msgstr[0] "%2: %1 Lesezeichen als Datei gespeichert: %4. Öffne in %3 das Lesezeichenfenster und wähle, aus einer Datei zu importieren."
+msgstr[1] "%2: %1 Lesezeichen als Datei gespeichert: %4. Öffne in %3 das Lesezeichenfenster und wähle, aus einer Datei zu importieren."
+
+msgctxt "@info"
+msgid "%2: %1 saved password brought to %3."
+msgid_plural "%2: %1 saved passwords brought to %3."
+msgstr[0] "%2: %1 gespeichertes Passwort nach %3 übernommen."
+msgstr[1] "%2: %1 gespeicherte Passwörter nach %3 übernommen."
+
+msgctxt "@info"
+msgid "%1: the saved passwords stay locked with the login of the other system, so they cannot be brought. Your browser's own export can move them."
+msgstr "%1: Die gespeicherten Passwörter bleiben mit der Anmeldung des anderen Systems gesperrt und können nicht übernommen werden. Der Export des Browsers selbst kann sie verschieben."
+
+msgctxt "@info"
+msgid "%1: %2 already has saved passwords, and bringing more would replace them, so they were left alone."
+msgstr "%1: %2 hat schon gespeicherte Passwörter, und weitere zu übernehmen würde sie ersetzen. Deshalb wurden sie nicht angetastet."
+
+msgctxt "@info"
+msgid "%1: the saved passwords could not be brought."
+msgstr "%1: Die gespeicherten Passwörter konnten nicht übernommen werden."
+
+msgctxt "@info"
+msgid "%1: extensions of this browser do not work in %2, so they were not brought."
+msgstr "%1: Erweiterungen dieses Browsers funktionieren in %2 nicht und wurden daher nicht übernommen."
+
+msgctxt "@info"
+msgid "%2: %1 extension brought. %3 may ask you to allow it."
+msgid_plural "%2: %1 extensions brought. %3 may ask you to allow each one."
+msgstr[0] "%2: %1 Erweiterung übernommen. %3 fragt eventuell, ob du sie erlaubst."
+msgstr[1] "%2: %1 Erweiterungen übernommen. %3 fragt eventuell bei jeder, ob du sie erlaubst."
+
+msgctxt "@info"
+msgid "No supported browser is installed here, so only the bookmarks files were saved."
+msgstr "Hier ist kein unterstützter Browser installiert, daher wurden nur die Lesezeichen-Dateien gespeichert."
+
+msgctxt "@info progress"
+msgid "Reading the saved Wi-Fi networks…"
+msgstr "Gespeicherte WLAN-Netzwerke werden gelesen …"
+
+msgctxt "@info"
+msgid "The Wi-Fi networks could not be read."
+msgstr "Die WLAN-Netzwerke konnten nicht gelesen werden."
+
+msgctxt "@info"
+msgid "You did not allow reading the saved Wi-Fi networks, so none were brought."
+msgstr "Du hast das Lesen der gespeicherten WLAN-Netzwerke nicht erlaubt, daher wurde keines übernommen."
+
+msgctxt "@info"
+msgid "The saved Wi-Fi networks could not be read."
+msgstr "Die gespeicherten WLAN-Netzwerke konnten nicht gelesen werden."
+
+msgctxt "@info"
+msgid "The connection service is not running, so the Wi-Fi networks could not be added."
+msgstr "Der Verbindungsdienst läuft nicht, daher konnten die WLAN-Netzwerke nicht hinzugefügt werden."
+
+msgctxt "@info %2 is a list of names"
+msgid "%1 Wi-Fi network brought: %2."
+msgid_plural "%1 Wi-Fi networks brought: %2."
+msgstr[0] "%1 WLAN-Netzwerk übernommen: %2."
+msgstr[1] "%1 WLAN-Netzwerke übernommen: %2."
+
+msgctxt "@info %1 is a list of names"
+msgid "Already known here and left as they are: %1."
+msgstr "Hier schon bekannt und unverändert gelassen: %1."
+
+msgctxt "@info %1 is a list of names"
+msgid "Not brought, because they need an account or a setup this assistant cannot move: %1."
+msgstr "Nicht übernommen, weil sie ein Konto oder eine Einrichtung brauchen, die dieser Assistent nicht übertragen kann: %1."
+
+msgctxt "@info"
+msgid "No saved Wi-Fi networks were found."
+msgstr "Es wurden keine gespeicherten WLAN-Netzwerke gefunden."
+
+msgctxt "@info %2 is a list of names"
+msgid "%1 app installed: %2."
+msgid_plural "%1 apps installed: %2."
+msgstr[0] "%1 App installiert: %2."
+msgstr[1] "%1 Apps installiert: %2."
+
+msgctxt "@info %1 is a list of names"
+msgid "These apps could not be installed: %1. You can find them in the Store."
+msgstr "Diese Apps konnten nicht installiert werden: %1. Du findest sie im Store."
+
+msgctxt "@info progress, %1 is an app, %2 and %3 numbers"
+msgid "Installing %1 (%2 of %3)…"
+msgstr "%1 wird installiert (%2 von %3) …"
+
+msgctxt "@info progress"
+msgid "Installing apps…"
+msgstr "Apps werden installiert …"
+
+msgctxt "@info"
+msgid "The apps could not be found. Check the connection and try again from the Store."
+msgstr "Die Apps wurden nicht gefunden. Prüfe die Verbindung und versuche es im Store erneut."
+
+msgctxt "@info"
+msgid "%1 app installed."
+msgid_plural "%1 apps installed."
+msgstr[0] "%1 App installiert."
+msgstr[1] "%1 Apps installiert."
+
+msgctxt "@info"
+msgid "The apps could not be installed. You did not allow it, or there is no connection. You can find them in the Store."
+msgstr "Die Apps konnten nicht installiert werden. Du hast es nicht erlaubt, oder es gibt keine Verbindung. Du findest sie im Store."
+
+msgctxt "@info"
+msgid "You did not allow reading this disk."
+msgstr "Du hast das Lesen dieses Datenträgers nicht erlaubt."
+
+msgctxt "@info"
+msgid "This disk could not be opened. It may be damaged or still in use by another system that was not shut down properly."
+msgstr "Dieser Datenträger konnte nicht geöffnet werden. Er ist vielleicht beschädigt oder wird noch von einem anderen System verwendet, das nicht richtig heruntergefahren wurde."
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Migration Assistant"
+msgstr "@DISTRO_BRAND@ Umzugsassistent"
+
+msgctxt "@info"
+msgid "Bring your files, browser data, Wi-Fi networks and apps from another system on this computer"
+msgstr "Dateien, Browserdaten, WLAN-Netzwerke und Apps von einem anderen System dieses Computers übernehmen"
+
+msgctxt "@title:window"
+msgid "Migration Assistant"
+msgstr "Umzugsassistent"
+
+msgctxt "@title"
+msgid "Bring your things from another system"
+msgstr "Übernimm deine Sachen von einem anderen System"
+
+msgctxt "@info"
+msgid "If this computer also has another Linux system on it, you can bring your files, browser data, Wi-Fi networks and apps here."
+msgstr "Wenn dieser Computer auch ein anderes Linux-System enthält, kannst du Dateien, Browserdaten, WLAN-Netzwerke und Apps hierher übernehmen."
+
+msgctxt "@label"
+msgid "The other system is never changed"
+msgstr "Das andere System wird nie verändert"
+
+msgctxt "@info"
+msgid "It is only read. Nothing is moved, deleted or written there."
+msgstr "Es wird nur gelesen. Dort wird nichts verschoben, gelöscht oder geschrieben."
+
+msgctxt "@label"
+msgid "Everything stays on this computer"
+msgstr "Alles bleibt auf diesem Computer"
+
+msgctxt "@info"
+msgid "Nothing is sent anywhere. Only the apps you choose are downloaded, after you say so."
+msgstr "Nichts wird irgendwohin gesendet. Nur die Apps, die du wählst, werden heruntergeladen, nachdem du zugestimmt hast."
+
+msgctxt "@label"
+msgid "You choose what comes"
+msgstr "Du wählst, was übernommen wird"
+
+msgctxt "@info"
+msgid "You see a summary before anything starts, and another when it ends."
+msgstr "Du siehst eine Zusammenfassung, bevor etwas beginnt, und eine weitere am Ende."
+
+msgctxt "@action:button"
+msgid "Look for Other Systems"
+msgstr "Nach anderen Systemen suchen"
+
+msgctxt "@title"
+msgid "Looking at the disks…"
+msgstr "Datenträger werden angesehen …"
+
+msgctxt "@info"
+msgid "You may be asked for your password, because the other disks are only opened for reading."
+msgstr "Möglicherweise wirst du nach deinem Passwort gefragt, denn die anderen Datenträger werden nur zum Lesen geöffnet."
+
+msgctxt "@label accessible name"
+msgid "Looking at the disks"
+msgstr "Datenträger werden angesehen"
+
+msgctxt "@title"
+msgid "Choose a system"
+msgstr "Wähle ein System"
+
+msgctxt "@title"
+msgid "Nothing found"
+msgstr "Nichts gefunden"
+
+msgctxt "@info"
+msgid "The personal files of this system are on another disk that could not be found."
+msgstr "Die persönlichen Dateien dieses Systems liegen auf einem anderen Datenträger, der nicht gefunden wurde."
+
+msgctxt "@info"
+msgid "%1 account found"
+msgid_plural "%1 accounts found"
+msgstr[0] "%1 Konto gefunden"
+msgstr[1] "%1 Konten gefunden"
+
+msgctxt "@info"
+msgid "No personal files found"
+msgstr "Keine persönlichen Dateien gefunden"
+
+msgctxt "@label"
+msgid "Bring things from"
+msgstr "Übernehmen von"
+
+msgctxt "@label accessible name"
+msgid "Account to bring things from"
+msgstr "Konto, von dem übernommen wird"
+
+msgctxt "@info"
+msgid "The files of this account are private and cannot be read from here."
+msgstr "Die Dateien dieses Kontos sind privat und können von hier nicht gelesen werden."
+
+msgctxt "@action:button"
+msgid "Choose"
+msgstr "Wählen"
+
+msgctxt "@action:button accessible name, %1 is a system"
+msgid "Choose %1"
+msgstr "%1 wählen"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Zurück"
+
+msgctxt "@action:button"
+msgid "Look Again"
+msgstr "Erneut suchen"
+
+msgctxt "@title"
+msgid "What do you want to bring?"
+msgstr "Was möchtest du übernehmen?"
+
+msgctxt "@info, %1 is a system"
+msgid "From %1."
+msgstr "Von %1."
+
+msgctxt "@title:group"
+msgid "Files"
+msgstr "Dateien"
+
+msgctxt "@info"
+msgid "Copies go into a folder named after the other system, inside each of your folders, so nothing of yours is replaced."
+msgstr "Die Kopien kommen in einen Ordner mit dem Namen des anderen Systems innerhalb jedes deiner Ordner, sodass nichts von dir ersetzt wird."
+
+msgctxt "@info"
+msgid "The saved passwords of this browser stay locked with the login of the other system, so they cannot be brought."
+msgstr "Die gespeicherten Passwörter dieses Browsers bleiben mit der Anmeldung des anderen Systems gesperrt und können nicht übernommen werden."
+
+msgctxt "@label"
+msgid "Bookmarks"
+msgstr "Lesezeichen"
+
+msgctxt "@info"
+msgid "%1 bookmark"
+msgid_plural "%1 bookmarks"
+msgstr[0] "%1 Lesezeichen"
+msgstr[1] "%1 Lesezeichen"
+
+msgctxt "@label"
+msgid "Saved passwords"
+msgstr "Gespeicherte Passwörter"
+
+msgctxt "@info"
+msgid "%1 password. You will be asked to confirm."
+msgid_plural "%1 passwords. You will be asked to confirm."
+msgstr[0] "%1 Passwort. Du musst es bestätigen."
+msgstr[1] "%1 Passwörter. Du musst es bestätigen."
+
+msgctxt "@label"
+msgid "Extensions"
+msgstr "Erweiterungen"
+
+msgctxt "@info"
+msgid "%1 extension"
+msgid_plural "%1 extensions"
+msgstr[0] "%1 Erweiterung"
+msgstr[1] "%1 Erweiterungen"
+
+msgctxt "@info"
+msgid "Extensions of this browser do not work in the browser of this computer."
+msgstr "Erweiterungen dieses Browsers funktionieren im Browser dieses Computers nicht."
+
+msgctxt "@title:group"
+msgid "Wi-Fi networks"
+msgstr "WLAN-Netzwerke"
+
+msgctxt "@info"
+msgid "Networks with a password are added with that password. Your password is needed to read them."
+msgstr "Netzwerke mit Passwort werden mit diesem Passwort hinzugefügt. Zum Lesen wird dein Passwort benötigt."
+
+msgctxt "@label"
+msgid "Saved Wi-Fi networks and their passwords"
+msgstr "Gespeicherte WLAN-Netzwerke und ihre Passwörter"
+
+msgctxt "@title:group"
+msgid "Apps from Flathub"
+msgstr "Apps von Flathub"
+
+msgctxt "@info"
+msgid "These apps are downloaded from the internet when you start."
+msgstr "Diese Apps werden beim Start aus dem Internet heruntergeladen."
+
+msgctxt "@title:group"
+msgid "Other apps"
+msgstr "Weitere Apps"
+
+msgctxt "@info, %1 is a list of apps"
+msgid "No version for this computer was found for: %1."
+msgstr "Für diesen Computer wurde keine Version gefunden für: %1."
+
+msgctxt "@info"
+msgid "The list of apps of this system is in a form this assistant cannot read yet, so apps are not offered."
+msgstr "Die App-Liste dieses Systems hat eine Form, die dieser Assistent noch nicht lesen kann, daher werden keine Apps angeboten."
+
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Weiter"
+
+msgctxt "@title"
+msgid "Ready to start"
+msgstr "Bereit zum Start"
+
+msgctxt "@info"
+msgid "Nothing is selected."
+msgstr "Nichts ist ausgewählt."
+
+msgctxt "@info"
+msgid "This is what will happen. Nothing on the other system is changed."
+msgstr "Das wird passieren. Auf dem anderen System wird nichts verändert."
+
+msgctxt "@option:check"
+msgid "I understand that saved passwords will be copied to this computer."
+msgstr "Ich verstehe, dass gespeicherte Passwörter auf diesen Computer kopiert werden."
+
+msgctxt "@action:button"
+msgid "Start"
+msgstr "Starten"
+
+msgctxt "@title"
+msgid "Bringing your things…"
+msgstr "Deine Sachen werden übernommen …"
+
+msgctxt "@label accessible name"
+msgid "Progress"
+msgstr "Fortschritt"
+
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Anhalten"
+
+msgctxt "@title"
+msgid "All done"
+msgstr "Alles erledigt"
+
+msgctxt "@info"
+msgid "This is what happened."
+msgstr "Das ist passiert."
+
+msgctxt "@action:button"
+msgid "Bring More"
+msgstr "Mehr übernehmen"
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Fertig"
+
+msgctxt "@info:placeholder"
+msgid "Search files and folders"
+msgstr "Dateien und Ordner suchen"
+
+msgctxt "@label accessible name"
+msgid "Search files and folders"
+msgstr "Dateien und Ordner suchen"
+
+msgctxt "@option sort by name"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "@option sort by size"
+msgid "Size"
+msgstr "Größe"
+
+msgctxt "@label accessible name"
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+msgctxt "@label accessible name"
+msgid "Files to bring"
+msgstr "Mitzubringende Dateien"
+
+msgctxt "@info accessible"
+msgid "folder"
+msgstr "Ordner"
+
+msgctxt "@info accessible"
+msgid "file"
+msgstr "Datei"
+
+msgctxt "@info size not known yet"
+msgid "…"
+msgstr "…"
+
+msgctxt "@info number of files in a folder"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 Datei"
+msgstr[1] "%1 Dateien"
+
+msgctxt "@info"
+msgid "Searching…"
+msgstr "Suche läuft…"
+
+msgctxt "@info"
+msgid "Nothing found."
+msgstr "Nichts gefunden."
+
+msgctxt "@info"
+msgid "No files found in this account."
+msgstr "In diesem Konto wurden keine Dateien gefunden."
+
+msgctxt "@info"
+msgid "Only the first matches are shown. Type more of the name to narrow them down."
+msgstr "Es werden nur die ersten Treffer angezeigt. Geben Sie mehr vom Namen ein, um sie einzugrenzen."
+
+msgctxt "@info"
+msgid "Nothing is chosen. Tick the files and folders you want to bring."
+msgstr "Nichts ausgewählt. Haken Sie die Dateien und Ordner an, die Sie mitbringen möchten."
+
+msgctxt "@info"
+msgid "Adding up the sizes…"
+msgstr "Größen werden berechnet…"
+
+msgctxt "@info, %1 and %2 are sizes"
+msgid "Chosen: %1. Free on this computer: %2."
+msgstr "Ausgewählt: %1. Frei auf diesem Computer: %2."
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Auswahl aufheben"
+
+msgctxt "@info, %1 and %2 are sizes"
+msgid "There is not enough free space on this computer for this: %1 are needed and %2 are free. Choose fewer files, or free some space."
+msgstr "Auf diesem Computer ist dafür nicht genug Platz frei: %1 werden benötigt, %2 sind frei. Wählen Sie weniger Dateien aus oder schaffen Sie Platz."
+
+msgctxt "@info summary line, %2 is a size, %3 a folder name"
+msgid "Copy %1 selected file or folder (%2) into a folder called \"%3\" inside the folder it comes from."
+msgid_plural "Copy %1 selected files and folders (%2) into a folder called \"%3\" inside the folder they come from."
+msgstr[0] "%1 ausgewählte Datei oder Ordner (%2) in einen Ordner namens „%3“ im jeweiligen Ursprungsordner kopieren."
+msgstr[1] "%1 ausgewählte Dateien und Ordner (%2) in einen Ordner namens „%3“ im jeweiligen Ursprungsordner kopieren."
+
+msgctxt "@action:button accessible name, %1 is a folder"
+msgid "Close %1"
+msgstr "%1 schließen"
+
+msgctxt "@action:button accessible name, %1 is a folder"
+msgid "Open %1"
+msgstr "%1 öffnen"

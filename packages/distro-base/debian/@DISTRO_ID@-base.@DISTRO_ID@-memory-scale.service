@@ -1,0 +1,18 @@
+[Unit]
+Description=Keep the memory reclaim watermarks of a 4 GB machine
+Documentation=file:/usr/lib/@DISTRO_ID@/scale-watermarks
+DefaultDependencies=no
+# After the sysctl files (60-@DISTRO_ID@-memory.conf sets 125), and again
+# whenever they are applied again.
+After=systemd-sysctl.service
+PartOf=systemd-sysctl.service
+Before=sysinit.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/@DISTRO_ID@/scale-watermarks
+
+[Install]
+WantedBy=sysinit.target

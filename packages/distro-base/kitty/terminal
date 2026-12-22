@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Starts the @DISTRO_BRAND@ Terminal (kitty). A terminal started from the
+# launcher or the dock starts in the folder it was started in, which for
+# those is "/": it starts in the home folder instead. One started from a
+# folder (Files' "Open in Terminal", another terminal) stays there. The
+# window is called "Terminal", whatever the shell sets (ADR-0453); the tabs
+# show the titles of their shells. All the windows are windows of one kitty
+# (--single-instance, kitty(1)): the first start has to start kitty's Python,
+# a window opened while another is open appears about ten times as fast and
+# the windows share their memory (tests/themes/terminal-shots.sh timing).
+if [ "$(pwd -P)" = / ]; then
+    cd "${HOME}" 2>/dev/null || :
+fi
+exec kitty --single-instance --title Terminal "$@"

@@ -1,0 +1,51 @@
+# Debian's sddm 0.21.0+git20250502.4fe234b-2 rebuilt with one more patch
+# (ADR-0433): the binary packages keep Debian's names, so live-config's
+# sddm component, kde-config-sddm and @DISTRO_ID@-base find the display
+# manager they expect. ../REBASE.md says how to follow a Debian update.
+Source: sddm
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-qmldeps,
+               cmake (>= 3.5~),
+               libpam0g-dev,
+               libsystemd-dev [linux-any],
+               libxau-dev,
+               libxcb-xkb-dev,
+               libxcb1-dev,
+               libxkbcommon-dev,
+               login.defs,
+               pkgconf,
+               python3-docutils,
+               qml6-module-qtqml-workerscript,
+               qml6-module-qtquick-window,
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qt6-tools-dev,
+               systemd-dev [linux-any],
+               quilt,
+Standards-Version: 4.7.2
+Homepage: https://github.com/sddm/sddm
+Rules-Requires-Root: no
+
+Package: sddm
+Architecture: any
+Depends: adduser,
+         qml6-module-qtqml-workerscript,
+         x11-common,
+         xauth,
+         xkb-data,
+         xserver-xorg | xserver,
+         ${misc:Depends},
+         ${qml6:Depends},
+         ${shlibs:Depends},
+Recommends: libpam-systemd,
+            sddm-theme-debian-breeze | sddm-theme,
+Suggests: libpam-kwallet5,
+Breaks: sddm-theme-breeze (<< 4:6.0.0~),
+Provides: x-display-manager,
+Description: modern display manager for X11
+ SDDM is a modern display manager for X11 aiming to be fast, simple
+ and beautiful. It uses modern technologies like QtQuick to create
+ smooth, animated user interfaces.

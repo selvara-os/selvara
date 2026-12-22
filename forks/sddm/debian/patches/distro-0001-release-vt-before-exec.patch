@@ -1,0 +1,193 @@
+Description: Give the session's VT back to automatic switching before exec
+ sddm-helper's child puts the session's VT under process control
+ (VT_SETMODE VT_PROCESS with SIGRTMAX and SIGRTMAX - 1 and handlers for
+ them), switches to it and then runs exec() for the Wayland session. exec()
+ resets the handlers, but the VT stays controlled by the same process ID.
+ The kernel sends the acquire signal after it has made the VT the active
+ one (complete_change_console(): switch_screen(), the blank for the change
+ to graphics mode, then kill_pid() of the acquire signal), and VT_WAITACTIVE
+ returns at once when the VT is already active, so the signal can arrive
+ after exec() and end the session: sddm-helper then reports "exited with 63"
+ (SIGRTMAX - 1) a few milliseconds after "Session started true". Any later
+ switch to or from that VT before the compositor takes it through logind
+ ends the session the same way. handleVtSwitches() also installed the
+ handlers only after VT_SETMODE: a switch to the VT that is already pending
+ completes as soon as the VT is under process control, and an acquire
+ signal sent before the handlers are in place ends the child before it
+ starts the session.
+ .
+ The handlers are now installed before VT_SETMODE.
+ After the switch, the child now gives the VT back to VT_AUTO (and the
+ previous VT too when fixVtMode() had put it under process control).
+ VT_SETMODE takes the console lock that the kernel holds while it completes
+ the switch, so an acquire signal is either already pending and handled
+ when the call returns, before exec(), or never sent. The VT stays in
+ graphics mode until the compositor takes it (no flicker); if the session
+ ends before that, sddm-helper sets it back to text mode, as the kernel
+ never switches away from a VT in graphics mode with VT_AUTO.
+Author: Davide <selvara-os@users.noreply.github.com>
+Forwarded: no
+Last-Update: 2026-11-15
+---
+--- a/src/common/VirtualTerminal.cpp
++++ b/src/common/VirtualTerminal.cpp
+@@ -95,18 +95,21 @@
+             setModeRequest.relsig = RELEASE_DISPLAY_SIGNAL;
+             setModeRequest.acqsig = ACQUIRE_DISPLAY_SIGNAL;
+ 
++            // The handlers first: a switch to this VT that is already
++            // pending completes as soon as the VT is under process control,
++            // and its acquire signal would otherwise end this process.
++            signal(RELEASE_DISPLAY_SIGNAL, onReleaseDisplay);
++            signal(ACQUIRE_DISPLAY_SIGNAL, onAcquireDisplay);
++
+             if (ioctl(fd, VT_SETMODE, &setModeRequest) < 0) {
+                 qDebug() << "Failed to manage VT manually:" << strerror(errno);
+                 ok = false;
+             }
+ 
+-            signal(RELEASE_DISPLAY_SIGNAL, onReleaseDisplay);
+-            signal(ACQUIRE_DISPLAY_SIGNAL, onAcquireDisplay);
+-
+             return ok;
+         }
+ 
+-        static void fixVtMode(int fd, bool vt_auto) {
++        static bool fixVtMode(int fd, bool vt_auto) {
+             vt_mode getmodeReply { };
+             int kernelDisplayMode = 0;
+             bool modeFixed = false;
+@@ -145,13 +148,33 @@
+ out:
+             if (!ok) {
+                 qCritical() << "Failed to set up VT mode";
+-                return;
++                return false;
+             }
+ 
+             if (modeFixed)
+                 qDebug() << "VT mode fixed";
+             else
+                 qDebug() << "VT mode didn't need to be fixed";
++            return modeFixed;
++        }
++
++        // Give a VT back to the kernel's automatic switching. Called by the
++        // process that put it under process control before that process
++        // runs exec(): exec() resets the signal handlers installed by
++        // handleVtSwitches(), so an acquire or release signal sent after it
++        // (SIGRTMAX - 1 or SIGRTMAX, the default action of which is to
++        // terminate) would end the session it started. VT_SETMODE takes the
++        // console lock that the kernel holds while it completes a switch and
++        // sends the acquire signal, so a signal sent before this call is
++        // already pending here and handled when the call returns, and none
++        // is sent after it.
++        static void releaseVtControl(int fd, bool textMode) {
++            vt_mode autoMode { };
++            autoMode.mode = VT_AUTO;
++            if (ioctl(fd, VT_SETMODE, &autoMode) < 0)
++                qWarning("Failed to give the VT back to automatic switching: %s", strerror(errno));
++            if (textMode && ioctl(fd, KDSETMODE, KD_TEXT) < 0)
++                qWarning("Failed to set text mode for the VT: %s", strerror(errno));
+         }
+ 
+         int currentVt()
+@@ -200,8 +223,12 @@
+             qDebug() << "Jumping to VT" << vt;
+ 
+             int fd;
++            bool activeVtFixed = false;
+ 
+             int activeVtFd = open(defaultVtPath, O_RDWR | O_NOCTTY);
++            // The VT that is active before the jump, which fixVtMode() may
++            // put under process control.
++            const int previousVt = getVtActive(activeVtFd);
+ 
+             QString ttyString = path(vt);
+             int vtFd = open(qPrintable(ttyString), O_RDWR | O_NOCTTY);
+@@ -222,7 +249,7 @@
+                 // combination of states (KD_GRAPHICS with VT_AUTO) that we
+                 // cannot switch from, so make sure things are in a way that
+                 // will make VT_ACTIVATE work without hanging VT_WAITACTIVE
+-                fixVtMode(activeVtFd, vt_auto);
++                activeVtFixed = fixVtMode(activeVtFd, vt_auto);
+             } else {
+                 qWarning("Failed to open %s: %s", qPrintable(ttyString), strerror(errno));
+                 qDebug("Using %s instead of %s!", defaultVtPath, qPrintable(ttyString));
+@@ -250,9 +277,47 @@
+                     qWarning("Couldn't finalize jump to VT %d: %s", vt, strerror(errno));
+ 
+             } while (errno == EINTR);
++
++            // The caller runs exec() next (sddm-helper's user session and
++            // display server): neither VT may stay under the control of a
++            // process without its signal handlers. The VT left behind is a
++            // text console again; the new one stays in graphics mode until
++            // the session's compositor takes it through logind, and
++            // releaseVt() restores it if the session ends before that.
++            if (!vt_auto) {
++                releaseVtControl(fd, false);
++                if (activeVtFixed && previousVt > 0 && previousVt != vt) {
++                    int previousFd = open(qPrintable(path(previousVt)), O_RDWR | O_NOCTTY);
++                    if (previousFd >= 0) {
++                        releaseVtControl(previousFd, true);
++                        close(previousFd);
++                    }
++                }
++            }
+             close(activeVtFd);
+             if (vtFd != -1)
+                 close(vtFd);
+         }
++
++        void releaseVt(int vt) {
++            int fd = open(qPrintable(path(vt)), O_RDWR | O_NOCTTY);
++            if (fd < 0) {
++                qWarning("Failed to open %s: %s", qPrintable(path(vt)), strerror(errno));
++                return;
++            }
++            vt_mode mode { };
++            int kernelDisplayMode = KD_TEXT;
++            // Graphics mode with automatic switching is the state a session
++            // leaves when it ends before its compositor takes the VT: the
++            // kernel never switches away from it.
++            if (ioctl(fd, VT_GETMODE, &mode) == 0 && mode.mode == VT_AUTO
++                && ioctl(fd, KDGETMODE, &kernelDisplayMode) == 0 && kernelDisplayMode == KD_GRAPHICS) {
++                if (ioctl(fd, KDSETMODE, KD_TEXT) < 0)
++                    qWarning("Failed to set text mode for VT %d: %s", vt, strerror(errno));
++                else
++                    qDebug() << "Released VT" << vt;
++            }
++            close(fd);
++        }
+     }
+ }
+--- a/src/common/VirtualTerminal.h
++++ b/src/common/VirtualTerminal.h
+@@ -30,6 +30,9 @@
+         int currentVt();
+         int setUpNewVt();
+         void jumpToVt(int vt, bool vt_auto);
++        // Text mode for VT when a session left it in graphics mode under
++        // automatic switching, so that the kernel can switch away from it.
++        void releaseVt(int vt);
+     }
+ }
+ 
+--- a/src/helper/HelperApp.cpp
++++ b/src/helper/HelperApp.cpp
+@@ -194,6 +194,14 @@
+     }
+ 
+     void HelperApp::sessionFinished(int status) {
++        // A Wayland session or display server that ended before its
++        // compositor took the VT through logind leaves the VT in graphics
++        // mode; the next display could not switch away from it.
++        const QProcessEnvironment env = m_session->processEnvironment();
++        const int vt = env.value(QStringLiteral("XDG_VTNR")).toInt();
++        if (vt > 0 && (env.value(QStringLiteral("XDG_SESSION_TYPE")) == QLatin1String("wayland")
++                       || !m_session->displayServerCommand().isEmpty()))
++            VirtualTerminal::releaseVt(vt);
+         exit(status);
+     }
+ 

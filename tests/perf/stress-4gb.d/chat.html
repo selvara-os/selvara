@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stress chat</title>
+<style>
+  body { margin: 0; font: 15px sans-serif; background: #313338; color: #dbdee1; }
+  #list { height: 100vh; overflow-y: scroll; padding: 8px 16px; }
+  .m { padding: 4px 0; } .a { color: #5865f2; font-weight: bold; }
+</style>
+<div id="list"></div>
+<script>
+// Stands in for Discord, an Electron-class app that is not installed: a long
+// chat history, a message appended twice a second, the list scrolled with it.
+const list = document.getElementById("list");
+function add(i) {
+  const m = document.createElement("div");
+  m.className = "m";
+  m.innerHTML = '<span class="a">user' + (i % 40) + '</span> ' + "message " + i + " " + Math.random().toString(36).repeat(3);
+  list.appendChild(m);
+  list.scrollTop = list.scrollHeight;
+}
+for (let i = 0; i < 8000; ++i) add(i);
+let n = 8000;
+setInterval(() => add(n++), 500);
+</script>

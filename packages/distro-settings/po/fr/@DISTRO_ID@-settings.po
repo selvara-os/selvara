@@ -1,0 +1,315 @@
+# French translation of @DISTRO_ID@-settings.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-settings\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@title settings page"
+msgid "General"
+msgstr "Général"
+
+msgctxt "@title settings page"
+msgid "Appearance"
+msgstr "Apparence"
+
+msgctxt "@title settings page"
+msgid "Wallpaper"
+msgstr "Fond d'écran"
+
+msgctxt "@title settings page"
+msgid "Dock & Launcher"
+msgstr "Dock et lanceur"
+
+msgctxt "@title settings page"
+msgid "Top Bar"
+msgstr "Barre du haut"
+
+msgctxt "@title settings page"
+msgid "Search"
+msgstr "Recherche"
+
+msgctxt "@title settings page"
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+msgctxt "@title settings page"
+msgid "Privacy"
+msgstr "Confidentialité"
+
+msgctxt "@title:group settings section"
+msgid "Network"
+msgstr "Réseau"
+
+msgctxt "@title settings page"
+msgid "Wi-Fi & Internet"
+msgstr "Wi-Fi et Internet"
+
+msgctxt "@title settings page"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@title:group settings section"
+msgid "Notifications & sound"
+msgstr "Notifications et son"
+
+msgctxt "@title settings page"
+msgid "Notifications"
+msgstr "Notifications"
+
+msgctxt "@title settings page"
+msgid "Sound"
+msgstr "Son"
+
+msgctxt "@title:group settings section"
+msgid "Displays & power"
+msgstr "Écrans et alimentation"
+
+msgctxt "@title settings page"
+msgid "Displays"
+msgstr "Écrans"
+
+msgctxt "@title settings page"
+msgid "Night Light"
+msgstr "Éclairage nocturne"
+
+msgctxt "@title settings page"
+msgid "Battery"
+msgstr "Batterie"
+
+msgctxt "@title settings page"
+msgid "Power"
+msgstr "Alimentation"
+
+msgctxt "@title settings page"
+msgid "Lock Screen"
+msgstr "Écran de verrouillage"
+
+msgctxt "@title:group settings section"
+msgid "Keyboard & input"
+msgstr "Clavier et saisie"
+
+msgctxt "@title settings page"
+msgid "Keyboard"
+msgstr "Clavier"
+
+msgctxt "@title settings page"
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+msgctxt "@title settings page"
+msgid "Mouse"
+msgstr "Souris"
+
+msgctxt "@title settings page"
+msgid "Trackpad"
+msgstr "Trackpad"
+
+msgctxt "@title settings page"
+msgid "Pointer Style"
+msgstr "Style du pointeur"
+
+msgctxt "@title settings page"
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+msgctxt "@title:group settings section"
+msgid "System"
+msgstr "Système"
+
+msgctxt "@title settings page"
+msgid "Software Update"
+msgstr "Mise à jour logicielle"
+
+msgctxt "@title settings page"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@title settings page"
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgctxt "@title settings page"
+msgid "Date & Time"
+msgstr "Date et heure"
+
+msgctxt "@title settings page"
+msgid "Language & Region"
+msgstr "Langue et région"
+
+msgctxt "@title settings page"
+msgid "Default Applications"
+msgstr "Applications par défaut"
+
+msgctxt "@title settings page"
+msgid "Login Items"
+msgstr "Démarrage automatique"
+
+msgctxt "@title settings page"
+msgid "Desktops"
+msgstr "Bureaux"
+
+msgctxt "@title settings page"
+msgid "File Search"
+msgstr "Recherche de fichiers"
+
+msgctxt "@title settings page"
+msgid "System Drivers"
+msgstr "Pilotes du système"
+
+msgctxt "@title settings page"
+msgid "About"
+msgstr "À propos"
+
+msgctxt "@title settings page"
+msgid "Compatibility Mode"
+msgstr "Mode de compatibilité"
+
+msgctxt "@title the application's full name"
+msgid "@DISTRO_BRAND@ Settings"
+msgstr "@DISTRO_BRAND@ Paramètres"
+
+msgctxt "@info"
+msgid "Settings of @DISTRO_NAME@"
+msgstr "Paramètres de @DISTRO_NAME@"
+
+msgctxt "@info:shell"
+msgid "The page to open, such as kcm_keyboard"
+msgstr "La page à ouvrir, par exemple kcm_keyboard"
+
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Paramètres"
+
+msgctxt "@info:placeholder"
+msgid "Search"
+msgstr "Rechercher"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Search settings"
+msgstr "Rechercher dans les paramètres"
+
+msgctxt "@info"
+msgid "No settings match “%1”."
+msgstr "Aucun paramètre ne correspond à « %1 »."
+
+msgctxt "@action:button back to the previous page"
+msgid "Back"
+msgstr "Retour"
+
+msgctxt "@action:button"
+msgid "Defaults"
+msgstr "Par défaut"
+
+msgctxt "@action:button undo the changes not applied yet"
+msgid "Reset"
+msgstr "Rétablir"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Appliquer"
+
+msgctxt "@title settings page"
+msgid "Graphics"
+msgstr "Graphismes"
+
+msgctxt "@title:group settings section"
+msgid "Personal"
+msgstr "Personnel"
+
+msgctxt "@title settings page"
+msgid "@DISTRO_BRAND@ Actions"
+msgstr "Actions @DISTRO_BRAND@"
+
+msgctxt "@label"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "@info"
+msgid "No Wi-Fi adapter found. Check the system drivers if your computer has one."
+msgstr "Aucun adaptateur Wi-Fi détecté. Si votre ordinateur en possède un, vérifiez les pilotes système."
+
+msgctxt "@info"
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr "Le Wi-Fi est désactivé par un interrupteur matériel."
+
+msgctxt "@title:group"
+msgid "Wi-Fi networks"
+msgstr "Réseaux Wi-Fi"
+
+msgctxt "@info:status"
+msgid "Connecting…"
+msgstr "Connexion…"
+
+msgctxt "@info:status"
+msgid "Connected"
+msgstr "Connecté"
+
+msgctxt "@info:status"
+msgid "Secured with a password"
+msgstr "Protégé par mot de passe"
+
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Connecter"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Mot de passe"
+
+msgctxt "@label:textbox %1 is a network name"
+msgid "Password for %1"
+msgstr "Mot de passe pour %1"
+
+msgctxt "@action:button"
+msgid "Join"
+msgstr "Rejoindre"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "@info:status %1 is the system's reason"
+msgid "Could not connect: %1"
+msgstr "Connexion impossible : %1"
+
+msgctxt "@action:button"
+msgid "Advanced network settings…"
+msgstr "Paramètres réseau avancés…"
+
+msgctxt "@info:status"
+msgid "Looking for networks…"
+msgstr "Recherche des réseaux…"
+
+msgctxt "@info:status"
+msgid "Enterprise network"
+msgstr "Réseau d’entreprise"
+
+msgctxt "@info:status"
+msgid "Additional setup required"
+msgstr "Configuration supplémentaire requise"
+
+msgctxt "@info:status"
+msgid "Open network"
+msgstr "Réseau ouvert"
+
+msgctxt "@info:status"
+msgid "Enhanced open network"
+msgstr "Réseau ouvert avec chiffrement"
+
+msgctxt "@info:status"
+msgid "No networks found."
+msgstr "Aucun réseau trouvé."

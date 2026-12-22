@@ -1,0 +1,231 @@
+Description: A folder comes in as one picture of itself. Redrawing the whole
+ view for each frame of the arrival animation cost as much as a scroll step
+ (16 ms in a large home, measured), and more for a fade or a scale; the new
+ folder is drawn once into a picture that fades and slides over it, opaque so
+ that the view underneath is not drawn meanwhile (ADR-0931). Replaces the
+ opacity and scale of the view that distro-0029 and distro-0030 used.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-06
+---
+diff --git a/src/distro/distroarrival.h b/src/distro/distroarrival.h
+new file mode 100644
+index 0000000..33b008e
+--- /dev/null
++++ b/src/distro/distroarrival.h
+@@ -0,0 +1,78 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROARRIVAL_H
++#define DISTROARRIVAL_H
++
++#include <QPainter>
++#include <QPixmap>
++#include <QWidget>
++
++/**
++ * A folder that has just opened comes in as one picture of itself: it fades
++ * in and, when movement is allowed, slides a little. Drawing the whole view
++ * again for every frame of this costs more than a frame at high refresh
++ * rates (as much as scrolling does); one picture costs a fraction of it, and
++ * being opaque it keeps the view underneath from being drawn at all.
++ */
++class DistroArrivalCover : public QWidget
++{
++public:
++    explicit DistroArrivalCover(QWidget *parent)
++        : QWidget(parent)
++    {
++        setAttribute(Qt::WA_OpaquePaintEvent);
++        setAttribute(Qt::WA_TransparentForMouseEvents);
++        setFocusPolicy(Qt::NoFocus);
++        hide();
++    }
++
++    /** @p side: 1 comes from the right, -1 from the left, 0 rises; @p moves false only fades. */
++    void begin(const QPixmap &picture, int side, bool moves)
++    {
++        m_picture = picture;
++        m_side = side;
++        m_moves = moves;
++        m_share = 0.0;
++    }
++
++    void setShare(qreal share)
++    {
++        m_share = share;
++        update();
++    }
++
++    void end()
++    {
++        hide();
++        m_picture = QPixmap();
++    }
++
++protected:
++    void paintEvent(QPaintEvent *) override
++    {
++        QPainter painter(this);
++        painter.fillRect(rect(), palette().color(QPalette::Base));
++        if (m_picture.isNull()) {
++            return;
++        }
++        painter.setOpacity(m_share);
++        int x = 0;
++        int y = 0;
++        if (m_moves) {
++            const qreal left = 1.0 - m_share;
++            x = m_side == 0 ? 0 : qRound(left * 28 * m_side);
++            y = m_side == 0 ? qRound(left * 12) : 0;
++        }
++        painter.drawPixmap(x, y, m_picture);
++    }
++
++private:
++    QPixmap m_picture;
++    qreal m_share = 0.0;
++    int m_side = 0;
++    bool m_moves = true;
++};
++
++#endif
+diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
+index 78a703e..c199ba2 100644
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -11,6 +11,7 @@
+ #include "dolphin_detailsmodesettings.h"
+ #include "dolphin_generalsettings.h"
+ #include "distro/distroemptystate.h"
++#include "distro/distroarrival.h"
+ #include "distro/distromotion.h"
+ #include "distro/distrotemporary.h"
+ #include "dolphinitemlistview.h"
+@@ -143,18 +144,28 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+     m_container = new KItemListContainer(controller, this);
+     m_container->setFrameShape(QFrame::NoFrame);
+ 
+-    // A folder (or another view mode) arrives: it fades in, and slides a
+-    // little from the side one goes to. Only the view's opacity and place
+-    // change, for the length of the animation.
++    // A folder (or another view mode) arrives: a picture of it fades in and
++    // slides a little from the side one goes to (distroarrival.h).
+     m_arrival.setStartValue(0.0);
+     m_arrival.setEndValue(1.0);
+     m_arrival.setEasingCurve(QEasingCurve::OutCubic);
++    m_arrivalCover = new DistroArrivalCover(m_container);
+     connect(&m_arrival, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+-        showArrival(value.toReal());
++        m_arrivalCover->setShare(value.toReal());
++    });
++    connect(&m_arrival, &QVariantAnimation::finished, this, [this] {
++        m_arrivalCover->end();
+     });
+     m_arrivalTimeout.setSingleShot(true);
+-    m_arrivalTimeout.setInterval(90);
+-    connect(&m_arrivalTimeout, &QTimer::timeout, this, &DolphinView::startArrival);
++    // A folder that is slow to list is shown as it comes, without the
++    // animation: a picture taken too early would hide it.
++    m_arrivalTimeout.setInterval(450);
++    connect(&m_arrivalTimeout, &QTimer::timeout, this, [this] {
++        if (m_arrivalPending) {
++            m_arrivalPending = false;
++            showArrival(1.0);
++        }
++    });
+     m_container->installEventFilter(this);
+ #ifndef QT_NO_ACCESSIBILITY
+     m_view->setAccessibleParentsObject(m_container);
+@@ -830,6 +841,7 @@ void DolphinView::prepareArrival(const QUrl &from, const QUrl &to)
+ {
+     m_arrival.stop();
+     m_arrivalTimeout.stop();
++    m_arrivalCover->end();
+     if (!isVisible() || DistroMotion::duration(260) == 0) {
+         m_arrivalPending = false;
+         showArrival(1.0);
+@@ -837,8 +849,9 @@ void DolphinView::prepareArrival(const QUrl &from, const QUrl &to)
+     }
+     m_arrivalSide = to.isParentOf(from) ? -1 : (from.isParentOf(to) ? 1 : 0);
+     m_arrivalPending = true;
++    // What was here is gone at once; the new folder comes in as soon as it
++    // is listed, or soon after for a slow one.
+     showArrival(0.0);
+-    // It starts when the folder is listed, or soon after for a slow one.
+     m_arrivalTimeout.start();
+ }
+ 
+@@ -854,28 +867,33 @@ void DolphinView::startArrival()
+         showArrival(1.0);
+         return;
+     }
+-    m_arrival.setDuration(length);
+-    m_arrival.start();
++    // One turn of the event loop first, so that the view has laid itself out.
++    QTimer::singleShot(0, this, [this, length] {
++        if (m_arrivalPending) {
++            return;
++        }
++        showArrival(1.0);
++        if (!isVisible()) {
++            return;
++        }
++        QWidget *area = m_container->viewport();
++        const QPixmap picture = area->grab();
++        if (picture.isNull()) {
++            return;
++        }
++        m_arrivalCover->setGeometry(area->geometry());
++        m_arrivalCover->begin(picture, m_arrivalSide, DistroMotion::movement());
++        m_arrivalCover->show();
++        m_arrivalCover->raise();
++        m_arrival.setDuration(length);
++        m_arrival.start();
++    });
+ }
+ 
+ void DolphinView::showArrival(qreal share)
+ {
+     m_view->setOpacity(share);
+-    QTransform transform;
+-    if (DistroMotion::movement() && share < 1.0) {
+-        // Into a folder it grows towards the person, back out it settles from
+-        // closer; anything else rises a little.
+-        if (m_arrivalSide == 0) {
+-            transform.translate(0, (1.0 - share) * 12);
+-        } else {
+-            const qreal scale = 1.0 - (1.0 - share) * 0.06 * m_arrivalSide;
+-            const QPointF middle(m_view->size().width() / 2, m_view->size().height() / 2);
+-            transform.translate(middle.x(), middle.y());
+-            transform.scale(scale, scale);
+-            transform.translate(-middle.x(), -middle.y());
+-        }
+-    }
+-    m_view->setTransform(transform);
++    m_view->setTransform(QTransform());
+ }
+ 
+ void DolphinView::setUrl(const QUrl &url)
+diff --git a/src/views/dolphinview.h b/src/views/dolphinview.h
+index c3f02d7..c2df8da 100644
+--- a/src/views/dolphinview.h
++++ b/src/views/dolphinview.h
+@@ -41,6 +41,7 @@ class VersionControlObserver;
+ class ViewProperties;
+ class QLabel;
+ class DistroEmptyState;
++class DistroArrivalCover;
+ class DistroTemporaryBar;
+ class QGraphicsSceneDragDropEvent;
+ class QHelpEvent;
+@@ -1014,6 +1015,7 @@ private:
+     void prepareArrival(const QUrl &from, const QUrl &to);
+     void startArrival();
+     void showArrival(qreal share);
++    DistroArrivalCover *m_arrivalCover = nullptr;
+     QVariantAnimation m_arrival;
+     QTimer m_arrivalTimeout;
+     int m_arrivalSide = 0;

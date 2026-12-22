@@ -1,0 +1,38 @@
+Source: @DISTRO_ID@-welcome
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kcmutils-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-welcome
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         @DISTRO_ID@-features,
+         @DISTRO_ID@-settings,
+         pkexec,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtmultimedia,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-shapes,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: @DISTRO_NAME@ Welcome app
+ Runs at the first login and from the launcher: the light or dark
+ appearance, wallpaper and icons, the launcher and the taskbar, the side
+ of the window buttons, animations and glass, crash report offers and
+ automatic time, and an overview of the apps. Every choice applies at
+ once and stays available in System Settings.

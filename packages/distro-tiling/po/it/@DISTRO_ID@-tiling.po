@@ -1,0 +1,122 @@
+# Italian translation of the tiled windows of @DISTRO_NAME@.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-tiling\n"
+"PO-Revision-Date: 2026-11-22 19:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: focus the window on the left"
+msgstr "Finestre affiancate: attiva la finestra a sinistra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: focus the window on the right"
+msgstr "Finestre affiancate: attiva la finestra a destra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: focus the window above"
+msgstr "Finestre affiancate: attiva la finestra sopra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: focus the window below"
+msgstr "Finestre affiancate: attiva la finestra sotto"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: move the window left"
+msgstr "Finestre affiancate: sposta la finestra a sinistra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: move the window right"
+msgstr "Finestre affiancate: sposta la finestra a destra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: move the window up"
+msgstr "Finestre affiancate: sposta la finestra in alto"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: move the window down"
+msgstr "Finestre affiancate: sposta la finestra in basso"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: put the window along the left side"
+msgstr "Finestre affiancate: metti la finestra lungo il lato sinistro"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: put the window along the right side"
+msgstr "Finestre affiancate: metti la finestra lungo il lato destro"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: put the window along the top"
+msgstr "Finestre affiancate: metti la finestra lungo il lato superiore"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: put the window along the bottom"
+msgstr "Finestre affiancate: metti la finestra lungo il lato inferiore"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: make the window narrower"
+msgstr "Finestre affiancate: riduci la larghezza della finestra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: make the window wider"
+msgstr "Finestre affiancate: aumenta la larghezza della finestra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: make the window shorter"
+msgstr "Finestre affiancate: riduci l'altezza della finestra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: make the window taller"
+msgstr "Finestre affiancate: aumenta l'altezza della finestra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: let the window float or tile it again"
+msgstr "Finestre affiancate: lascia la finestra libera o riaffiancala"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: turn the split"
+msgstr "Finestre affiancate: ruota la divisione"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: full screen"
+msgstr "Finestre affiancate: schermo intero"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: show one window at a time"
+msgstr "Finestre affiancate: mostra una finestra alla volta"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: close the window"
+msgstr "Finestre affiancate: chiudi la finestra"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: open the terminal"
+msgstr "Finestre affiancate: apri il terminale"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: open the file manager"
+msgstr "Finestre affiancate: apri il gestore di file"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: show or hide the scratchpad"
+msgstr "Finestre affiancate: mostra o nascondi il blocco temporaneo"
+
+msgctxt "@action global shortcut"
+msgid "Tiled windows: move the window to the scratchpad or back"
+msgstr "Finestre affiancate: sposta la finestra nel blocco temporaneo o riportala"
+
+msgctxt "@action global shortcut %1 is a number"
+msgid "Tiled windows: go to desktop %1"
+msgstr "Finestre affiancate: vai alla scrivania %1"
+
+msgctxt "@action global shortcut %1 is a number"
+msgid "Tiled windows: move the window to desktop %1"
+msgstr "Finestre affiancate: sposta la finestra sulla scrivania %1"

@@ -1,0 +1,237 @@
+# Translations of @DISTRO_BRAND@ Files (the patches in debian/patches).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-files\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 Files"
+msgstr "%1 File"
+
+msgid "Based on Dolphin, the file manager of the KDE community."
+msgstr "Basato su Dolphin, il gestore di file della comunità KDE."
+
+msgid "Files is running as an administrator. Be careful: changes here can affect the whole system."
+msgstr "File è in uso come amministratore. Attenzione: le modifiche qui possono riguardare tutto il sistema."
+
+msgid "Files does not show web pages, so the page was opened in the web browser."
+msgstr "File non mostra pagine web, quindi la pagina è stata aperta nel browser."
+
+msgid "Files cannot show this location, so it was opened with its default app."
+msgstr "File non può mostrare questa posizione, quindi è stata aperta con la sua app predefinita."
+
+msgid "Files must be restarted to apply the updated version control settings."
+msgstr "File deve essere riavviato per applicare le nuove impostazioni del controllo versione."
+
+msgid "Files saves the display style inside each folder you change. Where that is not possible, it creates a hidden .directory file instead."
+msgstr "File salva lo stile di visualizzazione dentro ogni cartella che cambi. Dove non è possibile, crea invece un file nascosto .directory."
+
+msgid "<para>Creating <emphasis>previews</emphasis> for folders on other computers uses a lot of network data.</para><para>Turn this off if browsing those folders in Files is slow or your connection is metered.</para>"
+msgstr "<para>Creare le <emphasis>anteprime</emphasis> per le cartelle su altri computer usa molti dati di rete.</para><para>Disattivalo se sfogliare quelle cartelle in File è lento o se la tua connessione è a consumo.</para>"
+
+msgid "<para>Use your administrator rights in Files:<numberedlist><numbereditem>Navigate to the file or folder you want to change.</numbereditem><numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>"
+msgstr "<para>Usa i tuoi diritti di amministratore in File:<numberedlist><numbereditem>Vai al file o alla cartella che vuoi modificare.</numbereditem><numbereditem>Attiva l'azione \"%1\" in <interface>Menu|Altro|Visualizza</interface> o in <interface>Barra dei menu|Visualizza</interface>.<nl/>Scorciatoia predefinita: <shortcut>%2</shortcut></numbereditem><numbereditem>Dopo l'autorizzazione puoi gestire i file come amministratore.</numbereditem></numberedlist></para>"
+
+msgid "Open a new Files window"
+msgstr "Apri una nuova finestra di File"
+
+msgid "Keep a single Files window, opening new folders in tabs"
+msgstr "Usa una sola finestra di File, aprendo le nuove cartelle in schede"
+
+msgid "Ask for confirmation in Files when:"
+msgstr "Chiedi conferma in File quando:"
+
+msgid "Favorites"
+msgstr "Preferiti"
+
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgid "Documents"
+msgstr "Documenti"
+
+msgid "Downloads"
+msgstr "Download"
+
+msgid "Pictures"
+msgstr "Immagini"
+
+msgid "Music"
+msgstr "Musica"
+
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 byte"
+msgstr[1] "%1 byte"
+
+msgid "Locations"
+msgstr "Posizioni"
+
+msgid "Quick Look"
+msgstr "Anteprima rapida"
+
+msgid "Show the selected file without opening it"
+msgstr "Mostra il file selezionato senza aprirlo"
+
+msgid "Quick Look is not installed. You can add it from the Store."
+msgstr "Anteprima rapida non è installata. Puoi aggiungerla dallo Store."
+
+msgid "Quick Look shows files on this computer. To see this one, open it."
+msgstr "Anteprima rapida mostra i file di questo computer. Per vedere questo, aprilo."
+
+msgid "Show Home on the desktop"
+msgstr "Mostra Home sulla scrivania"
+
+msgid "Show the Trash on the desktop"
+msgstr "Mostra il Cestino sulla scrivania"
+
+msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
+msgstr "I dischi e le chiavette USB compaiono sulla scrivania quando li attivi in Impostazioni > Sfondo."
+
+
+msgid "Compress to Zip"
+msgstr "Comprimi in Zip"
+
+msgid "Put the selected files and folders into one Zip file"
+msgstr "Metti i file e le cartelle selezionati in un unico file Zip"
+
+msgid "Archive"
+msgstr "Archivio"
+
+msgid "Compressing to Zip"
+msgstr "Compressione in Zip"
+
+msgid "Compressing “%1”…"
+msgstr "Compressione di “%1”…"
+
+msgid "Extracting Zip"
+msgstr "Estrazione dallo Zip"
+
+msgid "Extracting “%1”…"
+msgstr "Estrazione di “%1”…"
+
+msgid "Shows how much has been written and lets you stop."
+msgstr "Mostra quanto è stato scritto e permette di fermarsi."
+
+msgid "Cannot compress: No files selected."
+msgstr "Impossibile comprimere: nessun file selezionato."
+
+msgid "Cannot compress here: You do not have permission to create items in this folder."
+msgstr "Impossibile comprimere qui: non hai il permesso di creare elementi in questa cartella."
+
+msgid "Files can only compress items on this computer."
+msgstr "File può comprimere solo elementi su questo computer."
+
+msgid "Could not create the Zip file: %1"
+msgstr "Impossibile creare il file Zip: %1"
+
+msgid "“%1” changed while it was being read."
+msgstr "“%1” è cambiato durante la lettura."
+
+msgid "Could not give the new Zip file its name."
+msgstr "Impossibile dare un nome al nuovo file Zip."
+
+msgid "Could not open the Zip file: %1"
+msgstr "Impossibile aprire il file Zip: %1"
+
+msgid "Could not extract the Zip file: %1"
+msgstr "Impossibile estrarre il file Zip: %1"
+
+msgid "A folder could not be created."
+msgstr "Impossibile creare una cartella."
+
+msgid "A link could not be created."
+msgstr "Impossibile creare un collegamento."
+
+msgid "A file could not be read."
+msgstr "Impossibile leggere un file."
+
+msgid "Could not give the new folder its name."
+msgstr "Impossibile dare un nome alla nuova cartella."
+
+msgid "Created “%1”."
+msgstr "Creato “%1”."
+
+msgid "Quick Look is not here yet. Install it to look at files without opening them."
+msgstr "Anteprima rapida non c'è ancora. Installala per vedere i file senza aprirli."
+
+msgid "Install"
+msgstr "Installa"
+
+msgid "Installing Quick Look…"
+msgstr "Installazione di Anteprima rapida…"
+
+msgid "Quick Look is installed."
+msgstr "Anteprima rapida è installata."
+
+msgid "Quick Look was not installed. Your computer was not changed. Check the connection and try again."
+msgstr "Anteprima rapida non è stata installata. Il computer non è stato modificato. Controlla la connessione e riprova."
+
+msgid "Quick Look could not be installed here. Your computer was not changed."
+msgstr "Non è stato possibile installare Anteprima rapida. Il computer non è stato modificato."
+
+
+msgid "Try other words, or close the filter."
+msgstr "Prova con altre parole, o chiudi il filtro."
+
+msgid "Try other words, or search in more places."
+msgstr "Prova con altre parole, o cerca in più posti."
+
+msgid "Files you move here stay until you empty the Trash."
+msgstr "I file che sposti qui restano finché non svuoti il Cestino."
+
+msgid "Drag files here, or right-click to create something new."
+msgstr "Trascina qui dei file, o fai clic destro per creare qualcosa di nuovo."
+
+msgid "Leaving soon"
+msgstr "In uscita"
+
+msgid "%1 h left"
+msgstr "ancora %1 h"
+
+msgid "%1 min left"
+msgstr "ancora %1 min"
+
+msgid "Not everything could be kept. Check that Documents is there and has room."
+msgstr "Non è stato possibile conservare tutto. Controlla che la cartella Documenti ci sia e abbia spazio."
+
+msgid "Not everything could be copied to Temporary. Check that your disk has room."
+msgstr "Non è stato possibile copiare tutto in Temporaneo. Controlla che il disco abbia spazio."
+
+msgid "The choice could not be saved."
+msgstr "Non è stato possibile salvare la scelta."
+
+msgid "Keep in Documents"
+msgstr "Conserva in Documenti"
+
+msgid "Options"
+msgstr "Opzioni"
+
+msgid "Keep Things For"
+msgstr "Tieni le cose per"
+
+msgid "Remove Them From the Trash After 2 Days"
+msgstr "Rimuovile dal Cestino dopo 2 giorni"
+
+msgid "Add a Copy to Temporary"
+msgstr "Aggiungi una copia a Temporaneo"
+
+msgid "%1 day left"
+msgid_plural "%1 days left"
+msgstr[0] "ancora %1 giorno"
+msgstr[1] "ancora %1 giorni"
+
+msgid "%1 Day"
+msgid_plural "%1 Days"
+msgstr[0] "%1 giorno"
+msgstr[1] "%1 giorni"
+
+msgid "Things here go to the Trash after %1 day."
+msgid_plural "Things here go to the Trash after %1 days."
+msgstr[0] "Le cose qui vanno nel Cestino dopo %1 giorno."
+msgstr[1] "Le cose qui vanno nel Cestino dopo %1 giorni."

@@ -1,0 +1,55 @@
+# Spanish translation of kcm_@DISTRO_ID@_cursors.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_cursors\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info error, %1 is the reason"
+msgid "The download failed: %1"
+msgstr "La descarga ha fallado: %1"
+
+msgctxt "@info error"
+msgid "The downloaded file is not the expected one, so it was not used."
+msgstr "El archivo descargado no es el esperado, así que no se ha usado."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be saved."
+msgstr "No se ha podido guardar el tema del puntero."
+
+msgctxt "@info error"
+msgid "The pointer theme could not be unpacked."
+msgstr "No se ha podido extraer el tema del puntero."
+
+msgctxt "@info"
+msgid "Size and other pointer themes are in Settings > Colors & Themes > Cursors."
+msgstr "El tamaño y otros temas del puntero están en Ajustes > Colores y temas > Punteros."
+
+msgctxt "@option:radio"
+msgid "@DISTRO_NAME@ pointer"
+msgstr "Puntero de @DISTRO_NAME@"
+
+msgctxt "@option:radio"
+msgid "Rounded black pointer (downloaded)"
+msgstr "Puntero negro redondeado (descargado)"
+
+msgctxt "@info %1 is a link"
+msgid "A third-party theme, free software under the GPL-3.0, by ful1e5 (%1). It is not part of @DISTRO_NAME@: pressing Download fetches about 5.5 MB from GitHub, which sees your IP address. The file is checked before use and installed only for you."
+msgstr "Un tema de terceros, software libre bajo la GPL-3.0, de ful1e5 (%1). No forma parte de @DISTRO_NAME@: al pulsar Descargar y usar se obtienen unos 5,5 MB de GitHub, que ve tu dirección IP. El archivo se comprueba antes de usarlo y se instala solo para ti."
+
+msgctxt "@action:button"
+msgid "Download and Use"
+msgstr "Descargar y usar"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Quitar"

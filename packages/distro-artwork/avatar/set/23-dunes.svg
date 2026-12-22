@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Sand dunes</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFCB6A"/><stop offset="1" stop-color="#A87E12"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="160" cy="160" r="40" fill="#FFF1C2" fill-opacity="0.95"/><path d="M40 330 C140 250 230 290 300 340 C370 390 430 330 472 300 L472 480 L40 480 Z" fill="#FFFFFF" fill-opacity="0.5"/><path d="M40 410 C130 340 220 390 300 420 C370 446 430 410 472 390 L472 480 L40 480 Z" fill="#FFFFFF" fill-opacity="0.95"/>
+</svg>

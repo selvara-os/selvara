@@ -1,0 +1,30 @@
+Source: @DISTRO_ID@-window-motion
+Section: x11
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               extra-cmake-modules (>= 6.10),
+               kwin-dev,
+               libepoxy-dev,
+               libkdecorations3-dev (>= 4:6.3),
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               qt6-base-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-window-motion
+Architecture: any
+# The effect is built against KWin's private effect interface: it must run
+# with the KWin it was built with, and is rebuilt with every KWin update.
+Depends: kwin-wayland (= ${kwin:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: window motion for @DISTRO_NAME@
+ A KWin effect that moves windows on a spring: a new window grows from
+ slightly smaller and blurred to its place, a closing window shrinks a
+ little while it blurs and fades, and a minimised window shrinks into its
+ icon in the dock while it blurs out, and comes back the same way. It
+ follows the animation level of @DISTRO_NAME@ and needs OpenGL
+ compositing.

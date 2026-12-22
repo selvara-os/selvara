@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+# The KWin the decoration is built against; the package depends on exactly it.
+KWIN_VERSION := $(shell dpkg-query -W -f='$${Version}' kwin-dev)
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+# The check draws the decoration offscreen at every scale of the design.
+override_dh_auto_test:
+	QT_QPA_PLATFORM=offscreen dh_auto_test
+
+override_dh_gencontrol:
+	dh_gencontrol -- -Vkwin:Version=$(KWIN_VERSION)

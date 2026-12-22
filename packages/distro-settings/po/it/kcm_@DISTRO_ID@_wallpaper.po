@@ -1,0 +1,346 @@
+# Italian translation of kcm_@DISTRO_ID@_wallpaper.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_wallpaper\n"
+"PO-Revision-Date: 2026-11-26 18:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@option:check"
+msgid "Match light/dark mode"
+msgstr "Abbina modalità chiara/scura"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Versione"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Light"
+msgstr "Chiaro"
+
+msgctxt "@option:radio wallpaper variant"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@label:listbox how the picture fills the screen"
+msgid "Fit:"
+msgstr "Adattamento:"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fill Screen"
+msgstr "Riempi lo schermo"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Fit to Screen"
+msgstr "Adatta allo schermo"
+
+msgctxt "@item:inlistbox fill mode"
+msgid "Center"
+msgstr "Centra"
+
+msgctxt "@label accessible name"
+msgid "How the picture fills the screen"
+msgstr "Come l'immagine riempie lo schermo"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Le tue foto"
+
+msgctxt "@action:button"
+msgid "Add Photo…"
+msgstr "Aggiungi foto…"
+
+msgctxt "@info accessible name"
+msgid "Wallpapers"
+msgstr "Sfondi"
+
+msgctxt "@action:button remove a user photo from the list"
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgctxt "@title:window"
+msgid "Choose a Photo"
+msgstr "Scegli una foto"
+
+msgctxt "@item:inlistbox file type filter"
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr "Immagini (*.png *.jpg *.jpeg *.webp)"
+
+msgctxt "@title:group"
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgctxt "@option:radio wallpaper variant: light by day, dark by night"
+msgid "Day and Night"
+msgstr "Giorno e notte"
+
+msgctxt "@info"
+msgid "Dark from sunset to sunrise where you are, worked out on this computer from its time zone."
+msgstr "Scuro dal tramonto all'alba dove ti trovi, calcolato su questo computer dal suo fuso orario."
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Paesaggi"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Foreste"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Pieghe"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Nastri"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Le tue foto"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Archi"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Felce"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Colline"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Foglie"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Ciottoli"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Anelli"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Rosetta"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Piega grafite"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Piega blu"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Piega verde"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Piega arancione"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Piega viola"
+
+msgctxt "@label"
+msgid "Canopy light"
+msgstr "Luce della chioma"
+
+msgctxt "@info"
+msgid "The wallpaper and the glass shift slowly through the day, like light through leaves."
+msgstr "Lo sfondo e il vetro cambiano piano durante il giorno, come la luce tra le foglie."
+
+msgctxt "@label"
+msgid "Canopy light strength"
+msgstr "Intensità della luce della chioma"
+
+msgctxt "@label"
+msgid "Canopy light hours"
+msgstr "Orari della luce della chioma"
+
+msgctxt "@info"
+msgid "Follows sunrise and sunset where you are, worked out on this computer from its time zone."
+msgstr "Segue l'alba e il tramonto dove ti trovi, calcolati su questo computer dal fuso orario."
+
+msgctxt "@option:radio"
+msgid "Sunrise and sunset"
+msgstr "Alba e tramonto"
+
+msgctxt "@option:radio"
+msgid "My hours"
+msgstr "I miei orari"
+
+msgctxt "@label"
+msgid "Day starts at"
+msgstr "Il giorno inizia alle"
+
+msgctxt "@label"
+msgid "Day ends at"
+msgstr "Il giorno finisce alle"
+
+msgctxt "@title:group"
+msgid "Login and lock screen"
+msgstr "Accesso e blocco schermo"
+
+msgctxt "@info"
+msgid "The picture behind the login screen and the lock screen, blurred."
+msgstr "L'immagine dietro la schermata di accesso e quella di blocco, sfocata."
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Immagine"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Immagine di accesso e blocco schermo"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Lo sfondo della mia scrivania"
+
+msgctxt "@title:group"
+msgid "Change automatically"
+msgstr "Cambia in automatico"
+
+msgctxt "@info"
+msgid "Choose a folder with pictures."
+msgstr "Scegli una cartella con delle immagini."
+
+msgctxt "@info"
+msgid "The next picture fades in softly, one after the other."
+msgstr "L'immagine successiva compare con una dissolvenza, una dopo l'altra."
+
+msgctxt "@label"
+msgid "Change the picture"
+msgstr "Cambia l'immagine"
+
+msgctxt "@item:inlistbox how often the wallpaper changes"
+msgid "Never"
+msgstr "Mai"
+
+msgctxt "@item:inlistbox how often the wallpaper changes"
+msgid "Every hour"
+msgstr "Ogni ora"
+
+msgctxt "@item:inlistbox how often the wallpaper changes"
+msgid "Every day"
+msgstr "Ogni giorno"
+
+msgctxt "@label"
+msgid "Pictures from"
+msgstr "Immagini da"
+
+msgctxt "@item:inlistbox where the pictures come from"
+msgid "@DISTRO_BRAND@ collection"
+msgstr "Raccolta @DISTRO_BRAND@"
+
+msgctxt "@item:inlistbox where the pictures come from"
+msgid "A folder"
+msgstr "Una cartella"
+
+msgctxt "@label"
+msgid "Folder"
+msgstr "Cartella"
+
+msgctxt "@action:button"
+msgid "Choose Folder"
+msgstr "Scegli la cartella"
+
+msgctxt "@title:window"
+msgid "Choose a Folder of Pictures"
+msgstr "Scegli una cartella di immagini"
+
+msgctxt "@option:check"
+msgid "Show desktop icons"
+msgstr "Mostra le icone sulla scrivania"
+
+msgctxt "@label"
+msgid "Show on desktop"
+msgstr "Mostra sulla scrivania"
+
+msgctxt "@info"
+msgid "Drives are other disks and USB drives, shown while they are connected."
+msgstr "I dischi sono gli altri dischi e le chiavette USB, mostrati mentre sono collegati."
+
+msgctxt "@option:check shown on the desktop"
+msgid "Trash"
+msgstr "Cestino"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Home folder"
+msgstr "Cartella Home"
+
+msgctxt "@option:check shown on the desktop"
+msgid "Drives"
+msgstr "Dischi"
+
+msgctxt "@label"
+msgid "Icon size"
+msgstr "Dimensione delle icone"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Small"
+msgstr "Piccole"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Medium"
+msgstr "Medie"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Grandi"
+
+msgctxt "@label:listbox order of the desktop icons"
+msgid "Sort by"
+msgstr "Ordina per"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Date modified"
+msgstr "Data di modifica"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "@item:inlistbox sort desktop icons by"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "@info"
+msgid "You can also change these by right-clicking an empty spot on the desktop."
+msgstr "Puoi cambiarle anche con un clic destro su un punto vuoto della scrivania."
+
+msgctxt "@label the side of the screen the desktop icons start from"
+msgid "Align"
+msgstr "Allinea"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Right"
+msgstr "A destra"

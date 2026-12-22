@@ -1,0 +1,16 @@
+# Screenshot, provided by the screenshot application of the system
+# (Spectacle, shown as Screenshot; ADR-0259). A rectangle of the screen:
+# the application's own launcher keeps the shortcuts of the whole screen
+# and the window, so this action has no shortcut of its own by default.
+# Non-English, non-Italian names: machine-translated, to be reviewed.
+[Action]
+Name=Screenshot
+Name[it]=Istantanea schermo
+Name[fr]=Capture d'écran
+Name[de]=Bildschirmfoto
+Name[es]=Captura de pantalla
+Name[nl]=Schermafbeelding
+Icon=@DISTRO_ID@-screenshot-symbolic
+Feature=screenshot
+Order=40
+Exec=spectacle -r

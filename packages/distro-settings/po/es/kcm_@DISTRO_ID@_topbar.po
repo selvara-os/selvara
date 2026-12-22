@@ -1,0 +1,123 @@
+# Spanish translation of kcm_@DISTRO_ID@_topbar.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_topbar\n"
+"PO-Revision-Date: 2026-11-13 01:53+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "Look"
+msgstr "Aspecto"
+
+msgctxt "@info"
+msgid "Text in the bar turns light or dark, with a light shade under it only when the wallpaper needs one to stay readable."
+msgstr "El texto de la barra se vuelve claro u oscuro, con una ligera sombra debajo solo cuando el fondo la necesita para seguir legible."
+
+msgctxt "@option:check"
+msgid "Transparent"
+msgstr "Transparente"
+
+msgctxt "@info"
+msgid "The wallpaper shows through the bar."
+msgstr "El fondo se ve a través de la barra."
+
+msgctxt "@label:slider"
+msgid "Background blur"
+msgstr "Desenfoque del fondo"
+
+msgctxt "@item:inrange no blur"
+msgid "Off"
+msgstr "Ninguno"
+
+msgctxt "@item:inrange the most blur"
+msgid "Strong"
+msgstr "Fuerte"
+
+msgctxt "@label"
+msgid "Application menus"
+msgstr "Menús de las aplicaciones"
+
+msgctxt "@info"
+msgid "Applications that publish their menus show them here; the others keep them in their windows."
+msgstr "Las aplicaciones que publican sus menús los muestran aquí; las demás los mantienen en sus ventanas."
+
+msgctxt "@option:check"
+msgid "Show the active application's menus in the Top Bar"
+msgstr "Mostrar los menús de la aplicación activa en la barra superior"
+
+msgctxt "@title:group"
+msgid "Activity Island"
+msgstr "Activity Island"
+
+msgctxt "@label:listbox"
+msgid "Open the Activity Island"
+msgstr "Abrir la Activity Island"
+
+msgctxt "@info"
+msgid "The black panel in the middle of the Top Bar, with music, timers and what is going on."
+msgstr "El panel negro en el centro de la barra superior, con música, temporizadores y lo que está pasando."
+
+msgctxt "@item:inlistbox open the Activity Island"
+msgid "When the pointer rests on it"
+msgstr "Cuando el puntero se detiene encima"
+
+msgctxt "@item:inlistbox open the Activity Island"
+msgid "When you click it"
+msgstr "Cuando haces clic en ella"
+
+msgctxt "@title:group"
+msgid "Displays"
+msgstr "Pantallas"
+
+msgctxt "@label:listbox"
+msgid "Show the Top Bar and Dock on"
+msgstr "Mostrar la barra superior y el Dock en"
+
+msgctxt "@item:inlistbox"
+msgid "Every display"
+msgstr "Todas las pantallas"
+
+msgctxt "@item:inlistbox"
+msgid "The main display only"
+msgstr "Solo la pantalla principal"
+
+msgctxt "@label"
+msgid "Show in the Top Bar"
+msgstr "Mostrar en la barra superior"
+
+msgctxt "@info"
+msgid "The values are read every two seconds, only while one of them is shown."
+msgstr "Los valores se leen cada dos segundos, solo mientras se muestra alguno."
+
+msgctxt "@option:check"
+msgid "Processor load"
+msgstr "Carga del procesador"
+
+msgctxt "@option:check"
+msgid "Memory use"
+msgstr "Uso de memoria"
+
+msgctxt "@option:check"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "@info"
+msgid "This computer reports no temperature."
+msgstr "Este ordenador no informa de la temperatura."
+
+msgctxt "@info"
+msgid "The volume and brightness indicator still appears at the top of the screen. The warning that the microphone or the camera is in use moves to the Top Bar."
+msgstr "El indicador de volumen y brillo sigue apareciendo en la parte superior de la pantalla. El aviso de que el micrófono o la cámara están en uso pasa a la barra superior."
+
+msgctxt "@option:check"
+msgid "Show the Activity Island"
+msgstr "Mostrar la Activity Island"

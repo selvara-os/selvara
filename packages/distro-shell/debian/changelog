@@ -1,0 +1,6 @@
+@DISTRO_ID@-shell (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: own shell process on KWin with the dock, and the
+    session that starts it instead of plasmashell.
+
+ -- @DISTRO_MAINTAINER@  Wed, 11 Nov 2026 23:30:00 +0100

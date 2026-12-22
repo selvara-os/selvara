@@ -1,0 +1,19 @@
+# Restart into another system once ("Restart into Windows", ADR-0481), run
+# by the shell itself: the same confirmation as in the system menu. The
+# shell says whether it is available (only with another system on the
+# computer) and gives the row the system's name ("Restart into Windows…").
+# Not in the menu by default
+# ([Actions] Hidden in the system's @DISTRO_ID@rc).
+# Non-English, non-Italian names: machine-translated, to be reviewed.
+[Action]
+Name=Restart into Another System
+Name[it]=Riavvia in un altro sistema
+Name[fr]=Redémarrer sur un autre système
+Name[de]=In einem anderen System neu starten
+Name[es]=Reiniciar en otro sistema
+Name[nl]=Opnieuw opstarten in een ander systeem
+Icon=@DISTRO_ID@-restart-other-symbolic
+Feature=restart-other-system
+Order=90
+Service=org.@DISTRO_ID@.Shell
+Path=/OtherSystems

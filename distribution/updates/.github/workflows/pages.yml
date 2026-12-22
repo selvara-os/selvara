@@ -1,0 +1,101 @@
+# Publishes the update site on GitHub Pages (ADR-0420, ADR-0441).
+#
+# The site is built and signed on the maintainer's computer and uploaded as
+# two assets of a release of this repository: site.tar.gz and
+# site.tar.gz.sha256. This workflow downloads them, checks the SHA-256,
+# checks the content and deploys it. It signs nothing and holds no key: the
+# signatures that APT verifies are already inside the tree.
+name: Publish the update site
+
+# Started by hand (Actions > Publish the update site > Run workflow) after
+# the release exists. It does not run on the release event: a release runs
+# from its tag, and the github-pages environment may refuse tags.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release that holds site.tar.gz
+        required: true
+
+permissions:
+  contents: read
+
+# One deployment at a time; a running one is never cancelled halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Download the site from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir download
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'site.tar.gz*' --dir download
+          # A slow uplink uploads the site in parts (site.tar.gz.part-aa, -ab, ...):
+          # joined in name order here, then checked against the one checksum.
+          cd download
+          if [ ! -e site.tar.gz ]; then
+            ls site.tar.gz.part-* > /dev/null
+            cat $(ls site.tar.gz.part-* | sort) > site.tar.gz
+            rm -f site.tar.gz.part-*
+          fi
+
+      - name: Check the SHA-256
+        run: |
+          set -euo pipefail
+          cd download
+          [ "$(wc -l < site.tar.gz.sha256)" = 1 ]
+          grep -Eq '^[0-9a-f]{64}  site\.tar\.gz$' site.tar.gz.sha256
+          sha256sum --check --strict site.tar.gz.sha256
+
+      - name: Unpack and check the site
+        run: |
+          set -euo pipefail
+          # Names that leave the directory are refused before anything is written.
+          if tar -tzf download/site.tar.gz | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+            echo "The archive has a file outside the site." >&2
+            exit 1
+          fi
+          mkdir _site
+          tar -xzf download/site.tar.gz --no-same-owner -C _site
+          # Pages serves files up to 100 MB and sites up to 1 GB.
+          if [ -n "$(find _site -type f -size +95000000c -print -quit)" ]; then
+            echo "A file is over 95 MB." >&2
+            exit 1
+          fi
+          [ "$(du -sb _site | cut -f1)" -le 900000000 ]
+          # Every suite is there and signed; the signatures are checked by APT.
+          for suite in stable canopy-beta canopy-nightly; do
+            test -s "_site/dists/$suite/InRelease"
+            test -s "_site/dists/$suite/Release.gpg"
+          done
+          test -s _site/index.html
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

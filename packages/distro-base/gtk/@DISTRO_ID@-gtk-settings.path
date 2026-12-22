@@ -1,0 +1,15 @@
+# Installed by @DISTRO_ID@-desktop: KDE's GTK settings service rewrites the
+# files whenever the colour scheme changes; the check runs after each write.
+[Unit]
+Description=Watch the GTK settings
+
+[Path]
+PathChanged=%E/gtk-3.0/settings.ini
+PathChanged=%E/gtk-4.0/settings.ini
+PathChanged=%E/gtk-3.0/gtk.css
+PathChanged=%E/gtk-4.0/gtk.css
+PathChanged=%E/kdeglobals
+Unit=@DISTRO_ID@-gtk-settings.service
+
+[Install]
+WantedBy=paths.target

@@ -1,0 +1,69 @@
+# Installed by @DISTRO_ID@-design: system defaults of the @DISTRO_NAME@
+# appearance settings. The Welcome app and System Settings write the user's
+# choices to ~/.config/@DISTRO_ID@rc.
+[Appearance]
+# Full, Reduced or Minimal (docs/brief.md section 5.10).
+AnimationLevel=Full
+# Selvara Glass (ADR-0134): 0 is clear, 1 is tinted.
+GlassTint=0.5
+ReduceTransparency=false
+# The window buttons: selvara (default, coloured glyphs), circles (coloured
+# circles) or classic (icons).
+WindowButtonStyle=selvara
+
+[Input]
+# linux, the default, or macOS (the key next to the space bar is Command).
+ShortcutScheme=linux
+
+[Wallpaper]
+# A KDE wallpaper package directory or an image file (ADR-0130).
+Image=/usr/share/wallpapers/@DISTRO_ID@-rings
+# Follow the light or dark theme; when false, Variant (light or dark) is used.
+MatchTheme=true
+Variant=dark
+# Fill, Fit or Center.
+FillMode=Fill
+
+[Launcher]
+# Desktop entries the launcher and the Applications view never show:
+# helpers that are not applications for the user, KDE's Info Center (About
+# @DISTRO_NAME@ covers it) and Calamares' own entry (the live session shows
+# Install @DISTRO_NAME@), the emoji picker (a shortcut: Meta+.), and Kate and
+# KWrite, which the @DISTRO_BRAND@ Text Editor replaces (it builds on the same
+# editor component).
+HiddenApplications=systemsettings.desktop,org.kde.drkonqi.coredump.gui.desktop,org.kde.kinfocenter.desktop,calamares.desktop,org.kde.plasma.emojier.desktop,org.kde.kate.desktop,org.kde.kwrite.desktop
+# "fullscreen" (default) or "panel", the dock panel (ADR-0176).
+Style=fullscreen
+
+[Clipboard]
+# Clipboard history (docs/brief.md 5.6): off stops recording new items.
+Enabled=true
+# Retention; pinned items are kept.
+MaxItems=200
+MaxAgeDays=30
+# Desktop ids (without .desktop) of applications whose copies are never stored.
+ExcludedApps=
+
+[TopBar]
+# Optional system figures in the taskbar (ADR-0149), off by default.
+ShowCpu=false
+ShowMemory=false
+ShowTemperature=false
+
+[SpotlightAsk]
+# Ask mode (ADR-0156): off until the user stores an API key in Settings >
+# Spotlight and turns it on. Format is "anthropic" or "openai".
+Enabled=false
+Format=anthropic
+BaseUrl=https://api.anthropic.com
+Model=claude-opus-5-5
+DisclosureAccepted=false
+# Set by Settings when an API key is in the wallet (the key itself is not here).
+KeyStored=false
+
+[Actions]
+# The Actions menu (ADR-0461): actions the menu does not show until the
+# user adds them. Restarting into another
+# system is a power action, offered there but not in the menu by default
+# (ADR-0483).
+Hidden=restart-other-system

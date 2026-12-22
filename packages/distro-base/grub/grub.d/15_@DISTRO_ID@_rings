@@ -1,0 +1,22 @@
+#! /bin/sh
+# Installed by @DISTRO_ID@-base (ADR-0466): "Go back to a ring". The list of
+# rings changes with every ring, more often than grub.cfg is made, so the
+# rings helper (/usr/libexec/@DISTRO_ID@/rings) writes it into
+# /boot/grub/@DISTRO_ID@-rings.cfg, and grub.cfg only reads that file when
+# it exists. The device commands are GRUB's own (grub-mkconfig_lib), so an
+# encrypted disk is opened the same way as for the other entries.
+set -e
+
+[ -x /usr/libexec/@DISTRO_ID@/rings ] || exit 0
+[ -r /usr/share/grub/grub-mkconfig_lib ] || exit 0
+# shellcheck disable=SC1091
+. /usr/share/grub/grub-mkconfig_lib
+# grub-mkconfig sets these for its scripts.
+# shellcheck disable=SC2154
+[ "${GRUB_FS:-}" = btrfs ] || exit 0
+
+list="$(make_system_path_relative_to_its_root /boot/grub)/@DISTRO_ID@-rings.cfg"
+prepare_grub_to_access_device "${GRUB_DEVICE_BOOT}"
+echo "if [ -f \"${list}\" ]; then"
+echo "	source \"${list}\""
+echo "fi"

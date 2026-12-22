@@ -1,0 +1,164 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run at every boot by @DISTRO_ID@-boot-ok.service (ADR-0570, ADR-0840).
+# GRUB sets boot_pending=1 in the environment block on the EFI system
+# partition before it starts the system (/etc/grub.d/09_@DISTRO_ID@_bootcheck);
+# a start that finds it still at 1 shows the boot menu with Safe Graphics
+# selected. On BIOS the flag is in /boot/grub/grubenv and this sets it to 1
+# itself at the start (ADR-0841). This sets it back to 0 as soon as the start
+# is known to be good:
+#
+#   run     (ExecStart) waits until the desktop of a user has put its first
+#           picture on the screen: @DISTRO_ID@-shell writes
+#           $XDG_RUNTIME_DIR/@DISTRO_ID@-desktop-started then. No timer: a
+#           restart one second later is still a start that worked.
+#   stop    (ExecStop) a clean shutdown or restart while the login screen or
+#           a desktop session was running is not a failed start either, unless
+#           it came from the power button (someone looking at a blank screen
+#           presses it), so the next start stays the normal one.
+#
+# A screen that stays blank cannot be seen from inside the system, which is
+# why the desktop's own picture is the evidence and not the boot.
+set -u
+
+# Set while this start had the login screen or a desktop session.
+seen=/run/@DISTRO_ID@-boot-ok/graphical-session
+
+command -v grub-editenv >/dev/null 2>&1 || exit 0
+if [ -d /sys/firmware/efi ]; then
+    # UEFI: GRUB itself sets the flag in its block on the EFI partition.
+    envfile=/boot/efi/EFI/@DISTRO_ID@/grubenv
+    [ -e "${envfile}" ] || exit 0
+    bios=0
+else
+    # BIOS: GRUB cannot write on Btrfs (ADR-0841), so the system sets the
+    # flag at the start of every start and GRUB reads it from its own
+    # environment file. Only on the main subvolume: a ring has a /boot of
+    # its own, which GRUB does not read.
+    [ "$(findmnt -nvo FSROOT --mountpoint / 2>/dev/null)" = /@ ] || exit 0
+    envfile=/boot/grub/grubenv
+    [ -d /boot/grub ] || exit 0
+    [ -e "${envfile}" ] || grub-editenv "${envfile}" create || exit 0
+    bios=1
+fi
+
+pending() {
+    [ "$(grub-editenv "${envfile}" list 2>/dev/null | sed -n 's/^boot_pending=//p')" = 1 ]
+}
+
+mark() { # 0 or 1
+    grub-editenv "${envfile}" set "boot_pending=$1" || { echo "boot-ok: could not write ${envfile}" >&2; return 1; }
+    # GRUB reads the disk, not the page cache, and its Btrfs driver does not
+    # replay the log tree: the change is committed at once.
+    [ "${bios}" = 0 ] || sync -f "${envfile}"
+}
+
+mark_good() {
+    mark 0
+}
+
+# A user's desktop showed its first picture during this start (/run/user is
+# in memory, so a note is always from this start).
+desktop_started() {
+    for note in /run/user/*/@DISTRO_ID@-desktop-started; do
+        [ -f "${note}" ] || continue
+        uid="${note#/run/user/}"
+        uid="${uid%%/*}"
+        # Written by the user whose folder it is, never by anyone else.
+        [ "$(stat -c %u "${note}" 2>/dev/null)" = "${uid}" ] && return 0
+    done
+    return 1
+}
+
+# The login screen or a user's session on a graphical display.
+graphical_session() {
+    for id in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{ print $1 }'); do
+        class=""; type=""
+        eval "$(loginctl show-session "${id}" -p Class -p Type 2>/dev/null | sed -n 's/^\(Class\|Type\)=\([a-z0-9-]*\)$/\L\1=\2/p')"
+        case "${class}" in user|greeter) ;; *) continue ;; esac
+        case "${type}" in wayland|x11) return 0 ;; esac
+    done
+    return 1
+}
+
+# The computer is being shut down or restarted, not only this service stopped
+# (an update of the package restarts it).
+shutting_down() {
+    systemctl list-jobs --no-legend 2>/dev/null | awk '{ print $2 }' \
+        | grep -Eq '^(poweroff|reboot|halt|kexec|soft-reboot)\.target$'
+}
+
+# systemd-logind logs each press of the power button
+# (SD_MESSAGE_POWER_KEY, SD_MESSAGE_POWER_KEY_LONG_PRESS).
+power_button_pressed() {
+    journalctl -b -q -o cat \
+        MESSAGE_ID=b72ea4a2881545a0b50e200e55b9b071 \
+        MESSAGE_ID=3e0117101eb243c1b9a50db3494ab10b 2>/dev/null | grep -q .
+}
+
+# This start installs an update offline (system-update.target): it ends by
+# itself with a restart and never shows a desktop, which is what it is
+# meant to do, so it is not a start that failed. Also true while the
+# package is configured inside that start.
+# PackageKit deletes /system-update as soon as it starts and
+# system-update.target is only reached after the install, so neither tells
+# it during the install or at the restart that ends it: the generator's
+# redirection of default.target does, for the whole start.
+offline_update() {
+    for link in /run/systemd/generator.early/default.target /run/systemd/generator/default.target; do
+        case "$(readlink "${link}" 2>/dev/null)" in
+            */system-update.target) return 0 ;;
+        esac
+    done
+    systemctl is-active --quiet system-update.target 2>/dev/null || [ -L /system-update ] && return 0
+    # PackageKit's offline installer is running: certain while the packages
+    # are configured inside that start, whatever the targets show (on the
+    # update from 2.2.x the checks above did not see it).
+    pgrep -f '^/usr/libexec/pk-offline-update' >/dev/null 2>&1 && return 0
+    case "$(systemctl show -P ActiveState packagekit-offline-update.service 2>/dev/null)" in
+        active|activating|deactivating) return 0 ;;
+    esac
+    return 1
+}
+
+case "${1:-run}" in
+run)
+    if offline_update; then
+        pending && mark_good
+        exit 0
+    fi
+    if [ "${bios}" = 1 ]; then
+        # Until the desktop shows, this start counts as failed.
+        mark 1 || exit 0
+    fi
+    pending || exit 0
+    mkdir -p "${seen%/*}"
+    while :; do
+        if desktop_started; then
+            mark_good
+            exit 0
+        fi
+        if [ ! -e "${seen}" ] && graphical_session; then
+            : > "${seen}"
+        fi
+        sleep 2
+    done
+    ;;
+stop)
+    pending || exit 0
+    if offline_update; then
+        mark_good
+        exit 0
+    fi
+    shutting_down || exit 0
+    [ -e "${seen}" ] || graphical_session || exit 0
+    power_button_pressed && exit 0
+    mark_good
+    ;;
+*)
+    echo "usage: boot-ok [run|stop]" >&2
+    exit 2
+    ;;
+esac
+exit 0

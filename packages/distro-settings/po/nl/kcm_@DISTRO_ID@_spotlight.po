@@ -1,0 +1,103 @@
+# Dutch translation of kcm_@DISTRO_ID@_spotlight.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_spotlight\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "<b>@DISTRO_NAME@ collects nothing, but the provider you choose receives everything you type in Ask mode.</b> Your questions go straight from this computer to %1 with your API key, under that provider's terms and privacy policy. Relevant built-in SelvaraOS help notes may also be sent with some questions. Ask is off until you turn it on here."
+msgstr "<b>@DISTRO_NAME@ verzamelt niets, maar de aanbieder die je kiest ontvangt alles wat je in de modus Vragen typt.</b> Je vragen gaan rechtstreeks van deze computer naar %1 met je API-sleutel, volgens de voorwaarden en het privacybeleid van die aanbieder. Relevante ingebouwde SelvaraOS-helpnotities kunnen ook met sommige vragen worden verzonden. Vragen staat uit tot je het hier aanzet."
+
+msgctxt "@title:group"
+msgid "Ask"
+msgstr "Vragen"
+
+msgctxt "@info"
+msgid "Hosted providers need an API key; local loopback servers do not."
+msgstr "Gehoste aanbieders hebben een API-sleutel nodig; lokale loopbackservers niet."
+
+msgctxt "@info"
+msgid "<b>@DISTRO_NAME@ collects nothing.</b> Questions go only to the local server at %1; no API key is sent. Relevant built-in SelvaraOS help notes may also be sent with some questions. Ask is off until you turn it on here."
+msgstr "<b>@DISTRO_NAME@ verzamelt niets.</b> Vragen gaan alleen naar de lokale server op %1; er wordt geen API-sleutel verzonden. Relevante ingebouwde SelvaraOS-helpnotities kunnen ook met sommige vragen worden verzonden. Vragen blijft uit totdat u het hier inschakelt."
+
+msgctxt "@option:check"
+msgid "Ask from Search"
+msgstr "Vragen vanuit Zoeken"
+
+msgctxt "@info"
+msgid "Ctrl+4 in Search, or Command+4 with the macOS shortcut scheme."
+msgstr "Ctrl+4 in Zoeken, of Command+4 met het macOS-sneltoetsschema."
+
+msgctxt "@title:group"
+msgid "Provider"
+msgstr "Aanbieder"
+
+msgctxt "@label:listbox"
+msgid "Request format"
+msgstr "Verzoekformaat"
+
+msgctxt "@info"
+msgid "Choose the request format supported by your provider."
+msgstr "Kies het aanvraagformaat dat door je aanbieder wordt ondersteund."
+
+msgctxt "@item:inlistbox request format"
+msgid "Anthropic Messages"
+msgstr "Anthropic Messages"
+
+msgctxt "@item:inlistbox request format"
+msgid "OpenAI-compatible"
+msgstr "OpenAI-compatibel"
+
+msgctxt "@item:inlistbox request format"
+msgid "Gemini Interactions"
+msgstr "Gemini Interactions"
+
+msgctxt "@item:inlistbox request format"
+msgid "DeepSeek Chat Completions"
+msgstr "DeepSeek-chatvoltooiingen"
+
+msgctxt "@label:textbox"
+msgid "Address"
+msgstr "Adres"
+
+msgctxt "@label:textbox"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "@title:group"
+msgid "API key"
+msgstr "API-sleutel"
+
+msgctxt "@info"
+msgid "The wallet could not be opened, so the key cannot be stored."
+msgstr "De portefeuille kon niet worden geopend, dus de sleutel kan niet worden opgeslagen."
+
+msgctxt "@info"
+msgid "Kept in your wallet, never shown again and never written to a log."
+msgstr "Bewaard in je portefeuille, nooit meer getoond en nooit in een logboek geschreven."
+
+msgctxt "@label:textbox"
+msgid "Key"
+msgstr "Sleutel"
+
+msgctxt "@action:button"
+msgid "Store"
+msgstr "Opslaan"
+
+msgctxt "@info"
+msgid "A key is stored."
+msgstr "Er is een sleutel opgeslagen."
+
+msgctxt "@action:button"
+msgid "Remove Key"
+msgstr "Sleutel verwijderen"

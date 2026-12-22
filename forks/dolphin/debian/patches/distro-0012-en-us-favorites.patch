@@ -1,0 +1,33 @@
+Description: Spell the first sidebar section Favorites (en_US).
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -24,7 +24,7 @@
+ {
+     connect(&Trash::instance(), &Trash::emptinessChanged, this, &DolphinPlacesModel::slotTrashEmptinessChanged);
+ 
+-    // @DISTRO_BRAND@ Files: the sidebar shows Favourites and Locations; the
++    // @DISTRO_BRAND@ Files: the sidebar shows Favorites and Locations; the
+     // Recent and Search For groups start hidden, once per user, so a user
+     // who shows them again keeps them.
+     KConfigGroup files = KSharedConfig::openConfig()->group(QStringLiteral("@DISTRO_ID@"));
+@@ -162,14 +162,14 @@
+         if (!m_panelsLocked && groupType == KFilePlacesModel::PlacesType) {
+             return QString();
+         }
+-        // @DISTRO_BRAND@ Files: the sidebar has Favourites and one Locations
++        // @DISTRO_BRAND@ Files: the sidebar has Favorites and one Locations
+         // section for the network and the fixed and removable drives. The
+         // view starts a new heading where the label changes, so the groups
+         // between them, which share the label and start hidden, never
+         // split the section.
+         switch (groupType) {
+         case KFilePlacesModel::PlacesType:
+-            return i18nd("@DISTRO_ID@-files", "Favourites");
++            return i18nd("@DISTRO_ID@-files", "Favorites");
+         case KFilePlacesModel::RemoteType:
+         case KFilePlacesModel::RecentlySavedType:
+         case KFilePlacesModel::SearchForType:

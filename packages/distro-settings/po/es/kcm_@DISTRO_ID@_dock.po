@@ -1,0 +1,187 @@
+# Spanish translation of kcm_@DISTRO_ID@_dock.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_dock\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Dock"
+msgstr "Dock"
+
+msgctxt "@label:slider"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "@item:inrange dock size"
+msgid "Small"
+msgstr "Pequeño"
+
+msgctxt "@item:inrange dock size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@label:slider"
+msgid "Magnification"
+msgstr "Ampliación"
+
+msgctxt "@info"
+msgid "Icons grow under the pointer. All the way to the left turns it off."
+msgstr "Los iconos crecen bajo el puntero. Del todo a la izquierda se desactiva."
+
+msgctxt "@item:inrange no magnification"
+msgid "Off"
+msgstr "Sin"
+
+msgctxt "@item:inrange the most magnification"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@label:listbox"
+msgid "Minimize windows using"
+msgstr "Minimizar ventanas con"
+
+msgctxt "@item:inlistbox minimize effect"
+msgid "Magic lamp effect"
+msgstr "Efecto lámpara mágica"
+
+msgctxt "@item:inlistbox minimize effect"
+msgid "Scale effect"
+msgstr "Efecto de escala"
+
+msgctxt "@label:listbox"
+msgid "Double-click a window's title bar to"
+msgstr "Doble clic en la barra de título para"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Zoom"
+msgstr "Maximizar"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Do Nothing"
+msgstr "No hacer nada"
+
+msgctxt "@option:check"
+msgid "Automatically hide and show the Dock"
+msgstr "Ocultar y mostrar el Dock automáticamente"
+
+msgctxt "@option:check"
+msgid "Animate opening applications"
+msgstr "Animar la apertura de aplicaciones"
+
+msgctxt "@option:check"
+msgid "Show indicators for open applications"
+msgstr "Mostrar indicadores de las aplicaciones abiertas"
+
+msgctxt "@option:check"
+msgid "Show recent applications in Dock"
+msgstr "Mostrar aplicaciones recientes en el Dock"
+
+msgctxt "@title:group"
+msgid "Launcher"
+msgstr "Lanzador"
+
+msgctxt "@info"
+msgid "All three show the same icons and folders, in the same order."
+msgstr "Los tres muestran los mismos iconos y carpetas, en el mismo orden."
+
+msgctxt "@option:radio launcher style"
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+msgctxt "@info"
+msgid "Pages of large icons over the blurred wallpaper; the Dock stays in view."
+msgstr "Páginas de iconos grandes sobre el fondo desenfocado; el Dock sigue a la vista."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel on the Dock"
+msgstr "Panel en el Dock"
+
+msgctxt "@info"
+msgid "A panel that opens from the Launcher's icon; more icons scroll."
+msgstr "Un panel que se abre desde el icono del lanzador; el resto de iconos se desplazan."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel under Search"
+msgstr "Panel bajo Buscar"
+
+msgctxt "@info"
+msgid "Your apps in a panel right under the Search field."
+msgstr "Tus apps en un panel justo debajo del campo de búsqueda."
+
+msgctxt "@label:listbox"
+msgid "Position on screen"
+msgstr "Posición en la pantalla"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Left"
+msgstr "Izquierda"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Bottom"
+msgstr "Abajo"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Right"
+msgstr "Derecha"
+
+msgctxt "@option:check"
+msgid "Minimize windows into application icon"
+msgstr "Minimizar las ventanas en el icono de la app"
+
+msgctxt "@option:check"
+msgid "Change an application's volume from its Dock icon"
+msgstr "Cambiar el volumen de una aplicación desde su icono del Dock"
+
+msgctxt "@info"
+msgid "Scroll over the icon to change the volume, click it with the middle button to mute."
+msgstr "Desplázate sobre el icono para cambiar el volumen; haz clic con el botón central para silenciar."
+
+msgctxt "@label:listbox"
+msgid "Top left corner"
+msgstr "Esquina superior izquierda"
+
+msgctxt "@label:listbox"
+msgid "Top right corner"
+msgstr "Esquina superior derecha"
+
+msgctxt "@label:listbox"
+msgid "Bottom left corner"
+msgstr "Esquina inferior izquierda"
+
+msgctxt "@label:listbox"
+msgid "Bottom right corner"
+msgstr "Esquina inferior derecha"
+
+msgctxt "@info"
+msgid "Move the pointer into a corner of the screen to do this."
+msgstr "Mueva el puntero a una esquina de la pantalla para hacerlo."
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Show Desktop"
+msgstr "Mostrar el escritorio"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Lock Screen"
+msgstr "Bloquear la pantalla"

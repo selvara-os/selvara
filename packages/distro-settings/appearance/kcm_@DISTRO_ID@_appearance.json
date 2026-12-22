@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-looknfeel;",
+    "KPlugin": {
+        "Description": "Light or dark, glass, transparency and animations",
+        "Description[de]": "Hell oder dunkel, Glas, Transparenz und Animationen",
+        "Description[es]": "Claro u oscuro, cristal, transparencia y animaciones",
+        "Description[fr]": "Clair ou sombre, verre, transparence et animations",
+        "Description[it]": "Chiaro o scuro, vetro, trasparenza e animazioni",
+        "Description[nl]": "Licht of donker, glas, transparantie en animaties",
+        "Icon": "preferences-desktop-theme-global",
+        "Name": "Appearance",
+        "Name[de]": "Erscheinungsbild",
+        "Name[es]": "Apariencia",
+        "Name[fr]": "Apparence",
+        "Name[it]": "Aspetto",
+        "Name[nl]": "Uiterlijk"
+    },
+    "X-KDE-Keywords": "appearance,light,dark,theme,glass,blur,transparency,tint,animation,motion,reduce,effects,accessibility",
+    "X-KDE-Keywords[it]": "aspetto,chiaro,scuro,tema,vetro,sfocatura,trasparenza,tinta,animazioni,movimento,riduci,effetti,accessibilità",
+    "X-KDE-System-Settings-Parent-Category": "appearance",
+    "X-KDE-Weight": 1
+}

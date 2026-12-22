@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "@DISTRO_MAINTAINER_EMAIL@",
+                "Name": "@DISTRO_MAINTAINER_NAME@"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Brings Files to the front when another program asks it to show a file",
+        "Description[it]": "Porta Files davanti quando un altro programma gli chiede di mostrare un file",
+        "EnabledByDefault": true,
+        "Id": "@DISTRO_ID@_files_front",
+        "License": "GPL-3.0-or-later",
+        "Name": "Files in front",
+        "Name[it]": "Files davanti"
+    },
+    "X-Plasma-API": "javascript"
+}

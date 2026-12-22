@@ -1,0 +1,188 @@
+# Dutch translation of kcm_@DISTRO_ID@_about.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_about\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info processor model and its thread count"
+msgid "%2 (%1 thread)"
+msgid_plural "%2 (%1 threads)"
+msgstr[0] "%2 (%1 thread)"
+msgstr[1] "%2 (%1 threads)"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgctxt "@info session type, e.g. Wayland, on the shell's name"
+msgid "%1 on %2"
+msgstr "%1 op %2"
+
+msgctxt "@info kernel name, version and architecture"
+msgid "Linux %1 (%2)"
+msgstr "Linux %1 (%2)"
+
+msgctxt "@label"
+msgid "Processor"
+msgstr "Processor"
+
+msgctxt "@label"
+msgid "Memory"
+msgstr "Geheugen"
+
+msgctxt "@label"
+msgid "Graphics"
+msgstr "Videokaart"
+
+msgctxt "@label"
+msgid "Environment"
+msgstr "Omgeving"
+
+msgctxt "@label"
+msgid "Linux version"
+msgstr "Linux-versie"
+
+msgctxt "@info license of a package whose copyright file is not machine-readable"
+msgid "See the copyright file"
+msgstr "Zie het copyrightbestand"
+
+msgctxt "@info separator between license names"
+msgid ", "
+msgstr ","
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Onbekend apparaat (%1)"
+
+msgid "%1 logo"
+msgstr "Logo van %1"
+
+msgctxt "@info"
+msgid "Version %1"
+msgstr "Versie %1"
+
+msgctxt "@info update channel"
+msgid "@DISTRO_CHANNEL_NAME@"
+msgstr "@DISTRO_CHANNEL_NAME@"
+
+msgctxt "@info"
+msgid "A development version for testing. Not for daily use or important data."
+msgstr "Een ontwikkelversie om te testen. Niet voor dagelijks gebruik of belangrijke gegevens."
+
+msgctxt "@label"
+msgid "Display system"
+msgstr "Weergavesysteem"
+
+msgctxt "@info"
+msgid "The modern mode, or the compatibility mode for older graphics."
+msgstr "De moderne modus, of de compatibiliteitsmodus voor oudere videokaarten."
+
+msgctxt "@action:button"
+msgid "Learn More"
+msgstr "Meer informatie"
+
+msgctxt "@info"
+msgid "Built on Debian and KDE technologies."
+msgstr "Gebouwd op Debian en KDE-technologie."
+
+msgctxt "@action:button"
+msgid "Acknowledgements && Licenses"
+msgstr "Dankwoord en licenties"
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Tonen"
+
+msgctxt "@action:button"
+msgid "Website"
+msgstr "Website"
+
+msgctxt "@action:button"
+msgid "Report a Problem"
+msgstr "Probleem melden"
+
+msgctxt "@title"
+msgid "Acknowledgements & Licenses"
+msgstr "Dankwoord en licenties"
+
+msgctxt "@info"
+msgid "%1 is built on Debian GNU/Linux and on KDE technologies, together with thousands of other free and open source projects. Thank you to everyone who makes them."
+msgstr "%1 is gebouwd op Debian GNU/Linux en op KDE-technologie, samen met duizenden andere vrije en opensourceprojecten. Dank aan iedereen die ze maakt."
+
+msgctxt "@info"
+msgid "Every component keeps its own license. This list is generated from the software installed on this computer; select one to read its full copyright and license file. The components of %1 itself are licensed under the GNU General Public License, version 3 or later."
+msgstr "Elk onderdeel houdt zijn eigen licentie. Deze lijst wordt gemaakt op basis van de software op deze computer; kies er een om het volledige copyright- en licentiebestand te lezen. De onderdelen van %1 zelf vallen onder de GNU General Public License, versie 3 of later."
+
+msgctxt "@info:placeholder"
+msgid "Search software"
+msgstr "Software zoeken"
+
+msgctxt "@info accessible name"
+msgid "Search software"
+msgstr "Software zoeken"
+
+msgctxt "@info accessible name"
+msgid "Installed software and its licenses"
+msgstr "Geïnstalleerde software en licenties"
+
+msgctxt "@info accessible description of a package row"
+msgid "%1, version %2, license %3"
+msgstr "%1, versie %2, licentie %3"
+
+msgctxt "@info"
+msgid "Reading the installed software…"
+msgstr "Geïnstalleerde software lezen…"
+
+msgctxt "@info"
+msgid "No software matches the search"
+msgstr "Geen software gevonden"
+
+msgctxt "@action:button"
+msgid "More Info…"
+msgstr "Meer info…"
+
+msgctxt "@title"
+msgid "More Info"
+msgstr "Meer info"
+
+msgctxt "@info"
+msgid "A version for testing. Not for daily use or important data."
+msgstr "Een testversie. Niet voor dagelijks gebruik of belangrijke gegevens."
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Website"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "@label"
+msgid "Report a problem"
+msgstr "Een probleem melden"
+
+msgctxt "@info"
+msgid "Opens the project's page for problems in your browser."
+msgstr "Opent de pagina van het project voor problemen in de browser."
+
+msgctxt "@action:button opens the Welcome app again"
+msgid "Replay Welcome"
+msgstr "Welkom opnieuw bekijken"
+
+msgctxt "@title:group"
+msgid "Wallpapers of the Forests folder"
+msgstr "Achtergronden in de map Bossen"
+
+msgctxt "@info photo credit: wallpaper name, photographer"
+msgid "%1: photo by %2 on Unsplash"
+msgstr "%1: foto van %2 op Unsplash"

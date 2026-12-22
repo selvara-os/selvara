@@ -1,0 +1,19 @@
+Source: @DISTRO_ID@-twins
+Section: misc
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-twins
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Windows programs that have a version made for @DISTRO_NAME@
+ The list of well-known Windows programs (a browser, a media player, an
+ office suite and so on) that have a version made for @DISTRO_NAME@, with
+ the way to recognise each one from its installer or program file and the
+ Store page of its native version. The Windows app opener reads it to
+ offer the native version first. The list is data only: it comes with the
+ system's signed updates and is never fetched on its own.

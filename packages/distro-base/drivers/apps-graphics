@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The graphics part of NVIDIA's driver for apps from Flathub.
+#
+# Usage: apps-graphics missing [--user] [VERSION]   (any user, offline)
+#        apps-graphics install [--user] [VERSION]   (root for the system
+#                                                    installation; the user
+#                                                    for --user)
+#
+# A Flatpak app does not use the computer's own OpenGL and Vulkan
+# libraries: it uses the ones of its runtime's GL extension. Flatpak picks
+# the extension by the version of the loaded NVIDIA module
+# (flatpak_get_gl_drivers() in flatpak 1.16: /sys/module/nvidia/version,
+# dots turned into dashes, "nvidia-550-163-01"), before "default" (Mesa).
+# NVIDIA's user-space libraries must match the module exactly, and Flathub
+# publishes one extension per driver version,
+# runtime/org.freedesktop.Platform.GL.nvidia-<version>/<arch>/1.4 (and
+# GL32 for 32-bit apps). `flatpak install` and `flatpak update` add it only
+# while that module is loaded; after the driver is installed or updated,
+# apps keep running without it until the next update of the apps.
+#
+#   missing  prints "<remote> <ref>" for each extension the installed
+#            runtimes need for this driver and lack. Nothing when no
+#            NVIDIA module is loaded (and no VERSION is given). Reads only
+#            local files: no connection.
+#   install  installs those, each from the remote its runtime came from,
+#            else from another configured remote that has it. Prints one
+#            "step N/M <ref>" line per extension; exits 1 when one could not
+#            be installed (the others stay).
+#
+# VERSION is the module's version ("550.163.01"): driver-install passes the
+# version of the module it has just built, before the restart that loads it.
+set -euo pipefail
+
+installation=--system
+args=()
+for arg in "$@"; do
+    case "${arg}" in
+        --user) installation=--user ;;
+        *) args+=("${arg}") ;;
+    esac
+done
+mode="${args[0]:-}"
+version="${args[1]:-}"
+# For the VM test: a tree holding module/nvidia/version instead of /sys.
+sys="${APPS_GRAPHICS_TEST_SYS:-/sys}"
+
+if [[ -z "${version}" && -r "${sys}/module/nvidia/version" ]]; then
+    version="$(tr -d '[:space:]' < "${sys}/module/nvidia/version")"
+fi
+
+# The extension's name, as flatpak_get_gl_drivers() builds it.
+suffix=""
+if [[ "${version}" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+    suffix="nvidia-${version//./-}"
+fi
+
+# Prints "<remote> <ref>" for each missing extension. The extension points
+# are declared in the metadata: org.freedesktop.Platform.GL by the runtimes
+# (org.freedesktop.Platform and the KDE and GNOME runtimes built on it),
+# org.freedesktop.Platform.GL32 by the 32-bit apps (Steam, Wine).
+missing() {
+    [[ -n "${suffix}" ]] || return 0
+    command -v flatpak >/dev/null 2>&1 || return 0
+    local installed refs ref origin metadata branch arch line kind
+    installed="$(flatpak list "${installation}" --runtime --columns=ref 2>/dev/null || true)"
+    declare -A seen=()
+    refs="$(flatpak list "${installation}" --columns=ref,origin 2>/dev/null || true)"
+    while read -r ref origin; do
+        [[ -n "${ref}" && -n "${origin}" ]] || continue
+        case "${ref}" in
+            org.freedesktop.Platform.GL.*|org.freedesktop.Platform.GL32.*|*.Locale/*|*.Debug/*) continue ;;
+        esac
+        metadata="$(flatpak info "${installation}" --show-metadata "${ref}" 2>/dev/null || true)"
+        arch="$(cut -d/ -f2 <<< "${ref}")"
+        for kind in GL GL32; do
+            # The 32-bit build exists for 64-bit x86 only.
+            [[ "${kind}" == GL32 && "${arch}" != x86_64 ]] && continue
+            # "versions = 26.08;26.08-extra;1.4" (or "version = 1.4"):
+            # NVIDIA's extensions are published for 1.4 only.
+            branch="$(awk -v group="[Extension org.freedesktop.Platform.${kind}]" '
+                /^\[/ { inside = ($0 == group); next }
+                inside && /^versions?[ \t]*=/ { sub(/^versions?[ \t]*=[ \t]*/, ""); printf "%s;", $0 }' <<< "${metadata}")"
+            [[ ";${branch// /}" == *";1.4;"* ]] || continue
+            line="runtime/org.freedesktop.Platform.${kind}.${suffix}/${arch}/1.4"
+            [[ -n "${seen[${line}]:-}" ]] && continue
+            seen[${line}]=1
+            grep -qxF "${line#runtime/}" <<< "${installed}" && continue
+            echo "${origin} ${line}"
+        done
+    done <<< "${refs}"
+}
+
+case "${mode}" in
+    missing)
+        missing
+        ;;
+    install)
+        if [[ "${installation}" == --system && "$(id -u)" != 0 ]]; then
+            echo "apps-graphics: the system installation needs root (driver-install apps-graphics)" >&2
+            exit 2
+        fi
+        mapfile -t wanted < <(missing)
+        total="${#wanted[@]}"
+        if (( total == 0 )); then
+            echo "nothing to install"
+            exit 0
+        fi
+        status=0
+        step=0
+        for entry in "${wanted[@]}"; do
+            step=$((step + 1))
+            origin="${entry%% *}"
+            ref="${entry#* }"
+            echo "step ${step}/${total} ${ref}"
+            done_it=0
+            remotes=("${origin}")
+            while read -r remote; do
+                [[ -n "${remote}" && "${remote}" != "${origin}" ]] && remotes+=("${remote}")
+            done < <(flatpak remotes "${installation}" --columns=name 2>/dev/null || true)
+            for remote in "${remotes[@]}"; do
+                if flatpak install "${installation}" --noninteractive --assumeyes "${remote}" "${ref}"; then
+                    done_it=1
+                    break
+                fi
+            done
+            if (( done_it == 0 )); then
+                echo "apps-graphics: ${ref} could not be installed" >&2
+                status=1
+            fi
+        done
+        exit "${status}"
+        ;;
+    *)
+        echo "usage: apps-graphics missing|install [--user] [VERSION]" >&2
+        exit 2
+        ;;
+esac

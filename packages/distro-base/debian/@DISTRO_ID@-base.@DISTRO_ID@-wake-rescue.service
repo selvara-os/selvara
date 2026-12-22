@@ -1,0 +1,18 @@
+# Installed by @DISTRO_ID@-base (ADR-0791): the text screen shown when the
+# desktop did not come back after sleep, with a way out.
+[Unit]
+Description=Way out when the desktop did not come back after sleep
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/chvt 9
+ExecStart=/usr/libexec/@DISTRO_ID@/wake-rescue
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty9
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes

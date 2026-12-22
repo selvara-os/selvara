@@ -1,0 +1,176 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: scx
+Upstream-Contact: https://github.com/sched-ext/scx
+Source: https://github.com/sched-ext/scx (tag v1.1.5)
+Comment: scx_lavd is GPL-2.0-only. It is built with Rust crates vendored at
+ build time, listed with their licences in debian/crates.list and, with every
+ licence file, in /usr/share/doc/@DISTRO_ID@-scheduler/third-party-licenses.txt.
+ The build fails when the crates or their licences differ from that list.
+ The proc-macro crate clap_main is GPL-3.0-only (see the ADR of the kernel and
+ scheduler); it runs at compile time.
+
+Files: upstream/*
+Copyright: the scx authors
+License: GPL-2
+
+Files: debian/* tools/* REBASE.md
+Copyright: 2026 @DISTRO_MAINTAINER@
+License: GPL-3+
+
+Files: vendor/unicode-ident/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: (MIT or Apache-2.0) and Unicode-3.0
+
+Files: vendor/clang-sys/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: Apache-2.0
+
+Files: vendor/async-channel/* vendor/async-executor/* vendor/async-io/* vendor/async-lock/* vendor/async-process/* vendor/async-signal/* vendor/async-task/* vendor/atomic-waker/* vendor/autocfg/* vendor/blocking/* vendor/cexpr/* vendor/concurrent-queue/* vendor/equivalent/* vendor/event-listener/* vendor/event-listener-strategy/* vendor/fastrand/* vendor/futures-lite/* vendor/indexmap/* vendor/parking/* vendor/pin-project-lite/* vendor/polling/* vendor/rustc-hash/* vendor/utf8parse/* vendor/uuid/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: Apache-2.0 or MIT
+
+Files: vendor/linux-raw-sys/* vendor/rustix/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: Apache-2.0 with LLVM exception or Apache-2.0 or MIT
+
+Files: vendor/libbpf-sys/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: BSD-2-Clause
+
+Files: vendor/bindgen/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: BSD-3-Clause
+
+Files: vendor/clap_main/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: GPL-3.0-only
+
+Files: vendor/libloading/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: ISC
+
+Files: vendor/libbpf-cargo/* vendor/libbpf-rs/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: LGPL-2.1-only or BSD-2-Clause
+
+Files: vendor/bitvec/* vendor/cargo_metadata/* vendor/cfg_aliases/* vendor/clap-num/* vendor/convert_case/* vendor/endi/* vendor/funty/* vendor/matchers/* vendor/nix/* vendor/nom/* vendor/nu-ansi-term/* vendor/radium/* vendor/ruzstd/* vendor/sharded-slab/* vendor/slab/* vendor/strsim/* vendor/tap/* vendor/tracing/* vendor/tracing-attributes/* vendor/tracing-core/* vendor/tracing-log/* vendor/tracing-subscriber/* vendor/twox-hash/* vendor/version-compare/* vendor/vsprintf/* vendor/winnow/* vendor/wyz/* vendor/zbus/* vendor/zbus_macros/* vendor/zbus_names/* vendor/zcheapstr/* vendor/zmij/* vendor/zvariant/* vendor/zvariant_derive/* vendor/zvariant_utils/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: MIT
+
+Files: vendor/anstream/* vendor/anstyle/* vendor/anstyle-parse/* vendor/anstyle-query/* vendor/anyhow/* vendor/async-broadcast/* vendor/async-recursion/* vendor/async-trait/* vendor/bitflags/* vendor/camino/* vendor/cargo-platform/* vendor/cc/* vendor/cfg-if/* vendor/chrono/* vendor/clap/* vendor/clap_builder/* vendor/clap_derive/* vendor/clap_lex/* vendor/colorchoice/* vendor/crossbeam/* vendor/crossbeam-channel/* vendor/crossbeam-deque/* vendor/crossbeam-epoch/* vendor/crossbeam-queue/* vendor/crossbeam-utils/* vendor/ctrlc/* vendor/either/* vendor/enumflags2/* vendor/enumflags2_derive/* vendor/errno/* vendor/filetime/* vendor/find-msvc-tools/* vendor/futures-core/* vendor/futures-io/* vendor/getrandom/* vendor/glob/* vendor/gpoint/* vendor/hashbrown/* vendor/heck/* vendor/hex/* vendor/iana-time-zone/* vendor/is_terminal_polyfill/* vendor/itertools/* vendor/itoa/* vendor/lazy_static/* vendor/libc/* vendor/lock_api/* vendor/log/* vendor/memmap2/* vendor/minimal-lexical/* vendor/num/* vendor/num-bigint/* vendor/num-complex/* vendor/num-integer/* vendor/num-iter/* vendor/num-rational/* vendor/num-traits/* vendor/once_cell/* vendor/ordered-stream/* vendor/parking_lot/* vendor/parking_lot_core/* vendor/paste/* vendor/piper/* vendor/pkg-config/* vendor/plain/* vendor/prettyplease/* vendor/proc-macro-crate/* vendor/proc-macro2/* vendor/quote/* vendor/regex/* vendor/regex-automata/* vendor/regex-syntax/* vendor/scopeguard/* vendor/semver/* vendor/serde/* vendor/serde_core/* vendor/serde_derive/* vendor/serde_json/* vendor/serde_repr/* vendor/shlex/* vendor/signal-hook-registry/* vendor/smallvec/* vendor/sscanf/* vendor/sscanf_macro/* vendor/static_assertions/* vendor/syn/* vendor/tar/* vendor/tempfile/* vendor/terminal_size/* vendor/thiserror/* vendor/thiserror-impl/* vendor/thread_local/* vendor/toml_datetime/* vendor/toml_edit/* vendor/toml_parser/* vendor/unicase/* vendor/unicode-segmentation/* vendor/unicode-width/* vendor/xattr/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: MIT or Apache-2.0
+
+Files: vendor/aho-corasick/* vendor/memchr/* vendor/same-file/* vendor/walkdir/*
+Copyright: the authors of these crates (their licence files are in
+ third-party-licenses.txt)
+License: Unlicense or MIT
+
+License: GPL-2
+ On Debian systems, see /usr/share/common-licenses/GPL-2.
+
+License: GPL-3
+ On Debian systems, see /usr/share/common-licenses/GPL-3.
+
+License: GPL-3+
+ On Debian systems, see /usr/share/common-licenses/GPL-3.
+
+License: GPL-3.0-only
+ On Debian systems, see /usr/share/common-licenses/GPL-3.
+
+License: Apache-2.0
+ On Debian systems, see /usr/share/common-licenses/Apache-2.0.
+
+License: LGPL-2.1-only
+ On Debian systems, see /usr/share/common-licenses/LGPL-2.1.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ 3. Neither the name of the copyright holder nor the names of its contributors
+ may be used to endorse or promote products derived from this software
+ without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
+
+License: ISC
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+ REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+ AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+ PERFORMANCE OF THIS SOFTWARE.
+
+License: Unlicense
+ This is free and unencumbered software released into the public domain. See
+ https://unlicense.org for the full text, also in third-party-licenses.txt.
+
+License: Unicode-3.0
+ See the licence file of unicode-ident in third-party-licenses.txt.
+
+License: Apache-2.0 with LLVM exception
+ On Debian systems, see /usr/share/common-licenses/Apache-2.0, with the LLVM
+ exception in third-party-licenses.txt.

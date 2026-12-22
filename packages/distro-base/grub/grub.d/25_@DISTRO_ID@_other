@@ -1,0 +1,86 @@
+#! /bin/sh
+# Installed by @DISTRO_ID@-base (ADR-0321): "Other systems", a submenu
+# that starts OpenCore (which starts macOS) and Windows Boot Manager when
+# they are on an EFI system partition of the computer's internal disks.
+# Partitions that are not mounted are looked at read-only in a private
+# directory and unmounted again. With Secure Boot on, the firmware starts
+# only signed boot loaders: Windows Boot Manager starts, an unsigned
+# OpenCore does not, and the entry then says so in the system's language.
+# A failure here never stops the menu from being made: every step that can
+# fail is checked.
+
+[ -d /sys/firmware/efi ] || exit 0
+command -v lsblk >/dev/null 2>&1 || exit 0
+# shellcheck source=../l10n
+. /usr/share/@DISTRO_ID@/grub/l10n
+
+work="$(mktemp -d /run/@DISTRO_ID@-grub-other.XXXXXX)" || exit 0
+trap 'umount "${work}/m" 2>/dev/null || true; rmdir "${work}/m" "${work}" 2>/dev/null || true' EXIT
+mkdir "${work}/m"
+entries="${work}/entries"
+: > "${entries}"
+
+# TEXT as a GRUB string in single quotes.
+quoted() {
+    printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+}
+
+# A file under ROOT, matched without case as FAT does.
+has_file() {
+    find "$1" -maxdepth 4 -ipath "$1/$2" -type f 2>/dev/null | grep -q .
+}
+
+entry() {
+    # entry TITLE ID UUID PATH
+    cat >> "${entries}" <<EOF
+	menuentry $(quoted "$1") --class $2 --id '@DISTRO_ID@-other-$2-$3' {
+		insmod part_gpt
+		insmod fat
+		insmod chain
+		search --no-floppy --fs-uuid --set=root $3
+		if chainloader $4; then
+			boot
+		fi
+		if [ "\${lockdown}" = y ]; then
+			echo "$(grub_text unsigned)"
+		fi
+		sleep --interruptible 15
+	}
+EOF
+}
+
+lsblk -lnpo PATH,TYPE,PARTTYPE,UUID,HOTPLUG 2>/dev/null |
+while read -r path type parttype fsuuid hotplug; do
+    [ "${type}" = part ] || continue
+    case "${parttype}" in
+        c12a7328-f81f-11d2-ba4b-00a0c93ec93b|0xef) ;;
+        *) continue ;;
+    esac
+    [ "${hotplug}" = 0 ] || continue
+    [ -n "${fsuuid}" ] || continue
+    # Where this root sees the partition mounted (the installer runs this
+    # in the new system's root, where /boot/efi is mounted); otherwise it
+    # is looked at in the private directory.
+    root="$(findmnt -nro TARGET --source "${path}" 2>/dev/null | head -n 1)"
+    if [ -z "${root}" ] || [ ! -d "${root}" ]; then
+        mount -o ro,nodev,nosuid,noexec "${path}" "${work}/m" 2>/dev/null || continue
+        root="${work}/m"
+    fi
+    if has_file "${root}" EFI/OC/OpenCore.efi; then
+        entry "$(grub_text opencore)" opencore "${fsuuid}" /EFI/OC/OpenCore.efi
+    fi
+    if has_file "${root}" EFI/Microsoft/Boot/bootmgfw.efi; then
+        entry "$(grub_text windows)" windows "${fsuuid}" /EFI/Microsoft/Boot/bootmgfw.efi
+    fi
+    if [ "${root}" = "${work}/m" ]; then
+        umount "${work}/m" 2>/dev/null || true
+    fi
+done
+
+if [ -s "${entries}" ]; then
+    echo "Found other systems for the boot menu" >&2
+    echo "submenu $(quoted "$(grub_text other)") --id '@DISTRO_ID@-other' {"
+    cat "${entries}"
+    echo "}"
+fi
+exit 0

@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean up the Temporary folder
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/@DISTRO_ID@-temporary run
+Nice=19
+IOSchedulingClass=idle

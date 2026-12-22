@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Update channel switch (Settings > Software Update). It changes where the
+     system's updates come from, so the person at the computer is asked for a
+     password (kept for a few minutes); it is not allowed from an inactive
+     session. The action is picked by the first argument of the helper
+     (pkexec(1), org.freedesktop.policykit.exec.argv1); "list" and "status"
+     need no authorisation and are run without pkexec. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.channel.set">
+    <description>Change the update channel</description>
+    <description xml:lang="it">Cambiare il canale di aggiornamento</description>
+    <description xml:lang="fr">Changer le canal de mise à jour</description>
+    <description xml:lang="de">Den Update-Kanal wechseln</description>
+    <description xml:lang="es">Cambiar el canal de actualización</description>
+    <description xml:lang="nl">Het updatekanaal wijzigen</description>
+    <message>Changing the update channel needs your permission.</message>
+    <message xml:lang="it">Per cambiare il canale di aggiornamento serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Changer le canal de mise à jour nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Wechseln des Update-Kanals ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para cambiar el canal de actualización se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het wijzigen van het updatekanaal is je toestemming nodig.</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/channel</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">set</annotate>
+  </action>
+</policyconfig>

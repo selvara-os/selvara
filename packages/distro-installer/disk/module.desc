@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Named `partition` on purpose (ADR-0410): it takes the place of Calamares'
+# own partition page (settings.conf searches our modules first), so that
+# the modules that require `partition` (bootloader) and partition.conf keep
+# working unchanged.
+---
+type: "viewmodule"
+name: "partition"
+interface: "qtplugin"
+load: "libcalamares_viewmodule_@DISTRO_ID@_disk.so"

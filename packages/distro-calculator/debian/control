@@ -1,0 +1,29 @@
+Source: @DISTRO_ID@-calculator
+Section: math
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libgmp-dev (>= 2:6.3.0),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libmpfr-dev (>= 4.2.2),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-calculator
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Calculator with scientific and programmer modes
+ Calculate with three modes, precise results, a searchable history, and
+ a view of individual bits.

@@ -1,0 +1,18 @@
+#cloud-config
+# First-boot configuration of the development VM. Rendered by devvm.sh.
+hostname: @HOSTNAME@
+manage_etc_hosts: true
+locale: en_US.UTF-8
+timezone: Europe/Rome
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: @USER@
+    gecos: @USER@
+    shell: /bin/bash
+    groups: [sudo, adm, audio, video, users]
+    lock_passwd: false
+    hashed_passwd: @PASSWORD_HASH@
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - @SSH_PUBKEY@

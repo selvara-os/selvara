@@ -1,0 +1,19 @@
+[Unit]
+Description=Note that the desktop started
+# UEFI: the flag GRUB sets on the EFI partition; BIOS: /boot/grub/grubenv,
+# set by boot-ok itself (ADR-0841).
+ConditionPathExists=|/boot/efi/EFI/@DISTRO_ID@/grubenv
+ConditionPathExists=|!/sys/firmware/efi
+RequiresMountsFor=/boot/efi
+# Stopped before the login screen and the sessions at a shutdown, so that
+# its stop still sees them (boot-ok stop).
+After=display-manager.service local-fs.target systemd-user-sessions.service systemd-logind.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/@DISTRO_ID@/boot-ok run
+ExecStop=/usr/libexec/@DISTRO_ID@/boot-ok stop
+RuntimeDirectory=@DISTRO_ID@-boot-ok
+
+[Install]
+WantedBy=multi-user.target

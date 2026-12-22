@@ -1,0 +1,10 @@
+# Installed by @DISTRO_ID@-base (ADR-0255): archives open inside Files,
+# like folders.
+[General]
+BrowseThroughArchives=true
+# The status line runs along the whole bottom of the window, like Finder's,
+# instead of Dolphin's small floating one, which cut its text short in
+# Geist ("5 f...ers").
+ShowStatusBar=FullWidth
+# The icon size slider at the right of the status line, like Finder's.
+ShowZoomSlider=true

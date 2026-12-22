@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[it]=Benvenuto
+Name[de]=Willkommen
+Name[es]=Bienvenida
+Name[fr]=Bienvenue
+Name[nl]=Welkom
+Comment=Set up how @DISTRO_NAME@ looks and works
+Comment[it]=Imposta l'aspetto e il funzionamento di @DISTRO_NAME@
+Comment[de]=Aussehen und Verhalten von @DISTRO_NAME@ einrichten
+Comment[es]=Configura el aspecto y el funcionamiento de @DISTRO_NAME@
+Comment[fr]=Configurez l'apparence et le fonctionnement de @DISTRO_NAME@
+Comment[nl]=Stel in hoe @DISTRO_NAME@ eruitziet en werkt
+Exec=@DISTRO_ID@-welcome
+Icon=@DISTRO_ID@-welcome
+Categories=Qt;KDE;System;Settings;
+StartupNotify=true

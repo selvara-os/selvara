@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;",
+    "KPlugin": {
+        "Description": "Seeing, hearing, typing and motion",
+        "Description[de]": "Sehen, Hören, Tippen und Bewegung",
+        "Description[es]": "Visión, audición, escritura y movimiento",
+        "Description[fr]": "Vue, audition, saisie et mouvement",
+        "Description[it]": "Vista, udito, digitazione e movimento",
+        "Description[nl]": "Zien, horen, typen en beweging",
+        "Icon": "preferences-desktop-accessibility",
+        "Name": "Accessibility",
+        "Name[de]": "Barrierefreiheit",
+        "Name[es]": "Accesibilidad",
+        "Name[fr]": "Accessibilité",
+        "Name[it]": "Accessibilità",
+        "Name[nl]": "Toegankelijkheid"
+    },
+    "X-KDE-Keywords": "accessibility,screen reader,orca,zoom,magnifier,contrast,high contrast,motion,reduce motion,transparency,text size,larger text,sticky keys,slow keys,bounce keys",
+    "X-KDE-Keywords[it]": "accessibilità,lettore di schermo,orca,zoom,lente,contrasto,alto contrasto,movimento,riduci movimento,trasparenza,dimensione del testo,testo più grande,tasti permanenti,tasti lenti,filtro tasti",
+    "X-KDE-System-Settings-Parent-Category": "personalization",
+    "X-KDE-Weight": 1
+}

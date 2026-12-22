@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-security;",
+    "KPlugin": {
+        "Description": "History of copied text, how long it is kept, and which applications are never recorded",
+        "Description[de]": "Verlauf des kopierten Texts, wie lange er bleibt und welche Anwendungen nie aufgezeichnet werden",
+        "Description[es]": "Historial del texto copiado, cuánto tiempo se guarda y qué aplicaciones no se registran nunca",
+        "Description[fr]": "Historique du texte copié, durée de conservation et applications jamais enregistrées",
+        "Description[it]": "Cronologia del testo copiato, per quanto viene tenuta e quali applicazioni non vengono mai registrate",
+        "Description[nl]": "Geschiedenis van gekopieerde tekst, hoe lang die bewaard blijft en welke apps nooit worden opgeslagen",
+        "Icon": "edit-paste",
+        "Name": "Clipboard",
+        "Name[de]": "Zwischenablage",
+        "Name[es]": "Portapapeles",
+        "Name[fr]": "Presse-papiers",
+        "Name[it]": "Appunti",
+        "Name[nl]": "Klembord"
+    },
+    "X-KDE-Keywords": "clipboard,history,copy,paste,privacy,password",
+    "X-KDE-Keywords[it]": "appunti,cronologia,copia,incolla,privacy,password",
+    "X-KDE-System-Settings-Parent-Category": "security-privacy",
+    "X-KDE-Weight": 2
+}

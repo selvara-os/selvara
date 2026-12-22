@@ -1,0 +1,12 @@
+# Packages on the live medium, not in the live system (ADR-0182): GRUB for
+# UEFI with the signed shim, for Secure Boot.
+#if ARCHITECTURES amd64
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+#endif
+#if ARCHITECTURES arm64
+grub-efi-arm64
+grub-efi-arm64-signed
+shim-signed
+#endif

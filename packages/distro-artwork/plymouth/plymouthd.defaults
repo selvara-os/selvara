@@ -1,0 +1,7 @@
+# Installed by @DISTRO_ID@-artwork, which diverts Debian's file (ADR-0145):
+# the @DISTRO_NAME@ boot splash. An administrator's choice in
+# /etc/plymouth/plymouthd.conf still wins.
+[Daemon]
+Theme=@DISTRO_ID@
+ShowDelay=0
+DeviceTimeout=8

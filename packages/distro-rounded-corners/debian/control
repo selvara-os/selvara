@@ -1,0 +1,32 @@
+Source: @DISTRO_ID@-rounded-corners
+Section: x11
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               extra-cmake-modules,
+               gettext,
+               kwin-dev,
+               libdrm-dev,
+               libkf6configwidgets-dev,
+               libkf6i18n-dev,
+               libkf6kcmutils-dev,
+               qt6-base-dev,
+               qt6-base-dev-tools,
+               qt6-base-private-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/matinlotfali/KDE-Rounded-Corners
+
+Package: @DISTRO_ID@-rounded-corners
+Architecture: any
+# The effect is built against KWin's private effect interface: it must run
+# with the KWin it was built with, and is rebuilt with every KWin update.
+Depends: kwin-wayland (= ${kwin:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: rounded window corners for @DISTRO_NAME@
+ The Rounded Corners KWin effect by Matin Lotfaliei (release 0.11.0): every
+ window gets round corners on all four sides, with a thin outline and a
+ shadow that follow the shape, and square corners while maximised, tiled
+ or full screen. @DISTRO_NAME@ sets its radius and outline in kwinrc.

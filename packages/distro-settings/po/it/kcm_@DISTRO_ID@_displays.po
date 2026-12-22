@@ -1,0 +1,174 @@
+# Italian translation of kcm_@DISTRO_ID@_displays.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_displays\n"
+"PO-Revision-Date: 2026-11-22 15:40+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "Reading the screens of this computer…"
+msgstr "Lettura degli schermi di questo computer…"
+
+msgctxt "@title:group"
+msgid "Arrange displays"
+msgstr "Disponi gli schermi"
+
+msgctxt "@info"
+msgid "Drag a display to put it where it stands on your desk. With the keyboard, select a display and move it with the arrow keys."
+msgstr "Trascina uno schermo per metterlo dove sta sulla scrivania. Con la tastiera, seleziona uno schermo e spostalo con i tasti freccia."
+
+msgctxt "@info"
+msgid "Where the displays sit"
+msgstr "Come sono disposti gli schermi"
+
+msgctxt "@info %1 is a display, %2 its size"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info"
+msgid "Main display"
+msgstr "Schermo principale"
+
+msgctxt "@title:group"
+msgid "Night Light"
+msgstr "Luce notturna"
+
+msgctxt "@info"
+msgid "Warms the colours of the screen in the evening. What time it starts is on the Night Light page."
+msgstr "Scalda i colori dello schermo la sera. Quando si accende si imposta nella pagina Luce notturna."
+
+msgctxt "@option:check"
+msgid "Night Light"
+msgstr "Luce notturna"
+
+msgctxt "@info"
+msgid "Warmer colours are easier on the eyes at night."
+msgstr "I colori più caldi affaticano meno gli occhi di notte."
+
+msgctxt "@info"
+msgid "Not available on this computer."
+msgstr "Non disponibile su questo computer."
+
+msgctxt "@label:slider"
+msgid "Warmth"
+msgstr "Calore"
+
+msgctxt "@title:group"
+msgid "Older apps"
+msgstr "App meno recenti"
+
+msgctxt "@info"
+msgid "Apps written for an older kind of window run at the size the system gives them, or bring their own. The choice applies to apps started from now on."
+msgstr "Le app scritte per un tipo di finestra più vecchio girano alla dimensione che dà il sistema, oppure portano la loro. La scelta vale per le app avviate da ora in poi."
+
+msgctxt "@label"
+msgid "Older apps (X11)"
+msgstr "Applicazioni obsolete (X11)"
+
+msgctxt "@info"
+msgid "Scaled by the system: they look as sharp as the rest of the screen."
+msgstr "Ridimensionate dal sistema: sono nitide come il resto dello schermo."
+
+msgctxt "@info"
+msgid "They scale themselves: some look smaller, some blurry."
+msgstr "Ridimensionamento autonomo: alcune appaiono più piccole, altre sfocate."
+
+msgctxt "@item:inlistbox app scaling"
+msgid "Scaled by the system"
+msgstr "Ridimensionate dal sistema"
+
+msgctxt "@item:inlistbox app scaling"
+msgid "Scale themselves"
+msgstr "Ridimensionamento autonomo"
+
+msgctxt "@option:check"
+msgid "Show this display"
+msgstr "Mostra questo schermo"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Risoluzione"
+
+msgctxt "@label"
+msgid "Refresh rate"
+msgstr "Frequenza di aggiornamento"
+
+msgctxt "@label"
+msgid "Scale"
+msgstr "Scala"
+
+msgctxt "@info"
+msgid "How large text and everything else looks."
+msgstr "Quanto grandi appaiono i testi e tutto il resto."
+
+msgctxt "@item:inlistbox scale"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@label"
+msgid "Orientation"
+msgstr "Orientamento"
+
+msgctxt "@item:inlistbox display orientation"
+msgid "Landscape"
+msgstr "Orizzontale"
+
+msgctxt "@item:inlistbox display orientation"
+msgid "Portrait, turned left"
+msgstr "Verticale, ruotato a sinistra"
+
+msgctxt "@item:inlistbox display orientation"
+msgid "Landscape, upside down"
+msgstr "Orizzontale, capovolto"
+
+msgctxt "@item:inlistbox display orientation"
+msgid "Portrait, turned right"
+msgstr "Verticale, ruotato a destra"
+
+msgctxt "@label:slider"
+msgid "Brightness"
+msgstr "Luminosità"
+
+msgctxt "@option:check"
+msgid "Main display"
+msgstr "Schermo principale"
+
+msgctxt "@info"
+msgid "The taskbar and new windows appear here."
+msgstr "Qui compaiono la barra e le nuove finestre."
+
+msgctxt "@title:window"
+msgid "Keep these settings?"
+msgstr "Tenere queste impostazioni?"
+
+msgctxt "@action:button"
+msgid "Keep settings"
+msgstr "Tieni le impostazioni"
+
+msgctxt "@action:button"
+msgid "Go back"
+msgstr "Torna indietro"
+
+msgctxt "@info"
+msgid "The screen goes back to how it was when the countdown ends."
+msgstr "Alla fine del conto alla rovescia lo schermo torna com'era."
+
+msgctxt ""
+msgid "The screens of this computer cannot be read in this session."
+msgstr "Non è possibile leggere gli schermi di questo computer in questa sessione."
+
+msgctxt ""
+msgid "These display settings cannot be used. Nothing was changed."
+msgstr "Queste impostazioni degli schermi non si possono usare. Non è stato cambiato nulla."
+
+msgctxt ""
+msgid "At least one display has to stay on."
+msgstr "Almeno uno schermo deve restare acceso."

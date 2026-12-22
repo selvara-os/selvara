@@ -1,0 +1,33 @@
+[Unit]
+Description=@DISTRO_NAME@ desktop shell
+# Runs only in the @DISTRO_NAME@ sessions, on Wayland and on X11 (ADR-0219);
+# the stock Plasma sessions keep plasmashell (ADR-0109).
+ConditionEnvironment=|DESKTOP_SESSION=@DISTRO_ID@
+ConditionEnvironment=|DESKTOP_SESSION=@DISTRO_ID@-x11
+PartOf=graphical-session.target
+After=plasma-ksmserver.service plasma-kcminit.service plasma-kwallet-pam.service
+# A crash restarts the shell; the windows belong to KWin and stay (P0-7).
+# A shell that keeps crashing as it starts is given up after five tries in
+# a minute instead of looping.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+# Not Type=dbus: plasma-plasmashell.service declares the same bus name, and
+# systemd refuses one of two units that share it, at random (ADR-0196).
+# The shell still owns org.kde.plasmashell on the session bus.
+Type=exec
+ExecStart=/usr/bin/@DISTRO_ID@-shell
+Restart=on-failure
+RestartSec=1
+Slice=session.slice
+# systemd-oomd ends the app that fills memory, never the desktop: omitted
+# for the session's memory pressure, and at most 192 MiB in swap, under the
+# 5% of swap that makes a cgroup a candidate for swap (ADR-0173, ADR-0418).
+ManagedOOMPreference=omit
+MemorySwapMax=192M
+# Two malloc arenas are enough, whatever the core count (ADR-0702).
+Environment=MALLOC_ARENA_MAX=2
+
+[Install]
+WantedBy=plasma-core.target

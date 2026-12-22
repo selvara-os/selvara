@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "@DISTRO_NAME@"
+            }
+        ],
+        "Category": "selvara",
+        "Id": "@DISTRO_ID@-velo",
+        "Name": "Velo"
+    }
+}

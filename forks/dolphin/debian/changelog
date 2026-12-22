@@ -1,0 +1,118 @@
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@12) @DEBIAN_SUITE@; urgency=medium
+
+  * "Show in folder" from another program passes its activation token to a
+    Files window that has to be started (distro-0033-show-in-folder-in-front.patch).
+  * The Temporary folder in Files (needs @DISTRO_ID@-temporary), a clean
+    toolbar and small sidebar pictures for existing people too, new context
+    menus and sliders, the drive line in the accent, Quick Look with the space
+    bar on sidebar places, and more movement (distro-0030-temporary.patch).
+  * A folder comes in as one picture of itself that fades and slides, which
+    costs a fraction of redrawing the view for every frame
+    (distro-0031-arrival-picture.patch).
+
+ -- @DISTRO_MAINTAINER@  Sat, 05 Dec 2026 18:00:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@11) @DEBIAN_SUITE@; urgency=medium
+
+  * A look of its own: toolbar capsules and a rounded location field, rounded
+    selections and a gliding sidebar highlight in the accent, accent sidebar
+    pictures, no frame around the view and more room, flat column titles, pill
+    tabs, a quieter status bar and drawn empty states. Folders fade in and
+    selections fade, following the animation level
+    (distro-0029-restyle.patch).
+
+ -- @DISTRO_MAINTAINER@  Sat, 05 Dec 2026 13:00:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@10) @DEBIAN_SUITE@; urgency=medium
+
+  * Quick Look is part of Files: it opens inside the window over the view,
+    grows out of the selected icon, closes with the space bar, Escape or the
+    window, and moves through the files in view order. Nothing of it stays
+    above other apps or keeps running after it closed
+    (distro-0028-quicklook-in-window.patch).
+
+ -- @DISTRO_MAINTAINER@  Wed, 02 Dec 2026 23:00:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@9) @DEBIAN_SUITE@; urgency=medium
+
+  * Connect the sidebar's disk usage line to the places panel the right way,
+    which ends a warning at every start (distro-0026-sidebar-usage.patch).
+  * Settings > Desktop: the Trash is on by default, like the desktop itself,
+    so saving the page no longer turns it off (distro-0006-desktop-settings.patch).
+
+ -- @DISTRO_MAINTAINER@  Thu, 26 Nov 2026 02:30:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@8) @DEBIAN_SUITE@; urgency=medium
+
+  * Zoom smoothly on every path (Ctrl+wheel, pinch, Ctrl+Plus, Ctrl+Minus,
+    Ctrl+=, the View menu, Reset Zoom, the status bar slider), and keep the
+    zoom level, the slider and the zoom actions in step: the animation no
+    longer writes the size to the settings on every frame, which left the
+    level already changed when the zoom ended, so the change was never
+    announced (distro-0025-smooth-zoom.patch).
+  * Quick Look stays running between looks: Files wakes it over D-Bus when
+    it opens and asks it to show the file, falling back to starting it as a
+    program (distro-0027-quicklook-resident.patch).
+
+ -- @DISTRO_MAINTAINER@  Mon, 23 Nov 2026 08:05:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@7) @DEBIAN_SUITE@; urgency=medium
+
+  * Zoom smoothly: the icon size and the grid travel together from one step
+    to the next (distro-0025-smooth-zoom.patch).
+  * The sidebar shows the shared usage line under each disk, with the 85 and
+    95 percent thresholds, and follows the open folder.
+
+ -- @DISTRO_MAINTAINER@  Mon, 23 Nov 2026 07:55:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@6) @DEBIAN_SUITE@; urgency=medium
+
+  * Message banners (such as "Quick Look is not installed") in the design of
+    the system: a quiet surface, a close mark that follows light and dark
+    (distro-0020-message-banner.patch).
+  * The sidebar no longer lists boot, swap, RAID/LVM and recovery
+    partitions or a disk with no size ("0 B Removable Media")
+    (distro-0021-hide-system-volumes.patch).
+
+ -- @DISTRO_MAINTAINER@  Sun, 22 Nov 2026 11:30:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@5) @DEBIAN_SUITE@; urgency=medium
+
+  * Compress to Zip in the context menu, and a double-click on a Zip file
+    unpacks it into a folder beside it, with progress and cancel
+    (distro-0019-compress-to-zip.patch).
+
+ -- @DISTRO_MAINTAINER@  Sat, 21 Nov 2026 23:45:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@4) @DEBIAN_SUITE@; urgency=medium
+
+  * The space bar opens Quick Look: pictures, PDF documents, videos, songs,
+    text and code, and folders, with the arrow keys moving to the next file
+    (distro-0018-quick-look.patch).
+
+ -- @DISTRO_MAINTAINER@  Tue, 17 Nov 2026 13:00:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@3) @DEBIAN_SUITE@; urgency=medium
+
+  * Show disks by label, system name, or model and size instead of two
+    entries named "root" (distro-0017-disk-names.patch).
+
+ -- @DISTRO_MAINTAINER@  Mon, 16 Nov 2026 02:15:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@2) @DEBIAN_SUITE@; urgency=medium
+
+  * Window titles are the folder's name alone (the display name came back
+    with KXmlGuiWindow), the focus frame shows only after keyboard use, file
+    names keep their extension in one piece, the sidebar lists Desktop,
+    Documents, Downloads, Pictures and Music, sizes read bytes, KB, MB and
+    GB, the toolbar buttons lose their separate arrows, the location bar
+    loses the arrow before the first folder and the free space is labelled.
+
+ -- @DISTRO_MAINTAINER@  Sun, 15 Nov 2026 03:30:00 +0100
+
+@DISTRO_ID@-files (25.04.3+@DISTRO_ID@1) @DEBIAN_SUITE@; urgency=medium
+
+  * First version of @DISTRO_BRAND@ Files: Dolphin 25.04.3 with Debian's
+    patches of 4:25.04.3-1+deb13u1 and the @DISTRO_NAME@ patch series.
+
+ -- @DISTRO_MAINTAINER@  Sat, 14 Nov 2026 12:00:00 +0100

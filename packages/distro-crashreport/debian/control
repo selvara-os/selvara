@@ -1,0 +1,33 @@
+Source: @DISTRO_ID@-crashreport
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libpackagekitqt6-dev (>= 1.1),
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-crashreport
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         gdb,
+         packagekit,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         systemd-coredump,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: @DISTRO_NAME@ crash reports
+ When an application crashes and the user has chosen to be offered crash
+ reports, a notification offers to report it. The user sees the whole
+ report first, can edit it, and only then opens a prefilled issue on the
+ project's issue tracker in the browser, to submit it themselves. Nothing
+ is sent automatically.

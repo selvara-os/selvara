@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The image is refused when its packages were installed without a real
+# /dev/null, or when an AppArmor profile does not parse: one broken file keeps
+# every profile from loading, and the computer starts as if nothing happened
+# (ADR-0974).
+set -e
+
+if [ ! -c /dev/null ]; then
+    echo "E: /dev/null is not a device: files copied from it may hold anything" >&2
+    exit 1
+fi
+
+status=0
+for profile in /etc/apparmor.d/*; do
+    [ -f "$profile" ] || continue
+    # -Q -K: parse only, nothing is loaded into the build machine's kernel.
+    if ! apparmor_parser -Q -K "$profile" >/dev/null; then
+        echo "E: AppArmor profile does not parse: $profile" >&2
+        status=1
+    fi
+done
+exit $status

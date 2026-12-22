@@ -1,0 +1,96 @@
+# Translations of @DISTRO_BRAND@ Files (the patches in debian/patches).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Machine translation, to be reviewed.
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-files\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 Files"
+msgstr "%1 Archivos"
+
+msgid "Based on Dolphin, the file manager of the KDE community."
+msgstr "Basado en Dolphin, el gestor de archivos de la comunidad KDE."
+
+msgid "Files is running as an administrator. Be careful: changes here can affect the whole system."
+msgstr "Archivos se está ejecutando como administrador. Cuidado: los cambios aquí pueden afectar a todo el sistema."
+
+msgid "Files does not show web pages, so the page was opened in the web browser."
+msgstr "Archivos no muestra páginas web, así que la página se abrió en el navegador."
+
+msgid "Files cannot show this location, so it was opened with its default app."
+msgstr "Archivos no puede mostrar esta ubicación, así que se abrió con su app predeterminada."
+
+msgid "Files must be restarted to apply the updated version control settings."
+msgstr "Hay que reiniciar Archivos para aplicar los nuevos ajustes del control de versiones."
+
+msgid "Files saves the display style inside each folder you change. Where that is not possible, it creates a hidden .directory file instead."
+msgstr "Archivos guarda el estilo de visualización dentro de cada carpeta que cambias. Donde no es posible, crea en su lugar un archivo oculto .directory."
+
+msgid "<para>Creating <emphasis>previews</emphasis> for folders on other computers uses a lot of network data.</para><para>Turn this off if browsing those folders in Files is slow or your connection is metered.</para>"
+msgstr "<para>Crear <emphasis>vistas previas</emphasis> de carpetas en otros ordenadores usa muchos datos de red.</para><para>Desactívalo si navegar por esas carpetas en Archivos es lento o si tu conexión es de pago por uso.</para>"
+
+msgid "<para>Use your administrator rights in Files:<numberedlist><numbereditem>Navigate to the file or folder you want to change.</numbereditem><numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>"
+msgstr "<para>Usa tus permisos de administrador en Archivos:<numberedlist><numbereditem>Ve al archivo o la carpeta que quieres cambiar.</numbereditem><numbereditem>Activa la acción «%1» en <interface>Menú|Más|Ver</interface> o en <interface>Barra de menús|Ver</interface>.<nl/>Atajo predeterminado: <shortcut>%2</shortcut></numbereditem><numbereditem>Tras la autorización puedes gestionar archivos como administrador.</numbereditem></numberedlist></para>"
+
+msgid "Open a new Files window"
+msgstr "Abrir una nueva ventana de Archivos"
+
+msgid "Keep a single Files window, opening new folders in tabs"
+msgstr "Usar una sola ventana de Archivos y abrir las carpetas nuevas en pestañas"
+
+msgid "Ask for confirmation in Files when:"
+msgstr "Pedir confirmación en Archivos al:"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 byte"
+msgstr[1] "%1 bytes"
+
+msgid "Locations"
+msgstr "Ubicaciones"
+
+msgid "Quick Look"
+msgstr "Vista rápida"
+
+msgid "Show the selected file without opening it"
+msgstr "Mostrar el archivo seleccionado sin abrirlo"
+
+msgid "Quick Look is not installed. You can add it from the Store."
+msgstr "Vista rápida no está instalada. Puedes añadirla desde la Tienda."
+
+msgid "Quick Look shows files on this computer. To see this one, open it."
+msgstr "Vista rápida muestra los archivos de este equipo. Para ver este, ábrelo."
+
+msgid "Show Home on the desktop"
+msgstr "Mostrar la carpeta personal en el escritorio"
+
+msgid "Show the Trash on the desktop"
+msgstr "Mostrar la papelera en el escritorio"
+
+msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
+msgstr "Los discos y las memorias USB aparecen en el escritorio cuando se activan en Ajustes > Fondo de pantalla."
+

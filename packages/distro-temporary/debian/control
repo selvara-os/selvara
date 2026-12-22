@@ -1,0 +1,18 @@
+Source: @DISTRO_ID@-temporary
+Section: utils
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-temporary
+Architecture: all
+Multi-Arch: foreign
+Depends: python3, ${misc:Depends}
+Description: Temporary folder of @DISTRO_NAME@
+ A folder for things that are only needed for a short time. Each item stays
+ for a day (or three, or seven) from when it arrived and then goes to the
+ Trash, which lets it go two days later unless that is turned off. Files
+ held open wait, and nothing else in the Trash is touched. Everything stays
+ on the computer.

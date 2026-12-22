@@ -1,0 +1,315 @@
+# Dutch translation of @DISTRO_ID@-settings.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-settings\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title settings page"
+msgid "General"
+msgstr "Algemeen"
+
+msgctxt "@title settings page"
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+msgctxt "@title settings page"
+msgid "Wallpaper"
+msgstr "Achtergrond"
+
+msgctxt "@title settings page"
+msgid "Dock & Launcher"
+msgstr "Dock en starter"
+
+msgctxt "@title settings page"
+msgid "Top Bar"
+msgstr "Bovenbalk"
+
+msgctxt "@title settings page"
+msgid "Search"
+msgstr "Zoeken"
+
+msgctxt "@title settings page"
+msgid "Clipboard"
+msgstr "Klembord"
+
+msgctxt "@title settings page"
+msgid "Privacy"
+msgstr "Privacy"
+
+msgctxt "@title:group settings section"
+msgid "Network"
+msgstr "Netwerk"
+
+msgctxt "@title settings page"
+msgid "Wi-Fi & Internet"
+msgstr "Wifi en internet"
+
+msgctxt "@title settings page"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "@title:group settings section"
+msgid "Notifications & sound"
+msgstr "Meldingen en geluid"
+
+msgctxt "@title settings page"
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgctxt "@title settings page"
+msgid "Sound"
+msgstr "Geluid"
+
+msgctxt "@title:group settings section"
+msgid "Displays & power"
+msgstr "Beeldschermen en energie"
+
+msgctxt "@title settings page"
+msgid "Displays"
+msgstr "Beeldschermen"
+
+msgctxt "@title settings page"
+msgid "Night Light"
+msgstr "Nachtlicht"
+
+msgctxt "@title settings page"
+msgid "Battery"
+msgstr "Batterij"
+
+msgctxt "@title settings page"
+msgid "Power"
+msgstr "Energie"
+
+msgctxt "@title settings page"
+msgid "Lock Screen"
+msgstr "Vergrendelscherm"
+
+msgctxt "@title:group settings section"
+msgid "Keyboard & input"
+msgstr "Toetsenbord en invoer"
+
+msgctxt "@title settings page"
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
+msgctxt "@title settings page"
+msgid "Keyboard Shortcuts"
+msgstr "Sneltoetsen"
+
+msgctxt "@title settings page"
+msgid "Mouse"
+msgstr "Muis"
+
+msgctxt "@title settings page"
+msgid "Trackpad"
+msgstr "Trackpad"
+
+msgctxt "@title settings page"
+msgid "Pointer Style"
+msgstr "Aanwijzerstijl"
+
+msgctxt "@title settings page"
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+msgctxt "@title:group settings section"
+msgid "System"
+msgstr "Systeem"
+
+msgctxt "@title settings page"
+msgid "Software Update"
+msgstr "Software-update"
+
+msgctxt "@title settings page"
+msgid "Rings"
+msgstr "Ringen"
+
+msgctxt "@title settings page"
+msgid "Users"
+msgstr "Gebruikers"
+
+msgctxt "@title settings page"
+msgid "Date & Time"
+msgstr "Datum en tijd"
+
+msgctxt "@title settings page"
+msgid "Language & Region"
+msgstr "Taal en regio"
+
+msgctxt "@title settings page"
+msgid "Default Applications"
+msgstr "Standaardapps"
+
+msgctxt "@title settings page"
+msgid "Login Items"
+msgstr "Automatisch starten"
+
+msgctxt "@title settings page"
+msgid "Desktops"
+msgstr "Bureaubladen"
+
+msgctxt "@title settings page"
+msgid "File Search"
+msgstr "Bestanden zoeken"
+
+msgctxt "@title settings page"
+msgid "System Drivers"
+msgstr "Systeemstuurprogramma's"
+
+msgctxt "@title settings page"
+msgid "About"
+msgstr "Over"
+
+msgctxt "@title settings page"
+msgid "Compatibility Mode"
+msgstr "Compatibiliteitsmodus"
+
+msgctxt "@title the application's full name"
+msgid "@DISTRO_BRAND@ Settings"
+msgstr "@DISTRO_BRAND@ Instellingen"
+
+msgctxt "@info"
+msgid "Settings of @DISTRO_NAME@"
+msgstr "Instellingen van @DISTRO_NAME@"
+
+msgctxt "@info:shell"
+msgid "The page to open, such as kcm_keyboard"
+msgstr "De pagina die geopend wordt, bijvoorbeeld kcm_keyboard"
+
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Instellingen"
+
+msgctxt "@info:placeholder"
+msgid "Search"
+msgstr "Zoeken"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Search settings"
+msgstr "Instellingen doorzoeken"
+
+msgctxt "@info"
+msgid "No settings match “%1”."
+msgstr "Geen instellingen gevonden voor “%1”."
+
+msgctxt "@action:button back to the previous page"
+msgid "Back"
+msgstr "Terug"
+
+msgctxt "@action:button"
+msgid "Defaults"
+msgstr "Standaard"
+
+msgctxt "@action:button undo the changes not applied yet"
+msgid "Reset"
+msgstr "Herstellen"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Toepassen"
+
+msgctxt "@title settings page"
+msgid "Graphics"
+msgstr "Grafisch"
+
+msgctxt "@title:group settings section"
+msgid "Personal"
+msgstr "Persoonlijk"
+
+msgctxt "@title settings page"
+msgid "@DISTRO_BRAND@ Actions"
+msgstr "@DISTRO_BRAND@-acties"
+
+msgctxt "@label"
+msgid "Wi-Fi"
+msgstr "Wifi"
+
+msgctxt "@info"
+msgid "No Wi-Fi adapter found. Check the system drivers if your computer has one."
+msgstr "Geen wifi-adapter gevonden. Controleer de systeemstuurprogramma’s als je computer er een heeft."
+
+msgctxt "@info"
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr "Wifi is uitgeschakeld met een fysieke schakelaar."
+
+msgctxt "@title:group"
+msgid "Wi-Fi networks"
+msgstr "Wifi-netwerken"
+
+msgctxt "@info:status"
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgctxt "@info:status"
+msgid "Connected"
+msgstr "Verbonden"
+
+msgctxt "@info:status"
+msgid "Secured with a password"
+msgstr "Beveiligd met een wachtwoord"
+
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Verbreken"
+
+msgctxt "@action:button"
+msgid "Connect"
+msgstr "Verbinden"
+
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgctxt "@label:textbox %1 is a network name"
+msgid "Password for %1"
+msgstr "Wachtwoord voor %1"
+
+msgctxt "@action:button"
+msgid "Join"
+msgstr "Verbinden"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgctxt "@info:status %1 is the system's reason"
+msgid "Could not connect: %1"
+msgstr "Kan niet verbinden: %1"
+
+msgctxt "@action:button"
+msgid "Advanced network settings…"
+msgstr "Geavanceerde netwerkinstellingen…"
+
+msgctxt "@info:status"
+msgid "Looking for networks…"
+msgstr "Netwerken zoeken…"
+
+msgctxt "@info:status"
+msgid "Enterprise network"
+msgstr "Bedrijfsnetwerk"
+
+msgctxt "@info:status"
+msgid "Additional setup required"
+msgstr "Extra configuratie vereist"
+
+msgctxt "@info:status"
+msgid "Open network"
+msgstr "Open netwerk"
+
+msgctxt "@info:status"
+msgid "Enhanced open network"
+msgstr "Open netwerk met versleuteling"
+
+msgctxt "@info:status"
+msgid "No networks found."
+msgstr "Geen netwerken gevonden."

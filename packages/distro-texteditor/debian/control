@@ -1,0 +1,28 @@
+Source: @DISTRO_ID@-text-editor
+Section: editors
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6configwidgets-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6texteditor-dev (>= 6.10),
+               libkf6windowsystem-dev (>= 6.10),
+               libkf6xmlgui-dev (>= 6.10),
+               qt6-base-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-text-editor
+Architecture: any
+Depends: @DISTRO_ID@-fonts,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Plain text and code editor that saves as you type
+ Plain text and code in tabs, with find and replace, syntax highlighting,
+ line numbers and a Markdown preview. Documents are saved as you type,
+ earlier versions are kept, and closing never asks to save.

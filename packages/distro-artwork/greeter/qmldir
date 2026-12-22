@@ -1,0 +1,12 @@
+Backdrop 1.0 Backdrop.qml
+Clock 1.0 Clock.qml
+UserPrompt 1.0 UserPrompt.qml
+CircleButton 1.0 CircleButton.qml
+GreeterEntrance 1.0 GreeterEntrance.qml
+Lockout 1.0 Lockout.qml
+PowerButtons 1.0 PowerButtons.qml
+GreeterMenu 1.0 GreeterMenu.qml
+GreeterMenuItem 1.0 GreeterMenuItem.qml
+GreeterMenuSeparator 1.0 GreeterMenuSeparator.qml
+GreeterToolTip 1.0 GreeterToolTip.qml
+GreeterConfirm 1.0 GreeterConfirm.qml

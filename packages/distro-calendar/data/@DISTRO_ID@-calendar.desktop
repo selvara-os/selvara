@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Selvara Calendar
+GenericName=Calendar
+Comment=Organize local events and reminders
+Exec=@DISTRO_ID@-calendar %U
+Icon=@DISTRO_ID@-calendar
+Terminal=false
+Categories=Office;Calendar;
+MimeType=text/calendar;application/ics;
+StartupNotify=true
+DBusActivatable=true

@@ -1,0 +1,82 @@
+# Texts of @DISTRO_ID@-nightly (ADR-0441).
+# Machine-translated (Spanish): to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This needs administrator rights. You may be asked for your password."
+msgstr "Se necesitan derechos de administrador. Es posible que se le pida la contraseña."
+
+msgid "Nightly updates are already on."
+msgstr "Las actualizaciones nocturnas ya están activadas."
+
+msgid "Nightly updates are already off."
+msgstr "Las actualizaciones nocturnas ya están desactivadas."
+
+msgid "This computer doesn't follow the Beta channel, so nightly updates can't be turned on. Nothing was changed."
+msgstr "Este equipo no sigue el canal Beta, así que las actualizaciones nocturnas no se pueden activar. No se ha cambiado nada."
+
+msgid "Nightly updates are on."
+msgstr "Las actualizaciones nocturnas están activadas."
+
+msgid "Your computer gets a new build of the system every night, ahead of the Beta. These builds are tested less and can break things. Use them only to help with testing."
+msgstr "Su equipo recibe cada noche una nueva versión del sistema, antes que la Beta. Estas versiones se prueban menos y pueden dar problemas. Úselas solo para ayudar con las pruebas."
+
+msgid "They arrive with the next update check. To look for them now, open Software Update in Settings."
+msgstr "Llegan en la próxima búsqueda de actualizaciones. Para buscarlas ahora, abra Actualización de software en Ajustes."
+
+msgid "Nightly updates are off. Your computer follows the Beta again."
+msgstr "Las actualizaciones nocturnas están desactivadas. Su equipo vuelve a seguir la Beta."
+
+#, c-format
+msgid "%s part of the system is newer than the Beta. It stays as it is, and gets updates again once the Beta catches up."
+msgid_plural "%s parts of the system are newer than the Beta. They stay as they are, and get updates again once the Beta catches up."
+msgstr[0] "%s parte del sistema es más reciente que la Beta. Se queda como está y se actualizará de nuevo cuando la Beta la alcance."
+msgstr[1] "%s partes del sistema son más recientes que la Beta. Se quedan como están y se actualizarán de nuevo cuando la Beta las alcance."
+
+msgid "Nothing on your computer is newer than the Beta."
+msgstr "Nada en su equipo es más reciente que la Beta."
+
+msgid "You are on the Nightly channel."
+msgstr "Está en el canal Nocturno."
+
+msgid "You are on the Beta channel."
+msgstr "Está en el canal Beta."
+
+msgid "This computer doesn't follow the Beta channel."
+msgstr "Este equipo no sigue el canal Beta."
+
+#, c-format
+msgid "Usage: %s enable | disable | status"
+msgstr "Uso: %s enable | disable | status"
+
+msgid "This computer follows the Stable channel, so nightly updates can't be turned on. Nothing was changed."
+msgstr "Este equipo sigue el canal Estable, así que las actualizaciones nocturnas no se pueden activar. No se ha cambiado nada."
+
+msgid "That channel doesn't exist. Nothing was changed."
+msgstr "Ese canal no existe. No se ha cambiado nada."
+
+msgid "This computer doesn't follow a channel that can be changed. Nothing was changed."
+msgstr "Este equipo no sigue un canal que se pueda cambiar. No se ha cambiado nada."
+
+msgid "You are already on this channel."
+msgstr "Ya estás en este canal."
+
+msgid "A computer only moves to a steadier channel, never back, so it never gets older versions. Nothing was changed."
+msgstr "Un equipo solo pasa a un canal más estable, nunca hacia atrás, así que nunca recibe versiones más antiguas. No se ha cambiado nada."
+
+msgid "That channel isn't ready yet. Nothing was changed."
+msgstr "Ese canal aún no está listo. No se ha cambiado nada."
+
+msgid "The update channel was changed."
+msgstr "Se ha cambiado el canal de actualización."
+
+#, c-format
+msgid "Usage: %s list | status | set CHANNEL"
+msgstr "Uso: %s list | status | set CANAL"

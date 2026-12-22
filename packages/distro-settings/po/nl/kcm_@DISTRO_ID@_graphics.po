@@ -1,0 +1,71 @@
+# Dutch translation of kcm_@DISTRO_ID@_graphics.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_graphics\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "Automatic runs ordinary apps on the power-saving card and games and heavy apps on the high-performance one, which turns off when no app uses it."
+msgstr "Automatisch gebruikt de zuinige kaart voor gewone apps en de krachtige kaart voor games en zware apps; die gaat uit als geen app hem gebruikt."
+
+msgctxt "@label"
+msgid "Power saving"
+msgstr "Energiezuinig"
+
+msgctxt "@label"
+msgid "Graphics card"
+msgstr "Videokaart"
+
+msgctxt "@info"
+msgid "Draws the screen; uses little energy."
+msgstr "Tekent het scherm; gebruikt weinig energie."
+
+msgctxt "@label"
+msgid "High performance"
+msgstr "Hoge prestaties"
+
+msgctxt "@info"
+msgid "For games and heavy apps; uses more energy."
+msgstr "Voor games en zware apps; gebruikt meer energie."
+
+msgctxt "@info"
+msgid "This computer has one graphics card: every app uses it."
+msgstr "Deze computer heeft één videokaart: elke app gebruikt die."
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Apps zoeken"
+
+msgctxt "@info"
+msgid "Automatic: high performance"
+msgstr "Automatisch: hoge prestaties"
+
+msgctxt "@info"
+msgid "Automatic: power saving"
+msgstr "Automatisch: energiezuinig"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Power Saving"
+msgstr "Energiezuinig"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "High Performance"
+msgstr "Hoge prestaties"
+
+msgctxt "@label accessible name, %1 is an app"
+msgid "Graphics card for %1"
+msgstr "Videokaart voor %1"

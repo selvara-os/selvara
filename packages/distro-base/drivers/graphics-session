@@ -1,0 +1,130 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage (as root):  graphics-session x11 REASON | wayland REASON
+#                   graphics-session check
+#       (through pkexec, as the user at the screen)
+#                   graphics-session emergency no-acceleration | wayland-failed
+# The session the login screen starts by default (ADR-0209, ADR-0310).
+# Wayland is the session of @DISTRO_NAME@; the X11 session is used only
+# when NVIDIA's 470 driver runs a Kepler card (graphics-boot) and, as the
+# emergency fallback of Nightly 2, when Wayland cannot be used on this
+# computer:
+#   no-acceleration  Wayland ran without the graphics card (software
+#                    rendering) on a computer that has a real one
+#                    (graphics-check, in the session);
+#   wayland-failed   the Wayland session ended before it reached the
+#                    desktop (@DISTRO_ID@-session-watch.sh, at the next
+#                    Wayland start in the same boot).
+# The emergency records what the graphics looked like when it happened
+# (kernel, graphics card and its driver, Mesa, NVIDIA's driver and its GBM
+# backend); "check" (graphics-boot, at every boot) returns to Wayland as
+# soon as any of that changes, for example after an update, a driver
+# installation or driver-install complete. "wayland" ends the emergency
+# too. Every change is logged (drivers-log).
+set -u
+
+[ "$(id -u)" = 0 ] || { echo "run as root or through pkexec" >&2; exit 1; }
+
+libexec=/usr/libexec/@DISTRO_ID@
+state_dir=/var/lib/@DISTRO_ID@
+record="${state_dir}/graphics-session"
+emergency="${state_dir}/graphics-emergency"
+reason_file=/etc/@DISTRO_ID@/x11-reason
+x11_session=/usr/share/xsessions/@DISTRO_ID@-x11.desktop
+wayland_session=/usr/share/wayland-sessions/@DISTRO_ID@.desktop
+
+note() {
+    "${libexec}/drivers-log" session "$*"
+}
+
+# What the graphics stack looks like now, in one line.
+fingerprint() {
+    card=""
+    for dev in /sys/class/drm/card[0-9]*/device; do
+        [ -e "${dev}" ] || continue
+        drv=none
+        [ -e "${dev}/driver" ] && drv="$(basename "$(readlink -f "${dev}/driver")")"
+        card="${card}$(cat "${dev}/vendor" 2>/dev/null):$(cat "${dev}/device" 2>/dev/null):${drv} "
+    done
+    gbm=no
+    for file in /usr/lib/*-linux-gnu/gbm/nvidia-drm_gbm.so; do
+        [ -e "${file}" ] && gbm=yes
+    done
+    versions="$(dpkg-query -W -f='${Package}=${Version} ' libgbm1 libgl1-mesa-dri nvidia-driver-libs kwin-wayland 2>/dev/null)"
+    echo "kernel=$(uname -r) cards=${card% } nvidia=$(cat /sys/module/nvidia/version 2>/dev/null) gbm=${gbm} ${versions% }"
+}
+
+# The login screen's default session; the user it remembers is kept.
+login_default() {
+    [ -e "$1" ] || return 1
+    mkdir -p /var/lib/sddm
+    user="$(sed -n 's/^User=//p' /var/lib/sddm/state.conf 2>/dev/null | head -n1)"
+    {
+        echo "[Last]"
+        echo "Session=$1"
+        [ -n "${user}" ] && echo "User=${user}"
+    } > /var/lib/sddm/state.conf.new
+    mv /var/lib/sddm/state.conf.new /var/lib/sddm/state.conf
+    chown sddm:sddm /var/lib/sddm/state.conf 2>/dev/null || true
+}
+
+gpu_name() {
+    name="$(sed -n 's/^gpu=//p' "${reason_file}" 2>/dev/null | head -n1)"
+    if [ -z "${name}" ]; then
+        eval "$("${libexec}/gpu-detect")"
+        name="${GPU_NAME:-}"
+        # Another maker's card: its name from the PCI database.
+        if [ -z "${name}" ] && [ -n "${GPU_BOOT_ID:-}" ]; then
+            name="$(lspci -mm -d "${GPU_BOOT_ID}" 2>/dev/null | head -n1 | awk -F'"' '{ print $4 " " $6 }')"
+        fi
+    fi
+    echo "${name}" | tr -cd '[:print:]'
+}
+
+mkdir -p "${state_dir}"
+case "${1:-}" in
+    x11|wayland)
+        [ "$1" = x11 ] && file="${x11_session}" || file="${wayland_session}"
+        if [ "$1" = wayland ] && [ -e "${emergency}" ]; then
+            rm -f "${emergency}"
+            sed -i '/^kind=emergency/d; /^emergency=/d' "${reason_file}" 2>/dev/null || true
+            grep -q '^kind=' "${reason_file}" 2>/dev/null || rm -f "${reason_file}"
+            note "the emergency fallback ends: ${2:-}"
+        fi
+        [ "$(cat "${record}" 2>/dev/null)" = "$1" ] && exit 0
+        login_default "${file}" || exit 0
+        echo "$1" > "${record}"
+        note "the login screen starts the $1 session: ${2:-}"
+        ;;
+    emergency)
+        case "${2:-}" in
+            no-acceleration|wayland-failed) ;;
+            *) echo "usage: graphics-session emergency no-acceleration|wayland-failed" >&2; exit 2 ;;
+        esac
+        # Only while NVIDIA's 470 driver does not choose X11 already.
+        [ "$(cat "${record}" 2>/dev/null)" = x11 ] && exit 0
+        login_default "${x11_session}" || { note "emergency ($2): there is no X11 session to fall back to"; exit 1; }
+        fingerprint > "${emergency}"
+        echo "$2" >> "${emergency}"
+        name="$(gpu_name)"
+        mkdir -p "$(dirname "${reason_file}")"
+        printf 'gpu=%s\nkind=emergency\nemergency=%s\n' "${name}" "$2" > "${reason_file}"
+        echo emergency > "${record}"
+        note "emergency fallback ($2): the login screen starts the X11 session; $(head -n1 "${emergency}")"
+        ;;
+    check)
+        [ -e "${emergency}" ] || exit 0
+        then_="$(head -n1 "${emergency}")"
+        now="$(fingerprint)"
+        if [ "${then_}" != "${now}" ]; then
+            rm -f "${record}"
+            "$0" wayland "the graphics changed since the fallback (${now})"
+        fi
+        ;;
+    *)
+        echo "usage: graphics-session x11|wayland REASON | check | emergency KIND" >&2
+        exit 2
+        ;;
+esac
+exit 0

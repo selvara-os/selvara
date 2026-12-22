@@ -1,0 +1,96 @@
+# Translations of @DISTRO_BRAND@ Files (the patches in debian/patches).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Machine translation, to be reviewed.
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-files\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 Files"
+msgstr "%1 Bestanden"
+
+msgid "Based on Dolphin, the file manager of the KDE community."
+msgstr "Gebaseerd op Dolphin, het bestandsbeheer van de KDE-gemeenschap."
+
+msgid "Files is running as an administrator. Be careful: changes here can affect the whole system."
+msgstr "Bestanden draait als beheerder. Let op: wijzigingen hier kunnen het hele systeem raken."
+
+msgid "Files does not show web pages, so the page was opened in the web browser."
+msgstr "Bestanden toont geen webpagina's, dus de pagina is in de webbrowser geopend."
+
+msgid "Files cannot show this location, so it was opened with its default app."
+msgstr "Bestanden kan deze locatie niet tonen, dus ze is met de standaardapp geopend."
+
+msgid "Files must be restarted to apply the updated version control settings."
+msgstr "Bestanden moet opnieuw starten om de nieuwe instellingen voor versiebeheer toe te passen."
+
+msgid "Files saves the display style inside each folder you change. Where that is not possible, it creates a hidden .directory file instead."
+msgstr "Bestanden bewaart de weergave in elke map die je aanpast. Waar dat niet kan, maakt het in plaats daarvan een verborgen .directory-bestand."
+
+msgid "<para>Creating <emphasis>previews</emphasis> for folders on other computers uses a lot of network data.</para><para>Turn this off if browsing those folders in Files is slow or your connection is metered.</para>"
+msgstr "<para>Het maken van <emphasis>voorbeelden</emphasis> voor mappen op andere computers kost veel netwerkdata.</para><para>Zet dit uit als bladeren door die mappen in Bestanden traag is of als je verbinding een datalimiet heeft.</para>"
+
+msgid "<para>Use your administrator rights in Files:<numberedlist><numbereditem>Navigate to the file or folder you want to change.</numbereditem><numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>"
+msgstr "<para>Gebruik je beheerdersrechten in Bestanden:<numberedlist><numbereditem>Ga naar het bestand of de map die je wilt wijzigen.</numbereditem><numbereditem>Activeer de actie \"%1\" onder <interface>Menu|Meer|Beeld</interface> of <interface>Menubalk|Beeld</interface>.<nl/>Standaardsneltoets: <shortcut>%2</shortcut></numbereditem><numbereditem>Na toestemming kun je bestanden als beheerder beheren.</numbereditem></numberedlist></para>"
+
+msgid "Open a new Files window"
+msgstr "Een nieuw Bestanden-venster openen"
+
+msgid "Keep a single Files window, opening new folders in tabs"
+msgstr "Eén Bestanden-venster houden en nieuwe mappen in tabbladen openen"
+
+msgid "Ask for confirmation in Files when:"
+msgstr "Om bevestiging vragen in Bestanden bij:"
+
+msgid "Favorites"
+msgstr "Favorieten"
+
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgid "Documents"
+msgstr "Documenten"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgid "Music"
+msgstr "Muziek"
+
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 byte"
+msgstr[1] "%1 bytes"
+
+msgid "Locations"
+msgstr "Locaties"
+
+msgid "Quick Look"
+msgstr "Snelle weergave"
+
+msgid "Show the selected file without opening it"
+msgstr "Het geselecteerde bestand tonen zonder het te openen"
+
+msgid "Quick Look is not installed. You can add it from the Store."
+msgstr "Snelle weergave is niet geïnstalleerd. U kunt het toevoegen via de Store."
+
+msgid "Quick Look shows files on this computer. To see this one, open it."
+msgstr "Snelle weergave toont bestanden op deze computer. Open dit bestand om het te zien."
+
+msgid "Show Home on the desktop"
+msgstr "Thuismap op het bureaublad tonen"
+
+msgid "Show the Trash on the desktop"
+msgstr "Prullenbak op het bureaublad tonen"
+
+msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
+msgstr "Schijven en USB-sticks staan op het bureaublad als ze aan zijn gezet in Instellingen > Achtergrond."
+

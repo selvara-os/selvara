@@ -1,0 +1,7 @@
+@DISTRO_ID@-quicklook (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * First version of Quick Look for @DISTRO_BRAND@ Files.
+  * The panel is the QML module org.@DISTRO_ID@.quicklook, which Files shows
+    inside its own window; the program stays for the desktop.
+
+ -- @DISTRO_MAINTAINER@  Tue, 17 Nov 2026 13:00:00 +0100

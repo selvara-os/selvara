@@ -1,0 +1,5 @@
+# Installed by @DISTRO_ID@-base. Plasma user feedback (telemetry to
+# telemetry.kde.org) is off and locked: plasmashell reads this key from
+# PlasmaUserFeedback [Global] FeedbackLevel, 0 is KUserFeedback NoTelemetry.
+[Global]
+FeedbackLevel[$i]=0

@@ -1,0 +1,25 @@
+Source: @DISTRO_ID@-artwork
+Section: graphics
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: debhelper-compat (= 13), fonts-inter, grub-common, librsvg2-bin, python3, python3-pil
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-artwork
+Architecture: all
+Depends: @DISTRO_ID@-design, @DISTRO_ID@-icons, plasma-workspace, python3, qt-style-kvantum, ${misc:Depends}
+Provides: sddm-theme
+Description: @DISTRO_NAME@ logo, wallpapers, cursors and themes
+ Artwork of the @DISTRO_NAME@ desktop:
+  * the former default avatar, retained for migrating existing profiles;
+  * the @DISTRO_NAME@ logo as a scalable and fixed-size icon
+    (@DISTRO_ID@-logo), referenced by os-release, and a monochrome
+    variant for small sizes (@DISTRO_ID@-logo-symbolic);
+  * six @DISTRO_NAME@ wallpapers (Nucleo, Vetro, Colline, Dendro, Aurora
+    and Grafite, the default) as KDE wallpaper packages with a light and a
+    dark variant each, and three solid colours (Ardesia, Notte, Nebbia);
+  * the @DISTRO_NAME@ Dark (default) and Light global themes and colour
+    schemes; the global themes set the colour scheme, the WhiteSur icons, the @DISTRO_NAME@ cursors and the Grafite wallpaper;
+  * two cursor themes in the macOS Sierra style, with and without
+    shadow; the shadow theme is the default pointer.

@@ -1,0 +1,69 @@
+# Installed by @DISTRO_ID@-base (ADR-0255): default apps. The browser is set
+# in mimeapps.list by the image and the installer (ADR-0206).
+[Default Applications]
+# ISO images are read-only archives in Ark; opening them must never select a
+# disk-writing utility. The x-iso9660-image and x-cd-image names are MIME aliases.
+application/vnd.efi.iso=org.kde.ark.desktop
+video/mp4=vlc.desktop
+video/x-matroska=vlc.desktop
+video/webm=vlc.desktop
+video/x-msvideo=vlc.desktop
+video/quicktime=vlc.desktop
+video/mpeg=vlc.desktop
+video/ogg=vlc.desktop
+video/x-flv=vlc.desktop
+video/3gpp=vlc.desktop
+audio/mpeg=org.kde.elisa.desktop
+audio/flac=org.kde.elisa.desktop
+audio/ogg=org.kde.elisa.desktop
+audio/x-wav=org.kde.elisa.desktop
+audio/mp4=org.kde.elisa.desktop
+audio/aac=org.kde.elisa.desktop
+audio/x-flac=org.kde.elisa.desktop
+audio/x-opus+ogg=org.kde.elisa.desktop
+text/plain=@DISTRO_ID@-text-editor.desktop
+text/markdown=@DISTRO_ID@-text-editor.desktop
+text/x-log=@DISTRO_ID@-text-editor.desktop
+application/json=@DISTRO_ID@-text-editor.desktop
+text/x-shellscript=@DISTRO_ID@-text-editor.desktop
+text/x-python=@DISTRO_ID@-text-editor.desktop
+image/png=@DISTRO_ID@-preview.desktop
+image/jpeg=@DISTRO_ID@-preview.desktop
+image/webp=@DISTRO_ID@-preview.desktop
+image/gif=@DISTRO_ID@-preview.desktop
+image/bmp=@DISTRO_ID@-preview.desktop
+image/tiff=@DISTRO_ID@-preview.desktop
+image/heif=@DISTRO_ID@-preview.desktop
+image/avif=@DISTRO_ID@-preview.desktop
+application/pdf=@DISTRO_ID@-preview.desktop
+# AppStream links (Search's results from the Store) open the Store on
+# the app's page (ADR-0374).
+x-scheme-handler/appstream=@DISTRO_ID@-store.desktop
+# Windows programs open with Wine through our own question (ADR-0351).
+application/x-@DISTRO_ID@-windows-program=@DISTRO_ID@-windows-app.desktop
+application/x-ms-dos-executable=@DISTRO_ID@-windows-app.desktop
+application/x-msdos-program=@DISTRO_ID@-windows-app.desktop
+application/x-msdownload=@DISTRO_ID@-windows-app.desktop
+application/vnd.microsoft.portable-executable=@DISTRO_ID@-windows-app.desktop
+application/x-msi=@DISTRO_ID@-windows-app.desktop
+application/x-ms-installer=@DISTRO_ID@-windows-app.desktop
+# Files that install an app open the question of the Store (a .deb, an
+# AppImage, a .flatpakref or .flatpak, archives, files made for other
+# kinds of Linux).
+application/vnd.debian.binary-package=@DISTRO_ID@-install-file.desktop
+application/x-debian-package=@DISTRO_ID@-install-file.desktop
+application/x-@DISTRO_ID@-appimage=@DISTRO_ID@-install-file.desktop
+application/vnd.appimage=@DISTRO_ID@-install-file.desktop
+application/x-iso9660-appimage=@DISTRO_ID@-install-file.desktop
+application/vnd.flatpak.ref=@DISTRO_ID@-install-file.desktop
+application/vnd.flatpak=@DISTRO_ID@-install-file.desktop
+application/x-rpm=@DISTRO_ID@-install-file.desktop
+application/x-redhat-package-manager=@DISTRO_ID@-install-file.desktop
+application/gzip=@DISTRO_ID@-install-file.desktop
+application/x-compressed-tar=@DISTRO_ID@-install-file.desktop
+application/x-xz-compressed-tar=@DISTRO_ID@-install-file.desktop
+application/x-bzip-compressed-tar=@DISTRO_ID@-install-file.desktop
+application/x-bzip2-compressed-tar=@DISTRO_ID@-install-file.desktop
+application/x-zstd-compressed-tar=@DISTRO_ID@-install-file.desktop
+application/zip=@DISTRO_ID@-install-file.desktop
+application/x-tar=@DISTRO_ID@-install-file.desktop

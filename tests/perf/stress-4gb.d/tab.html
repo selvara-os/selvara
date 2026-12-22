@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stress tab</title>
+<style>
+  body { font: 14px sans-serif; margin: 1em; }
+  #bar { height: 8px; width: 40%; background: linear-gradient(90deg, #36a, #6c9); animation: slide 3s linear infinite alternate; }
+  @keyframes slide { to { width: 90%; } }
+</style>
+<h3 id="t"></h3>
+<div id="bar"></div>
+<pre id="log"></pre>
+<div id="dom"></div>
+<canvas id="c" hidden></canvas>
+<script>
+// One ordinary page of a busy browser: a memory footprint of the size given
+// by ?mb=, a few thousand DOM nodes or a large bitmap depending on ?id=, and a
+// timer that keeps changing the page (background timers run at 1 Hz).
+const q = new URLSearchParams(location.search);
+const id = Number(q.get("id") || 0), mb = Number(q.get("mb") || 80);
+document.getElementById("t").textContent = "Stress tab " + id + ", " + mb + " MB";
+document.title = "Stress tab " + id;
+const kept = [];
+const chunk = new Uint8Array(65536);
+for (let done = 0; done < mb * 1048576; done += chunk.length) {
+  crypto.getRandomValues(chunk);       // incompressible, so swap cannot hide it
+  kept.push(chunk.slice());
+}
+if (id % 3 === 0) {
+  const dom = document.getElementById("dom");
+  for (let i = 0; i < 6000; ++i) {
+    const p = document.createElement("p");
+    p.textContent = "Row " + i + " " + Math.random().toString(36).repeat(4);
+    dom.appendChild(p);
+  }
+} else if (id % 3 === 1) {
+  const c = document.getElementById("c");
+  c.width = c.height = 2048;
+  const g = c.getContext("2d");
+  g.fillStyle = "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
+  g.fillRect(0, 0, 2048, 2048);
+}
+let n = 0;
+setInterval(() => {
+  document.getElementById("log").textContent = "tick " + (++n) + " " + kept.length + " blocks";
+}, 1000);
+</script>

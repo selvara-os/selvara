@@ -1,0 +1,43 @@
+# Texts of the update screen of the boot splash (ADR-0381).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+
+msgid "Installing update."
+msgstr "Installazione dell'aggiornamento."
+
+msgid "Installing update. About 1 minute remaining."
+msgstr "Installazione dell'aggiornamento. Manca circa 1 minuto."
+
+#. %1 is a number of minutes, always 2 or more.
+msgid "Installing update. About %1 minutes remaining."
+msgstr "Installazione dell'aggiornamento. Mancano circa %1 minuti."
+
+msgid "Don't turn off your computer."
+msgstr "Non spegnere il computer."
+
+msgid "The update couldn't be installed. Your computer wasn't changed. We'll try again later."
+msgstr "Non è stato possibile installare l'aggiornamento. Il computer non è stato modificato. Riproveremo più tardi."
+
+msgid "The update couldn't be installed. We'll try again later."
+msgstr "Non è stato possibile installare l'aggiornamento. Riproveremo più tardi."
+
+msgid "The update would have removed parts of the system, so it wasn't installed. Your computer wasn't changed."
+msgstr "L'aggiornamento avrebbe tolto parti del sistema, quindi non è stato installato. Il computer non è stato modificato."
+
+msgid "There wasn't enough free space to install the update. Remove some files or apps; it will try again later."
+msgstr "Non c'era abbastanza spazio libero per installare l'aggiornamento. Elimina qualche file o app: riproverà più tardi."
+
+msgid "Some parts of the update were missing or damaged. They will be downloaded again before the next try."
+msgstr "Alcune parti dell'aggiornamento mancavano o erano danneggiate. Verranno scaricate di nuovo prima del prossimo tentativo."
+
+msgid "The installation stopped with an error. It will try again later."
+msgstr "L'installazione si è fermata per un errore. Riproverà più tardi."
+
+msgid "Restart the computer; if something doesn't work, choose the Ring from before the update at startup."
+msgstr "Riavvia il computer; se qualcosa non funziona, all'avvio scegli il Ring di prima dell'aggiornamento."

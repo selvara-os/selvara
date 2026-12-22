@@ -1,0 +1,12 @@
+[Unit]
+Description=Check the graphics driver
+After=systemd-modules-load.service systemd-udev-trigger.service
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/graphics-boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

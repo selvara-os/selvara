@@ -1,0 +1,5 @@
+@DISTRO_ID@-store (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * First version of the @DISTRO_BRAND@ Store.
+
+ -- @DISTRO_MAINTAINER@  Sat, 14 Nov 2026 12:00:00 +0100

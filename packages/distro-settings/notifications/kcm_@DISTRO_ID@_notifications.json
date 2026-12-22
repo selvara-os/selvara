@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "Which applications can notify you, and when Do Not Disturb turns on",
+        "Description[it]": "Quali applicazioni possono avvisarti, e quando si attiva Non disturbare",
+        "Icon": "preferences-system-notifications",
+        "Name": "Notifications",
+        "Name[it]": "Notifiche"
+    },
+    "X-KDE-Keywords": "notifications,do not disturb,schedule,silent,block,lock screen,applications,alerts",
+    "X-KDE-Keywords[it]": "notifiche,non disturbare,orari,silenzioso,blocca,schermata di blocco,applicazioni,avvisi",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 1
+}

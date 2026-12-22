@@ -1,0 +1,43 @@
+Source: @DISTRO_ID@-design
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               libkf6config-dev (>= 6.10),
+               libkf6windowsystem-dev (>= 6.10),
+               libegl1,
+               libgl1,
+               python3,
+               qt6-base-dev (>= 6.8),
+               qt6-base-private-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8),
+               qt6-declarative-private-dev (>= 6.8),
+               qt6-shadertools-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-design
+Architecture: any
+Multi-Arch: same
+# The date the set of tokens last grew. A component that reads a newer
+# token depends on at least that date, so APT never leaves it beside an
+# older design module (a missing token gave the shell a 0 px surface and
+# KWin ended it; Nightly 3). Raise it with every token a component needs.
+Provides: @DISTRO_ID@-design-tokens (= 20261126)
+Depends: @DISTRO_ID@-fonts,
+         fonts-inter,
+         gsettings-desktop-schemas,
+         libglib2.0-bin,
+         qml6-module-org-kde-desktop,
+         qml6-module-org-kde-kirigami,
+         qml6-module-org-kde-kquickcontrols,
+         qml6-module-qtquick,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: @DISTRO_NAME@ design tokens
+ The QML module org.@DISTRO_ID@.design shared by every @DISTRO_NAME@
+ component: colours for the dark and light themes, sizes, corner radii,
+ spacing, shadows, typography and motion, and the appearance settings
+ they follow (animation level), read from @DISTRO_ID@rc.

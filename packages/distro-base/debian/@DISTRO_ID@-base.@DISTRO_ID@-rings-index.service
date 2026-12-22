@@ -1,0 +1,16 @@
+[Unit]
+Description=Show the rings of the system to the session
+Documentation=file:/usr/libexec/@DISTRO_ID@/rings
+ConditionPathIsMountPoint=/.snapshots
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/rings index
+Nice=10
+IOSchedulingClass=idle
+# Only spare CPU time: the session stays smooth while it runs (ADR-0172).
+CPUWeight=idle
+
+[Install]
+WantedBy=multi-user.target

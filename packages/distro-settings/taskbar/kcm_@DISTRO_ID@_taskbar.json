@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "Where the taskbar stands, how it looks and behaves, and how the application launcher opens",
+        "Description[it]": "Dove sta la barra delle applicazioni, come appare e si comporta, e come si apre il launcher",
+        "Icon": "preferences-desktop",
+        "Name": "Taskbar",
+        "Name[it]": "Barra delle applicazioni"
+    },
+    "X-KDE-Keywords": "taskbar,bar,position,bottom,top,left,right,start,menu,app menu,maximize,attach,size,magnification,minimize,hide,indicators,clock,battery,launcher,applications,full screen,panel,display",
+    "X-KDE-Keywords[it]": "barra delle applicazioni,barra,posizione,in basso,in alto,a sinistra,a destra,menu,menu app,ingrandisci,aggancia,dimensione,ingrandimento,riduci,nascondi,indicatori,orologio,batteria,launcher,applicazioni,schermo intero,pannello,schermo",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 2
+}

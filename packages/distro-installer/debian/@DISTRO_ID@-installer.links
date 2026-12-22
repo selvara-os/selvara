@@ -1,0 +1,2 @@
+usr/share/icons/hicolor/128x128/apps/@DISTRO_ID@-logo.png usr/share/calamares/branding/@DISTRO_ID@/logo.png
+usr/share/wallpapers/@DISTRO_ID@-grafite/contents/images_dark/1920x1080.jpg usr/share/calamares/branding/@DISTRO_ID@/welcome.jpg

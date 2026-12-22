@@ -1,0 +1,502 @@
+# Italian translation of kcm_@DISTRO_ID@_storage.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_storage\n"
+"PO-Revision-Date: 2026-11-13 01:51+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The system disk cannot be changed from here."
+msgstr "Il disco di sistema non si può modificare da qui."
+
+msgctxt "@info"
+msgid "Nothing on this drive is in use."
+msgstr "Niente su questa unità è in uso."
+
+msgctxt "@info"
+msgid "The drive is no longer in use. It can be taken out."
+msgstr "L'unità non è più in uso. Si può rimuovere."
+
+msgctxt "@info"
+msgid "This drive cannot be taken out from here."
+msgstr "Questa unità non si può rimuovere da qui."
+
+msgctxt "@info"
+msgid "The drive was taken out. It is safe to unplug it."
+msgstr "L'unità è stata rimossa. Si può scollegare in sicurezza."
+
+msgctxt "@info"
+msgid "Not available: this is a virtual disk, it has no health data of its own."
+msgstr "Non disponibile: è un disco virtuale e non ha dati di salute propri."
+
+msgctxt "@info"
+msgid "Not available: the health check is not installed."
+msgstr "Non disponibile: il controllo dello stato di salute non è installato."
+
+msgctxt "@info"
+msgid "The health check was not allowed, so nothing was read."
+msgstr "Il controllo dello stato di salute non è stato autorizzato, quindi non è stato letto nulla."
+
+msgctxt "@info"
+msgid "Not available: smartctl is not installed or this drive reports no health data."
+msgstr "Non disponibile: smartctl non è installato o l'unità non fornisce dati di salute."
+
+msgctxt "@info"
+msgid "Not available: this drive reports no health data."
+msgstr "Non disponibile: questa unità non fornisce dati di salute."
+
+msgctxt "@info:progress %1 is an app name"
+msgid "Removing %1…"
+msgstr "Rimozione di %1…"
+
+msgctxt "@info %1 is an app name"
+msgid "%1 was removed."
+msgstr "%1 è stata rimossa."
+
+msgctxt "@info %1 is an app name, %2 the reason"
+msgid "%1 could not be removed: %2"
+msgstr "Non è stato possibile rimuovere %1: %2"
+
+msgctxt "@info"
+msgid "it was not allowed."
+msgstr "non è stato autorizzato."
+
+msgctxt "@info"
+msgid "it could not be moved to the trash."
+msgstr "non è stato possibile spostarla nel cestino."
+
+msgctxt "@info %1 is an app name"
+msgid "The cache of %1 was cleared."
+msgstr "La cache di %1 è stata svuotata."
+
+msgctxt "@info %1 is an app name"
+msgid "Some files of the cache of %1 could not be removed."
+msgstr "Alcuni file della cache di %1 non si sono potuti rimuovere."
+
+msgctxt "@info"
+msgid "The trash is empty."
+msgstr "Il cestino è vuoto."
+
+msgctxt "@info"
+msgid "Some files in the trash could not be removed."
+msgstr "Alcuni file nel cestino non si sono potuti rimuovere."
+
+msgctxt "@info"
+msgid "The caches of your apps were cleared. They are made again when needed."
+msgstr "Le cache delle tue app sono state svuotate. Vengono ricreate quando servono."
+
+msgctxt "@info"
+msgid "Some cache files could not be removed."
+msgstr "Alcuni file della cache non si sono potuti rimuovere."
+
+msgctxt "@info %1 is the reason"
+msgid "The list of drives could not be read: %1"
+msgstr "Non è stato possibile leggere l'elenco delle unità: %1"
+
+msgctxt "@label storage category"
+msgid "Apps"
+msgstr "App"
+
+msgctxt "@label storage category"
+msgid "Documents"
+msgstr "Documenti"
+
+msgctxt "@label storage category"
+msgid "Pictures"
+msgstr "Immagini"
+
+msgctxt "@label storage category"
+msgid "Music"
+msgstr "Musica"
+
+msgctxt "@label storage category"
+msgid "Videos"
+msgstr "Video"
+
+msgctxt "@label storage category"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "@label storage category"
+msgid "Other"
+msgstr "Altro"
+
+msgctxt "@label"
+msgid "Trash"
+msgstr "Cestino"
+
+msgctxt "@info"
+msgid "Files you deleted and can still bring back."
+msgstr "File che hai eliminato e che puoi ancora recuperare."
+
+msgctxt "@action:button"
+msgid "Empty trash"
+msgstr "Svuota il cestino"
+
+msgctxt "@label"
+msgid "App caches"
+msgstr "Cache delle app"
+
+msgctxt "@info"
+msgid "Temporary files your apps made to open faster. They are made again when needed."
+msgstr "File temporanei creati dalle tue app per aprirsi più in fretta. Vengono ricreati quando servono."
+
+msgctxt "@action:button"
+msgid "Clear caches"
+msgstr "Svuota le cache"
+
+msgctxt "@info %1 is the app size, %2 data, %3 cache"
+msgid "App %1 · data %2 · cache %3"
+msgstr "App %1 · dati %2 · cache %3"
+
+msgctxt "@info %1 is the app size"
+msgid "App %1"
+msgstr "App %1"
+
+msgctxt "@label kind of install"
+msgid "AppImage"
+msgstr "AppImage"
+
+msgctxt "@info"
+msgid "Health check: passed."
+msgstr "Controllo di salute: superato."
+
+msgctxt "@info %1 is a result word"
+msgid "Health check: %1."
+msgstr "Controllo di salute: %1."
+
+msgctxt "@info"
+msgid "no result"
+msgstr "nessun risultato"
+
+msgctxt "@info %1 is a number"
+msgid "Temperature: %1 °C"
+msgstr "Temperatura: %1 °C"
+
+msgctxt "@info %1 is a number"
+msgid "Powered on for %1 hours"
+msgstr "Acceso per %1 ore"
+
+msgctxt "@info %1 is a percentage"
+msgid "Wear: %1%"
+msgstr "Usura: %1%"
+
+msgctxt "@info %1 is a number"
+msgid "Bad sectors moved: %1"
+msgstr "Settori danneggiati spostati: %1"
+
+msgctxt "@title:group"
+msgid "Drives"
+msgstr "Unità"
+
+msgctxt "@info:progress"
+msgid "Looking for drives"
+msgstr "Ricerca delle unità"
+
+msgctxt "@info"
+msgid "System disk, read-only here"
+msgstr "Disco di sistema, in sola lettura qui"
+
+msgctxt "@info %1 used, %2 total"
+msgid "%1 used of %2"
+msgstr "%1 usati su %2"
+
+msgctxt "@action:button"
+msgid "Open in Files"
+msgstr "Apri in File"
+
+msgctxt "@action:button"
+msgid "Eject"
+msgstr "Espelli"
+
+msgctxt "@action:button"
+msgid "Safely remove"
+msgstr "Rimuovi in sicurezza"
+
+msgctxt "@action:button"
+msgid "Hide details"
+msgstr "Nascondi i dettagli"
+
+msgctxt "@action:button"
+msgid "Details"
+msgstr "Dettagli"
+
+msgctxt "@info:progress"
+msgid "Working"
+msgstr "Operazione in corso"
+
+msgctxt "@info"
+msgid "not in use"
+msgstr "non in uso"
+
+msgctxt "@title:group"
+msgid "What uses the space on the system disk"
+msgstr "Cosa occupa spazio sul disco di sistema"
+
+msgctxt "@info"
+msgid "Sizes are worked out in the background and may take a little while."
+msgstr "Le dimensioni vengono calcolate in background e possono richiedere un po' di tempo."
+
+msgctxt "@info:progress"
+msgid "Working out sizes"
+msgstr "Calcolo delle dimensioni"
+
+msgctxt "@title:group"
+msgid "Cleanup"
+msgstr "Pulizia"
+
+msgctxt "@info:progress"
+msgid "Listing apps"
+msgstr "Elenco delle app"
+
+msgctxt "@action:button"
+msgid "Clear cache"
+msgstr "Svuota la cache"
+
+msgctxt "@action:button"
+msgid "Uninstall"
+msgstr "Disinstalla"
+
+msgctxt "@info %1 is a number"
+msgid "it would also remove %1 other apps that need it."
+msgstr "rimuoverebbe anche altre %1 app che ne hanno bisogno."
+
+msgctxt "@info %1 is an app name"
+msgid "%1 keeps no cache of its own."
+msgstr "%1 non tiene una cache propria."
+
+msgctxt "@label where an app comes from"
+msgid "From another source"
+msgstr "Da un'altra fonte"
+
+msgctxt "@label where an app comes from"
+msgid "From Flathub"
+msgstr "Da Flathub"
+
+msgctxt "@info %1 is the name of a source of apps"
+msgid "From %1"
+msgstr "Da %1"
+
+msgctxt "@info where an app is installed"
+msgid "all users"
+msgstr "tutti gli utenti"
+
+msgctxt "@info where an app is installed"
+msgid "this user"
+msgstr "questo utente"
+
+msgctxt "@label kind of app"
+msgid "Store app"
+msgstr "App dello Store"
+
+msgctxt "@label kind of app"
+msgid "System app"
+msgstr "App di sistema"
+
+msgctxt "@label kind of app"
+msgid "AppImage"
+msgstr "AppImage"
+
+msgctxt "@label kind of app"
+msgid "App in a folder"
+msgstr "App in una cartella"
+
+msgctxt "@info where an app is installed"
+msgid "in your home folder"
+msgstr "nella tua cartella personale"
+
+msgctxt "@info why an app cannot be removed"
+msgid "This is part of the system and cannot be removed from here."
+msgstr "Fa parte del sistema e non si può rimuovere da qui."
+
+msgctxt "@info why an app cannot be removed"
+msgid "Removing apps needs the helper that asks for permission, and it is not installed."
+msgstr "Per rimuovere le app serve lo strumento che chiede il permesso, e non è installato."
+
+msgctxt "@info why there is no cache to clear"
+msgid "This app keeps no cache of its own."
+msgstr "Questa app non tiene una cache propria."
+
+msgctxt "@action:button"
+msgid "Disconnect"
+msgstr "Scollega"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@info"
+msgid "Each size includes the app itself, its data and its cache. In the list you can search the apps of this computer, clear a cache, or remove an app."
+msgstr "Ogni dimensione comprende l'app stessa, i suoi dati e la sua cache. Nell'elenco puoi cercare le app di questo computer, svuotare una cache o rimuovere un'app."
+
+msgctxt "@info"
+msgid "Reading the apps…"
+msgstr "Lettura delle app…"
+
+msgctxt "@info"
+msgid "The largest first, with what each one takes and what can be done with it."
+msgstr "Dalla più grande, con quello che occupa e quello che si può fare."
+
+msgctxt "@action:button"
+msgid "Show all apps"
+msgstr "Mostra tutte le app"
+
+msgctxt "@action accessible name"
+msgid "Show all apps"
+msgstr "Mostra tutte le app"
+
+msgctxt "@info one app and the size of it"
+msgid "1 app, %1"
+msgstr "1 app, %1"
+
+msgctxt "@info %1 is the number of apps, %2 their total size"
+msgid "%1 apps, %2"
+msgstr "%1 app, %2"
+
+msgctxt "@title:window"
+msgid "Apps"
+msgstr "App"
+
+msgctxt "@title:group"
+msgid "Apps"
+msgstr "App"
+
+msgctxt "@label accessible name"
+msgid "Search apps"
+msgstr "Cerca tra le app"
+
+msgctxt "@info accessible name"
+msgid "Apps, the largest first"
+msgstr "App, dalla più grande"
+
+msgctxt "@info accessible row of an app: its name, its kind, its size"
+msgid "%1, %2, %3"
+msgstr "%1, %2, %3"
+
+msgctxt "@action accessible name %1 is an app name"
+msgid "Clear the cache of %1"
+msgstr "Svuota la cache di %1"
+
+msgctxt "@action accessible name %1 is an app name"
+msgid "Uninstall %1"
+msgstr "Disinstalla %1"
+
+msgctxt "@info"
+msgid "No app matches the search."
+msgstr "Nessuna app corrisponde alla ricerca."
+
+msgctxt "@title:window %1 is an app name"
+msgid "Uninstall %1?"
+msgstr "Disinstallare %1?"
+
+msgctxt "@title:window %1 is an app name"
+msgid "Clear the cache of %1?"
+msgstr "Svuotare la cache di %1?"
+
+msgctxt "@info %1 is a size"
+msgid "Its %1 of cache will be deleted. This cannot be undone."
+msgstr "La sua cache occupa %1 e verrà eliminata. Non si può annullare."
+
+msgctxt "@info"
+msgid "Its cache is empty right now. The folders below will be emptied."
+msgstr "La sua cache ora è vuota. Le cartelle qui sotto verranno svuotate."
+
+msgctxt "@info %1 is a size"
+msgid "It will be moved to the trash, where you can bring it back. Its %1 of files and settings go with it."
+msgstr "Verrà spostata nel cestino, da dove puoi recuperarla. Insieme a lei vanno %1 di file e impostazioni."
+
+msgctxt "@info %1 is a size"
+msgid "Its %1 of data will be deleted with it. This cannot be undone."
+msgstr "Insieme a lei verranno eliminati %1 di dati. Non si può annullare."
+
+msgctxt "@action:button"
+msgid "Format…"
+msgstr "Formatta…"
+
+msgctxt "@action accessible name %1 is the name of a drive"
+msgid "Format %1"
+msgstr "Formatta %1"
+
+msgctxt "@title:window %1 is the name of a drive"
+msgid "Format %1?"
+msgstr "Formattare %1?"
+
+msgctxt "@action:button"
+msgid "Erase and format"
+msgstr "Cancella e formatta"
+
+msgctxt "@info %1 is the drive's model, %2 its size"
+msgid "%1, %2. Every file on this drive will be deleted, and it will be empty when it is done. This cannot be undone."
+msgstr "%1, %2. Tutti i file di questa unità verranno cancellati e alla fine sarà vuota. Non si può annullare."
+
+msgctxt "@label"
+msgid "It will hold"
+msgstr "Conterrà"
+
+msgctxt "@item:inlistbox format file system"
+msgid "exFAT"
+msgstr "exFAT"
+
+msgctxt "@item:inlistbox format file system"
+msgid "ext4"
+msgstr "ext4"
+
+msgctxt "@label accessible name"
+msgid "File system the drive will hold"
+msgstr "Formato che conterrà l'unità"
+
+msgctxt "@info"
+msgid "Windows, macOS and this computer all read exFAT."
+msgstr "Windows, macOS e questo computer leggono tutti exFAT."
+
+msgctxt "@info"
+msgid "ext4 keeps the files together with what this computer needs: owners and permissions. Windows cannot read it."
+msgstr "ext4 tiene i file insieme a ciò che serve a questo computer: proprietari e permessi. Windows non lo legge."
+
+msgctxt "@info"
+msgid "That kind of file system is not offered here."
+msgstr "Questo tipo di formato non è disponibile qui."
+
+msgctxt "@info"
+msgid "This drive is no longer here."
+msgstr "Questa unità non c'è più."
+
+msgctxt "@info"
+msgid "This drive holds files the system needs, so it cannot be changed from here."
+msgstr "Questa unità contiene file che servono al sistema, quindi non si può modificare da qui."
+
+msgctxt "@info"
+msgid "A disc cannot be formatted from here."
+msgstr "Un disco non si può formattare da qui."
+
+msgctxt "@info"
+msgid "This drive has no partition to format from here."
+msgstr "Questa unità non ha una partizione da formattare da qui."
+
+msgctxt "@info:progress"
+msgid "Formatting the drive…"
+msgstr "Formattazione dell'unità…"
+
+msgctxt "@info"
+msgid "The drive was formatted. It is empty now."
+msgstr "L'unità è stata formattata. Ora è vuota."
+
+msgctxt "@info %1 is the reason"
+msgid "The drive could not be formatted: %1"
+msgstr "Non è stato possibile formattare l'unità: %1"
+
+msgctxt "@label a disc drive with no name"
+msgid "%1 drive"
+msgstr "Unità da %1"
+
+msgctxt "@label a disk with no name of its own, %1 is its size"
+msgid "%1 disk"
+msgstr "Disco da %1"

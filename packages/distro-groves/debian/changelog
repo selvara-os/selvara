@@ -1,0 +1,6 @@
+@DISTRO_ID@-groves (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * First version: the service that puts the apps of inactive Groves to
+    sleep with the cgroup freezer and wakes them (Groves phase 1).
+
+ -- @DISTRO_MAINTAINER@  Sun, 15 Nov 2026 08:00:00 +0100

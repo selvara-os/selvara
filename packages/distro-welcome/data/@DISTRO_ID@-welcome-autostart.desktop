@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Name[it]=Benvenuto
+Name[de]=Willkommen
+Name[es]=Bienvenida
+Name[fr]=Bienvenue
+Name[nl]=Welkom
+Exec=@DISTRO_ID@-welcome --first-run
+Icon=@DISTRO_ID@-welcome
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

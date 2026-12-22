@@ -1,0 +1,70 @@
+Source: @DISTRO_ID@-settings
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6dbusaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kcmutils-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               libkscreen-dev (>= 4:6.3.4),
+               libkf6service-dev (>= 6.10),
+               libkf6wallet-dev (>= 6.10) <pkg.selvara.assistant>,
+               libkf6windowsystem-dev (>= 6.10),
+               libpackagekitqt6-dev (>= 1.1),
+               libudev-dev,
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-settings
+Architecture: any
+Depends: @DISTRO_ID@-artwork,
+         packagekit,
+         @DISTRO_ID@-design,
+         @DISTRO_ID@-design-tokens (>= 20261126),
+         qml6-module-org-kde-kcmutils,
+         pkexec,
+         plasma-workspace,
+         plasma-workspace-data,
+         qml6-module-org-kde-kirigami,
+         qml6-module-org-kde-kquickcontrols,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         systemsettings,
+         xz-utils,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: @DISTRO_ID@-shell
+Description: @DISTRO_NAME@ System Settings modules
+ Modules of @DISTRO_NAME@ for System Settings:
+  * About @DISTRO_NAME@: the system name, version and hardware, and the
+    acknowledgements and licenses of every installed package;
+  * Wallpaper: the desktop picture, following the light or dark theme,
+    with the user's own photos;
+  * Appearance: light or dark, the tint of the translucent surfaces, reduced
+    transparency and the animation level;
+  * Keyboard shortcut scheme: Linux or macOS-style keys;
+  * Privacy: what can use the internet, network time and crash reports;
+  * Clipboard: the history of copied text and which applications are
+    never recorded;
+  * General: clicking, scrolling and pasting, also the start page;
+  * Search: the optional Ask mode with the user's own AI provider;
+  * Top Bar: processor load, memory use and temperature in the top bar;
+  * Pointer Style: the @DISTRO_NAME@ pointer or an optional third-party
+    pointer theme, downloaded only on request;
+  * Battery: Energy saver and the lid;
+  * Software Update: automatic security updates and the daily check;
+  * System Drivers: the drivers of the graphics cards and wireless
+    adapters, Secure Boot, and the NVIDIA driver that suits the card;
+  * Compatibility Mode: why the session runs on the older display system
+    and what that changes.

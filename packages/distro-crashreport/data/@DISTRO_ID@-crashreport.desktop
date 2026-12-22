@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Crash Reports
+Name[it]=Segnalazione crash
+Exec=@DISTRO_ID@-crashreport
+Icon=@DISTRO_ID@-crashreport
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

@@ -1,0 +1,627 @@
+# Dutch translation of @DISTRO_ID@-migration.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-migration\n"
+"PO-Revision-Date: 2026-11-16 08:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label name of a folder"
+msgid "Documents"
+msgstr "Documenten"
+
+msgctxt "@label name of a folder"
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgctxt "@label name of a folder"
+msgid "Music"
+msgstr "Muziek"
+
+msgctxt "@label name of a folder"
+msgid "Videos"
+msgstr "Video's"
+
+msgctxt "@label name of a folder"
+msgid "Downloads"
+msgstr "Downloads"
+
+msgctxt "@label name of a folder"
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgctxt "@label browser and profile name"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info disk name and size"
+msgid "On disk %1, %2"
+msgstr "Op schijf %1, %2"
+
+msgctxt "@info"
+msgid "The disks of this computer cannot be looked at right now."
+msgstr "De schijven van deze computer kunnen nu niet bekeken worden."
+
+msgctxt "@info"
+msgid "No other system was found on this computer."
+msgstr "Er is geen ander systeem gevonden op deze computer."
+
+msgctxt "@info"
+msgid "One disk is locked with a password. Unlock it in Disk Utility, then look again."
+msgid_plural "%1 disks are locked with a password. Unlock them in Disk Utility, then look again."
+msgstr[0] "Eén schijf is vergrendeld met een wachtwoord. Ontgrendel hem in Schijfhulpprogramma en zoek opnieuw."
+msgstr[1] "%1 schijven zijn vergrendeld met een wachtwoord. Ontgrendel ze in Schijfhulpprogramma en zoek opnieuw."
+
+msgctxt "@info number of files and their size"
+msgid "%1 file, %2"
+msgid_plural "%1 files, %2"
+msgstr[0] "%1 bestand, %2"
+msgstr[1] "%1 bestanden, %2"
+
+msgctxt "@info where an app comes from"
+msgid "From Flathub"
+msgstr "Van Flathub"
+
+msgctxt "@info where an app comes from"
+msgid "From the system's own app list"
+msgstr "Uit de applijst van het systeem"
+
+msgctxt "@label name of the folder that holds what was copied, %1 is the other system"
+msgid "Imported from %1"
+msgstr "Geïmporteerd van %1"
+
+msgctxt "@info list separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "@info summary line"
+msgid "Bring %1 bookmark of %2."
+msgid_plural "Bring %1 bookmarks of %2."
+msgstr[0] "%1 bladwijzer van %2 ophalen."
+msgstr[1] "%1 bladwijzers van %2 ophalen."
+
+msgctxt "@info summary line"
+msgid "Bring %1 saved password of %2."
+msgid_plural "Bring %1 saved passwords of %2."
+msgstr[0] "%1 opgeslagen wachtwoord van %2 ophalen."
+msgstr[1] "%1 opgeslagen wachtwoorden van %2 ophalen."
+
+msgctxt "@info summary line"
+msgid "Bring %1 extension of %2."
+msgid_plural "Bring %1 extensions of %2."
+msgstr[0] "%1 extensie van %2 ophalen."
+msgstr[1] "%1 extensies van %2 ophalen."
+
+msgctxt "@info summary line"
+msgid "Bring the saved Wi-Fi networks and their passwords. Your password is needed to read them."
+msgstr "De opgeslagen wifi-netwerken en hun wachtwoorden ophalen. Je wachtwoord is nodig om ze te lezen."
+
+msgctxt "@info summary line"
+msgid "Download and install %1 app. This uses the internet."
+msgid_plural "Download and install %1 apps. This uses the internet."
+msgstr[0] "%1 app downloaden en installeren. Hiervoor wordt internet gebruikt."
+msgstr[1] "%1 apps downloaden en installeren. Hiervoor wordt internet gebruikt."
+
+msgctxt "@info progress"
+msgid "Starting…"
+msgstr "Starten…"
+
+msgctxt "@info"
+msgid "Stopped. What was already copied stays where it is."
+msgstr "Gestopt. Wat al gekopieerd is, blijft waar het is."
+
+msgctxt "@info progress"
+msgid "Copying your files…"
+msgstr "Je bestanden worden gekopieerd…"
+
+msgctxt "@info"
+msgid "There is not enough free space on this computer for your files, so none were copied. Free some space and try again."
+msgstr "Er is niet genoeg vrije ruimte op deze computer voor je bestanden, dus er is niets gekopieerd. Maak ruimte vrij en probeer opnieuw."
+
+msgctxt "@info result, %2 is a folder name, %3 a size, %4 a place"
+msgid "%2: %1 file copied (%3) to %4."
+msgid_plural "%2: %1 files copied (%3) to %4."
+msgstr[0] "%2: %1 bestand gekopieerd (%3) naar %4."
+msgstr[1] "%2: %1 bestanden gekopieerd (%3) naar %4."
+
+msgctxt "@info"
+msgid "%2: %1 shortcut was left out."
+msgid_plural "%2: %1 shortcuts were left out."
+msgstr[0] "%2: %1 snelkoppeling is weggelaten."
+msgstr[1] "%2: %1 snelkoppelingen zijn weggelaten."
+
+msgctxt "@info"
+msgid "%2: %1 file could not be read and was left out."
+msgid_plural "%2: %1 files could not be read and were left out."
+msgstr[0] "%2: %1 bestand kon niet gelezen worden en is weggelaten."
+msgstr[1] "%2: %1 bestanden konden niet gelezen worden en zijn weggelaten."
+
+msgctxt "@info"
+msgid "The disk of this computer became full. The copy stopped."
+msgstr "De schijf van deze computer is vol. Het kopiëren is gestopt."
+
+msgctxt "@info progress"
+msgid "Bringing your browser data…"
+msgstr "Je browsergegevens worden opgehaald…"
+
+msgctxt "@info"
+msgid "your browser"
+msgstr "je browser"
+
+msgctxt "@info, %1 is a browser"
+msgid "%1 is open on this computer. Close it and import again; nothing was changed."
+msgstr "%1 is open op deze computer. Sluit het en importeer opnieuw; er is niets gewijzigd."
+
+msgctxt "@info"
+msgid "%1: no bookmarks were found to bring."
+msgstr "%1: er zijn geen bladwijzers gevonden om op te halen."
+
+msgctxt "@info"
+msgid "%2: %1 bookmark will appear in %3 the next time you open it."
+msgid_plural "%2: %1 bookmarks will appear in %3 the next time you open it."
+msgstr[0] "%2: %1 bladwijzer verschijnt in %3 de volgende keer dat je het opent."
+msgstr[1] "%2: %1 bladwijzers verschijnen in %3 de volgende keer dat je het opent."
+
+msgctxt "@info, %2 is a browser, %3 a browser, %4 a file"
+msgid "%2: %1 bookmark saved as a file: %4. In %3, open the bookmarks window and choose to import from a file."
+msgid_plural "%2: %1 bookmarks saved as a file: %4. In %3, open the bookmarks window and choose to import from a file."
+msgstr[0] "%2: %1 bladwijzer opgeslagen als bestand: %4. Open in %3 het bladwijzervenster en kies importeren uit een bestand."
+msgstr[1] "%2: %1 bladwijzers opgeslagen als bestand: %4. Open in %3 het bladwijzervenster en kies importeren uit een bestand."
+
+msgctxt "@info"
+msgid "%2: %1 saved password brought to %3."
+msgid_plural "%2: %1 saved passwords brought to %3."
+msgstr[0] "%2: %1 opgeslagen wachtwoord opgehaald naar %3."
+msgstr[1] "%2: %1 opgeslagen wachtwoorden opgehaald naar %3."
+
+msgctxt "@info"
+msgid "%1: the saved passwords stay locked with the login of the other system, so they cannot be brought. Your browser's own export can move them."
+msgstr "%1: de opgeslagen wachtwoorden blijven vergrendeld met de aanmelding van het andere systeem en kunnen niet worden opgehaald. De export van de browser zelf kan ze verplaatsen."
+
+msgctxt "@info"
+msgid "%1: %2 already has saved passwords, and bringing more would replace them, so they were left alone."
+msgstr "%1: %2 heeft al opgeslagen wachtwoorden en meer ophalen zou ze vervangen, dus ze zijn met rust gelaten."
+
+msgctxt "@info"
+msgid "%1: the saved passwords could not be brought."
+msgstr "%1: de opgeslagen wachtwoorden konden niet worden opgehaald."
+
+msgctxt "@info"
+msgid "%1: extensions of this browser do not work in %2, so they were not brought."
+msgstr "%1: extensies van deze browser werken niet in %2, dus ze zijn niet opgehaald."
+
+msgctxt "@info"
+msgid "%2: %1 extension brought. %3 may ask you to allow it."
+msgid_plural "%2: %1 extensions brought. %3 may ask you to allow each one."
+msgstr[0] "%2: %1 extensie opgehaald. %3 vraagt je mogelijk om haar toe te staan."
+msgstr[1] "%2: %1 extensies opgehaald. %3 vraagt je mogelijk om elke toe te staan."
+
+msgctxt "@info"
+msgid "No supported browser is installed here, so only the bookmarks files were saved."
+msgstr "Hier is geen ondersteunde browser geïnstalleerd, dus alleen de bladwijzerbestanden zijn opgeslagen."
+
+msgctxt "@info progress"
+msgid "Reading the saved Wi-Fi networks…"
+msgstr "Opgeslagen wifi-netwerken worden gelezen…"
+
+msgctxt "@info"
+msgid "The Wi-Fi networks could not be read."
+msgstr "De wifi-netwerken konden niet gelezen worden."
+
+msgctxt "@info"
+msgid "You did not allow reading the saved Wi-Fi networks, so none were brought."
+msgstr "Je hebt het lezen van de opgeslagen wifi-netwerken niet toegestaan, dus er is er geen opgehaald."
+
+msgctxt "@info"
+msgid "The saved Wi-Fi networks could not be read."
+msgstr "De opgeslagen wifi-netwerken konden niet gelezen worden."
+
+msgctxt "@info"
+msgid "The connection service is not running, so the Wi-Fi networks could not be added."
+msgstr "De verbindingsservice draait niet, dus de wifi-netwerken konden niet worden toegevoegd."
+
+msgctxt "@info %2 is a list of names"
+msgid "%1 Wi-Fi network brought: %2."
+msgid_plural "%1 Wi-Fi networks brought: %2."
+msgstr[0] "%1 wifi-netwerk opgehaald: %2."
+msgstr[1] "%1 wifi-netwerken opgehaald: %2."
+
+msgctxt "@info %1 is a list of names"
+msgid "Already known here and left as they are: %1."
+msgstr "Hier al bekend en ongewijzigd gelaten: %1."
+
+msgctxt "@info %1 is a list of names"
+msgid "Not brought, because they need an account or a setup this assistant cannot move: %1."
+msgstr "Niet opgehaald, omdat ze een account of instelling nodig hebben die deze assistent niet kan verplaatsen: %1."
+
+msgctxt "@info"
+msgid "No saved Wi-Fi networks were found."
+msgstr "Er zijn geen opgeslagen wifi-netwerken gevonden."
+
+msgctxt "@info %2 is a list of names"
+msgid "%1 app installed: %2."
+msgid_plural "%1 apps installed: %2."
+msgstr[0] "%1 app geïnstalleerd: %2."
+msgstr[1] "%1 apps geïnstalleerd: %2."
+
+msgctxt "@info %1 is a list of names"
+msgid "These apps could not be installed: %1. You can find them in the Store."
+msgstr "Deze apps konden niet worden geïnstalleerd: %1. Je vindt ze in de Store."
+
+msgctxt "@info progress, %1 is an app, %2 and %3 numbers"
+msgid "Installing %1 (%2 of %3)…"
+msgstr "%1 wordt geïnstalleerd (%2 van %3)…"
+
+msgctxt "@info progress"
+msgid "Installing apps…"
+msgstr "Apps worden geïnstalleerd…"
+
+msgctxt "@info"
+msgid "The apps could not be found. Check the connection and try again from the Store."
+msgstr "De apps zijn niet gevonden. Controleer de verbinding en probeer het opnieuw via de Store."
+
+msgctxt "@info"
+msgid "%1 app installed."
+msgid_plural "%1 apps installed."
+msgstr[0] "%1 app geïnstalleerd."
+msgstr[1] "%1 apps geïnstalleerd."
+
+msgctxt "@info"
+msgid "The apps could not be installed. You did not allow it, or there is no connection. You can find them in the Store."
+msgstr "De apps konden niet worden geïnstalleerd. Je hebt het niet toegestaan, of er is geen verbinding. Je vindt ze in de Store."
+
+msgctxt "@info"
+msgid "You did not allow reading this disk."
+msgstr "Je hebt het lezen van deze schijf niet toegestaan."
+
+msgctxt "@info"
+msgid "This disk could not be opened. It may be damaged or still in use by another system that was not shut down properly."
+msgstr "Deze schijf kon niet worden geopend. Hij is mogelijk beschadigd of nog in gebruik door een ander systeem dat niet goed is afgesloten."
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Migration Assistant"
+msgstr "@DISTRO_BRAND@ Migratieassistent"
+
+msgctxt "@info"
+msgid "Bring your files, browser data, Wi-Fi networks and apps from another system on this computer"
+msgstr "Haal bestanden, browsergegevens, wifi-netwerken en apps op van een ander systeem op deze computer"
+
+msgctxt "@title:window"
+msgid "Migration Assistant"
+msgstr "Migratieassistent"
+
+msgctxt "@title"
+msgid "Bring your things from another system"
+msgstr "Haal je spullen op van een ander systeem"
+
+msgctxt "@info"
+msgid "If this computer also has another Linux system on it, you can bring your files, browser data, Wi-Fi networks and apps here."
+msgstr "Als deze computer ook een ander Linux-systeem heeft, kun je je bestanden, browsergegevens, wifi-netwerken en apps hierheen halen."
+
+msgctxt "@label"
+msgid "The other system is never changed"
+msgstr "Het andere systeem wordt nooit gewijzigd"
+
+msgctxt "@info"
+msgid "It is only read. Nothing is moved, deleted or written there."
+msgstr "Het wordt alleen gelezen. Er wordt niets verplaatst, verwijderd of geschreven."
+
+msgctxt "@label"
+msgid "Everything stays on this computer"
+msgstr "Alles blijft op deze computer"
+
+msgctxt "@info"
+msgid "Nothing is sent anywhere. Only the apps you choose are downloaded, after you say so."
+msgstr "Er wordt niets ergens naartoe gestuurd. Alleen de apps die je kiest worden gedownload, nadat jij het zegt."
+
+msgctxt "@label"
+msgid "You choose what comes"
+msgstr "Jij kiest wat meekomt"
+
+msgctxt "@info"
+msgid "You see a summary before anything starts, and another when it ends."
+msgstr "Je ziet een overzicht voordat er iets begint, en nog een als het klaar is."
+
+msgctxt "@action:button"
+msgid "Look for Other Systems"
+msgstr "Zoeken naar andere systemen"
+
+msgctxt "@title"
+msgid "Looking at the disks…"
+msgstr "Schijven worden bekeken…"
+
+msgctxt "@info"
+msgid "You may be asked for your password, because the other disks are only opened for reading."
+msgstr "Mogelijk wordt je wachtwoord gevraagd, omdat de andere schijven alleen om te lezen worden geopend."
+
+msgctxt "@label accessible name"
+msgid "Looking at the disks"
+msgstr "Schijven worden bekeken"
+
+msgctxt "@title"
+msgid "Choose a system"
+msgstr "Kies een systeem"
+
+msgctxt "@title"
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+msgctxt "@info"
+msgid "The personal files of this system are on another disk that could not be found."
+msgstr "De persoonlijke bestanden van dit systeem staan op een andere schijf die niet gevonden is."
+
+msgctxt "@info"
+msgid "%1 account found"
+msgid_plural "%1 accounts found"
+msgstr[0] "%1 account gevonden"
+msgstr[1] "%1 accounts gevonden"
+
+msgctxt "@info"
+msgid "No personal files found"
+msgstr "Geen persoonlijke bestanden gevonden"
+
+msgctxt "@label"
+msgid "Bring things from"
+msgstr "Spullen ophalen van"
+
+msgctxt "@label accessible name"
+msgid "Account to bring things from"
+msgstr "Account om spullen van op te halen"
+
+msgctxt "@info"
+msgid "The files of this account are private and cannot be read from here."
+msgstr "De bestanden van dit account zijn privé en kunnen van hieruit niet gelezen worden."
+
+msgctxt "@action:button"
+msgid "Choose"
+msgstr "Kiezen"
+
+msgctxt "@action:button accessible name, %1 is a system"
+msgid "Choose %1"
+msgstr "%1 kiezen"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Terug"
+
+msgctxt "@action:button"
+msgid "Look Again"
+msgstr "Opnieuw zoeken"
+
+msgctxt "@title"
+msgid "What do you want to bring?"
+msgstr "Wat wil je ophalen?"
+
+msgctxt "@info, %1 is a system"
+msgid "From %1."
+msgstr "Van %1."
+
+msgctxt "@title:group"
+msgid "Files"
+msgstr "Bestanden"
+
+msgctxt "@info"
+msgid "Copies go into a folder named after the other system, inside each of your folders, so nothing of yours is replaced."
+msgstr "De kopieën komen in een map met de naam van het andere systeem, in elk van je mappen, zodat niets van jou wordt vervangen."
+
+msgctxt "@info"
+msgid "The saved passwords of this browser stay locked with the login of the other system, so they cannot be brought."
+msgstr "De opgeslagen wachtwoorden van deze browser blijven vergrendeld met de aanmelding van het andere systeem en kunnen niet worden opgehaald."
+
+msgctxt "@label"
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+msgctxt "@info"
+msgid "%1 bookmark"
+msgid_plural "%1 bookmarks"
+msgstr[0] "%1 bladwijzer"
+msgstr[1] "%1 bladwijzers"
+
+msgctxt "@label"
+msgid "Saved passwords"
+msgstr "Opgeslagen wachtwoorden"
+
+msgctxt "@info"
+msgid "%1 password. You will be asked to confirm."
+msgid_plural "%1 passwords. You will be asked to confirm."
+msgstr[0] "%1 wachtwoord. Je moet bevestigen."
+msgstr[1] "%1 wachtwoorden. Je moet bevestigen."
+
+msgctxt "@label"
+msgid "Extensions"
+msgstr "Extensies"
+
+msgctxt "@info"
+msgid "%1 extension"
+msgid_plural "%1 extensions"
+msgstr[0] "%1 extensie"
+msgstr[1] "%1 extensies"
+
+msgctxt "@info"
+msgid "Extensions of this browser do not work in the browser of this computer."
+msgstr "Extensies van deze browser werken niet in de browser van deze computer."
+
+msgctxt "@title:group"
+msgid "Wi-Fi networks"
+msgstr "Wifi-netwerken"
+
+msgctxt "@info"
+msgid "Networks with a password are added with that password. Your password is needed to read them."
+msgstr "Netwerken met een wachtwoord worden met dat wachtwoord toegevoegd. Je wachtwoord is nodig om ze te lezen."
+
+msgctxt "@label"
+msgid "Saved Wi-Fi networks and their passwords"
+msgstr "Opgeslagen wifi-netwerken en hun wachtwoorden"
+
+msgctxt "@title:group"
+msgid "Apps from Flathub"
+msgstr "Apps van Flathub"
+
+msgctxt "@info"
+msgid "These apps are downloaded from the internet when you start."
+msgstr "Deze apps worden bij het starten van internet gedownload."
+
+msgctxt "@title:group"
+msgid "Other apps"
+msgstr "Andere apps"
+
+msgctxt "@info, %1 is a list of apps"
+msgid "No version for this computer was found for: %1."
+msgstr "Er is geen versie voor deze computer gevonden voor: %1."
+
+msgctxt "@info"
+msgid "The list of apps of this system is in a form this assistant cannot read yet, so apps are not offered."
+msgstr "De applijst van dit systeem heeft een vorm die deze assistent nog niet kan lezen, dus er worden geen apps aangeboden."
+
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Doorgaan"
+
+msgctxt "@title"
+msgid "Ready to start"
+msgstr "Klaar om te beginnen"
+
+msgctxt "@info"
+msgid "Nothing is selected."
+msgstr "Er is niets geselecteerd."
+
+msgctxt "@info"
+msgid "This is what will happen. Nothing on the other system is changed."
+msgstr "Dit gaat er gebeuren. Op het andere systeem verandert niets."
+
+msgctxt "@option:check"
+msgid "I understand that saved passwords will be copied to this computer."
+msgstr "Ik begrijp dat opgeslagen wachtwoorden naar deze computer worden gekopieerd."
+
+msgctxt "@action:button"
+msgid "Start"
+msgstr "Starten"
+
+msgctxt "@title"
+msgid "Bringing your things…"
+msgstr "Je spullen worden opgehaald…"
+
+msgctxt "@label accessible name"
+msgid "Progress"
+msgstr "Voortgang"
+
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Stoppen"
+
+msgctxt "@title"
+msgid "All done"
+msgstr "Klaar"
+
+msgctxt "@info"
+msgid "This is what happened."
+msgstr "Dit is er gebeurd."
+
+msgctxt "@action:button"
+msgid "Bring More"
+msgstr "Meer ophalen"
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Klaar"
+
+msgctxt "@info:placeholder"
+msgid "Search files and folders"
+msgstr "Bestanden en mappen zoeken"
+
+msgctxt "@label accessible name"
+msgid "Search files and folders"
+msgstr "Bestanden en mappen zoeken"
+
+msgctxt "@option sort by name"
+msgid "Name"
+msgstr "Naam"
+
+msgctxt "@option sort by size"
+msgid "Size"
+msgstr "Grootte"
+
+msgctxt "@label accessible name"
+msgid "Sort by"
+msgstr "Sorteren op"
+
+msgctxt "@label accessible name"
+msgid "Files to bring"
+msgstr "Over te brengen bestanden"
+
+msgctxt "@info accessible"
+msgid "folder"
+msgstr "map"
+
+msgctxt "@info accessible"
+msgid "file"
+msgstr "bestand"
+
+msgctxt "@info size not known yet"
+msgid "…"
+msgstr "…"
+
+msgctxt "@info number of files in a folder"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 bestand"
+msgstr[1] "%1 bestanden"
+
+msgctxt "@info"
+msgid "Searching…"
+msgstr "Zoeken…"
+
+msgctxt "@info"
+msgid "Nothing found."
+msgstr "Niets gevonden."
+
+msgctxt "@info"
+msgid "No files found in this account."
+msgstr "Geen bestanden gevonden in dit account."
+
+msgctxt "@info"
+msgid "Only the first matches are shown. Type more of the name to narrow them down."
+msgstr "Alleen de eerste resultaten worden getoond. Typ meer van de naam om ze te verfijnen."
+
+msgctxt "@info"
+msgid "Nothing is chosen. Tick the files and folders you want to bring."
+msgstr "Er is niets gekozen. Vink de bestanden en mappen aan die u wilt overbrengen."
+
+msgctxt "@info"
+msgid "Adding up the sizes…"
+msgstr "Groottes worden opgeteld…"
+
+msgctxt "@info, %1 and %2 are sizes"
+msgid "Chosen: %1. Free on this computer: %2."
+msgstr "Gekozen: %1. Vrij op deze computer: %2."
+
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Selectie wissen"
+
+msgctxt "@info, %1 and %2 are sizes"
+msgid "There is not enough free space on this computer for this: %1 are needed and %2 are free. Choose fewer files, or free some space."
+msgstr "Er is niet genoeg vrije ruimte op deze computer: %1 is nodig en %2 is vrij. Kies minder bestanden of maak ruimte vrij."
+
+msgctxt "@info summary line, %2 is a size, %3 a folder name"
+msgid "Copy %1 selected file or folder (%2) into a folder called \"%3\" inside the folder it comes from."
+msgid_plural "Copy %1 selected files and folders (%2) into a folder called \"%3\" inside the folder they come from."
+msgstr[0] "%1 gekozen bestand of map (%2) kopiëren naar een map met de naam \"%3\" in de map waar het vandaan komt."
+msgstr[1] "%1 gekozen bestanden en mappen (%2) kopiëren naar een map met de naam \"%3\" in de map waar ze vandaan komen."
+
+msgctxt "@action:button accessible name, %1 is a folder"
+msgid "Close %1"
+msgstr "%1 sluiten"
+
+msgctxt "@action:button accessible name, %1 is a folder"
+msgid "Open %1"
+msgstr "%1 openen"

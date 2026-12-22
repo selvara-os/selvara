@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+type: "viewmodule"
+name: "@DISTRO_ID@-notice"
+interface: "qtplugin"
+load: "libcalamares_viewmodule_@DISTRO_ID@_notice.so"

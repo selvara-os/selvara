@@ -1,0 +1,10 @@
+# Installed by @DISTRO_ID@-base (ADR-0791): checks after every wake-up that
+# the desktop came back; started by /usr/lib/systemd/system-sleep/@DISTRO_ID@-wake-check.
+[Unit]
+Description=Check that the desktop came back after sleep
+After=systemd-suspend.service systemd-hibernate.service systemd-hybrid-sleep.service systemd-suspend-then-hibernate.service nvidia-resume.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/wake-check
+TimeoutStartSec=120

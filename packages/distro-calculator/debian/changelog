@@ -1,0 +1,5 @@
+@DISTRO_ID@-calculator (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Add a three-mode desktop calculator.
+
+ -- @DISTRO_MAINTAINER_NAME@ <@DISTRO_MAINTAINER_EMAIL@>  Sat, 12 Dec 2026 20:40:00 +0100

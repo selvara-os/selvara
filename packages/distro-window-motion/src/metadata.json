@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows grow from blurred to sharp when they open, and shrink into the taskbar when they are minimised",
+        "EnabledByDefault": false,
+        "License": "GPL",
+        "Name": "Window Motion"
+    },
+    "org.kde.kwin.effect": {
+        "exclusiveGroup": "toplevel-open-close-animation"
+    }
+}

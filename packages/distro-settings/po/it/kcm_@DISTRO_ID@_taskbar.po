@@ -1,0 +1,314 @@
+# Italian translation of kcm_@DISTRO_ID@_taskbar.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_taskbar\n"
+"PO-Revision-Date: 2026-11-22 12:30+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "@DISTRO_BRAND@ button opens"
+msgstr "Il pulsante @DISTRO_BRAND@ apre"
+
+msgctxt "@info"
+msgid "What happens when you click the logo at the start of the bar"
+msgstr "Cosa succede quando fai clic sul logo all'inizio della barra"
+
+msgctxt "@option:radio what the logo opens"
+msgid "App menu"
+msgstr "Menu app"
+
+msgctxt "@option:radio what the logo opens"
+msgid "Launcher"
+msgstr "Launcher"
+
+msgctxt "@info"
+msgid "The full app grid with categories."
+msgstr "La griglia completa delle app, con le categorie."
+
+msgctxt "@option:radio what the logo opens"
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "@info"
+msgid "Just the search bar in the middle of the screen."
+msgstr "Solo la barra di ricerca al centro dello schermo."
+
+msgctxt "@info the choice that is set at first"
+msgid "Default"
+msgstr "Predefinito"
+
+msgctxt "@option:check"
+msgid "Attach to the edge when a window is maximized"
+msgstr "Aggancia al bordo quando una finestra è ingrandita"
+
+msgctxt "@option:check"
+msgid "Snap to screen edges"
+msgstr "Aggancia ai bordi dello schermo"
+
+msgctxt "@info"
+msgid "Attach the taskbar to the screen edges instead of floating"
+msgstr "Attacca la barra ai bordi dello schermo invece di lasciarla fluttuante"
+
+msgctxt "@label:slider"
+msgid "Size"
+msgstr "Dimensione"
+
+msgctxt "@label:slider"
+msgid "Magnification"
+msgstr "Ingrandimento"
+
+msgctxt "@info"
+msgid "Icons grow under the pointer. All the way to the left turns it off."
+msgstr "Le icone si ingrandiscono sotto il puntatore. Tutto a sinistra lo disattiva."
+
+msgctxt "@item:inrange no magnification"
+msgid "Off"
+msgstr "No"
+
+msgctxt "@item:inrange the most magnification"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@option:check"
+msgid "Animate opening applications"
+msgstr "Anima l'apertura delle applicazioni"
+
+msgctxt "@option:check"
+msgid "Show indicators for open applications"
+msgstr "Mostra gli indicatori delle applicazioni aperte"
+
+msgctxt "@title:group"
+msgid "Launcher"
+msgstr "Launcher"
+
+msgctxt "@info"
+msgid "All three show the same icons and folders, in the same order."
+msgstr "Tutti e tre mostrano le stesse icone e cartelle, nello stesso ordine."
+
+msgctxt "@option:radio launcher style"
+msgid "Full screen"
+msgstr "Schermo intero"
+
+msgctxt "@info"
+msgid "A panel that opens from the Launcher's icon; more icons scroll."
+msgstr "Un pannello che si apre dall'icona del launcher; le altre icone scorrono."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel under Search"
+msgstr "Pannello sotto Cerca"
+
+msgctxt "@info"
+msgid "Your apps in a panel right under the Search field."
+msgstr "Le tue app in un pannello subito sotto il campo di ricerca."
+
+msgctxt "@option:check"
+msgid "Minimize windows into application icon"
+msgstr "Riduci le finestre nell'icona dell'app"
+
+msgctxt "@info"
+msgid "Scroll over the icon to change the volume, click it with the middle button to mute."
+msgstr "Scorri sull'icona per cambiare il volume, fai clic con il tasto centrale per disattivare il suono."
+
+msgctxt "@label"
+msgid "Icons"
+msgstr "Icone"
+
+msgctxt "@item:inlistbox taskbar icons"
+msgid "Centre"
+msgstr "Al centro"
+
+msgctxt "@item:inlistbox taskbar icons"
+msgid "Start"
+msgstr "All'inizio"
+
+msgctxt "@item:inlistbox"
+msgid "Every display"
+msgstr "Tutti gli schermi"
+
+msgctxt "@item:inlistbox"
+msgid "The main display only"
+msgstr "Solo lo schermo principale"
+
+msgctxt "@info"
+msgid "The values are read every two seconds, only while one of them is shown."
+msgstr "I valori vengono letti ogni due secondi, solo mentre almeno uno è mostrato."
+
+msgctxt "@option:check"
+msgid "Processor load"
+msgstr "Carico del processore"
+
+msgctxt "@option:check"
+msgid "Memory use"
+msgstr "Uso della memoria"
+
+msgctxt "@option:check"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "@info"
+msgid "This computer reports no temperature."
+msgstr "Questo computer non fornisce la temperatura."
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Bottom"
+msgstr "In basso"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Top"
+msgstr "In alto"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio the taskbar's position"
+msgid "Right"
+msgstr "A destra"
+
+msgctxt "@title:group"
+msgid "Position on screen"
+msgstr "Posizione sullo schermo"
+
+msgctxt "@title:group"
+msgid "Look and behavior"
+msgstr "Aspetto e comportamento"
+
+msgctxt "@option:check"
+msgid "Automatically hide and show the taskbar"
+msgstr "Nascondi e mostra automaticamente la barra"
+
+msgctxt "@item:inrange taskbar size"
+msgid "Small"
+msgstr "Piccola"
+
+msgctxt "@item:inrange taskbar size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@label:listbox"
+msgid "Show the taskbar on"
+msgstr "Mostra la barra su"
+
+msgctxt "@option:check"
+msgid "Change an application's volume from its taskbar icon"
+msgstr "Cambia il volume di un'applicazione dalla sua icona sulla barra"
+
+msgctxt "@option:check"
+msgid "Show recent applications"
+msgstr "Mostra le applicazioni recenti"
+
+msgctxt "@info"
+msgid "Search, pinned apps and recent files, beside the bar."
+msgstr "Ricerca, app fissate e file recenti, accanto alla barra."
+
+msgctxt "@title:group"
+msgid "Status area"
+msgstr "Area di stato"
+
+msgctxt "@info"
+msgid "Pages of large icons over the blurred wallpaper; the taskbar stays in view."
+msgstr "Pagine di icone grandi sullo sfondo sfocato; la barra resta visibile."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel on the taskbar"
+msgstr "Pannello sulla barra"
+
+msgctxt "@option:check"
+msgid "Date next to the time"
+msgstr "Data accanto all'ora"
+
+msgctxt "@option:check"
+msgid "Seconds in the clock"
+msgstr "Secondi nell'orologio"
+
+msgctxt "@option:check"
+msgid "Battery percentage"
+msgstr "Percentuale della batteria"
+
+msgctxt "@title a taskbar widget"
+msgid "Next Appointment"
+msgstr "Prossimo appuntamento"
+
+msgctxt "@title a taskbar widget"
+msgid "Computer Activity"
+msgstr "Attività del computer"
+
+msgctxt "@title a taskbar widget"
+msgid "Disk Space"
+msgstr "Spazio su disco"
+
+msgctxt "@title a taskbar widget"
+msgid "AI Usage"
+msgstr "Utilizzo IA"
+
+msgctxt "@title a taskbar widget"
+msgid "Battery"
+msgstr "Batteria"
+
+msgctxt "@title a taskbar widget"
+msgid "Weather"
+msgstr "Meteo"
+
+msgctxt "@info"
+msgid "From the calendar files (.ics) kept on this computer."
+msgstr "Dai file di calendario (.ics) tenuti su questo computer."
+
+msgctxt "@info"
+msgid "Needs a coding assistant. While shown, asks it for your limits."
+msgstr "Serve un assistente di programmazione. Quando è visibile, gli chiede i tuoi limiti."
+
+msgctxt "@info"
+msgid "Off. To turn it on, add the Weather widget to the desktop and agree to what it sends."
+msgstr "Disattivato. Per attivarlo, aggiungi il widget Meteo alla scrivania e accetta ciò che invia."
+
+msgctxt "@title:group"
+msgid "Widgets"
+msgstr "Widget"
+
+msgctxt "@info"
+msgid "Drag a widget to move it. With the keyboard, choose a widget and press Alt with the Up or Down arrow, or use the arrow buttons. When the applications need the room, widgets turn smaller and then gather behind one button, starting from the last."
+msgstr "Trascina un widget per spostarlo. Con la tastiera, scegli un widget e premi Alt con la freccia Su o Giù, oppure usa i pulsanti freccia. Quando le applicazioni hanno bisogno di spazio, i widget si rimpiccioliscono e poi si raccolgono dietro un pulsante, a partire dall'ultimo."
+
+msgctxt "@label"
+msgid "No widgets, as on a new computer"
+msgstr "Nessun widget, come su un computer nuovo"
+
+msgctxt "@title a taskbar widget"
+msgid "Network Speed"
+msgstr "Velocità di rete"
+
+msgctxt "@title a taskbar widget"
+msgid "Sound Output"
+msgstr "Uscita audio"
+
+msgctxt "@title a taskbar widget"
+msgid "External Drives"
+msgstr "Dischi esterni"
+
+msgctxt "@title a taskbar widget"
+msgid "Device Batteries"
+msgstr "Batterie dei dispositivi"
+
+msgctxt "@title a taskbar widget"
+msgid "Week Number"
+msgstr "Numero della settimana"
+
+msgctxt "@title a taskbar widget"
+msgid "Time Since Start"
+msgstr "Tempo dall'avvio"
+
+msgctxt "@info"
+msgid "Shows while a connected Bluetooth device reports its battery."
+msgstr "Compare mentre un dispositivo Bluetooth collegato indica la sua batteria."
+
+msgctxt "@title a taskbar widget"
+msgid "Codex Usage"
+msgstr "Limiti Codex"

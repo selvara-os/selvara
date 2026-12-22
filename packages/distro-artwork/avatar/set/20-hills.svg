@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Rolling hills</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D3A2"/><stop offset="1" stop-color="#1F7F60"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="356" cy="150" r="44" fill="#FFF1C2" fill-opacity="0.95"/><path d="M40 380 C120 250 220 250 300 330 C340 370 400 300 472 270 L472 480 L40 480 Z" fill="#FFFFFF" fill-opacity="0.45"/><path d="M40 440 C140 330 240 340 320 390 C380 420 430 370 472 350 L472 480 L40 480 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>

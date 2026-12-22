@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Rings
+Name[it]=Anelli
+Name[fr]=Anneaux
+Name[de]=Ringe
+Name[es]=Anillos
+Name[nl]=Ringen
+GenericName=@DISTRO_BRAND@ Rings
+GenericName[it]=@DISTRO_BRAND@ Anelli
+GenericName[fr]=@DISTRO_BRAND@ Anneaux
+GenericName[de]=@DISTRO_BRAND@ Ringe
+GenericName[es]=@DISTRO_BRAND@ Anillos
+GenericName[nl]=@DISTRO_BRAND@ Ringen
+Comment=Go back to how the system was before a change
+Comment[it]=Torna a com'era il sistema prima di una modifica
+Comment[fr]=Revenez à l'état du système avant une modification
+Comment[de]=Zum Stand des Systems vor einer Änderung zurückkehren
+Comment[es]=Vuelve a cómo estaba el sistema antes de un cambio
+Comment[nl]=Ga terug naar hoe het systeem was vóór een wijziging
+Exec=@DISTRO_ID@-rings
+Icon=@DISTRO_ID@-rings
+Categories=Qt;KDE;System;Utility;
+Keywords=rings;restore;go back;undo;update;history;recover;
+Keywords[it]=anelli;ripristina;torna indietro;annulla;aggiornamento;cronologia;recupera;
+StartupNotify=true

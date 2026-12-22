@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "The software that runs your graphics card and Wi-Fi",
+        "Description[de]": "Die Software, die Grafikkarte und WLAN betreibt",
+        "Description[es]": "El software que hace funcionar la tarjeta gráfica y el wifi",
+        "Description[fr]": "Le logiciel qui fait fonctionner la carte graphique et le Wi-Fi",
+        "Description[it]": "Il software che fa funzionare la scheda grafica e il Wi-Fi",
+        "Description[nl]": "De software die je videokaart en wifi aanstuurt",
+        "Icon": "preferences-system",
+        "Name": "System Drivers",
+        "Name[de]": "Systemtreiber",
+        "Name[es]": "Controladores del sistema",
+        "Name[fr]": "Pilotes du système",
+        "Name[it]": "Driver di sistema",
+        "Name[nl]": "Systeemstuurprogramma's"
+    },
+    "X-KDE-Keywords": "driver,drivers,graphics,gpu,nvidia,amd,intel,wifi,wireless,firmware,secure boot,nouveau",
+    "X-KDE-Keywords[it]": "driver,grafica,scheda video,nvidia,amd,intel,wifi,wireless,firmware,avvio protetto,secure boot,nouveau",
+    "X-KDE-System-Settings-Parent-Category": "hardware",
+    "X-KDE-Weight": 50
+}

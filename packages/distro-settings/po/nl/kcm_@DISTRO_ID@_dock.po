@@ -1,0 +1,187 @@
+# Dutch translation of kcm_@DISTRO_ID@_dock.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_dock\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Dock"
+msgstr "Dock"
+
+msgctxt "@label:slider"
+msgid "Size"
+msgstr "Grootte"
+
+msgctxt "@item:inrange dock size"
+msgid "Small"
+msgstr "Klein"
+
+msgctxt "@item:inrange dock size"
+msgid "Large"
+msgstr "Groot"
+
+msgctxt "@label:slider"
+msgid "Magnification"
+msgstr "Vergroting"
+
+msgctxt "@info"
+msgid "Icons grow under the pointer. All the way to the left turns it off."
+msgstr "Pictogrammen worden groter onder de aanwijzer. Helemaal links zet het uit."
+
+msgctxt "@item:inrange no magnification"
+msgid "Off"
+msgstr "Uit"
+
+msgctxt "@item:inrange the most magnification"
+msgid "Large"
+msgstr "Groot"
+
+msgctxt "@label:listbox"
+msgid "Minimize windows using"
+msgstr "Vensters minimaliseren met"
+
+msgctxt "@item:inlistbox minimize effect"
+msgid "Magic lamp effect"
+msgstr "Toverlampeffect"
+
+msgctxt "@item:inlistbox minimize effect"
+msgid "Scale effect"
+msgstr "Schaaleffect"
+
+msgctxt "@label:listbox"
+msgid "Double-click a window's title bar to"
+msgstr "Dubbelklik op de titelbalk om"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Zoom"
+msgstr "Maximaliseren"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+msgctxt "@item:inlistbox title bar double click"
+msgid "Do Nothing"
+msgstr "Niets doen"
+
+msgctxt "@option:check"
+msgid "Automatically hide and show the Dock"
+msgstr "Dock automatisch verbergen en tonen"
+
+msgctxt "@option:check"
+msgid "Animate opening applications"
+msgstr "Openen van apps animeren"
+
+msgctxt "@option:check"
+msgid "Show indicators for open applications"
+msgstr "Indicatoren voor geopende apps tonen"
+
+msgctxt "@option:check"
+msgid "Show recent applications in Dock"
+msgstr "Recente apps in het Dock tonen"
+
+msgctxt "@title:group"
+msgid "Launcher"
+msgstr "Starter"
+
+msgctxt "@info"
+msgid "All three show the same icons and folders, in the same order."
+msgstr "Alle drie tonen dezelfde pictogrammen en mappen, in dezelfde volgorde."
+
+msgctxt "@option:radio launcher style"
+msgid "Full screen"
+msgstr "Volledig scherm"
+
+msgctxt "@info"
+msgid "Pages of large icons over the blurred wallpaper; the Dock stays in view."
+msgstr "Pagina's met grote pictogrammen over de vervaagde achtergrond; het Dock blijft zichtbaar."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel on the Dock"
+msgstr "Paneel op het Dock"
+
+msgctxt "@info"
+msgid "A panel that opens from the Launcher's icon; more icons scroll."
+msgstr "Een paneel dat opent vanaf het starterpictogram; de overige pictogrammen scrollen."
+
+msgctxt "@option:radio launcher style"
+msgid "Panel under Search"
+msgstr "Paneel onder Zoeken"
+
+msgctxt "@info"
+msgid "Your apps in a panel right under the Search field."
+msgstr "Je apps in een paneel direct onder het zoekveld."
+
+msgctxt "@label:listbox"
+msgid "Position on screen"
+msgstr "Positie op scherm"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Left"
+msgstr "Links"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Bottom"
+msgstr "Onder"
+
+msgctxt "@item:inlistbox dock position"
+msgid "Right"
+msgstr "Rechts"
+
+msgctxt "@option:check"
+msgid "Minimize windows into application icon"
+msgstr "Minimaliseer vensters in appsymbool"
+
+msgctxt "@option:check"
+msgid "Change an application's volume from its Dock icon"
+msgstr "Het volume van een app wijzigen via het Dock-icoon"
+
+msgctxt "@info"
+msgid "Scroll over the icon to change the volume, click it with the middle button to mute."
+msgstr "Scroll over het icoon om het volume te wijzigen, klik met de middelste knop om te dempen."
+
+msgctxt "@label:listbox"
+msgid "Top left corner"
+msgstr "Linkerbovenhoek"
+
+msgctxt "@label:listbox"
+msgid "Top right corner"
+msgstr "Rechterbovenhoek"
+
+msgctxt "@label:listbox"
+msgid "Bottom left corner"
+msgstr "Linkeronderhoek"
+
+msgctxt "@label:listbox"
+msgid "Bottom right corner"
+msgstr "Rechteronderhoek"
+
+msgctxt "@info"
+msgid "Move the pointer into a corner of the screen to do this."
+msgstr "Beweeg de aanwijzer naar een hoek van het scherm om dit te doen."
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Off"
+msgstr "Uit"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Panorama"
+msgstr "Panorama"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Show Desktop"
+msgstr "Bureaublad tonen"
+
+msgctxt "@item:inlistbox screen corner action"
+msgid "Lock Screen"
+msgstr "Scherm vergrendelen"

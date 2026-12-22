@@ -1,0 +1,70 @@
+# Italian translation of kcm_@DISTRO_ID@_graphics.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_graphics\n"
+"PO-Revision-Date: 2026-11-13 01:51+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "Automatic runs ordinary apps on the power-saving card and games and heavy apps on the high-performance one, which turns off when no app uses it."
+msgstr "Automatico usa la scheda a basso consumo per le app comuni e quella ad alte prestazioni per giochi e app pesanti; quest'ultima si spegne quando nessuna app la usa."
+
+msgctxt "@label"
+msgid "Power saving"
+msgstr "Risparmio energetico"
+
+msgctxt "@label"
+msgid "Graphics card"
+msgstr "Scheda video"
+
+msgctxt "@info"
+msgid "Draws the screen; uses little energy."
+msgstr "Disegna lo schermo; consuma poca energia."
+
+msgctxt "@label"
+msgid "High performance"
+msgstr "Prestazioni elevate"
+
+msgctxt "@info"
+msgid "For games and heavy apps; uses more energy."
+msgstr "Per giochi e app pesanti; consuma più energia."
+
+msgctxt "@info"
+msgid "This computer has one graphics card: every app uses it."
+msgstr "Questo computer ha una sola scheda video: tutte le app la usano."
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Cerca app"
+
+msgctxt "@info"
+msgid "Automatic: high performance"
+msgstr "Automatico: prestazioni elevate"
+
+msgctxt "@info"
+msgid "Automatic: power saving"
+msgstr "Automatico: risparmio energetico"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Automatic"
+msgstr "Automatico"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "Power Saving"
+msgstr "Risparmio energetico"
+
+msgctxt "@item:inlistbox graphics card choice"
+msgid "High Performance"
+msgstr "Prestazioni elevate"
+
+msgctxt "@label accessible name, %1 is an app"
+msgid "Graphics card for %1"
+msgstr "Scheda video per %1"

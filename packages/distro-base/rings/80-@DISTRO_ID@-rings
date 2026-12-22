@@ -1,0 +1,9 @@
+// Installed by @DISTRO_ID@-base (ADR-0465): a ring of the system before
+// apt (and PackageKit and unattended-upgrades, which use libapt) changes
+// the installed packages, unless one was made in the last ten minutes or
+// for this change, automatic rings are off or the system has no rings.
+// When the ring cannot be made, apt stops before dpkg changes anything
+// (the helper says why). Afterwards the session's view of the rings is
+// brought up to date; that never stops apt.
+DPkg::Pre-Invoke { "if [ -x /usr/libexec/@DISTRO_ID@/rings ]; then /usr/libexec/@DISTRO_ID@/rings auto apps || exit 1; fi"; };
+DPkg::Post-Invoke { "if [ -x /usr/libexec/@DISTRO_ID@/rings ]; then /usr/libexec/@DISTRO_ID@/rings refresh-later >/dev/null 2>&1 || true; fi"; };

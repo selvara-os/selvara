@@ -1,0 +1,6 @@
+Name: Pause sign-in after repeated wrong passwords, reset on success (@DISTRO_NAME@)
+Default: yes
+Priority: 0
+Auth-Type: Additional
+Auth:
+	optional	pam_faillock.so authsucc dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60

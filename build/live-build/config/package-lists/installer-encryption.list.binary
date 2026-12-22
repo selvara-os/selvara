@@ -1,0 +1,4 @@
+# Packages on the live medium, not in the live system (ADR-0182): what an
+# encrypted system disk needs to be unlocked at boot.
+cryptsetup-initramfs
+keyutils

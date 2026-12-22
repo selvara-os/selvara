@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SelvaraOS Beta 1 RC\n"
+"PO-Revision-Date: 2026-12-12 20:40+0100\n"
+"Last-Translator: SelvaraOS contributors\n"
+"Language-Team: Italian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+
+msgctxt "@title the app's full name"
+msgid "Selvara Calculator"
+msgstr "Selvara Calculator"
+
+msgctxt "@info"
+msgid "Calculate with scientific and programmer tools"
+msgstr "Fai calcoli con strumenti scientifici e di programmazione"
+
+msgctxt "@title:window"
+msgid "Calculator"
+msgstr "Calcolatrice"
+
+msgid "Basic"
+msgstr "Base"
+
+msgid "Scientific"
+msgstr "Scientifica"
+
+msgid "Programmer"
+msgstr "Programmatore"
+
+msgid "Calculator mode"
+msgstr "Modalità della calcolatrice"
+
+msgid "Close history"
+msgstr "Chiudi cronologia"
+
+msgid "History"
+msgstr "Cronologia"
+
+msgid "Close calculation history"
+msgstr "Chiudi cronologia dei calcoli"
+
+msgid "Open calculation history"
+msgstr "Apri cronologia dei calcoli"
+
+msgid "Type an expression"
+msgstr "Scrivi un'espressione"
+
+msgid "Expression"
+msgstr "Espressione"
+
+msgid "Type numbers and operators, then press Enter for the result."
+msgstr "Scrivi numeri e operatori, poi premi Invio per il risultato."
+
+msgid "Result %1"
+msgstr "Risultato %1"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Memory is empty"
+msgstr "La memoria è vuota"
+
+msgid "Clear memory"
+msgstr "Svuota la memoria"
+
+msgid "Recall memory"
+msgstr "Richiama dalla memoria"
+
+msgid "Add result to memory"
+msgstr "Aggiungi il risultato alla memoria"
+
+msgid "Store result in memory"
+msgstr "Salva il risultato in memoria"
+
+msgid "Angle"
+msgstr "Angoli"
+
+msgid "Degrees"
+msgstr "Gradi"
+
+msgid "Radians"
+msgstr "Radianti"
+
+msgid "Angle unit"
+msgstr "Unità degli angoli"
+
+msgid "Base"
+msgstr "Base numerica"
+
+msgid "Hex"
+msgstr "Esadecimale"
+
+msgid "Dec"
+msgstr "Decimale"
+
+msgid "Oct"
+msgstr "Ottale"
+
+msgid "Bin"
+msgstr "Binario"
+
+msgid "Number base"
+msgstr "Base numerica"
+
+msgid "Sine"
+msgstr "Seno"
+
+msgid "Cosine"
+msgstr "Coseno"
+
+msgid "Tangent"
+msgstr "Tangente"
+
+msgid "Radical"
+msgstr "Radice quadrata"
+
+msgid "Natural logarithm"
+msgstr "Logaritmo naturale"
+
+msgid "Base ten logarithm"
+msgstr "Logaritmo in base dieci"
+
+msgid "Pi"
+msgstr "Pi greco"
+
+msgid "Euler's number"
+msgstr "Numero di Eulero"
+
+msgid "Inverse sine"
+msgstr "Arcoseno"
+
+msgid "Inverse cosine"
+msgstr "Arcocoseno"
+
+msgid "Inverse tangent"
+msgstr "Arcotangente"
+
+msgid "Power"
+msgstr "Potenza"
+
+msgid "Factorial"
+msgstr "Fattoriale"
+
+msgid "Absolute value"
+msgstr "Valore assoluto"
+
+msgid "Round down"
+msgstr "Arrotonda per difetto"
+
+msgid "Round up"
+msgstr "Arrotonda per eccesso"
+
+msgid "Delete last character"
+msgstr "Elimina l'ultimo carattere"
+
+msgid "Clear expression"
+msgstr "Cancella l'espressione"
+
+msgid "Calculate"
+msgstr "Calcola"
+
+msgid "Copy result"
+msgstr "Copia il risultato"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Clear"
+msgstr "Svuota"
+
+msgid "Clear calculation history"
+msgstr "Cancella la cronologia dei calcoli"
+
+msgid "Search calculations"
+msgstr "Cerca nei calcoli"
+
+msgid "Search history"
+msgstr "Cerca nella cronologia"
+
+msgid "result"
+msgstr "risultato"
+
+msgid "Use"
+msgstr "Usa"
+
+msgid "Use this calculation again"
+msgstr "Riutilizza questo calcolo"
+
+msgid "No matches"
+msgstr "Nessun risultato"
+
+msgid "Your calculations will appear here"
+msgstr "I tuoi calcoli appariranno qui"
+
+msgid "Bit %1, %2"
+msgstr "Bit %1, %2"
+
+msgid "on"
+msgstr "attivo"
+
+msgid "off"
+msgstr "disattivo"
+
+msgid "Can't divide by zero."
+msgstr "Non puoi dividere per zero."
+
+msgid "Check the expression."
+msgstr "Controlla l'espressione."
+
+msgid "This result is too large or outside the valid range."
+msgstr "Il risultato è troppo grande o fuori dall'intervallo valido."
+
+msgid "Factorial needs a whole number from 0 to 10,000."
+msgstr "Il fattoriale richiede un numero intero da 0 a 10.000."
+
+msgid "That function isn't available."
+msgstr "Questa funzione non è disponibile."
+
+msgid "This number is too large."
+msgstr "Questo numero è troppo grande."
+
+msgid "The shift amount must be from 0 to 4,096."
+msgstr "Lo spostamento deve essere da 0 a 4.096."
+
+msgid "This bit can't be changed."
+msgstr "Questo bit non può essere modificato."

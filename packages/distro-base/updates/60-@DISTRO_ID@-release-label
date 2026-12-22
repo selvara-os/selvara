@@ -1,0 +1,5 @@
+// Installed by @DISTRO_ID@-base (Nightly 3 Block 0 item 7): after every
+// successful refresh of the package lists, the name and short notes of the
+// release waiting on the update site, from the same site (release-label).
+// Never stops apt.
+APT::Update::Post-Invoke-Success { "if [ -x /usr/libexec/@DISTRO_ID@/release-label ]; then /usr/libexec/@DISTRO_ID@/release-label fetch || true; fi"; };

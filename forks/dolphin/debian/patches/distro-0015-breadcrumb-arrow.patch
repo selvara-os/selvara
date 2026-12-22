@@ -1,0 +1,73 @@
+Description: Hide the arrow button before the first folder of the location bar unless
+ it lists hidden folders.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/dolphinurlnavigator.cpp
++++ b/src/dolphinurlnavigator.cpp
+@@ -20,6 +20,49 @@
+ #include <QLabel>
+ #include <QLayout>
+ #include <QLineEdit>
++#include <QMetaObject>
++
++#include <algorithm>
++
++namespace
++{
++// @DISTRO_BRAND@ Files: KUrlNavigator puts an arrow button before the first
++// folder whenever there is a folder above it ("> Home > Pictures"). It is
++// kept only where it does something the path itself cannot: when the path
++// is too long and the first folders are hidden, the arrow lists them.
++class DropDownButtonFilter : public QObject
++{
++public:
++    DropDownButtonFilter(QWidget *button, QWidget *navigator)
++        : QObject(button)
++        , m_button(button)
++        , m_navigator(navigator)
++    {
++        button->installEventFilter(this);
++    }
++
++protected:
++    bool eventFilter(QObject *watched, QEvent *event) override
++    {
++        if (event->type() == QEvent::Show && !hasHiddenFolders()) {
++            m_button->hide();
++        }
++        return QObject::eventFilter(watched, event);
++    }
++
++private:
++    bool hasHiddenFolders() const
++    {
++        const auto children = m_navigator->findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly);
++        return std::any_of(children.begin(), children.end(), [](const QWidget *child) {
++            return child->isHidden() && qstrcmp(child->metaObject()->className(), "KDEPrivate::KUrlNavigatorButton") == 0;
++        });
++    }
++
++    QWidget *m_button;
++    QWidget *m_navigator;
++};
++}
+ 
+ DolphinUrlNavigator::DolphinUrlNavigator(QWidget *parent)
+     : DolphinUrlNavigator(QUrl(), parent)
+@@ -57,6 +100,14 @@ DolphinUrlNavigator::DolphinUrlNavigator(const QUrl &url, QWidget *parent)
+     readOnlyBadge->setToolTip(i18nc("@info:tooltip of a 'locked' symbol in url navigator", "This folder is not writable for you."));
+     readOnlyBadge->hide();
+     setBadgeWidget(readOnlyBadge);
++
++    const auto children = findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly);
++    for (QWidget *child : children) {
++        if (qstrcmp(child->metaObject()->className(), "KDEPrivate::KUrlNavigatorDropDownButton") == 0) {
++            new DropDownButtonFilter(child, this);
++            child->hide();
++        }
++    }
+ }
+ 
+ DolphinUrlNavigator::~DolphinUrlNavigator()

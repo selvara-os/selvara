@@ -1,0 +1,148 @@
+Description: Draw the focus frame of the current item only after the keyboard was
+ used; a folder that has just opened shows no frame around its first
+ item.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/kitemviews/kitemlistcontroller.cpp
++++ b/src/kitemviews/kitemlistcontroller.cpp
+@@ -243,6 +243,11 @@ bool KItemListController::keyPressEvent(QKeyEvent *event)
+ 
+     const bool horizontalScrolling = m_view->scrollOrientation() == Qt::Horizontal;
+ 
++    // The focus frame of the current item shows once the keyboard is used.
++    if (key != Qt::Key_Shift && key != Qt::Key_Control && key != Qt::Key_Alt && key != Qt::Key_Meta && key != Qt::Key_AltGr) {
++        m_view->setFocusFrameVisible(true);
++    }
++
+     if (m_view->layoutDirection() == Qt::RightToLeft) {
+         // swap left and right arrow keys
+         switch (key) {
+--- a/src/kitemviews/kitemlistview.cpp
++++ b/src/kitemviews/kitemlistview.cpp
+@@ -74,6 +74,7 @@ KItemListView::KItemListView(QGraphicsWidget *parent)
+     : QGraphicsWidget(parent)
+     , m_enabledSelectionToggles(false)
+     , m_grouped(false)
++    , m_focusFrameVisible(false)
+     , m_highlightEntireRow(false)
+     , m_alternateBackgrounds(false)
+     , m_supportsItemExpanding(false)
+@@ -1263,8 +1264,24 @@ void KItemListView::slotItemsInserted(const KItemRangeList &itemRanges)
+     }
+ }
+ 
++void KItemListView::setFocusFrameVisible(bool visible)
++{
++    if (m_focusFrameVisible == visible) {
++        return;
++    }
++    m_focusFrameVisible = visible;
++    for (KItemListWidget *widget : std::as_const(m_visibleItems)) {
++        widget->setFocusFrameVisible(visible);
++    }
++}
++
+ void KItemListView::slotItemsRemoved(const KItemRangeList &itemRanges)
+ {
++    if (m_model->count() == 0) {
++        // A folder that has just opened starts without a focus frame.
++        setFocusFrameVisible(false);
++    }
++
+     if (m_itemSize.isEmpty()) {
+         // Don't pass the item-range: The preferred column-widths of
+         // all items must be adjusted when removing items.
+@@ -1524,6 +1541,7 @@ void KItemListView::slotCurrentChanged(int current, int previous)
+         KItemListWidget *currentWidget = m_visibleItems.value(current, nullptr);
+         if (currentWidget) {
+             currentWidget->setCurrent(true);
++            currentWidget->setFocusFrameVisible(m_focusFrameVisible);
+         }
+     }
+ #ifndef QT_NO_ACCESSIBILITY
+@@ -2186,6 +2204,7 @@ void KItemListView::updateWidgetProperties(KItemListWidget *widget, int index)
+     // always the selected item. It is not necessary to highlight the current item then.
+     if (m_controller->selectionBehavior() != KItemListController::SingleSelection) {
+         widget->setCurrent(index == selectionManager->currentItem());
++        widget->setFocusFrameVisible(m_focusFrameVisible);
+     }
+     widget->setSelected(selectionManager->isSelected(index));
+     widget->setHovered(false);
+--- a/src/kitemviews/kitemlistview.h
++++ b/src/kitemviews/kitemlistview.h
+@@ -357,6 +357,12 @@ Q_SIGNALS:
+ protected:
+     QVariant itemChange(GraphicsItemChange change, const QVariant &value) override;
+     void setItemSize(const QSizeF &size);
++
++    /**
++     * The focus frame of the current item is drawn only after the keyboard
++     * was used in the view; a folder that has just opened shows none.
++     */
++    void setFocusFrameVisible(bool visible);
+     void setStyleOption(const KItemListStyleOption &option);
+ 
+     /**
+@@ -722,6 +728,7 @@ private:
+ private:
+     bool m_enabledSelectionToggles;
+     bool m_grouped;
++    bool m_focusFrameVisible;
+     bool m_highlightEntireRow;
+     bool m_alternateBackgrounds;
+     bool m_supportsItemExpanding;
+--- a/src/kitemviews/kitemlistwidget.cpp
++++ b/src/kitemviews/kitemlistwidget.cpp
+@@ -33,6 +33,7 @@ KItemListWidget::KItemListWidget(KItemListWidgetInformant *informant, QGraphicsI
+     , m_index(-1)
+     , m_selected(false)
+     , m_current(false)
++    , m_focusFrameVisible(false)
+     , m_hovered(false)
+     , m_expansionAreaHovered(false)
+     , m_alternateBackground(false)
+@@ -124,7 +125,7 @@ void KItemListWidget::paint(QPainter *painter, const QStyleOptionGraphicsItem *o
+         drawItemStyleOption(painter, widget, activeState | QStyle::State_Enabled | QStyle::State_Selected | QStyle::State_Item);
+     }
+ 
+-    if (m_current && m_editedRole.isEmpty()) {
++    if (m_current && m_focusFrameVisible && m_editedRole.isEmpty()) {
+         QStyleOptionFocusRect focusRectOption;
+         initStyleOption(&focusRectOption);
+         focusRectOption.rect = textFocusRect().toRect();
+@@ -259,6 +260,14 @@ void KItemListWidget::setCurrent(bool current)
+     }
+ }
+ 
++void KItemListWidget::setFocusFrameVisible(bool visible)
++{
++    if (m_focusFrameVisible != visible) {
++        m_focusFrameVisible = visible;
++        update();
++    }
++}
++
+ bool KItemListWidget::isCurrent() const
+ {
+     return m_current;
+--- a/src/kitemviews/kitemlistwidget.h
++++ b/src/kitemviews/kitemlistwidget.h
+@@ -94,6 +94,8 @@ public:
+     bool isSelected() const;
+ 
+     void setCurrent(bool current);
++    /** The focus frame of the current item is drawn only while this is true (after keyboard use). */
++    void setFocusFrameVisible(bool visible);
+     bool isCurrent() const;
+ 
+     void setHovered(bool hovered);
+@@ -257,6 +259,7 @@ private:
+     int m_index;
+     bool m_selected;
+     bool m_current;
++    bool m_focusFrameVisible;
+     bool m_hovered;
+     bool m_expansionAreaHovered;
+     bool m_alternateBackground;

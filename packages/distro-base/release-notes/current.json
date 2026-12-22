@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "title": "SelvaraOS Canopy Beta 1",
+  "date": "2026-12-20",
+  "summary": "Canopy Beta 1 is the first public beta: almost finished, but tested less than a final release. Keep a copy of your important files. It makes going back to an earlier state safer, and says plainly what is not in it yet.",
+  "new": [
+    {
+      "icon": "preferences-desktop-theme",
+      "title": "A calm, finished-looking desktop",
+      "text": "A top bar or a taskbar, a dock, a launcher and Search that finds apps, files, settings and quick sums from one field. One look everywhere: the Geist typeface, glass panels, one accent colour of your choice, light and dark."
+    },
+    {
+      "icon": "preferences-desktop-notification",
+      "title": "The Activity Island and your files on the desktop",
+      "text": "The bar shows what is going on: music, timers, downloads, updates, and a dot when the camera, the microphone or screen sharing is in use. Files and folders from your Desktop folder appear on the desktop, with a full right-click menu."
+    },
+    {
+      "icon": "system-software-install",
+      "title": "One store, updates that never surprise you",
+      "text": "Apps from Flathub and Debian in one list, installed and removed without a terminal. System updates install when you choose, with a copy of the system (a Ring) made first; apps update without a restart."
+    },
+    {
+      "icon": "security-high",
+      "title": "Going back never happens by surprise",
+      "text": "Going back to a Ring now always asks first, names the Ring and its date and says what will be lost, with Cancel as the answer Enter gives. A request to go back is only carried out at the next shutdown of the same start, within a day, and a notice with a Cancel button stays on screen while it waits. If a driver change fails, the computer is put back as it was, and a way back is only offered, never started for you."
+    },
+    {
+      "icon": "preferences-system-windows",
+      "title": "Windows programs and your own installers",
+      "text": "Double-click a Windows program and SelvaraOS asks whether to open it. Installing an app from a file now keeps its warning when only the name and version match, keeps a separate backup of the version you had, and tells you if the app could not be opened."
+    },
+    {
+      "icon": "dialog-information",
+      "title": "Not in this beta",
+      "text": "Selvara Music, the new Welcome, the new installer and the second version of window tiling are not in this beta: they come later. The installer and Welcome you get now work, but they are the earlier versions. Touch screens work, but there is no on-screen keyboard yet."
+    }
+  ],
+  "fixed": [
+    {
+      "group": "Rings and drivers",
+      "items": [
+        "A failed graphics driver change no longer leaves a request to go back that waits for a later shutdown",
+        "Uninstalling the Selvara desktop gives the original File dialog entry back"
+      ]
+    }
+  ],
+  "discord": {
+    "how_to_update": [
+      "Settings > Software Update > Restart and Update. A Ring is made first, then the computer restarts once."
+    ],
+    "if_something_breaks": [
+      "A Ring is made automatically before the update. To go back: Rings app > \"Before an update\" > Go Back > Restart and Go Back, or pick the Ring in the boot menu."
+    ],
+    "known_issues": [
+      "Nvidia: on one computer Sleep can leave the screen off with the computer still on; we are investigating it",
+      "A restart can sometimes stay on the \"Restarting\" screen; hold the power button",
+      "A notification whose text has an email address in angle brackets can be cut there, as in other Plasma-based systems",
+      "1366x768 screens at 125%: a new terminal reaches a few pixels under the taskbar"
+    ],
+    "please_test": [
+      "Go back to a Ring from the Rings app: read the question, press Enter (nothing happens), then Cancel",
+      "Settings > System Drivers: look at the Go back question",
+      "Install an app from a file you downloaded and update it",
+      "Put your computer to sleep and wake it"
+    ],
+    "sending_logs": "If an app crashes, a crash window opens with the report: copy it and post it here with your hardware (CPU, GPU, RAM, disk, Wi-Fi chip, dual boot yes/no) and what you were doing. Thanks!"
+  }
+}

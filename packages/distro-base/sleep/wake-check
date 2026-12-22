@@ -1,0 +1,270 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# After every wake-up (ADR-0791): the desktop must come back, never a black
+# screen. Started by the system-sleep hook as its own service once the
+# computer runs again. For each desktop session on a seat it checks, as the
+# session's user:
+#   KWin       answers a real call on its main thread within 10 s, and no
+#              display stopped showing new pictures (KWin's "Pageflip timed
+#              out" lines since the wake-up);
+#   lock       when the session is locked, the lock screen runs within 10 s;
+#   shell      the desktop shell answers within 10 s;
+#   displays   every display reports power on (turned on when needed),
+#              and KWin did not give up setting up a display since the
+#              wake-up ("Applying output config failed").
+# What does not come back is restarted, in this order:
+#   KWin       through its own restart path (SIGHUP to kwin_wayland_wrapper,
+#              which starts KWin again on the same display socket; the apps
+#              stay open and reconnect). A locked session stays locked:
+#              the new KWin asks logind (LockedHint) and locks before it
+#              shows anything.
+#   lock       KWin is restarted the same way (the lock screen runs inside
+#              it).
+#   shell      its user service is restarted.
+#   displays   switched off and on; if KWin fails again, set to the refresh
+#              rate closest to 60 Hz; if that fails too, KWin is restarted.
+# If KWin still does not answer 20 s after its restart, the text screen of
+# @DISTRO_ID@-wake-rescue.service is shown on its own console with a way
+# out (restart the desktop or the computer). Every step is written to the
+# journal (tag @DISTRO_ID@-wake-check); the user gets a notification that
+# says what happened.
+# The checks are called through wait_for.
+# shellcheck disable=SC2317
+set -euo pipefail
+
+tag=@DISTRO_ID@-wake-check
+woke_at="${1:-$(date '+%Y-%m-%d %H:%M:%S')}"
+
+log() {
+    logger -t "${tag}" -- "$*" 2>/dev/null || true
+}
+
+as_user() {
+    local user="$1" uid
+    shift
+    uid="$(id -u "${user}")"
+    runuser -u "${user}" -- env XDG_RUNTIME_DIR="/run/user/${uid}" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${uid}/bus" "$@"
+}
+
+kwin_answers() {
+    as_user "$1" timeout 3 busctl --user --timeout=2 call org.kde.KWin /KWin org.kde.KWin activeOutputName >/dev/null 2>&1
+}
+
+# KWin itself writes this line when a display did not take a new picture
+# for a while (src/backends/drm/drm_commit_thread.cpp, KWin 6.3.6).
+stuck_display() {
+    local uid
+    uid="$(id -u "$1")"
+    [[ "$(journalctl --no-pager -q -o cat --since "${woke_at}" _UID="${uid}" 2>/dev/null \
+        | grep -c 'Pageflip timed out' || true)" -ge 2 ]]
+}
+
+# KWin could not set up a display: an atomic commit the driver refused,
+# then the whole output configuration given up (src/workspace.cpp,
+# src/backends/drm/drm_commit_thread.cpp, KWin 6.3.6). Seen on NVIDIA when
+# KWin lost the display for a moment (Nightly 3 report of 22 Nov).
+output_failed() {
+    local uid
+    uid="$(id -u "$1")"
+    journalctl --no-pager -q -o cat --since "$2" _UID="${uid}" 2>/dev/null \
+        | grep -q -E 'Applying output config failed|atomic commit failed'
+}
+
+kscreen() {
+    local user="$1"
+    shift
+    as_user "${user}" env WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland timeout 15 kscreen-doctor "$@"
+}
+
+# The displays again after KWin failed to set them up: first switched off
+# and on (a full new setup of each display, as after a monitor's own
+# sleep), then, if that fails too, each at the refresh rate closest to
+# 60 Hz in its current size, which every monitor and driver accepts.
+restore_outputs() {
+    local user="$1" since modes
+    since="$(date '+%Y-%m-%d %H:%M:%S')"
+    log "${user}: a display could not be set up after the wake-up; switching the displays off and on"
+    kscreen "${user}" --dpms off >/dev/null 2>&1 || true
+    sleep 1
+    kscreen "${user}" --dpms on >/dev/null 2>&1 || true
+    sleep 4
+    output_failed "${user}" "${since}" || { log "${user}: the displays are back"; return 0; }
+    since="$(date '+%Y-%m-%d %H:%M:%S')"
+    modes="$(kscreen "${user}" -j 2>/dev/null | python3 -I -c '
+import json, sys
+for o in json.load(sys.stdin).get("outputs", []):
+    if not o.get("enabled"):
+        continue
+    current = next((m for m in o["modes"] if m["id"] == o.get("currentModeId")), None)
+    if current is None:
+        continue
+    same = [m for m in o["modes"] if m["size"] == current["size"]]
+    safe = min(same, key=lambda m: abs(m["refreshRate"] - 60))
+    print("output.%s.mode.%s" % (o["name"], safe["id"]))
+' 2>/dev/null || true)"
+    if [[ -n "${modes}" ]]; then
+        log "${user}: setting the displays to about 60 Hz: ${modes//$'\n'/ }"
+        # shellcheck disable=SC2086
+        kscreen "${user}" ${modes} >/dev/null 2>&1 || true
+        sleep 4
+        output_failed "${user}" "${since}" || { log "${user}: the displays are back at about 60 Hz"; lowered=1; return 0; }
+    fi
+    return 1
+}
+
+# Every display reports power on (kscreen-doctor --dpms show, through
+# KWin's org_kde_kwin_dpms; KWin 6.3.6 src/wayland/dpms.cpp).
+displays_on() {
+    local state
+    state="$(kscreen "$1" --dpms show 2>/dev/null)" || return 1
+    grep -q 'dpms mode for screen' <<< "${state}" || return 1
+    ! grep -q -v -E 'dpms mode for screen .*: on$' <<< "${state}"
+}
+
+# The displays on after the wake-up. KWin turns them on itself when logind
+# says the computer is awake (DpmsInputEventFilter, Session::awoke), but
+# only if it had turned them off before; displays that were off when the
+# computer went to sleep (lock screen, idle) were seen staying black until
+# the first key or mouse move (VM runs of 22 Nov). Up to three tries.
+displays_on_now() {
+    local user="$1" try
+    # The wake-up counts as the person's activity, as a key press would.
+    # PowerDevil registers its "turn off the screen when locked" idle timeout
+    # again on resume (DPMS::onResumeFromSuspend, powerdevil 6.3.6, 60 s by
+    # default), but the idle time still counts from the last input before
+    # the sleep, so without a key or mouse move at the wake-up (lid, power
+    # button, alarm) the timeout fires at once and the screens go black a
+    # few seconds after coming back (VM, software and virgl alike).
+    as_user "${user}" timeout 5 busctl --user call org.freedesktop.ScreenSaver /ScreenSaver \
+        org.freedesktop.ScreenSaver SimulateUserActivity >/dev/null 2>&1 || true
+    for try in 1 2 3; do
+        if displays_on "${user}"; then
+            # Still on a little later: nothing turned them off again.
+            sleep 8
+            displays_on "${user}" && return 0
+            log "${user}: the displays turned off again after the wake-up"
+        fi
+        log "${user}: turning the displays on after the wake-up (try ${try})"
+        as_user "${user}" timeout 5 busctl --user call org.freedesktop.ScreenSaver /ScreenSaver \
+            org.freedesktop.ScreenSaver SimulateUserActivity >/dev/null 2>&1 || true
+        kscreen "${user}" --dpms on >/dev/null 2>&1 || true
+        wait_for 3 displays_on "${user}" || continue
+    done
+    displays_on "${user}"
+}
+
+locked() {
+    [[ "$(loginctl show-session "$1" -p LockedHint --value 2>/dev/null)" == yes ]]
+}
+
+# By its command line: the process name is cut to 15 characters.
+greeter_runs() {
+    pgrep -u "$1" -f 'kscreenlocker_greet( |$)' >/dev/null
+}
+
+shell_answers() {
+    as_user "$1" systemctl --user is-active --quiet @DISTRO_ID@-shell.service || return 1
+    as_user "$1" timeout 3 busctl --user --timeout=2 call org.kde.plasmashell /org/kde/osdService \
+        org.freedesktop.DBus.Introspectable Introspect >/dev/null 2>&1
+}
+
+# Waits up to $1 seconds for a check; 0 when it passed.
+wait_for() {
+    local limit="$1" i
+    shift
+    for ((i = 0; i < limit * 2; i++)); do
+        "$@" && return 0
+        sleep 0.5
+    done
+    return 1
+}
+
+restart_kwin() {
+    local user="$1"
+    log "${user}: restarting KWin ($2)"
+    as_user "${user}" systemctl --user kill --kill-whom=main --signal=SIGHUP plasma-kwin_wayland.service 2>/dev/null || true
+}
+
+notify() {
+    local user="$1" lang title body lower
+    local pid
+    # The session's language, from the environment of its KWin.
+    pid="$(pgrep -u "${user}" -x kwin_wayland | head -n1)"
+    lang="$(tr '\0' '\n' < "/proc/${pid:-0}/environ" 2>/dev/null | sed -n 's/^LANGUAGE=//p; s/^LANG=//p' | head -n1)"
+    case "${lang}" in
+        it*)
+            title="Lo schermo è stato riavviato dopo la sospensione"
+            body="Lo schermo non si era riacceso da solo, quindi è stato riavviato. Le app aperte sono rimaste aperte."
+            lower="Lo schermo non si era riacceso da solo, quindi ora usa 60 Hz. Puoi scegliere di nuovo la frequenza in Impostazioni > Schermi."
+            ;;
+        *)
+            title="The screen was restarted after sleep"
+            body="The screen did not come back by itself, so it was restarted. Your open apps stayed open."
+            lower="The screen did not come back by itself, so it now uses 60 Hz. You can choose the refresh rate again in Settings > Displays."
+            ;;
+    esac
+    (( lowered )) && body="${lower}"
+    as_user "${user}" timeout 10 notify-send --app-name="@DISTRO_NAME@" --icon=dialog-information "${title}" "${body}" >/dev/null 2>&1 || true
+}
+
+check_session() {
+    local session="$1" user="$2" problem="" fixed=0
+    # KWin writes its "Pageflip timed out" line after a few seconds without
+    # a picture: the stuck display check looks 8 s after the wake-up.
+    if ! wait_for 10 kwin_answers "${user}"; then
+        problem="KWin does not answer 10 s after the wake-up"
+    elif sleep "$(( SECONDS < 8 ? 8 - SECONDS : 0 ))" && stuck_display "${user}"; then
+        problem="a display does not show new pictures after the wake-up"
+    elif locked "${session}" && ! wait_for 10 greeter_runs "${user}"; then
+        problem="the session is locked and the lock screen does not run 10 s after the wake-up"
+    elif ! displays_on_now "${user}"; then
+        problem="the displays do not turn on after the wake-up"
+    elif output_failed "${user}" "${woke_at}"; then
+        if restore_outputs "${user}"; then
+            fixed=1
+        else
+            problem="the displays could not be set up after the wake-up"
+        fi
+    fi
+    if [[ -n "${problem}" ]]; then
+        restart_kwin "${user}" "${problem}"
+        sleep 2
+        if wait_for 20 kwin_answers "${user}"; then
+            log "${user}: KWin answers again after its restart"
+            displays_on_now "${user}" || log "${user}: the displays still report off after KWin's restart"
+            fixed=1
+        else
+            log "${user}: KWin does not answer 20 s after its restart; showing the text screen"
+            systemctl start --no-block @DISTRO_ID@-wake-rescue.service || true
+            return 1
+        fi
+    fi
+    if [[ -e /usr/lib/systemd/user/@DISTRO_ID@-shell.service ]] && ! wait_for 10 shell_answers "${user}"; then
+        log "${user}: the shell does not answer 10 s after the wake-up; restarting it"
+        as_user "${user}" systemctl --user restart @DISTRO_ID@-shell.service 2>/dev/null || true
+        fixed=1
+    fi
+    if (( fixed )); then
+        notify "${user}"
+    else
+        log "${user}: the desktop came back after the wake-up"
+    fi
+}
+
+status=0
+lowered=0
+for session in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{ print $1 }'); do
+    case "$(loginctl show-session "${session}" -p Type --value 2>/dev/null)" in
+        wayland) ;;
+        *) continue ;;
+    esac
+    [[ "$(loginctl show-session "${session}" -p Remote --value 2>/dev/null)" == no ]] || continue
+    [[ "$(loginctl show-session "${session}" -p Active --value 2>/dev/null)" == yes ]] || continue
+    [[ "$(loginctl show-session "${session}" -p Class --value 2>/dev/null)" == user ]] || continue
+    user="$(loginctl show-session "${session}" -p Name --value 2>/dev/null)"
+    [[ -n "${user}" ]] || continue
+    check_session "${session}" "${user}" || status=1
+done
+exit "${status}"

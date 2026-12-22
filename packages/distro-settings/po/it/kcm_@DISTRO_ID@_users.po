@@ -1,0 +1,370 @@
+# Italian translation of kcm_@DISTRO_ID@_users.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_users\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:window"
+msgid "Choose a Picture"
+msgstr "Scegli un'immagine"
+
+msgctxt "@action:button"
+msgid "Choose a Photo…"
+msgstr "Scegli una foto…"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@info picture name"
+msgid "Initial letter"
+msgstr "Lettera iniziale"
+
+msgctxt "@info accessible name"
+msgid "Pictures"
+msgstr "Immagini"
+
+msgctxt "@action:button accessible name"
+msgid "Change picture"
+msgstr "Cambia immagine"
+
+msgctxt "@label"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "@label accessible name"
+msgid "Your name"
+msgstr "Il tuo nome"
+
+msgctxt "@info %1 is the login name"
+msgid "Account name: %1"
+msgstr "Nome dell'account: %1"
+
+msgctxt "@action:button"
+msgid "Change Picture…"
+msgstr "Cambia immagine…"
+
+msgctxt "@title:group"
+msgid "Account"
+msgstr "Account"
+
+msgctxt "@label"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "@info"
+msgid "You need your current password to set a new one."
+msgstr "Per impostarne una nuova serve la password attuale."
+
+msgctxt "@action:button"
+msgid "Change Password…"
+msgstr "Cambia password…"
+
+msgctxt "@label"
+msgid "Account type"
+msgstr "Tipo di account"
+
+msgctxt "@info"
+msgid "Administrators can install apps and change settings for everyone who uses this computer."
+msgstr "Gli amministratori possono installare app e cambiare le impostazioni per chiunque usi questo computer."
+
+msgctxt "@info"
+msgid "You are the only administrator, so your account cannot become a standard one."
+msgstr "Sei l'unico amministratore, quindi il tuo account non può diventare standard."
+
+msgctxt "@label accessible name"
+msgid "Account type"
+msgstr "Tipo di account"
+
+msgctxt "@option:radio"
+msgid "Standard"
+msgstr "Standard"
+
+msgctxt "@option:radio"
+msgid "Administrator"
+msgstr "Amministratore"
+
+msgctxt "@label"
+msgid "Log in automatically"
+msgstr "Accedi automaticamente"
+
+msgctxt "@info"
+msgid "Skips the password when the computer starts. Anyone who turns it on can use your files, so only use it on a computer that stays with you."
+msgstr "Salta la password all'avvio del computer. Chi lo accende può usare i tuoi file, quindi attivalo solo su un computer che resta con te."
+
+msgctxt "@label accessible name"
+msgid "Log in automatically"
+msgstr "Accedi automaticamente"
+
+msgctxt "@title:window"
+msgid "Choose a Photo"
+msgstr "Scegli una foto"
+
+msgctxt "@item:inlistbox file type filter"
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr "Immagini (*.png *.jpg *.jpeg *.webp)"
+
+msgctxt "@title:window"
+msgid "Change Password"
+msgstr "Cambia password"
+
+msgctxt "@action:button"
+msgid "Change Password"
+msgstr "Cambia password"
+
+msgctxt "@info:placeholder"
+msgid "Current password"
+msgstr "Password attuale"
+
+msgctxt "@label accessible name"
+msgid "Current password"
+msgstr "Password attuale"
+
+msgctxt "@info:placeholder"
+msgid "New password"
+msgstr "Nuova password"
+
+msgctxt "@label accessible name"
+msgid "New password"
+msgstr "Nuova password"
+
+msgctxt "@info:placeholder"
+msgid "Type the new password again"
+msgstr "Scrivi di nuovo la nuova password"
+
+msgctxt "@label accessible name"
+msgid "New password, again"
+msgstr "Nuova password, di nuovo"
+
+msgctxt "@info"
+msgid "The two new passwords are not the same."
+msgstr "Le due nuove password non sono uguali."
+
+msgctxt "@info accessible description %1 is the number, %2 the count"
+msgid "Picture %1 of %2"
+msgstr "Immagine %1 di %2"
+
+msgctxt "@info picture name"
+msgid "Leaf"
+msgstr "Foglia"
+
+msgctxt "@info picture name"
+msgid "Pine tree"
+msgstr "Pino"
+
+msgctxt "@info picture name"
+msgid "Mountains"
+msgstr "Montagne"
+
+msgctxt "@info picture name"
+msgid "Waves"
+msgstr "Onde"
+
+msgctxt "@info picture name"
+msgid "Sun"
+msgstr "Sole"
+
+msgctxt "@info picture name"
+msgid "Moon and stars"
+msgstr "Luna e stelle"
+
+msgctxt "@info picture name"
+msgid "Flower"
+msgstr "Fiore"
+
+msgctxt "@info picture name"
+msgid "Rain cloud"
+msgstr "Nuvola di pioggia"
+
+msgctxt "@info picture name"
+msgid "Water drop"
+msgstr "Goccia d'acqua"
+
+msgctxt "@info picture name"
+msgid "Sprout"
+msgstr "Germoglio"
+
+msgctxt "@info picture name"
+msgid "Spiral"
+msgstr "Spirale"
+
+msgctxt "@info picture name"
+msgid "Sparkles"
+msgstr "Scintille"
+
+msgctxt "@info picture name"
+msgid "Rings"
+msgstr "Anelli"
+
+msgctxt "@info picture name"
+msgid "Two circles"
+msgstr "Due cerchi"
+
+msgctxt "@info picture name"
+msgid "Arcs"
+msgstr "Archi"
+
+msgctxt "@info picture name"
+msgid "Stripes"
+msgstr "Strisce"
+
+msgctxt "@info picture name"
+msgid "Dots"
+msgstr "Punti"
+
+msgctxt "@info picture name"
+msgid "Triangles"
+msgstr "Triangoli"
+
+msgctxt "@info picture name"
+msgid "Sunset"
+msgstr "Tramonto"
+
+msgctxt "@info picture name"
+msgid "Hills"
+msgstr "Colline"
+
+msgctxt "@info picture name"
+msgid "Petals"
+msgstr "Petali"
+
+msgctxt "@info picture name"
+msgid "Pebbles"
+msgstr "Ciottoli"
+
+msgctxt "@info picture name"
+msgid "Dunes"
+msgstr "Dune"
+
+msgctxt "@info picture name"
+msgid "Ribbons of light"
+msgstr "Nastri di luce"
+
+msgctxt "@info"
+msgid "Your name was changed."
+msgstr "Il tuo nome è stato cambiato."
+
+msgctxt "@info"
+msgid "Your name could not be changed: %1"
+msgstr "Non è stato possibile cambiare il tuo nome: %1"
+
+msgctxt "@info %1 is the reason"
+msgid "The account type could not be changed: %1"
+msgstr "Non è stato possibile cambiare il tipo di account: %1"
+
+msgctxt "@info"
+msgid "The account type was changed."
+msgstr "Il tipo di account è stato cambiato."
+
+msgctxt "@info"
+msgid "Automatic login is not available on this system."
+msgstr "L'accesso automatico non è disponibile su questo sistema."
+
+msgctxt "@info"
+msgid "You will be signed in automatically when the computer starts."
+msgstr "Accederai automaticamente all'avvio del computer."
+
+msgctxt "@info"
+msgid "You will be asked for your password when the computer starts."
+msgstr "All'avvio del computer ti verrà chiesta la password."
+
+msgctxt "@info"
+msgid "It was not allowed, so nothing was changed."
+msgstr "Non è stato consentito, quindi non è cambiato nulla."
+
+msgctxt "@info"
+msgid "Automatic login could not be changed. Nothing was changed; try again."
+msgstr "Non è stato possibile cambiare l'accesso automatico. Non è cambiato nulla; riprova."
+
+msgctxt "@info"
+msgid "That file could not be opened as a picture. Choose a photo in JPEG, PNG or WebP."
+msgstr "Questo file non si può aprire come immagine. Scegli una foto in JPEG, PNG o WebP."
+
+msgctxt "@info"
+msgid "The password could not be changed. Nothing was changed; try again in a moment."
+msgstr "Non è stato possibile cambiare la password. Non è cambiato nulla; riprova tra un momento."
+
+msgctxt "@info"
+msgid "Your password was changed."
+msgstr "La tua password è stata cambiata."
+
+msgctxt "@info"
+msgid "it was not allowed."
+msgstr "non è stato consentito."
+
+msgctxt "@info"
+msgid "The picture could not be changed. Nothing was changed; try again."
+msgstr "Non è stato possibile cambiare l'immagine. Non è cambiato nulla; riprova."
+
+msgctxt "@info"
+msgid "The picture could not be saved in your home folder. Nothing was changed."
+msgstr "Non è stato possibile salvare l'immagine nella tua cartella personale. Non è cambiato nulla."
+
+msgctxt "@info"
+msgid "Your picture was changed."
+msgstr "La tua immagine è stata cambiata."
+
+msgctxt "@info %1 is the reason"
+msgid "Your picture was changed here, but the login screen could not be updated: %1"
+msgstr "L'immagine è stata cambiata qui, ma non è stato possibile aggiornare la schermata di accesso: %1"
+
+msgctxt "@info"
+msgid "The current password is not right. Try again."
+msgstr "La password attuale non è corretta. Riprova."
+
+msgctxt "@info"
+msgid "The new password is too short. Use at least eight characters."
+msgstr "La nuova password è troppo corta. Usa almeno otto caratteri."
+
+msgctxt "@info"
+msgid "The new password is too easy to guess. Use a longer one that mixes letters and numbers."
+msgstr "La nuova password è troppo facile da indovinare. Usane una più lunga che mescoli lettere e numeri."
+
+msgctxt "@label"
+msgid "Use this computer without a password"
+msgstr "Usa questo computer senza password"
+
+msgctxt "@info"
+msgid "Signs you in when the computer starts and never asks for your password on the lock screen or after sleep. You will still be asked for your password to install apps or change system settings."
+msgstr "Ti fa entrare all'avvio del computer e non chiede mai la password nella schermata di blocco o dopo la sospensione. La password ti verrà comunque chiesta per installare app o cambiare le impostazioni di sistema."
+
+msgctxt "@info"
+msgid "The disk is encrypted, so its passphrase is still asked when the computer starts."
+msgstr "Il disco è cifrato, quindi la sua frase segreta viene comunque chiesta all'avvio del computer."
+
+msgctxt "@label accessible name"
+msgid "Use this computer without a password"
+msgstr "Usa questo computer senza password"
+
+msgctxt "@title:window"
+msgid "Use This Computer Without a Password?"
+msgstr "Usare questo computer senza password?"
+
+msgctxt "@info"
+msgid "Anyone who has this computer will be able to use it and see your files. Turn this on only if the computer stays with you."
+msgstr "Chiunque abbia questo computer potrà usarlo e vedere i tuoi file. Attivalo solo se il computer resta con te."
+
+msgctxt "@action:button"
+msgid "Turn On"
+msgstr "Attiva"
+
+msgctxt "@info"
+msgid "The setting could not be saved. Nothing was changed; try again."
+msgstr "Non è stato possibile salvare l'impostazione. Non è cambiato nulla; riprova."
+
+msgctxt "@info"
+msgid "This computer will no longer ask for your password to sign in or unlock."
+msgstr "Questo computer non chiederà più la password per entrare o sbloccare."
+
+msgctxt "@info"
+msgid "This computer will ask for your password again."
+msgstr "Questo computer chiederà di nuovo la password."

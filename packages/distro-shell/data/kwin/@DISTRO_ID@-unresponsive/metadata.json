@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "@DISTRO_ID@-unresponsive",
+        "Name": "Not responding relay",
+        "Description": "Reports the windows that have stopped responding",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

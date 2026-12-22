@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The look of the live medium's boot menus (ADR-0182), from
+# @DISTRO_ID@-artwork in the image: the GRUB theme, and the isolinux
+# background and colours for BIOS. The menus themselves are in
+# config/bootloaders. Runs in binary/ after live-build has written them.
+set -e
+
+theme=../chroot/usr/share/grub/themes/@DISTRO_ID@
+isolinux=../chroot/usr/share/@DISTRO_ID@/boot/isolinux
+
+mkdir -p boot/grub/themes
+rm -rf boot/grub/themes/@DISTRO_ID@
+cp -r "${theme}" boot/grub/themes/@DISTRO_ID@
+
+if [ -d isolinux ]; then
+    cp "${isolinux}/splash.png" "${isolinux}/stdmenu.cfg" isolinux/
+fi
+
+# live-build's own theme and pictures, which carry Debian's branding.
+rm -rf boot/grub/live-theme
+rm -f boot/grub/splash.png

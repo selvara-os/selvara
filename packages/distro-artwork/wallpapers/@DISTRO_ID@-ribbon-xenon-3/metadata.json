@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "@DISTRO_NAME@"
+            }
+        ],
+        "Category": "ribbons",
+        "Id": "@DISTRO_ID@-ribbon-xenon-3",
+        "Name": "Xenon 3"
+    }
+}

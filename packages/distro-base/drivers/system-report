@@ -1,0 +1,145 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: sudo /usr/lib/@DISTRO_ID@/system-report [FILE]
+# Collects into one text file what is needed to judge the graphics driver
+# of a real computer (ADR-0310): the graphics cards and their drivers, the
+# driver decisions logged by the installer and at every boot, the kernel
+# modules built on this computer and their signatures, Secure Boot, the
+# session in use, the renderer, KWin's compositing, the state of a second
+# graphics card (switchable graphics) and NVIDIA's own report. Run from a terminal inside the graphical session, with sudo, so
+# that both the system and the session can be read. Reads only; sends
+# nothing anywhere. Default file: ~/@DISTRO_ID@-system-report.txt of the
+# user who ran sudo.
+set -u
+
+user="${SUDO_USER:-$(id -un)}"
+uid="$(id -u "${user}")"
+home="$(getent passwd "${user}" | cut -d: -f6)"
+out="${1:-${home}/@DISTRO_ID@-system-report.txt}"
+bus="unix:path=/run/user/${uid}/bus"
+PATH="/usr/sbin:/usr/bin:/sbin:/bin"
+
+as_user() {
+    if [ "$(id -u)" = 0 ] && [ "${uid}" != 0 ]; then
+        runuser -u "${user}" -- env DBUS_SESSION_BUS_ADDRESS="${bus}" XDG_RUNTIME_DIR="/run/user/${uid}" "$@"
+    else
+        "$@"
+    fi
+}
+
+section() {
+    printf '\n===== %s\n' "$1"
+}
+
+run() {
+    printf '$ %s\n' "$*"
+    "$@" 2>&1
+    printf '(exit %s)\n' "$?"
+}
+
+{
+    printf '@DISTRO_NAME@ system report, %s\n' "$(date '+%Y-%m-%d %H:%M:%S %z')"
+    [ "$(id -u)" = 0 ] || printf 'Not run as root: some parts are missing. Run it again with sudo.\n'
+
+    section "System"
+    run cat /etc/os-release
+    run uname -a
+    run cat /proc/cmdline
+    run systemd-detect-virt
+
+    section "Graphics cards"
+    run lspci -nnk -d ::0300
+    run lspci -nnk -d ::0302
+    run lspci -nnk -d ::0380
+    for dev in /sys/bus/pci/devices/*; do
+        case "$(cat "${dev}/class" 2>/dev/null)" in 0x03*) ;; *) continue ;; esac
+        printf '%s vendor %s device %s boot_vga %s driver %s\n' "$(basename "${dev}")" \
+            "$(cat "${dev}/vendor")" "$(cat "${dev}/device")" "$(cat "${dev}/boot_vga" 2>/dev/null || echo -)" \
+            "$([ -e "${dev}/driver" ] && basename "$(readlink -f "${dev}/driver")" || echo none)"
+    done
+    run /usr/libexec/@DISTRO_ID@/gpu-detect
+    run cat /run/@DISTRO_ID@/graphics
+
+    section "Driver decisions"
+    run cat /var/log/@DISTRO_ID@-drivers.log
+    run journalctl -b --no-pager -t @DISTRO_ID@-drivers
+    run journalctl -b --no-pager -u @DISTRO_ID@-graphics-boot.service
+
+    section "Driver packages and modules"
+    run dpkg-query -W -f '${db:Status-Abbrev} ${Package} ${Version}\n' 'nvidia*' 'libnvidia*' 'xserver-xorg-video-nvidia*' 'linux-image-*' 'linux-headers-*' 'dkms'
+    run dkms status
+    run lsmod
+    for module in nvidia nvidia-drm nouveau; do
+        run modinfo -F filename "${module}"
+        run modinfo -F signer "${module}"
+    done
+    run cat /sys/module/nvidia/version
+    run cat /sys/module/nvidia_drm/parameters/modeset
+    run cat /sys/module/nvidia_drm/parameters/fbdev
+    # The text console (Ctrl+Alt+F3) needs NVIDIA's framebuffer (fbdev=1).
+    run journalctl -k -b --no-pager --grep 'fbcon|frame buffer|simpledrm|efifb'
+    # Wayland's GBM backend and the parts of the driver the desktop needs.
+    run sh -c 'ls -l /usr/lib/*-linux-gnu/gbm/ /usr/share/egl/egl_external_platform.d/; readlink -e /usr/lib/*-linux-gnu/gbm/nvidia-drm_gbm.so'
+    run /usr/libexec/@DISTRO_ID@/driver-install missing
+    run cat /var/lib/@DISTRO_ID@/graphics-session /var/lib/@DISTRO_ID@/graphics-emergency /etc/@DISTRO_ID@/x11-reason
+    run systemd-inhibit --list --no-pager
+    run ls -l /etc/modprobe.d /usr/lib/modprobe.d
+    run cat /etc/modprobe.d/@DISTRO_ID@-nvidia.conf
+    run sh -c 'lsinitramfs "/boot/initrd.img-$(uname -r)" | grep -E "nouveau|nvidia|modprobe.d"'
+    run journalctl -k -b --no-pager --grep 'nvidia|nouveau|NVRM|drm|Lockdown|module verification|Key was rejected'
+
+    section "Secure Boot and driver key"
+    run mokutil --sb-state
+    run mokutil --test-key /var/lib/dkms/mok.pub
+    run mokutil --list-new
+    run /usr/libexec/@DISTRO_ID@/driver-key check
+
+    section "Login screen and session"
+    run cat /var/lib/sddm/state.conf
+    run cat /etc/sddm.conf
+    run cat /etc/@DISTRO_ID@/x11-reason
+    run loginctl list-sessions --no-legend
+    for session in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
+        run loginctl show-session "${session}" -p Name -p Type -p Class -p Desktop -p State
+    done
+    run ls /etc/X11/xorg.conf.d /usr/share/X11/xorg.conf.d
+    run cat /etc/X11/xorg.conf.d/20-@DISTRO_ID@-nvidia.conf
+    for log in /var/log/Xorg.0.log "${home}/.local/share/xorg/Xorg.0.log"; do
+        [ -r "${log}" ] || continue
+        run grep -E '\((EE|WW)\)|NVIDIA|nvidia|modeset|glamor|Composition|LoadModule|Using config' "${log}"
+    done
+    run as_user kreadconfig6 --file @DISTRO_ID@rc --group Graphics --key CheckedGpu
+    run as_user kreadconfig6 --file @DISTRO_ID@rc --group Graphics --key AutoReduced
+    run as_user kreadconfig6 --file @DISTRO_ID@rc --group Graphics --key ReasonKind
+    run as_user kreadconfig6 --file @DISTRO_ID@rc --group Appearance --key AnimationLevel
+    run as_user kreadconfig6 --file @DISTRO_ID@rc --group Appearance --key ReduceTransparency
+
+    section "Renderer and compositing (KWin)"
+    run as_user qdbus6 org.kde.KWin /KWin org.kde.KWin.supportInformation
+
+    section "Two graphics cards (ADR-0311 to ADR-0313)"
+    run cat /var/lib/@DISTRO_ID@/graphics-session
+    run switcherooctl list
+    for dev in /sys/bus/pci/devices/*; do
+        case "$(cat "${dev}/class" 2>/dev/null)" in 0x03*) ;; *) continue ;; esac
+        printf '%s: vendor %s device %s boot_vga %s power/control %s runtime_status %s power_state %s\n' \
+            "${dev##*/}" "$(cat "${dev}/vendor")" "$(cat "${dev}/device")" "$(cat "${dev}/boot_vga" 2>/dev/null)" \
+            "$(cat "${dev}/power/control" 2>/dev/null)" "$(cat "${dev}/power/runtime_status" 2>/dev/null)" \
+            "$(cat "${dev}/power_state" 2>/dev/null)"
+    done
+    run as_user env DISPLAY="${DISPLAY:-:0}" xrandr --listproviders
+    run sh -c "sed -n '/^\[Graphics\]\[Apps\]/,/^\[/p' '${home}/.config/@DISTRO_ID@rc'"
+    run upower -i /org/freedesktop/UPower/devices/battery_BAT0
+
+    section "NVIDIA"
+    if command -v nvidia-smi >/dev/null 2>&1; then
+        run nvidia-smi
+        run nvidia-smi -q -d CLOCK,PERFORMANCE,POWER,TEMPERATURE
+    else
+        printf 'nvidia-smi is not installed\n'
+    fi
+} > "${out}" 2>&1
+
+[ "$(id -u)" = 0 ] && [ "${uid}" != 0 ] && chown "${user}:" "${out}"
+echo "report written to ${out}"

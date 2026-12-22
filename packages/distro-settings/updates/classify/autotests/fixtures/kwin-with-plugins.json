@@ -1,0 +1,16 @@
+{
+  "installedLabel": "Canopy Beta 1 Nightly 2.2.1",
+  "candidateLabel": "Canopy Beta 1 Nightly 2.2.2",
+  "entries": [
+    {"name": "kwin-common", "arch": "amd64", "source": "kwin", "installed": "4:6.3.6-1", "candidate": "4:6.3.6-1+deb13u1", "origin": "debian", "size": 3000000},
+    {"name": "kwin-data", "arch": "all", "source": "kwin", "installed": "4:6.3.6-1", "candidate": "4:6.3.6-1+deb13u1", "origin": "debian", "size": 900000},
+    {"name": "kwin-wayland", "arch": "amd64", "source": "kwin", "installed": "4:6.3.6-1", "candidate": "4:6.3.6-1+deb13u1", "origin": "debian", "size": 2100000},
+    {"name": "kwin-x11", "arch": "amd64", "source": "kwin", "installed": "4:6.3.6-1", "candidate": "4:6.3.6-1+deb13u1", "origin": "debian", "size": 1100000},
+    {"name": "libkwin6", "arch": "amd64", "source": "kwin", "installed": "4:6.3.6-1", "candidate": "4:6.3.6-1+deb13u1", "origin": "debian", "size": 3900000},
+    {"name": "selvara-decoration", "arch": "amd64", "source": "selvara-decoration", "installed": "0.1.0~beta1+n202611171536", "candidate": "0.1.0~beta1+n202611211527", "origin": "selvara", "size": 60000},
+    {"name": "selvara-rounded-corners", "arch": "amd64", "source": "selvara-rounded-corners", "installed": "0.1.0~beta1+n202611171536", "candidate": "0.1.0~beta1+n202611211527", "origin": "selvara", "size": 50000},
+    {"name": "selvara-window-motion", "arch": "amd64", "source": "selvara-window-motion", "installed": "0.1.0~beta1+n202611171536", "candidate": "0.1.0~beta1+n202611211527", "origin": "selvara", "size": 70000},
+    {"name": "selvara-base", "arch": "all", "source": "selvara-base", "installed": "0.1.0~beta1+n202611211527", "candidate": "0.1.0~beta1+n202611211915", "origin": "selvara", "size": 130000},
+    {"name": "tzdata", "arch": "all", "source": "tzdata", "installed": "2025b-4", "candidate": "2025c-0+deb13u1", "origin": "debian-security", "size": 270000}
+  ]
+}

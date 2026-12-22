@@ -1,0 +1,243 @@
+# Dutch translation of kcm_@DISTRO_ID@_drivers.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_drivers\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The NVIDIA driver is in use: the best one for this card."
+msgstr "Het NVIDIA-stuurprogramma is in gebruik: het beste voor deze kaart."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA driver from Debian 13 (550 series), for faster graphics and smooth effects. It is closed source."
+msgstr "Aanbevolen: het NVIDIA-stuurprogramma uit Debian 13 (serie 550), voor snellere graphics en vloeiende effecten. Het is niet open source."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is in use: the last one made for this card."
+msgstr "Het NVIDIA 470-stuurprogramma is in gebruik: het laatste dat voor deze kaart is gemaakt."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA 470 driver from @DISTRO_NAME@, the last one made for this card. It is closed source, and with it the computer uses the compatibility mode."
+msgstr "Aanbevolen: het NVIDIA 470-stuurprogramma van @DISTRO_NAME@, het laatste dat voor deze kaart is gemaakt. Het is niet open source, en ermee gebruikt de computer de compatibiliteitsmodus."
+
+msgctxt "@info"
+msgid "Debian 13 has no NVIDIA driver for this card: the last one made for it (470) is not part of it. The open driver in use is the right one, with motion and glass reduced so everything stays smooth."
+msgstr "Debian 13 heeft geen NVIDIA-stuurprogramma voor deze kaart: het laatste dat ervoor is gemaakt (470) zit er niet in. Het open stuurprogramma dat in gebruik is, is het juiste, met beperkte beweging en glas zodat alles soepel blijft."
+
+msgctxt "@info"
+msgid "NVIDIA no longer makes drivers for this card. The open driver in use is the right one, with motion and glass reduced so everything stays smooth."
+msgstr "NVIDIA maakt geen stuurprogramma's meer voor deze kaart. Het open stuurprogramma dat in gebruik is, is het juiste, met beperkte beweging en glas zodat alles soepel blijft."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's own driver (620, downloaded from NVIDIA), because the one in Debian 13 is too old for this card. It is closed source."
+msgstr "Aanbevolen: het eigen stuurprogramma van NVIDIA (620, gedownload van NVIDIA), omdat dat van Debian 13 te oud is voor deze kaart. Het is closed source."
+
+msgctxt "@info"
+msgid "This card is newer than the NVIDIA driver in Debian 13. The open driver gives basic graphics until a newer driver arrives with an update."
+msgstr "Deze kaart is nieuwer dan het NVIDIA-stuurprogramma in Debian 13. Het open stuurprogramma geeft eenvoudige graphics tot er met een update een nieuwer stuurprogramma komt."
+
+msgctxt "@info"
+msgid "Recommended: the Broadcom wireless driver (broadcom-sta), so this adapter can connect. It is closed source."
+msgstr "Aanbevolen: het draadloze Broadcom-stuurprogramma (broadcom-sta), zodat deze adapter verbinding kan maken. Het is niet open source."
+
+msgctxt "@info"
+msgid "The driver is installed. Restart the computer to start using it."
+msgstr "Het stuurprogramma is geïnstalleerd. Start de computer opnieuw op om het te gebruiken."
+
+msgctxt "@info"
+msgid "Nothing was installed: the administrator password was not given."
+msgstr "Er is niets geïnstalleerd: het beheerderswachtwoord is niet ingevoerd."
+
+msgctxt "@info"
+msgid "The driver could not be installed. Check that the computer is connected to the internet, then try again."
+msgstr "Het stuurprogramma kon niet worden geïnstalleerd. Controleer of de computer met internet is verbonden en probeer het opnieuw."
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Onbekend apparaat (%1)"
+
+msgctxt "@info"
+msgid "Drivers are the software that lets the system talk to your graphics card and Wi-Fi. Here you can see which ones this computer uses and where they come from."
+msgstr "Stuurprogramma's zijn de software waarmee het systeem met je videokaart en wifi praat. Hier zie je welke deze computer gebruikt en waar ze vandaan komen."
+
+msgctxt "@label"
+msgid "Secure Boot"
+msgstr "Veilig opstarten (Secure Boot)"
+
+msgctxt "@info"
+msgid "The computer starts only software signed by a trusted maker, drivers included."
+msgstr "De computer start alleen software die is ondertekend door een vertrouwde maker, stuurprogramma's inbegrepen."
+
+msgctxt "@info"
+msgid "The computer also starts software that is not signed."
+msgstr "De computer start ook software die niet is ondertekend."
+
+msgctxt "@info"
+msgid "This computer starts in legacy mode, which has no Secure Boot."
+msgstr "Deze computer start in de oude modus, die geen veilig opstarten heeft."
+
+msgctxt "@info Secure Boot state"
+msgid "On"
+msgstr "Aan"
+
+msgctxt "@info Secure Boot state"
+msgid "Off"
+msgstr "Uit"
+
+msgctxt "@info Secure Boot state"
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+msgctxt "@title:group %1 is the name of a graphics card"
+msgid "Graphics card: %1"
+msgstr "Videokaart: %1"
+
+msgctxt "@title:group %1 is the name of a wireless adapter"
+msgid "Wi-Fi: %1"
+msgstr "Wifi: %1"
+
+msgctxt "@label"
+msgid "Driver in use"
+msgstr "Stuurprogramma in gebruik"
+
+msgctxt "@info no driver"
+msgid "None"
+msgstr "Geen"
+
+msgctxt "@label"
+msgid "Comes from"
+msgstr "Afkomstig van"
+
+msgctxt "@info"
+msgid "Built into the system"
+msgstr "Ingebouwd in het systeem"
+
+msgctxt "@info %1 is the name of what the driver comes with"
+msgid "%1, part of the system"
+msgstr "%1, onderdeel van het systeem"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgctxt "@label"
+msgid "Open source"
+msgstr "Open source"
+
+msgctxt "@info"
+msgid "Yes"
+msgstr "Ja"
+
+msgctxt "@info"
+msgid "No, closed source from the maker"
+msgstr "Nee, gesloten code van de maker"
+
+msgctxt "@label"
+msgid "Signed for Secure Boot"
+msgstr "Ondertekend voor veilig opstarten"
+
+msgctxt "@info"
+msgid "Yes, as part of the system"
+msgstr "Ja, als onderdeel van het systeem"
+
+msgctxt "@info"
+msgid "No"
+msgstr "Nee"
+
+msgctxt "@label"
+msgid "Device software (firmware)"
+msgstr "Apparaatsoftware (firmware)"
+
+msgctxt "@info %1 is a name"
+msgid "%1 (closed source)"
+msgstr "%1 (gesloten code)"
+
+msgctxt "@info"
+msgid "Secure Boot is on: the install signs the driver and may ask you to confirm its key once at the next start."
+msgstr "Veilig opstarten staat aan: de installatie ondertekent het stuurprogramma en kan je bij de volgende start één keer vragen de sleutel te bevestigen."
+
+msgctxt "@action:button"
+msgid "Installing…"
+msgstr "Installeren…"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Installeren"
+
+msgctxt "@info"
+msgid "No graphics card or Wi-Fi adapter was found."
+msgstr "Er is geen videokaart of wifi-adapter gevonden."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is installed and starts after a restart. With Secure Boot on, approve this computer's driver key when asked."
+msgstr "Het NVIDIA 470-stuurprogramma is geïnstalleerd en start na een herstart. Staat veilig opstarten aan, keur dan de stuurprogrammasleutel van deze computer goed wanneer daarom wordt gevraagd."
+
+msgctxt "@info"
+msgid "Part of the NVIDIA driver is missing, so the desktop is drawn without the graphics card and everything is slow. Install it to finish the driver."
+msgstr "Een deel van het NVIDIA-stuurprogramma ontbreekt, daardoor wordt het bureaublad zonder de videokaart getekend en is alles traag. Installeer het om het stuurprogramma te voltooien."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver."
+msgstr "Start opnieuw op om het installeren van het grafische stuurprogramma te voltooien."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver. Until then the computer does not go to sleep."
+msgstr "Start opnieuw op om het installeren van het grafische stuurprogramma te voltooien. Tot dan gaat de computer niet in slaapstand."
+
+msgctxt "@info"
+msgid "The NVIDIA 595 Open driver is in use: the recommended open driver for this card."
+msgstr "Het open NVIDIA-stuurprogramma 595 wordt gebruikt: het aanbevolen open stuurprogramma voor deze kaart."
+
+msgctxt "@info"
+msgid "The NVIDIA driver source could not be identified. No automatic driver change is offered."
+msgstr "De bron van het NVIDIA-stuurprogramma kon niet worden vastgesteld. Er wordt geen automatische wijziging aangeboden."
+
+msgctxt "@info"
+msgid "The driver change did not finish. The saved system will be restored at the next restart."
+msgstr "De wijziging van het stuurprogramma is niet voltooid. Het opgeslagen systeem wordt bij de volgende herstart hersteld."
+
+msgctxt "@info"
+msgid "The driver change did not finish and could not schedule automatic recovery. Use Go back to restore the saved system, then restart."
+msgstr "De wijziging is niet voltooid en automatisch herstel kon niet worden ingepland. Gebruik Teruggaan om het opgeslagen systeem terug te zetten en start daarna opnieuw."
+
+msgctxt "@info"
+msgid "A return to a saved system is already scheduled. Finish or cancel it before changing drivers."
+msgstr "Terugzetten naar een opgeslagen systeem staat al gepland. Rond dit af of annuleer het voordat je stuurprogramma’s wijzigt."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's open 595 driver for this Turing-or-newer card. It saves a system Ring before installation."
+msgstr "Aanbevolen: het open NVIDIA-stuurprogramma 595 voor deze Turing-kaart of nieuwer. Voor de installatie wordt een systeemkopie opgeslagen."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's newest driver for this card, downloaded from NVIDIA. It is closed source."
+msgstr "Aanbevolen: het nieuwste stuurprogramma van NVIDIA voor deze kaart, gedownload van NVIDIA. Het is niet opensource."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from NVIDIA. Its licence is NVIDIA's own: it is closed source."
+msgstr "Dit stuurprogramma is tijdens de installatie van het systeem geïnstalleerd, gedownload van NVIDIA. De licentie is die van NVIDIA: het is niet opensource."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from Debian. Its licence is NVIDIA's own: it is closed source."
+msgstr "Dit stuurprogramma is tijdens de installatie van het systeem geïnstalleerd, gedownload van Debian. De licentie is die van NVIDIA: het is niet opensource."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because there was no internet connection."
+msgstr "Bij de installatie is het vrije stuurprogramma behouden omdat er geen internetverbinding was."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because Secure Boot is on. If you install NVIDIA's driver here, approve this computer's driver key at the next restart."
+msgstr "Bij de installatie is het vrije stuurprogramma behouden omdat Secure Boot aanstaat. Installeer je hier het stuurprogramma van NVIDIA, keur dan bij de volgende herstart de stuurprogrammasleutel van deze computer goed."
+
+msgctxt "@info"
+msgid "Setup could not install NVIDIA's driver, so the free driver stayed."
+msgstr "Het stuurprogramma van NVIDIA kon bij de installatie niet worden geïnstalleerd, dus bleef het vrije stuurprogramma."

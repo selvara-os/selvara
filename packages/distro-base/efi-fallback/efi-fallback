@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The removable boot fallback on the EFI system partition (Nightly 2, P0-4).
+#
+# Some firmware drops the boot entries it was given (a firmware update, a
+# battery reset, or a firmware that forgets entries it did not create). The
+# computer then cannot find @DISTRO_NAME@, although everything is on the
+# disk. The UEFI specification names one path the firmware always tries
+# when it has no entry: EFI/BOOT/BOOT<ARCH>.EFI. This script keeps that path
+# starting @DISTRO_NAME@ the same way the normal entry does: the signed shim
+# (so Secure Boot keeps working), the signed GRUB, the MOK manager and the
+# small grub.cfg that finds the system.
+#
+# A file that is not ours is never touched: OpenCore, Windows or another
+# system may own EFI/BOOT/BOOT<ARCH>.EFI. It is ours when
+#   - it does not exist yet, or
+#   - its checksum is the one recorded when this script wrote it, or
+#   - it is a shim built by Debian (the copy GRUB's own "extra removable"
+#     option and a copy made by hand both are).
+# It runs after the package is configured and whenever shim or GRUB
+# packages change (dpkg trigger), so the copy never falls behind the files
+# the normal entry uses.
+#
+# Environment (for tests): EFI_FALLBACK_ESP (default /boot/efi),
+# EFI_FALLBACK_STATE (default /var/lib/@DISTRO_ID@/efi-fallback.sha256),
+# EFI_FALLBACK_ARCH (x64 or aa64), EFI_FALLBACK_LIB (default /usr/lib),
+# EFI_FALLBACK_FORCE_EFI=1 (skip the /sys/firmware/efi check).
+set -euo pipefail
+
+esp="${EFI_FALLBACK_ESP:-/boot/efi}"
+state="${EFI_FALLBACK_STATE:-/var/lib/@DISTRO_ID@/efi-fallback.sha256}"
+lib="${EFI_FALLBACK_LIB:-/usr/lib}"
+id="@DISTRO_ID@"
+
+say() { echo "@DISTRO_ID@-efi-fallback: $*" >&2; }
+
+if [[ -z "${EFI_FALLBACK_FORCE_EFI:-}" && ! -d /sys/firmware/efi ]]; then
+    exit 0
+fi
+if [[ -z "${EFI_FALLBACK_FORCE_EFI:-}" ]] && ! mountpoint -q "$esp"; then
+    exit 0
+fi
+
+if [[ -n "${EFI_FALLBACK_ARCH:-}" ]]; then
+    arch="$EFI_FALLBACK_ARCH"
+else
+    case "$(dpkg --print-architecture)" in
+        amd64) arch=x64 ;;
+        arm64) arch=aa64 ;;
+        *) exit 0 ;;
+    esac
+fi
+case "$arch" in
+    x64) grub_dir="x86_64-efi-signed" ;;
+    aa64) grub_dir="arm64-efi-signed" ;;
+    *) exit 0 ;;
+esac
+upper="${arch^^}"
+
+boot_dir="$esp/EFI/BOOT"
+own_dir="$esp/EFI/$id"
+target="$boot_dir/BOOT${upper}.EFI"
+
+# Each source is the file the normal boot entry runs (EFI/<id>, written by
+# grub-install on every GRUB and shim update); the signed files of the
+# packages are the fallback when that folder is missing.
+pick() {
+    local name="$1" packaged="$2"
+    if [[ -f "$own_dir/$name" ]]; then
+        echo "$own_dir/$name"
+    elif [[ -f "$packaged" ]]; then
+        echo "$packaged"
+    fi
+}
+shim="$(pick "shim$arch.efi" "$lib/shim/shim$arch.efi.signed")"
+grub="$(pick "grub$arch.efi" "$lib/grub/$grub_dir/grub$arch.efi.signed")"
+mm="$(pick "mm$arch.efi" "$lib/shim/mm$arch.efi.signed")"
+cfg=""
+[[ -f "$own_dir/grub.cfg" ]] && cfg="$own_dir/grub.cfg"
+
+if [[ -z "$shim" || -z "$grub" ]]; then
+    say "no signed shim and GRUB to copy; nothing done"
+    exit 0
+fi
+if [[ -z "$cfg" ]]; then
+    say "$own_dir/grub.cfg is missing; nothing done"
+    exit 0
+fi
+
+sum() { sha256sum "$1" | cut -d' ' -f1; }
+
+is_debian_shim() {
+    # Debian's shim carries an SBAT line naming shim.debian.
+    grep -qa 'shim\.debian' "$1"
+}
+
+recorded=""
+[[ -f "$state" ]] && recorded="$(cat "$state")"
+
+if [[ -e "$target" ]]; then
+    current="$(sum "$target")"
+    if [[ "$current" != "$recorded" ]] && ! is_debian_shim "$target"; then
+        say "$target belongs to another boot manager; left alone"
+        exit 0
+    fi
+fi
+
+# A file is replaced only when it differs. A file is written next to its
+# place and renamed, so a power cut never leaves half of a boot file.
+put() {
+    local source="$1" dest="$2"
+    if [[ -f "$dest" ]] && cmp -s "$source" "$dest"; then
+        return 0
+    fi
+    cp "$source" "$dest.new"
+    sync -f "$dest.new" 2>/dev/null || sync
+    mv -f "$dest.new" "$dest"
+}
+
+install -d "$boot_dir"
+put "$grub" "$boot_dir/grub$arch.efi"
+[[ -n "$mm" ]] && put "$mm" "$boot_dir/mm$arch.efi"
+put "$cfg" "$boot_dir/grub.cfg"
+# The shim goes last: until it is there, the firmware finds nothing to start
+# rather than a shim without its GRUB.
+put "$shim" "$target"
+
+install -d "$(dirname "$state")"
+sum "$target" > "$state"

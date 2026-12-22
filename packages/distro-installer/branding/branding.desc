@@ -1,0 +1,40 @@
+# Calamares branding of @DISTRO_NAME@ (ADR-0142). logo.png and welcome.jpg
+# are links to the logo and the default wallpaper of @DISTRO_ID@-artwork.
+---
+componentName: @DISTRO_ID@
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: noexpand
+windowSize: 1040px,640px
+windowPlacement: center
+sidebar: qml
+navigation: qml
+
+strings:
+  productName: "@DISTRO_NAME@"
+  shortProductName: "@DISTRO_NAME@"
+  version: "@DISTRO_VERSION_NAME@"
+  shortVersion: "@DISTRO_VERSION@"
+  versionedName: "@DISTRO_PRETTY_NAME@"
+  shortVersionedName: "@DISTRO_PRETTY_NAME@"
+  bootloaderEntryName: "@DISTRO_NAME@"
+  productUrl: "@DISTRO_HOME_URL@"
+  supportUrl: "@DISTRO_BUG_URL@"
+  knownIssuesUrl: "@DISTRO_BUG_URL@"
+  releaseNotesUrl: "@DISTRO_HOME_URL@"
+  donateUrl: ""
+
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.jpg"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+  SidebarBackground: "#1C1C1E"
+  SidebarText: "#F5F5F7"
+  SidebarTextCurrent: "#FFFFFF"
+  SidebarBackgroundCurrent: "@DISTRO_COLOR_ACCENT@"

@@ -1,0 +1,188 @@
+# German translation of kcm_@DISTRO_ID@_about.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_about\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info processor model and its thread count"
+msgid "%2 (%1 thread)"
+msgid_plural "%2 (%1 threads)"
+msgstr[0] "%2 (%1 Thread)"
+msgstr[1] "%2 (%1 Threads)"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgctxt "@info session type, e.g. Wayland, on the shell's name"
+msgid "%1 on %2"
+msgstr "%1 auf %2"
+
+msgctxt "@info kernel name, version and architecture"
+msgid "Linux %1 (%2)"
+msgstr "Linux %1 (%2)"
+
+msgctxt "@label"
+msgid "Processor"
+msgstr "Prozessor"
+
+msgctxt "@label"
+msgid "Memory"
+msgstr "Arbeitsspeicher"
+
+msgctxt "@label"
+msgid "Graphics"
+msgstr "Grafik"
+
+msgctxt "@label"
+msgid "Environment"
+msgstr "Umgebung"
+
+msgctxt "@label"
+msgid "Linux version"
+msgstr "Linux-Version"
+
+msgctxt "@info license of a package whose copyright file is not machine-readable"
+msgid "See the copyright file"
+msgstr "Siehe Copyright-Datei"
+
+msgctxt "@info separator between license names"
+msgid ", "
+msgstr ","
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Unbekanntes Gerät (%1)"
+
+msgid "%1 logo"
+msgstr "%1-Logo"
+
+msgctxt "@info"
+msgid "Version %1"
+msgstr "Version %1"
+
+msgctxt "@info update channel"
+msgid "@DISTRO_CHANNEL_NAME@"
+msgstr "@DISTRO_CHANNEL_NAME@"
+
+msgctxt "@info"
+msgid "A development version for testing. Not for daily use or important data."
+msgstr "Eine Entwicklungsversion zum Testen. Nicht für den Alltag oder für wichtige Daten."
+
+msgctxt "@label"
+msgid "Display system"
+msgstr "Anzeigesystem"
+
+msgctxt "@info"
+msgid "The modern mode, or the compatibility mode for older graphics."
+msgstr "Der moderne Modus oder der Kompatibilitätsmodus für ältere Grafikkarten."
+
+msgctxt "@action:button"
+msgid "Learn More"
+msgstr "Mehr erfahren"
+
+msgctxt "@info"
+msgid "Built on Debian and KDE technologies."
+msgstr "Basiert auf Debian und KDE-Technologien."
+
+msgctxt "@action:button"
+msgid "Acknowledgements && Licenses"
+msgstr "Danksagungen und Lizenzen"
+
+msgctxt "@action:button"
+msgid "Show"
+msgstr "Anzeigen"
+
+msgctxt "@action:button"
+msgid "Website"
+msgstr "Website"
+
+msgctxt "@action:button"
+msgid "Report a Problem"
+msgstr "Problem melden"
+
+msgctxt "@title"
+msgid "Acknowledgements & Licenses"
+msgstr "Danksagungen und Lizenzen"
+
+msgctxt "@info"
+msgid "%1 is built on Debian GNU/Linux and on KDE technologies, together with thousands of other free and open source projects. Thank you to everyone who makes them."
+msgstr "%1 basiert auf Debian GNU/Linux und auf KDE-Technologien sowie auf Tausenden weiteren freien und quelloffenen Projekten. Danke an alle, die sie entwickeln."
+
+msgctxt "@info"
+msgid "Every component keeps its own license. This list is generated from the software installed on this computer; select one to read its full copyright and license file. The components of %1 itself are licensed under the GNU General Public License, version 3 or later."
+msgstr "Jede Komponente behält ihre eigene Lizenz. Diese Liste wird aus der auf diesem Computer installierten Software erstellt; wählen Sie einen Eintrag, um die vollständige Copyright- und Lizenzdatei zu lesen. Die Komponenten von %1 selbst stehen unter der GNU General Public License, Version 3 oder neuer."
+
+msgctxt "@info:placeholder"
+msgid "Search software"
+msgstr "Software suchen"
+
+msgctxt "@info accessible name"
+msgid "Search software"
+msgstr "Software suchen"
+
+msgctxt "@info accessible name"
+msgid "Installed software and its licenses"
+msgstr "Installierte Software und ihre Lizenzen"
+
+msgctxt "@info accessible description of a package row"
+msgid "%1, version %2, license %3"
+msgstr "%1, Version %2, Lizenz %3"
+
+msgctxt "@info"
+msgid "Reading the installed software…"
+msgstr "Installierte Software wird gelesen…"
+
+msgctxt "@info"
+msgid "No software matches the search"
+msgstr "Keine Software passt zur Suche"
+
+msgctxt "@action:button"
+msgid "More Info…"
+msgstr "Weitere Infos …"
+
+msgctxt "@title"
+msgid "More Info"
+msgstr "Weitere Infos"
+
+msgctxt "@info"
+msgid "A version for testing. Not for daily use or important data."
+msgstr "Eine Testversion. Nicht für den täglichen Gebrauch oder wichtige Daten."
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Website"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Öffnen"
+
+msgctxt "@label"
+msgid "Report a problem"
+msgstr "Ein Problem melden"
+
+msgctxt "@info"
+msgid "Opens the project's page for problems in your browser."
+msgstr "Öffnet die Seite des Projekts für Probleme im Browser."
+
+msgctxt "@action:button opens the Welcome app again"
+msgid "Replay Welcome"
+msgstr "Willkommen erneut ansehen"
+
+msgctxt "@title:group"
+msgid "Wallpapers of the Forests folder"
+msgstr "Hintergrundbilder im Ordner Wälder"
+
+msgctxt "@info photo credit: wallpaper name, photographer"
+msgid "%1: photo by %2 on Unsplash"
+msgstr "%1: Foto von %2 auf Unsplash"

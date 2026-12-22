@@ -1,0 +1,17 @@
+etc/firefox var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable
+etc/firefox var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/aarch64/stable
+usr/share/fontconfig/conf.avail/60-@DISTRO_ID@-fonts.conf etc/fonts/conf.d/60-@DISTRO_ID@-fonts.conf
+/usr/share/sounds/@DISTRO_ID@/stereo/complete.oga /usr/share/sounds/@DISTRO_ID@/stereo/alarm-clock-elapsed.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/complete.oga /usr/share/sounds/@DISTRO_ID@/stereo/outcome-success.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/dialog-error.oga /usr/share/sounds/@DISTRO_ID@/stereo/outcome-failure.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/dialog-error.oga /usr/share/sounds/@DISTRO_ID@/stereo/suspend-error.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/message-new-instant.oga /usr/share/sounds/@DISTRO_ID@/stereo/phone-incoming-call.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/message-new-instant.oga /usr/share/sounds/@DISTRO_ID@/stereo/window-attention.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/message.oga /usr/share/sounds/@DISTRO_ID@/stereo/phone-outgoing-calling.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/message.oga /usr/share/sounds/@DISTRO_ID@/stereo/software-update-available.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/dialog-warning.oga /usr/share/sounds/@DISTRO_ID@/stereo/phone-outgoing-busy.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/dialog-warning.oga /usr/share/sounds/@DISTRO_ID@/stereo/software-update-urgent.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/dialog-information.oga /usr/share/sounds/@DISTRO_ID@/stereo/window-question.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/device-added.oga /usr/share/sounds/@DISTRO_ID@/stereo/network-connectivity-established.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/device-removed.oga /usr/share/sounds/@DISTRO_ID@/stereo/network-connectivity-lost.oga
+/usr/share/sounds/@DISTRO_ID@/stereo/desktop-login.oga /usr/share/sounds/@DISTRO_ID@/stereo/service-login.oga

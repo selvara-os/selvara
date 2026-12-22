@@ -1,0 +1,76 @@
+# Debian's xdg-desktop-portal 1.20.3+ds-1 rebuilt with the upstream fix for
+# an invalid handle_token (ADR-0711 correction, Nightly 3): the binary
+# package keeps Debian's name, so the portal backends and Flatpak find the
+# frontend they expect. Only xdg-desktop-portal is built; the -dev and
+# -tests packages stay Debian's. ../REBASE.md says how to follow a Debian
+# update.
+Source: xdg-desktop-portal
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends:
+ bubblewrap,
+ dbus-daemon,
+ debhelper-compat (= 13),
+ geoclue-2.0 <!nocheck>,
+ gstreamer1.0-plugins-good,
+ gstreamer1.0-tools,
+ fuse3 <!nocheck>,
+ libcap2-bin <!nocheck>,
+ libgdk-pixbuf-2.0-dev,
+ libgeoclue-2-dev,
+ libflatpak-dev,
+ libfuse3-dev,
+ libglib2.0-dev,
+ libgstreamer-plugins-base1.0-dev,
+ libgudev-1.0-dev,
+ libjson-glib-dev,
+ libpipewire-0.3-dev,
+ librsvg2-common <!nocheck>,
+ libsystemd-dev,
+ libumockdev-dev <!nocheck> <!noinsttest>,
+ meson,
+ pipewire <!nocheck>,
+ procps <!nocheck>,
+ python3 <!nocheck> <!noinsttest>,
+ python3-dbus <!nocheck> <!noinsttest>,
+ python3-dbusmock <!nocheck> <!noinsttest>,
+ python3-docutils <!nodoc>,
+ python3-gi <!nocheck> <!noinsttest>,
+ python3-pytest <!nocheck> <!noinsttest>,
+ quilt,
+ umockdev <!nocheck>,
+Rules-Requires-Root: no
+Standards-Version: 4.7.2
+Homepage: https://flatpak.github.io/xdg-desktop-portal/
+
+Package: xdg-desktop-portal
+Architecture: linux-any
+Multi-Arch: foreign
+Depends:
+ bubblewrap,
+ default-dbus-session-bus | dbus-session-bus,
+ fuse3,
+ gstreamer1.0-plugins-base,
+ gstreamer1.0-plugins-good,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Recommends:
+ librsvg2-common,
+Description: desktop integration portal for Flatpak and Snap
+ xdg-desktop-portal provides a portal frontend service for Flatpak, Snap,
+ and possibly other desktop containment/sandboxing frameworks. This service
+ is made available to the sandboxed application, and provides mediated
+ D-Bus interfaces for file access, URI opening, printing and similar
+ desktop integration features.
+ .
+ The implementation of these interfaces is expected to require
+ user confirmation before responding to the sandboxed application's
+ requests. For example, when the sandboxed application ask to open a file,
+ the portal implementation will open an "Open" dialog outside the sandbox,
+ and will only make the selected file available to the sandboxed app if
+ that dialog is confirmed.
+ .
+ xdg-desktop-portal is designed to be desktop-agnostic, and uses a
+ desktop-environment-specific GUI backend such as xdg-desktop-portal-gtk
+ to provide its functionality.

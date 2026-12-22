@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# plymouth owns /usr/share/plymouth/plymouthd.defaults, the distribution's
+# default splash; divert it so this package can ship ours (ADR-0145).
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package @DISTRO_ID@-artwork --add --rename \
+        --divert /usr/share/plymouth/plymouthd.defaults.debian /usr/share/plymouth/plymouthd.defaults
+fi
+
+#DEBHELPER#
+
+exit 0

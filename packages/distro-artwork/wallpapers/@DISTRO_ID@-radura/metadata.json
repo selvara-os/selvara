@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Rafi Ahamed"
+            }
+        ],
+        "Category": "forests",
+        "Id": "@DISTRO_ID@-radura",
+        "Name": "Radura"
+    }
+}

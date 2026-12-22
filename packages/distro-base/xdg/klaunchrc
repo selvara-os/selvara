@@ -1,0 +1,14 @@
+# Installed by @DISTRO_ID@-base: the dot under a starting application's
+# dock icon pulses until its first window appears, for at most 10 seconds
+# (ADR-0162, ADR-0345). libtaskmanager's startup model reads these keys
+# (default timeout 5 s). The dock is the only launch feedback: no icon
+# bouncing next to the pointer.
+[FeedbackStyle]
+TaskbarButton=true
+BusyCursor=false
+
+[BusyCursorSettings]
+Bouncing=false
+
+[TaskbarButtonSettings]
+Timeout=10

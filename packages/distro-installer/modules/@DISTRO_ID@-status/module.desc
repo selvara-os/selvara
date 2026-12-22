@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Marks the installation step that is starting, for the status line of
+# the slideshow (ADR-0358).
+---
+type:       "job"
+name:       "@DISTRO_ID@-status"
+interface:  "python"
+script:     "main.py"

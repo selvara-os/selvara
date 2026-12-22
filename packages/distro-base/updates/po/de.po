@@ -1,0 +1,28 @@
+# Texts of the update screen of the boot splash (ADR-0381).
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+
+msgid "Installing update."
+msgstr "Update wird installiert."
+
+msgid "Installing update. About 1 minute remaining."
+msgstr "Update wird installiert. Noch etwa 1 Minute."
+
+#. %1 is a number of minutes, always 2 or more.
+msgid "Installing update. About %1 minutes remaining."
+msgstr "Update wird installiert. Noch etwa %1 Minuten."
+
+msgid "Don't turn off your computer."
+msgstr "Schalten Sie den Computer nicht aus."
+
+msgid "The update couldn't be installed. Your computer wasn't changed. We'll try again later."
+msgstr "Das Update konnte nicht installiert werden. Ihr Computer wurde nicht verändert. Wir versuchen es später erneut."
+
+msgid "The update couldn't be installed. We'll try again later."
+msgstr "Das Update konnte nicht installiert werden. Wir versuchen es später erneut."

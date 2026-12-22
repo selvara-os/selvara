@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-system;",
+    "KPlugin": {
+        "Description": "Security updates and checking for new versions",
+        "Description[de]": "Sicherheitsupdates und die Suche nach neuen Versionen",
+        "Description[es]": "Actualizaciones de seguridad y búsqueda de versiones nuevas",
+        "Description[fr]": "Mises à jour de sécurité et recherche de nouvelles versions",
+        "Description[it]": "Aggiornamenti di sicurezza e ricerca di nuove versioni",
+        "Description[nl]": "Beveiligingsupdates en zoeken naar nieuwe versies",
+        "Icon": "system-software-update",
+        "Name": "Software Update",
+        "Name[de]": "Softwareaktualisierung",
+        "Name[es]": "Actualización de software",
+        "Name[fr]": "Mise à jour logicielle",
+        "Name[it]": "Aggiornamento software",
+        "Name[nl]": "Software-update"
+    },
+    "X-KDE-Keywords": "update,updates,security,upgrade,automatic",
+    "X-KDE-Keywords[it]": "aggiornamento,aggiornamenti,sicurezza,automatico",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 10
+}

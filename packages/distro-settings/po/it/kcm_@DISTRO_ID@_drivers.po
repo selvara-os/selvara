@@ -1,0 +1,482 @@
+# Italian translation of kcm_@DISTRO_ID@_drivers.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_drivers\n"
+"PO-Revision-Date: 2026-11-13 01:51+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@info"
+msgid "The NVIDIA driver is in use: the best one for this card."
+msgstr "È in uso il driver NVIDIA: il migliore per questa scheda."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA driver from Debian 13 (550 series), for faster graphics and smooth effects. It is closed source."
+msgstr "Consigliato: il driver NVIDIA di Debian 13 (serie 550), per una grafica più veloce ed effetti fluidi. Non è open source."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is in use: the last one made for this card."
+msgstr "È in uso il driver NVIDIA 470: l'ultimo fatto per questa scheda."
+
+msgctxt "@info"
+msgid "Recommended: the NVIDIA 470 driver from @DISTRO_NAME@, the last one made for this card. It is closed source, and with it the computer uses the compatibility mode."
+msgstr "Consigliato: il driver NVIDIA 470 di @DISTRO_NAME@, l'ultimo fatto per questa scheda. Non è open source, e con questo driver il computer usa la modalità compatibilità."
+
+msgctxt "@info"
+msgid "Debian 13 has no NVIDIA driver for this card: the last one made for it (470) is not part of it. The open driver in use is the right one and runs the full desktop."
+msgstr "Debian 13 non ha un driver NVIDIA per questa scheda: l'ultimo fatto per lei (470) non ne fa parte. Il driver aperto in uso è quello giusto e fa funzionare il desktop completo."
+
+msgctxt "@info"
+msgid "NVIDIA no longer makes drivers for this card. The open driver in use is the right one and runs the full desktop."
+msgstr "NVIDIA non fa più driver per questa scheda. Il driver aperto in uso è quello giusto e fa funzionare il desktop completo."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's own driver (620, downloaded from NVIDIA), because the one in Debian 13 is too old for this card. It is closed source."
+msgstr "Consigliato: il driver di NVIDIA (620, scaricato da NVIDIA), perché quello di Debian 13 è troppo vecchio per questa scheda. Non è open source."
+
+msgctxt "@info"
+msgid "This card is newer than the NVIDIA driver in Debian 13. The open driver gives basic graphics until a newer driver arrives with an update."
+msgstr "Questa scheda è più recente del driver NVIDIA di Debian 13. Il driver aperto offre una grafica di base finché un driver più nuovo non arriva con un aggiornamento."
+
+msgctxt "@info"
+msgid "Recommended: the Broadcom wireless driver (broadcom-sta), so this adapter can connect. It is closed source."
+msgstr "Consigliato: il driver wireless Broadcom (broadcom-sta), perché questo adattatore possa collegarsi. Non è open source."
+
+msgctxt "@info"
+msgid "The driver is installed. Restart the computer to start using it."
+msgstr "Il driver è installato. Riavvia il computer per iniziare a usarlo."
+
+msgctxt "@info"
+msgid "Nothing was installed: the administrator password was not given."
+msgstr "Non è stato installato nulla: la password di amministratore non è stata inserita."
+
+msgctxt "@info"
+msgid "The driver could not be installed. Check that the computer is connected to the internet, then try again."
+msgstr "Non è stato possibile installare il driver. Controlla che il computer sia collegato a internet, poi riprova."
+
+msgctxt "@info %1 is a hardware id such as 1234:1111"
+msgid "Unknown device (%1)"
+msgstr "Dispositivo sconosciuto (%1)"
+
+msgctxt "@info"
+msgid "Drivers are the software that lets the system talk to your graphics card and Wi-Fi. Here you can see which ones this computer uses and where they come from."
+msgstr "I driver sono il software che permette al sistema di comunicare con la scheda grafica e il Wi-Fi. Qui vedi quali usa questo computer e da dove vengono."
+
+msgctxt "@label"
+msgid "Secure Boot"
+msgstr "Avvio protetto (Secure Boot)"
+
+msgctxt "@info"
+msgid "The computer starts only software signed by a trusted maker, drivers included."
+msgstr "Il computer avvia solo software firmato da un produttore affidabile, driver compresi."
+
+msgctxt "@info"
+msgid "The computer also starts software that is not signed."
+msgstr "Il computer avvia anche software non firmato."
+
+msgctxt "@info"
+msgid "This computer starts in legacy mode, which has no Secure Boot."
+msgstr "Questo computer si avvia in modalità tradizionale, che non ha l'avvio protetto."
+
+msgctxt "@info Secure Boot state"
+msgid "On"
+msgstr "Attivo"
+
+msgctxt "@info Secure Boot state"
+msgid "Off"
+msgstr "Disattivo"
+
+msgctxt "@info Secure Boot state"
+msgid "Not available"
+msgstr "Non disponibile"
+
+msgctxt "@title:group %1 is the name of a graphics card"
+msgid "Graphics card: %1"
+msgstr "Scheda grafica: %1"
+
+msgctxt "@title:group %1 is the name of a wireless adapter"
+msgid "Wi-Fi: %1"
+msgstr "Wi-Fi: %1"
+
+msgctxt "@label"
+msgid "Driver in use"
+msgstr "Driver in uso"
+
+msgctxt "@info no driver"
+msgid "None"
+msgstr "Nessuno"
+
+msgctxt "@label"
+msgid "Comes from"
+msgstr "Proviene da"
+
+msgctxt "@info"
+msgid "Built into the system"
+msgstr "Integrato nel sistema"
+
+msgctxt "@info %1 is the name of what the driver comes with"
+msgid "%1, part of the system"
+msgstr "%1, parte del sistema"
+
+msgctxt "@info value not available"
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+msgctxt "@label"
+msgid "Open source"
+msgstr "Open source"
+
+msgctxt "@info"
+msgid "Yes"
+msgstr "Sì"
+
+msgctxt "@info"
+msgid "No, closed source from the maker"
+msgstr "No, codice chiuso del produttore"
+
+msgctxt "@label"
+msgid "Signed for Secure Boot"
+msgstr "Firmato per l'avvio protetto"
+
+msgctxt "@info"
+msgid "Yes, as part of the system"
+msgstr "Sì, come parte del sistema"
+
+msgctxt "@info"
+msgid "No"
+msgstr "No"
+
+msgctxt "@label"
+msgid "Device software (firmware)"
+msgstr "Software del dispositivo (firmware)"
+
+msgctxt "@info %1 is a name"
+msgid "%1 (closed source)"
+msgstr "%1 (codice chiuso)"
+
+msgctxt "@info"
+msgid "Secure Boot is on: the install signs the driver and may ask you to confirm its key once at the next start."
+msgstr "L'avvio protetto è attivo: l'installazione firma il driver e al prossimo avvio potrebbe chiederti una volta di confermarne la chiave."
+
+msgctxt "@action:button"
+msgid "Installing…"
+msgstr "Installazione…"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Installa"
+
+msgctxt "@info"
+msgid "No graphics card or Wi-Fi adapter was found."
+msgstr "Non è stata trovata nessuna scheda grafica né adattatore Wi-Fi."
+
+msgctxt "@info"
+msgid "The NVIDIA 470 driver is installed and starts after a restart. With Secure Boot on, approve this computer's driver key when asked."
+msgstr "Il driver NVIDIA 470 è installato e parte dopo un riavvio. Con l'avvio protetto attivo, approva la chiave dei driver di questo computer quando ti viene chiesto."
+
+msgctxt "@info"
+msgid "Part of the NVIDIA driver is missing, so the desktop is drawn without the graphics card and everything is slow. Install it to finish the driver."
+msgstr "Manca una parte del driver NVIDIA, quindi il desktop viene disegnato senza la scheda grafica e tutto è lento. Installala per completare il driver."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver."
+msgstr "Riavvia per completare l'installazione del driver grafico."
+
+msgctxt "@info"
+msgid "Restart to finish installing the graphics driver. Until then the computer does not go to sleep."
+msgstr "Riavvia per completare l'installazione del driver grafico. Fino ad allora il computer non va in stop."
+
+msgctxt "@title update name"
+msgid "Graphics Driver Update"
+msgstr "Aggiornamento driver grafico"
+
+msgctxt "@title update name"
+msgid "Graphics and hardware support update"
+msgstr "Aggiornamento della grafica e del supporto hardware"
+
+msgctxt "@info"
+msgid "Nothing was installed: a saved copy of the system could not be made first, so you could not go back. Free some disk space, then try again."
+msgstr "Non è stato installato nulla: prima non è stato possibile salvare una copia del sistema, quindi non avresti potuto tornare indietro. Libera un po' di spazio sul disco e riprova."
+
+msgctxt "@info"
+msgid "Going back is not possible on this computer."
+msgstr "Su questo computer non è possibile tornare indietro."
+
+msgctxt "@info"
+msgid "Nothing was changed: the administrator password was not given."
+msgstr "Non è stato cambiato nulla: la password di amministratore non è stata inserita."
+
+msgctxt "@info"
+msgid "That saved copy of the system is no longer there. Nothing was changed."
+msgstr "Quella copia salvata del sistema non c'è più. Non è stato cambiato nulla."
+
+msgctxt "@info"
+msgid "Going back did not work, and nothing was changed. Open Rings to see the saved copies of the system."
+msgstr "Tornare indietro non ha funzionato e non è stato cambiato nulla. Apri Anelli per vedere le copie salvate del sistema."
+
+msgctxt "@info"
+msgid "Restart the computer to go back to the drivers you had before. Until then nothing changes."
+msgstr "Riavvia il computer per tornare ai driver di prima. Fino ad allora non cambia nulla."
+
+msgctxt "@info"
+msgid "Going back is cancelled."
+msgstr "Il ritorno indietro è annullato."
+
+msgctxt "@info"
+msgid "Saving a copy of the system, then installing the driver. This can take a few minutes."
+msgstr "Salvo una copia del sistema, poi installo il driver. Può volerci qualche minuto."
+
+msgctxt "@info"
+msgid "Getting the saved copy ready…"
+msgstr "Preparo la copia salvata…"
+
+msgctxt "@info accessible name"
+msgid "Working on the drivers"
+msgstr "Lavoro sui driver"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Versione"
+
+msgctxt "@label"
+msgid "Newer tested version"
+msgstr "Versione più recente testata"
+
+msgctxt "@info %1 is the name of an update"
+msgid "It comes with the update “%1” in Software Update, after a saved copy of the system."
+msgstr "Arriva con l'aggiornamento «%1» in Aggiornamenti software, dopo aver salvato una copia del sistema."
+
+msgctxt "@info"
+msgid "Only versions we tested on this system are offered."
+msgstr "Vengono proposte solo le versioni che abbiamo testato su questo sistema."
+
+msgctxt "@info no newer version"
+msgid "None, you have the latest"
+msgstr "Nessuna, hai l'ultima"
+
+msgctxt "@title:group"
+msgid "Go back"
+msgstr "Torna indietro"
+
+msgctxt "@info"
+msgid "Saved copies of the system are not available on this computer, so going back is not possible."
+msgstr "Su questo computer le copie salvate del sistema non sono disponibili, quindi non si può tornare indietro."
+
+msgctxt "@label"
+msgid "Going back at the next restart"
+msgstr "Ritorno indietro al prossimo riavvio"
+
+msgctxt "@info"
+msgid "The system goes back to the saved copy when the computer restarts."
+msgstr "Il sistema torna alla copia salvata quando il computer si riavvia."
+
+msgctxt "@action:button"
+msgid "Restart now"
+msgstr "Riavvia ora"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@label"
+msgid "Go back to the previous drivers"
+msgstr "Torna ai driver precedenti"
+
+msgctxt "@info %1 is a date and time"
+msgid "Before the last driver change, on %1, the system saved a copy. Going back restores it when you next shut down the computer, after you confirm: drivers and system files return to how they were, your files stay as they are."
+msgstr "Prima dell'ultimo cambio di driver, il %1, il sistema ha salvato una copia. Tornare indietro la ripristina al prossimo spegnimento del computer, dopo la tua conferma: driver e file di sistema tornano com'erano, i tuoi file restano come sono."
+
+msgctxt "@info"
+msgid "The system saves a copy (a Ring) before every driver change. There is none yet."
+msgstr "Il sistema salva una copia (un Anello) prima di ogni cambio di driver. Per ora non ce n'è nessuna."
+
+msgctxt "@action:button"
+msgid "Working…"
+msgstr "Un momento…"
+
+msgctxt "@action:button"
+msgid "Go back"
+msgstr "Torna indietro"
+
+msgctxt "@title:group"
+msgid "Approve the driver key"
+msgstr "Approva la chiave dei driver"
+
+msgctxt "@info"
+msgid "Secure Boot starts only software signed by a trusted maker. The driver was signed on this computer, so you approve its key once: the computer remembers it for every later driver update."
+msgstr "Secure Boot avvia solo software firmato da un produttore fidato. Il driver è stato firmato su questo computer, quindi approvi la sua chiave una volta sola: il computer la ricorda per tutti gli aggiornamenti dei driver successivi."
+
+msgctxt "@label"
+msgid "A driver is waiting for your approval"
+msgstr "Un driver aspetta la tua approvazione"
+
+msgctxt "@info"
+msgid "Until then the graphics card or the Wi-Fi uses the basic driver."
+msgstr "Fino ad allora la scheda grafica o il Wi-Fi usano il driver di base."
+
+msgctxt "@action:button"
+msgid "Approve…"
+msgstr "Approva…"
+
+msgctxt "@action:button"
+msgid "Approve the driver key"
+msgstr "Approva la chiave dei driver"
+
+msgctxt "@label"
+msgid "One-time code"
+msgstr "Codice da usare una volta"
+
+msgctxt "@info"
+msgid "Write it down: you type it once on a blue screen at the next start."
+msgstr "Scrivilo: lo digiti una volta su una schermata blu al prossimo avvio."
+
+msgctxt "@info accessible name, %1 is a code"
+msgid "One-time code %1"
+msgstr "Codice da usare una volta %1"
+
+msgctxt "@label"
+msgid "At the next start"
+msgstr "Al prossimo avvio"
+
+msgctxt "@info the menu entries Enroll MOK, Continue, Yes and Reboot are shown in English by the computer's start screen"
+msgid "A blue screen appears before %1 starts and waits only a few seconds, so stay at the computer. Use the arrow keys and Enter:\n1. Press any key.\n2. Choose “Enroll MOK”.\n3. Choose “Continue”, then “Yes”.\n4. Type the code and press Enter.\n5. Choose “Reboot”.\nIf the blue screen closes before you choose, nothing changes: approve again from this page."
+msgstr "Prima che %1 si avvii compare una schermata blu che aspetta solo pochi secondi, quindi resta al computer. Usa le frecce e Invio:\n1. Premi un tasto qualsiasi.\n2. Scegli “Enroll MOK”.\n3. Scegli “Continue”, poi “Yes”.\n4. Digita il codice e premi Invio.\n5. Scegli “Reboot”.\nSe la schermata blu si chiude prima della scelta non cambia nulla: approva di nuovo da questa pagina."
+
+msgctxt "@info"
+msgid "The key could not be prepared for approval. Restart the computer and try again from this page."
+msgstr "Non è stato possibile preparare la chiave per l'approvazione. Riavvia il computer e riprova da questa pagina."
+
+msgctxt "@info"
+msgid "The open driver in use runs the full desktop. You can install NVIDIA's 470 driver instead, the last one made for this card: it is closed source, and with it the computer uses the compatibility mode, which has a simpler desktop."
+msgstr "Il driver aperto in uso fa funzionare il desktop completo. Al suo posto puoi installare il driver NVIDIA 470, l'ultimo fatto per questa scheda: non è open source, e con questo driver il computer usa la modalità compatibilità, che ha un desktop più semplice."
+
+msgctxt "@info"
+msgid "Secure Boot is on, so this driver is not allowed to load until it is signed."
+msgstr "Il Secure Boot è attivo, quindi questo driver non può caricarsi finché non è firmato."
+
+msgctxt "@info"
+msgid "Secure Boot is off, so this changes nothing. With Secure Boot on, this driver would not load unless it is signed."
+msgstr "Il Secure Boot è disattivato, quindi non cambia nulla. Con il Secure Boot attivo, questo driver non si caricherebbe se non è firmato."
+
+msgctxt "@info"
+msgid "The NVIDIA 595 Open driver is in use: the recommended open driver for this card."
+msgstr "È in uso il driver aperto NVIDIA 595: il driver aperto consigliato per questa scheda."
+
+msgctxt "@info"
+msgid "The NVIDIA driver source could not be identified. No automatic driver change is offered."
+msgstr "Non è possibile identificare la fonte del driver NVIDIA. Non viene proposto alcun cambio automatico del driver."
+
+msgctxt "@info"
+msgid "The driver change did not finish. The saved system will be restored at the next restart."
+msgstr "La modifica del driver non è stata completata. Il sistema salvato verrà ripristinato al prossimo riavvio."
+
+msgctxt "@info"
+msgid "The driver change did not finish and could not schedule automatic recovery. Use Go back to restore the saved system, then restart."
+msgstr "La modifica del driver non è stata completata e non è stato possibile pianificare il ripristino automatico. Usa Torna indietro per ripristinare il sistema salvato, poi riavvia."
+
+msgctxt "@info"
+msgid "A return to a saved system is already scheduled. Finish or cancel it before changing drivers."
+msgstr "È già programmato il ripristino di un sistema salvato. Completalo o annullalo prima di cambiare driver."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's open 595 driver for this Turing-or-newer card. It saves a system Ring before installation."
+msgstr "Consigliato: il driver aperto NVIDIA 595 per questa scheda Turing o più recente. Prima dell’installazione viene salvata una copia del sistema."
+
+msgctxt "@info"
+msgid "Recommended: NVIDIA's newest driver for this card, downloaded from NVIDIA. It is closed source."
+msgstr "Consigliato: il driver più recente di NVIDIA per questa scheda, scaricato da NVIDIA. Non è open source."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from NVIDIA. Its licence is NVIDIA's own: it is closed source."
+msgstr "Questo driver è stato installato durante l'installazione del sistema, scaricato da NVIDIA. La licenza è quella di NVIDIA: non è open source."
+
+msgctxt "@info"
+msgid "Setup installed this driver, downloaded from Debian. Its licence is NVIDIA's own: it is closed source."
+msgstr "Questo driver è stato installato durante l'installazione del sistema, scaricato da Debian. La licenza è quella di NVIDIA: non è open source."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because there was no internet connection."
+msgstr "Durante l'installazione è rimasto il driver libero perché non c'era la connessione a Internet."
+
+msgctxt "@info"
+msgid "Setup kept the free driver because Secure Boot is on. If you install NVIDIA's driver here, approve this computer's driver key at the next restart."
+msgstr "Durante l'installazione è rimasto il driver libero perché Secure Boot è attivo. Se installi qui il driver di NVIDIA, al prossimo riavvio approva la chiave dei driver di questo computer."
+
+msgctxt "@info"
+msgid "Setup could not install NVIDIA's driver, so the free driver stayed."
+msgstr "Durante l'installazione non è stato possibile installare il driver di NVIDIA, quindi è rimasto quello libero."
+
+msgctxt "@info"
+msgid "The system will go back when you shut down the computer. Until then nothing changes. You can cancel it below."
+msgstr "Il sistema tornerà indietro allo spegnimento del computer. Fino ad allora non cambia nulla. Puoi annullare qui sotto."
+
+msgctxt "@label"
+msgid "Going back when you shut down"
+msgstr "Ritorno allo spegnimento"
+
+msgctxt "@info %1 is a date and time"
+msgid "The system will go back to the saved copy of %1 when you shut down the computer. If you did not ask for this, cancel it."
+msgstr "Allo spegnimento del computer il sistema tornerà alla copia salvata del %1. Se non l'hai chiesto tu, annullalo."
+
+msgctxt "@action:button"
+msgid "Cancel going back"
+msgstr "Annulla il ritorno"
+
+msgctxt "@title:window %1 is a date and time"
+msgid "Go back to the drivers of %1?"
+msgstr "Tornare ai driver del %1?"
+
+msgctxt "@info %1 is a ring's name"
+msgid "The next time you shut down the computer, the system goes back to the saved copy “%1”."
+msgstr "Al prossimo spegnimento del computer il sistema torna alla copia salvata “%1”."
+
+msgctxt "@info"
+msgid "Whatever the system changed after that is lost, such as:"
+msgstr "Tutto quello che il sistema ha cambiato dopo si perde, per esempio:"
+
+msgctxt "@info %1 is a list of apps"
+msgid "Apps installed since then will be gone: %1."
+msgstr "Le app installate da allora spariranno: %1."
+
+msgctxt "@info %1 is a number"
+msgid "%1 updates made since then will be undone."
+msgstr "%1 aggiornamenti fatti da allora verranno annullati."
+
+msgctxt "@info %1 is a number"
+msgid "%1 system setting files changed since then will be as they were."
+msgstr "%1 file delle impostazioni di sistema cambiati da allora torneranno com'erano."
+
+msgctxt "@info"
+msgid "Anything else the system keeps for itself goes back as well, for example paired Bluetooth devices, saved Wi-Fi passwords and printers."
+msgstr "Torna com'era anche tutto il resto che il sistema tiene per sé, per esempio i dispositivi Bluetooth associati, le password Wi-Fi salvate e le stampanti."
+
+msgctxt "@info"
+msgid "The files in your home folder stay exactly as they are. A copy of the system as it is now is made first, so you can undo this."
+msgstr "I file nella tua cartella Home restano esattamente come sono. Prima viene fatta una copia del sistema com'è adesso, così puoi annullare."
+
+msgctxt "@action:button"
+msgid "Go back when I shut down"
+msgstr "Torna indietro quando spengo"
+
+msgctxt "@info"
+msgid "The driver could not be installed. Your computer is as it was."
+msgstr "Non è stato possibile installare il driver. Il computer è com'era."
+
+msgctxt "@info"
+msgid "The driver could not be installed, and the computer could not be put back as it was. You can go back to the saved copy below. Nothing happens unless you confirm."
+msgstr "Non è stato possibile installare il driver e il computer non è tornato com'era. Puoi tornare alla copia salvata qui sotto. Non succede nulla se non confermi."
+
+msgctxt "@info"
+msgid "The last driver change did not finish and the computer could not be put back as it was. You can go back to the saved copy. Nothing happens unless you confirm."
+msgstr "L'ultima modifica dei driver non è terminata e il computer non è tornato com'era. Puoi tornare alla copia salvata. Non succede nulla se non confermi."
+
+msgctxt "@action:button"
+msgid "Go back…"
+msgstr "Torna indietro…"

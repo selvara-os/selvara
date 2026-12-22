@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Install App
+Name[it]=Installa app
+Name[fr]=Installer une application
+Name[de]=App installieren
+Name[es]=Instalar aplicación
+Name[nl]=App installeren
+Comment=Install an app from a file
+Comment[it]=Installa un'app da un file
+Comment[fr]=Installer une application depuis un fichier
+Comment[de]=Eine App aus einer Datei installieren
+Comment[es]=Instala una aplicación desde un archivo
+Comment[nl]=Een app installeren vanuit een bestand
+Exec=@DISTRO_ID@-install-file %f
+Icon=@DISTRO_ID@-store
+NoDisplay=false
+Terminal=false
+StartupNotify=true
+MimeType=application/vnd.debian.binary-package;application/x-debian-package;application/x-@DISTRO_ID@-appimage;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.flatpak.ref;application/vnd.flatpak;application/x-rpm;application/x-redhat-package-manager;application/gzip;application/x-gzip;application/x-compressed-tar;application/x-xz-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-zstd-compressed-tar;application/zip;application/x-zip;application/x-tar;

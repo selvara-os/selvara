@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "@DISTRO_MAINTAINER_EMAIL@",
+                "Name": "@DISTRO_MAINTAINER_NAME@"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Tiled windows glide to their new place",
+        "Description[it]": "Le finestre affiancate scorrono al loro nuovo posto",
+        "EnabledByDefault": false,
+        "Id": "@DISTRO_ID@_tiling_motion",
+        "License": "GPL-3.0-or-later",
+        "Name": "Tile motion",
+        "Name[it]": "Movimento delle finestre affiancate"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

@@ -1,0 +1,73 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# At login (ADR-0209): an NVIDIA card running on the free driver gets one
+# offer of the right driver. Nothing is installed without the user's click,
+# and nothing is downloaded before it.
+set -u
+
+conf=@DISTRO_ID@rc
+[ "$(kreadconfig6 --file "${conf}" --group Drivers --key Offered)" = true ] && exit 0
+lsmod | grep -qE '^nvidia(_tesla_[0-9]+)? ' && exit 0
+# A driver installed by the installer or earlier from here, which may only
+# wait for its key or a restart (ADR-0310).
+[ -e /etc/modprobe.d/@DISTRO_ID@-nvidia.conf ] && exit 0
+
+# Which driver, from the exact lists of graphics-driver detection: Kepler
+# cards are only those NVIDIA's 470 driver lists (older cards below 0x1340
+# stay on the free driver).
+eval "$(/usr/libexec/@DISTRO_ID@/gpu-detect)"
+[ "${GPU_TEST}" = 1 ] && exit 0
+kind="${GPU_CHOICE}"
+[ "${kind}" = none ] && exit 0
+kwriteconfig6 --file "${conf}" --group Drivers --key Offered --type bool true
+
+# Kepler (Nightly 3, Block 2 item 13): NVIDIA's 470 driver cannot run the
+# full desktop, so the open driver stays; say so once, and where the 470
+# driver can still be chosen. Nothing is installed from here.
+if [ "${kind}" = nvidia-470 ]; then
+    case "${LANG:-}" in
+        it*)
+            title="La scheda grafica NVIDIA usa il driver aperto"
+            body="Così funziona il desktop completo, con tutte le animazioni. L'ultimo driver di NVIDIA per questa scheda (470) funziona solo con la modalità compatibilità, che ha un desktop più semplice: se lo preferisci, lo trovi in Impostazioni > Driver di sistema."
+            action="Apri Driver di sistema"
+            ;;
+        *)
+            title="The NVIDIA graphics card uses the open driver"
+            body="This way the full desktop works, with every animation. NVIDIA's last driver for this card (470) works only with the compatibility mode, which has a simpler desktop: if you prefer it, it is in Settings > System Drivers."
+            action="Open System Drivers"
+            ;;
+    esac
+    choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display --action=open="${action}" --wait "${title}" "${body}" 2>/dev/null)"
+    [ "${choice}" = open ] && @DISTRO_ID@-settings kcm_@DISTRO_ID@_drivers >/dev/null 2>&1 &
+    exit 0
+fi
+
+case "${LANG:-}" in
+    it*)
+        title="Driver per la scheda grafica NVIDIA"
+        body="Il driver di NVIDIA rende la grafica più veloce e fluida. Viene scaricato da Internet (circa 400 MB) e serve un riavvio."
+        action="Installa"
+        done_title="Riavvia per completare l'installazione del driver grafico"
+        done_body="Fino al riavvio il computer non va in stop."
+        restart="Riavvia ora"
+        ;;
+    *)
+        title="Driver for the NVIDIA graphics card"
+        body="NVIDIA's driver makes graphics faster and smoother. It is downloaded from the internet (about 400 MB) and needs a restart."
+        action="Install"
+        done_title="Restart to finish installing the graphics driver"
+        done_body="Until the restart, the computer does not go to sleep."
+        restart="Restart now"
+        ;;
+esac
+choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=preferences-desktop-display --action=install="${action}" --wait "${title}" "${body}" 2>/dev/null)"
+[ "${choice}" = install ] || exit 0
+if pkexec /usr/libexec/@DISTRO_ID@/driver-install "${kind}"; then
+    choice="$(notify-send --app-name="@DISTRO_NAME@" --icon=system-reboot --action=restart="${restart}" --wait "${done_title}" "${done_body}" 2>/dev/null)"
+    if [ "${choice}" = restart ]; then
+        busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logoutAndReboot >/dev/null 2>&1 \
+            || systemctl reboot
+    fi
+fi
+exit 0

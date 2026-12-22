@@ -1,0 +1,209 @@
+#!/bin/sh
+set -e
+
+# The console greeting (/etc/issue, /etc/issue.net) and the login message
+# (/etc/motd) carry the @DISTRO_NAME@ name (ADR-0128). A file is replaced
+# only while it still holds the Debian default or an earlier @DISTRO_NAME@
+# text, so local edits stay.
+rebrand() {
+    target="$1"
+    source="/usr/share/@DISTRO_ID@/$(basename "$1")"
+    pattern="$2"
+    if [ ! -e "$target" ] || grep -Eq "$pattern" "$target"; then
+        cp "$source" "$target.@DISTRO_ID@-new"
+        mv "$target.@DISTRO_ID@-new" "$target"
+    fi
+}
+
+# One source of truth for the boot menu's timeout (Nightly 4, item 33):
+# /etc/default/grub.d/@DISTRO_ID@.cfg. The values the installer or Debian put
+# in /etc/default/grub itself (a 5, a 0, a quoted '0') are commented out, so
+# they cannot disagree with it.
+one_grub_timeout() {
+    file=/etc/default/grub
+    [ -f "$file" ] || return 0
+    if grep -Eq '^[[:space:]]*GRUB_TIMEOUT(_STYLE)?=' "$file"; then
+        sed -i -E 's/^[[:space:]]*(GRUB_TIMEOUT(_STYLE)?=.*)$/# \1 (set in \/etc\/default\/grub.d\/@DISTRO_ID@.cfg)/' "$file"
+    fi
+}
+
+update_grub() {
+    if command -v update-grub >/dev/null 2>&1 && [ -e /boot/grub/grub.cfg ]; then
+        update-grub || echo "@DISTRO_ID@-base: update-grub failed; run it again to rename the boot entries" >&2
+    fi
+}
+
+# When OpenCore or Windows Boot Manager is on the EFI system partition, GRUB
+# and shim updates leave the firmware's boot entries alone, so the other
+# boot manager stays first (ADR-0320); the installer sets this too, and this
+# covers systems installed before it did.
+keep_boot_order() {
+    [ -d /sys/firmware/efi ] || return 0
+    found=""
+    for file in /boot/efi/EFI/OC/OpenCore.efi /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi; do
+        if [ -n "$(find /boot/efi -maxdepth 4 -ipath "$file" -type f 2>/dev/null)" ]; then
+            found=1
+        fi
+    done
+    [ -n "$found" ] || return 0
+    package="grub-efi-$(dpkg --print-architecture)"
+    if printf '%s\n' "$package grub2/update_nvram boolean false" \
+            "$package grub2/force_efi_extra_removable boolean false" \
+            | debconf-set-selections 2>/dev/null; then
+        echo "@DISTRO_ID@-base: another boot manager is on this computer; updates keep the boot order" >&2
+    fi
+}
+
+# Network time is off until the user turns on "Set date and time
+# automatically" (ADR-0129); only on the first installation, so the user's
+# later choice stays. The ISO build disables it in the image as well.
+disable_network_time() {
+    if [ -e /usr/lib/systemd/system/systemd-timesyncd.service ]; then
+        deb-systemd-helper disable systemd-timesyncd.service >/dev/null || true
+        if [ -d /run/systemd/system ]; then
+            systemctl stop systemd-timesyncd.service || true
+        fi
+    fi
+}
+
+# Formats (dates, numbers, currency) follow the system language. The
+# installer used to write the formats of the chosen location as ten LC_*
+# lines next to LANG, so an English system in Italy showed Italian dates.
+# That exact pattern, every LC_* line equal and different from LANG, is the
+# installer's default and not a choice, so it is reduced to LANG; the user
+# changes formats in Settings > Language & Region, which writes the user's
+# own configuration. Run once.
+follow_system_language() {
+    stamp=/var/lib/@DISTRO_ID@/formats-follow-language
+    conf=/etc/locale.conf
+    [ -e "$stamp" ] && return 0
+    mkdir -p /var/lib/@DISTRO_ID@
+    : > "$stamp"
+    [ -f "$conf" ] && [ ! -L "$conf" ] || return 0
+    lang=$(sed -n 's/^LANG=//p' "$conf" | tail -n 1)
+    [ -n "$lang" ] || return 0
+    values=$(sed -n 's/^LC_[A-Z]*=//p' "$conf" | sort -u)
+    [ -n "$values" ] || return 0
+    [ "$(printf '%s\n' "$values" | wc -l)" = 1 ] || return 0
+    [ "$values" != "$lang" ] || return 0
+    [ "$(grep -c '^LC_' "$conf")" -ge 8 ] || return 0
+    if [ -z "$(grep -v '^\(LANG\|LC_[A-Z]*\)=' "$conf" | grep -v '^[[:space:]]*\(#.*\)\?$')" ]; then
+        cp -p "$conf" "$conf.@DISTRO_ID@-before-formats"
+        printf 'LANG=%s\n' "$lang" > "$conf.new"
+        mv "$conf.new" "$conf"
+        echo "@DISTRO_ID@-base: formats now follow the system language ($lang)" >&2
+    fi
+}
+
+# The removable boot fallback on the EFI system partition (P0-4); it never
+# touches a boot file that is not ours and never fails the package.
+efi_fallback() {
+    /usr/libexec/@DISTRO_ID@/efi-fallback || echo "@DISTRO_ID@-base: the boot fallback was not updated" >&2
+}
+
+if [ "$1" = triggered ]; then
+    efi_fallback
+fi
+
+if [ "$1" = configure ]; then
+    follow_system_language
+    # The first installation, or the update that brought the time service in
+    # (the preinst left a flag); never later, so the user's choice stays.
+    if [ -z "$2" ] || [ -e /var/lib/@DISTRO_ID@/network-time-hold ]; then
+        disable_network_time
+    fi
+    rm -f /var/lib/@DISTRO_ID@/network-time-hold /run/systemd/system/systemd-timesyncd.service.d/10-@DISTRO_ID@-hold.conf
+    rmdir /run/systemd/system/systemd-timesyncd.service.d 2>/dev/null || true
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+    fi
+    rebrand /etc/issue '^(Debian GNU/Linux|@DISTRO_NAME@)( |$)'
+    rebrand /etc/issue.net '^(Debian GNU/Linux|@DISTRO_NAME@)( |$)'
+    rebrand /etc/motd '(^The programs included with the Debian GNU/Linux system|^@DISTRO_NAME@ is built on Debian)'
+    keep_boot_order
+    one_grub_timeout
+    # Sessions an earlier development install left in /usr/local: the
+    # packaged ones in /usr/share are the only ones (Nightly 4, item 76).
+    rm -f /usr/local/share/wayland-sessions/@DISTRO_ID@.desktop /usr/local/share/xsessions/@DISTRO_ID@-x11.desktop
+    efi_fallback
+    # The rings keep old set-user-ID programs: only root may enter them
+    # (ADR-0465); the session sees them through /run/@DISTRO_ID@/rings.
+    if mountpoint -q /.snapshots 2>/dev/null; then
+        chmod 0700 /.snapshots
+    fi
+    # A computer with a driver that does not build for Debian's newer kernel
+    # stays on kernel 6.12 (ADR-0940), also when this update brings the rule.
+    if [ -x /usr/libexec/@DISTRO_ID@/kernel-policy ]; then
+        SELVARA_NO_APT=1 /usr/libexec/@DISTRO_ID@/kernel-policy sync --quiet || true
+    fi
+    update_grub
+    # Sign-in pauses after repeated wrong passwords (ADR-0352): the
+    # pam_faillock profiles go into common-auth.
+    pam-auth-update --package
+fi
+
+# NVIDIA's sleep options (ADR-0791) also apply when the driver is loaded
+# from the initramfs: rebuild it once when the options file changed and the
+# initramfs of the running kernel carries the NVIDIA module.
+if [ "$1" = configure ] && [ -e /usr/lib/modprobe.d/@DISTRO_ID@-nvidia-sleep.conf ]; then
+    sum="$(sha256sum /usr/lib/modprobe.d/@DISTRO_ID@-nvidia-sleep.conf | cut -d' ' -f1)"
+    record=/var/lib/@DISTRO_ID@/nvidia-sleep.sum
+    if [ "$(cat "$record" 2>/dev/null)" != "$sum" ]; then
+        initrd="/boot/initrd.img-$(uname -r)"
+        if [ -e "$initrd" ] && command -v lsinitramfs >/dev/null 2>&1 \
+            && lsinitramfs "$initrd" 2>/dev/null | grep -q '/nvidia[^/]*\.ko'; then
+            update-initramfs -u -k "$(uname -r)" || true
+        fi
+        mkdir -p /var/lib/@DISTRO_ID@
+        echo "$sum" > "$record"
+    fi
+fi
+
+# Up to Nightly 3 Plasma's own session files were left out by a dpkg
+# path exclusion, so they are missing on installed systems and would stay
+# missing after this package is removed. They are hidden at the login
+# screen now (ADR-0833); the files of the plasma-workspace version they were
+# copied from are put back once. Another version of plasma-workspace brings
+# its own files at its next unpack.
+if [ "$1" = configure ] \
+    && [ "$(dpkg-query -W -f='${Status} ${Version}' plasma-workspace 2>/dev/null)" = "install ok installed 4:6.3.6-2" ]; then
+    for session in wayland-sessions/plasma.desktop:wayland xsessions/plasmax11.desktop:x11; do
+        target="/usr/share/${session%%:*}"
+        copy="/usr/share/@DISTRO_ID@/plasma-sessions/${session##*:}/${target##*/}"
+        if [ ! -e "${target}" ] && [ -e "${copy}" ]; then
+            install -D -m 0644 "${copy}" "${target}"
+        fi
+    done
+fi
+
+# Configured inside a start that installs an update offline: that start
+# restarts without a desktop on purpose, so the start check GRUB set for it
+# is cleared here (the 2.2.x offline installer does not clear it itself, and
+# the next start would offer Safe Graphics).
+if [ "$1" = configure ] && pgrep -f '^/usr/libexec/pk-offline-update' >/dev/null 2>&1; then
+    envfile=/boot/efi/EFI/@DISTRO_ID@/grubenv
+    if [ -e "${envfile}" ] && command -v grub-editenv >/dev/null 2>&1; then
+        grub-editenv "${envfile}" set boot_pending=0 || true
+    fi
+fi
+
+# Images built without a real /dev/null could leave junk (a line of digits) in
+# a file that should be empty under /etc/apparmor.d/local; one such line keeps
+# every AppArmor profile from loading (ADR-0974).
+if [ "$1" = configure ]; then
+    repaired=
+    for file in /etc/apparmor.d/local/*; do
+        [ -f "$file" ] && [ -s "$file" ] || continue
+        if ! grep -qvE '^[0-9]*$' "$file"; then
+            : > "$file"
+            repaired=yes
+        fi
+    done
+    if [ -n "$repaired" ] && [ -d /run/systemd/system ]; then
+        systemctl restart apparmor.service || echo "@DISTRO_ID@-base: AppArmor did not reload; it will at the next start" >&2
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

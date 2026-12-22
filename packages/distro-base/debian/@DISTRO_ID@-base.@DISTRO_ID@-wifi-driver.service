@@ -1,0 +1,14 @@
+[Unit]
+Description=Choose the driver of Broadcom Wi-Fi cards
+DefaultDependencies=no
+After=systemd-modules-load.service systemd-udev-settle.service
+Before=NetworkManager.service network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/wifi-driver
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

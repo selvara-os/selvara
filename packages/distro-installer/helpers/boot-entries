@@ -1,0 +1,588 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Keeps the other boot managers of this computer first (ADR-0320).
+
+Usage: boot-entries save TARGET     before the boot loader is installed
+       boot-entries apply TARGET    after the boot loader is installed
+
+save records, from the running firmware and the EFI system partitions,
+the boot entries and their order, the file at the removable media path
+(EFI/BOOT/BOOTX64.EFI) of the partition the new system uses, with a copy
+of it, and which other boot managers live on the computer (OpenCore,
+Windows Boot Manager). apply runs after GRUB's installation, which puts
+its own entry first:
+
+- When OpenCore or Windows Boot Manager was found, the order is put back
+  as it was and our entry goes after the existing ones; an OpenCore that
+  had no entry of its own (the firmware started it from the removable
+  media path) gets one, first, so that the firmware keeps starting it.
+  The removable media path is never written and is restored byte for byte
+  if anything changed it. Later GRUB and shim updates are told not to
+  touch the boot entries or that path (debconf grub2/update_nvram and
+  grub2/force_efi_extra_removable).
+- Otherwise our entry stays first, and our signed boot loader is also put
+  at the removable media path, unless another system's file is there,
+  which is left untouched.
+
+On a computer started without UEFI both steps do nothing.
+"""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+
+DISTRO_ID = "@DISTRO_ID@"
+# Labels of our own entries: the installer's, and the one GRUB updates made
+# from the first word of GRUB_DISTRIBUTOR before ADR-0322.
+OUR_LABELS = {DISTRO_ID, "@DISTRO_NAME@".split()[0].lower()}
+STATE_DIR = "/run/%s-installer/boot" % DISTRO_ID
+EFIVARS = "/sys/firmware/efi/efivars"
+GLOBAL_GUID = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+ESP_TYPES = ("c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "0xef")
+
+OPENCORE = "\\efi\\oc\\opencore.efi"
+WINDOWS = "\\efi\\microsoft\\boot\\bootmgfw.efi"
+
+
+LOG_NAME = "boot-entries.log"
+
+
+def log(message):
+    """To the installer's log and to STATE_DIR/boot-entries.log, which
+    apply copies to the new system's /var/log/installer/."""
+    line = "boot-entries: %s" % message
+    print(line, flush=True)
+    try:
+        os.makedirs(STATE_DIR, mode=0o700, exist_ok=True)
+        with open(os.path.join(STATE_DIR, LOG_NAME), "a") as handle:
+            handle.write(line + "\n")
+    except OSError:
+        pass
+
+
+def keep_log(target):
+    """The log of both steps in the new system, for later questions."""
+    try:
+        directory = os.path.join(target, "var/log/installer")
+        os.makedirs(directory, exist_ok=True)
+        shutil.copyfile(os.path.join(STATE_DIR, LOG_NAME), os.path.join(directory, LOG_NAME))
+    except OSError:
+        pass
+
+
+def arch_names():
+    """GRUB target, the removable media file name and the EFI file suffix
+    of this architecture."""
+    machine = os.uname().machine
+    if machine == "aarch64":
+        return "arm64-efi", "BOOTAA64.EFI", "aa64", "grub-efi-arm64"
+    return "x86_64-efi", "BOOTX64.EFI", "x64", "grub-efi-amd64"
+
+
+# Firmware variables ------------------------------------------------------
+
+def read_variable(name):
+    path = os.path.join(EFIVARS, "%s-%s" % (name, GLOBAL_GUID))
+    try:
+        with open(path, "rb") as handle:
+            data = handle.read()
+    except OSError:
+        return None
+    return data[4:]  # the first four bytes are the attributes
+
+
+def boot_order():
+    data = read_variable("BootOrder") or b""
+    return [int.from_bytes(data[i:i + 2], "little") for i in range(0, len(data) - 1, 2)]
+
+
+def parse_load_option(data):
+    """Description, partition GUID and number, and file path of an
+    EFI_LOAD_OPTION (UEFI 2.10, 3.1.3 and 10.3)."""
+    entry = {"label": "", "partuuid": None, "partn": None, "path": None, "active": False}
+    if len(data) < 6:
+        return entry
+    attributes = int.from_bytes(data[0:4], "little")
+    entry["active"] = bool(attributes & 1)
+    path_length = int.from_bytes(data[4:6], "little")
+    offset = 6
+    label = bytearray()
+    while offset + 1 < len(data):
+        pair = data[offset:offset + 2]
+        offset += 2
+        if pair == b"\x00\x00":
+            break
+        label += pair
+    entry["label"] = label.decode("utf-16-le", errors="replace")
+    end = min(offset + path_length, len(data))
+    files = []
+    while offset + 4 <= end:
+        node_type, sub_type = data[offset], data[offset + 1]
+        length = int.from_bytes(data[offset + 2:offset + 4], "little")
+        if length < 4:
+            break
+        body = data[offset + 4:offset + length]
+        if node_type == 0x7F and sub_type == 0xFF:
+            break
+        if node_type == 4 and sub_type == 1 and len(body) >= 38:
+            entry["partn"] = int.from_bytes(body[0:4], "little")
+            if body[37] == 2:  # GUID partition table signature
+                entry["partuuid"] = str(uuid.UUID(bytes_le=bytes(body[20:36])))
+        elif node_type == 4 and sub_type == 4:
+            files.append(body.decode("utf-16-le", errors="replace").rstrip("\x00"))
+        offset += length
+    if files:
+        path = "\\".join(part.strip("\\") for part in files).replace("/", "\\")
+        entry["path"] = "\\" + path.lstrip("\\")
+    return entry
+
+
+def boot_entries():
+    entries = {}
+    try:
+        names = os.listdir(EFIVARS)
+    except OSError:
+        return entries
+    for name in names:
+        if not name.endswith("-" + GLOBAL_GUID) or not name.startswith("Boot"):
+            continue
+        number = name[4:8]
+        if len(name) != 8 + 1 + len(GLOBAL_GUID):
+            continue
+        try:
+            num = int(number, 16)
+        except ValueError:
+            continue
+        data = read_variable(name[:8])
+        if data is not None:
+            entries[num] = parse_load_option(data)
+    return entries
+
+
+def describe(num, entry):
+    return "Boot%04X %r %s" % (num, entry["label"], entry["path"] or "(device)")
+
+
+# EFI system partitions ---------------------------------------------------
+
+def run(command, check=True, **kwargs):
+    return subprocess.run(command, check=check, text=True, capture_output=True, **kwargs)
+
+
+def live_disk():
+    if not os.path.exists("/run/live/medium"):
+        return None
+    source = run(["findmnt", "-nro", "SOURCE", "/run/live/medium"], check=False).stdout.strip()
+    if not source:
+        return None
+    return run(["lsblk", "-npo", "PKNAME", source], check=False).stdout.strip().split("\n")[0] or None
+
+
+def partitions():
+    output = run(["lsblk", "-J", "-p", "-o",
+                  "PATH,TYPE,FSTYPE,PARTTYPE,PARTUUID,PARTN,PKNAME,UUID,MOUNTPOINT"]).stdout
+    found = []
+
+    def walk(devices):
+        for device in devices:
+            found.append(device)
+            walk(device.get("children") or [])
+    walk(json.loads(output).get("blockdevices", []))
+    return found
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def find_file(root, relative):
+    """The path of RELATIVE under ROOT, matched without case as FAT does."""
+    current = root
+    for part in relative.strip("/").split("/"):
+        try:
+            names = os.listdir(current)
+        except OSError:
+            return None
+        match = next((name for name in names if name.lower() == part.lower()), None)
+        if match is None:
+            return None
+        current = os.path.join(current, match)
+    return current if os.path.isfile(current) else None
+
+
+def find_dir(root, name):
+    """The directory NAME under ROOT, matched without case."""
+    try:
+        names = os.listdir(root)
+    except OSError:
+        return None
+    match = next((entry for entry in names if entry.lower() == name.lower()), None)
+    path = os.path.join(root, match) if match else None
+    return path if path and os.path.isdir(path) else None
+
+
+def inspect_esp(root, removable):
+    info = {"opencore": bool(find_file(root, "EFI/OC/OpenCore.efi")),
+            "windows": bool(find_file(root, "EFI/Microsoft/Boot/bootmgfw.efi"))}
+    path = find_file(root, "EFI/BOOT/" + removable)
+    info["removable_sha256"] = sha256(path) if path else None
+    # A shim at the removable media path (ours, or another distribution's)
+    # is never OpenCore.
+    info["removable_shim"] = False
+    if path:
+        with open(path, "rb") as handle:
+            info["removable_shim"] = b"UEFI SHIM" in handle.read()
+    windows = find_file(root, "EFI/Microsoft/Boot/bootmgfw.efi")
+    info["windows_sha256"] = sha256(windows) if windows else None
+    return info
+
+
+def esps(target_esp_device, target_esp_root, removable):
+    """Every EFI system partition of the computer's disks except the live
+    medium's, inspected read-only."""
+    skip = live_disk()
+    result = []
+    for device in partitions():
+        if device.get("type") != "part":
+            continue
+        if (device.get("parttype") or "").lower() not in ESP_TYPES:
+            continue
+        if skip and device.get("pkname") == skip:
+            continue
+        esp = {"device": device["path"], "disk": device.get("pkname"),
+               "partn": device.get("partn"),
+               "partuuid": (device.get("partuuid") or "").lower() or None,
+               "target": device["path"] == target_esp_device}
+        if esp["target"]:
+            esp.update(inspect_esp(target_esp_root, removable))
+        elif device.get("mountpoint"):
+            esp.update(inspect_esp(device["mountpoint"], removable))
+        else:
+            work = tempfile.mkdtemp(prefix="%s-esp." % DISTRO_ID)
+            try:
+                if run(["mount", "-o", "ro,nodev,nosuid,noexec", device["path"], work],
+                       check=False).returncode == 0:
+                    try:
+                        esp.update(inspect_esp(work, removable))
+                    finally:
+                        run(["umount", work], check=False)
+            finally:
+                os.rmdir(work)
+        result.append(esp)
+    return result
+
+
+# Classification ----------------------------------------------------------
+
+def kind(entry, esp_by_partuuid, removable, ours_hashes):
+    """What an entry starts: opencore, windows, ours or other."""
+    label = entry["label"].strip().lower()
+    path = (entry["path"] or "").lower()
+    if label in OUR_LABELS or any(path.startswith("\\efi\\%s\\" % name) for name in OUR_LABELS):
+        return "ours"
+    if path == OPENCORE or path.startswith("\\efi\\oc\\") or "opencore" in label:
+        return "opencore"
+    if path == WINDOWS or label == "windows boot manager":
+        return "windows"
+    if path == "\\efi\\boot\\" + removable.lower():
+        esp = esp_by_partuuid.get(entry["partuuid"])
+        if esp and esp.get("removable_sha256") and esp["removable_sha256"] not in ours_hashes:
+            if esp.get("removable_sha256") == esp.get("windows_sha256"):
+                return "windows"
+            if removable_is_opencore(esp, ours_hashes):
+                return "opencore"
+    return "other"
+
+
+def removable_is_opencore(esp, ours_hashes):
+    """Whether the file at the removable media path of ESP is OpenCore's
+    (OpenCore lives there, and the file is not ours, not a shim and not
+    Windows Boot Manager's copy)."""
+    return bool(esp.get("opencore") and esp.get("removable_sha256")
+                and esp["removable_sha256"] not in ours_hashes
+                and esp["removable_sha256"] != esp.get("windows_sha256")
+                and not esp.get("removable_shim"))
+
+
+def target_esp(target):
+    mountpoint = os.path.join(target, "boot/efi")
+    source = run(["findmnt", "-nro", "SOURCE", "--mountpoint", mountpoint], check=False).stdout.strip()
+    return source or None, mountpoint
+
+
+def our_hashes(target, esp_root, extra=()):
+    """Checksums of our boot loader files: the packages' signed shim and
+    GRUB, and every file in our directories on the EFI system partition
+    (also those an earlier installation left, which an older installer
+    copied to the removable media path)."""
+    _, _, suffix, _ = arch_names()
+    hashes = set(extra)
+    paths = [os.path.join(target, "usr/lib/shim/shim%s.efi.signed" % suffix),
+             os.path.join(target, "usr/lib/grub/%s-signed/grub%s.efi.signed"
+                          % (arch_names()[0], suffix))]
+    efi = find_dir(esp_root, "EFI")
+    if efi:
+        for name in os.listdir(efi):
+            if name.lower() in OUR_LABELS and os.path.isdir(os.path.join(efi, name)):
+                paths += [os.path.join(efi, name, file) for file in os.listdir(os.path.join(efi, name))]
+    for path in paths:
+        if path and os.path.isfile(path):
+            hashes.add(sha256(path))
+    return hashes
+
+
+# Steps -------------------------------------------------------------------
+
+def cmd_save(target):
+    os.makedirs(STATE_DIR, mode=0o700, exist_ok=True)
+    if not os.path.isdir(EFIVARS):
+        save_state({"efi": False})
+        log("no UEFI firmware: nothing to record")
+        return 0
+    _, removable, _, _ = arch_names()
+    device, root = target_esp(target)
+    order = boot_order()
+    entries = boot_entries()
+    found = esps(device, root, removable)
+    state = {"efi": True, "order": order,
+             "entries": {"%04X" % num: entry for num, entry in entries.items()},
+             "esps": found, "target_esp": device, "removable": None,
+             "ours_before": sorted(our_hashes(target, root))}
+    source = find_file(root, "EFI/BOOT/" + removable)
+    if source:
+        backup = os.path.join(STATE_DIR, removable)
+        shutil.copy2(source, backup)
+        state["removable"] = {"name": os.path.relpath(source, root),
+                              "sha256": sha256(source), "backup": backup}
+    save_state(state)
+    log("boot order before the installation: %s" % ",".join("%04X" % n for n in order))
+    for num in order:
+        if num in entries:
+            log("  " + describe(num, entries[num]))
+    for esp in found:
+        log("EFI system partition %s: OpenCore %s, Windows Boot Manager %s, %s %s"
+            % (esp["device"], esp.get("opencore"), esp.get("windows"), removable,
+               esp.get("removable_sha256") or "absent"))
+    return 0
+
+
+def efibootmgr(*args):
+    result = run(["efibootmgr"] + list(args), check=False)
+    if result.returncode != 0:
+        log("efibootmgr %s failed: %s" % (" ".join(args), result.stderr.strip()))
+    return result.returncode == 0
+
+
+def set_boot_order(order):
+    """Writes BootOrder (one variable, written whole by the firmware) and
+    reads it back."""
+    wanted = ",".join("%04X" % n for n in order)
+    efibootmgr("--bootorder", wanted)
+    return boot_order() == list(order)
+
+
+def replace_file(source, destination):
+    """DESTINATION becomes a copy of SOURCE, never a partial one: the copy
+    is written next to it, flushed, then renamed over it."""
+    temporary = destination + ".%s-new" % DISTRO_ID
+    shutil.copyfile(source, temporary)
+    with open(temporary, "rb") as handle:
+        os.fsync(handle.fileno())
+    os.replace(temporary, destination)
+    directory = os.open(os.path.dirname(destination), os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def set_debconf(target, package, update_nvram, extra_removable):
+    selections = ("%s grub2/update_nvram boolean %s\n%s grub2/force_efi_extra_removable boolean %s\n"
+                  % (package, "true" if update_nvram else "false",
+                     package, "true" if extra_removable else "false"))
+    result = subprocess.run(["chroot", target, "debconf-set-selections"], input=selections,
+                            text=True, capture_output=True, check=False)
+    if result.returncode != 0:
+        log("debconf-set-selections failed: %s" % result.stderr.strip())
+    log("later updates: grub2/update_nvram=%s, grub2/force_efi_extra_removable=%s"
+        % (str(update_nvram).lower(), str(extra_removable).lower()))
+
+
+def save_state(state):
+    path = os.path.join(STATE_DIR, "state.json")
+    with open(path + ".new", "w") as handle:
+        json.dump(state, handle, indent=1)
+    os.replace(path + ".new", path)
+
+
+def opencore_entries(entries, esp, esp_by_partuuid, removable, ours_hashes):
+    """The entries that start the OpenCore of ESP: OpenCore.efi, or the
+    removable media path when OpenCore's own file is there."""
+    found = []
+    for num, entry in entries.items():
+        if entry["partuuid"] not in (None, esp["partuuid"]):
+            continue
+        if kind(entry, esp_by_partuuid, removable, ours_hashes) == "opencore":
+            found.append(num)
+    return sorted(found)
+
+
+def restore_removable(state, root, removable, ours_hashes, protected):
+    """The file at the removable media path ends exactly as save found it
+    (or absent, when another boot manager starts this computer and the file
+    was not there)."""
+    before = state.get("removable")
+    current = find_file(root, "EFI/BOOT/" + removable)
+    if before and (not current or sha256(current) != before["sha256"]):
+        destination = current or os.path.join(root, before["name"])
+        os.makedirs(os.path.dirname(destination), exist_ok=True)
+        replace_file(before["backup"], destination)
+        if sha256(destination) != before["sha256"]:
+            raise OSError("%s differs from its copy after the restore" % before["name"])
+        log("restored %s exactly as it was" % before["name"])
+    elif not before and current and protected:
+        os.unlink(current)
+        log("removed %s, written during the installation" % os.path.relpath(current, root))
+    return bool(before) and before["sha256"] not in ours_hashes
+
+
+def cmd_apply(target):
+    state_path = os.path.join(STATE_DIR, "state.json")
+    try:
+        with open(state_path) as handle:
+            state = json.load(handle)
+    except (OSError, ValueError):
+        log("nothing recorded before the installation; the boot order is left as GRUB set it")
+        return 0
+    if not state.get("efi"):
+        log("no UEFI firmware: nothing to do")
+        return 0
+    grub_target, removable, _, grub_package = arch_names()
+    _, root = target_esp(target)
+    ours_hashes = our_hashes(target, root, state.get("ours_before", []))
+
+    esp_by_partuuid = {esp["partuuid"]: esp for esp in state["esps"] if esp.get("partuuid")}
+    saved = {int(num, 16): entry for num, entry in state["entries"].items()}
+    kinds = {num: kind(entry, esp_by_partuuid, removable, ours_hashes) for num, entry in saved.items()}
+    protected = (any(esp.get("opencore") or esp.get("windows") for esp in state["esps"])
+                 or any(value in ("opencore", "windows") for value in kinds.values()))
+
+    # The removable media path first: it does not depend on the firmware.
+    foreign_removable = restore_removable(state, root, removable, ours_hashes, protected)
+
+    if not protected:
+        log("no other boot manager: %s starts first" % DISTRO_ID)
+        if foreign_removable:
+            log("%s belongs to another system and is left untouched" % state["removable"]["name"])
+            set_debconf(target, grub_package, True, False)
+            return 0
+        result = run(["chroot", target, "grub-install", "--target=" + grub_target,
+                      "--efi-directory=/boot/efi", "--bootloader-id=" + DISTRO_ID,
+                      "--force-extra-removable", "--no-nvram"], check=False)
+        if result.returncode == 0:
+            log("our signed boot loader is also at the removable media path")
+            set_debconf(target, grub_package, True, True)
+        else:
+            log("grub-install for the removable media path failed: %s" % result.stderr.strip())
+            set_debconf(target, grub_package, True, False)
+        return 0
+
+    # Another boot manager starts this computer, and keeps starting it.
+    # Later updates neither touch the boot entries nor the removable media
+    # path; set first, so that even a failure below leaves updates harmless.
+    set_debconf(target, grub_package, False, False)
+
+    # An OpenCore that the firmware started without an entry of its own
+    # (from the removable media path) gets one. An entry made by an earlier
+    # run of this step, or one that exists but is not in the order, is used
+    # again instead of a new one.
+    front = []
+    for esp in state["esps"]:
+        if not esp.get("opencore") or not esp.get("disk") or not esp.get("partn"):
+            continue
+        in_order = [num for num in state["order"]
+                    if num in saved and kinds[num] == "opencore"
+                    and saved[num]["partuuid"] in (None, esp["partuuid"])]
+        if in_order:
+            continue
+        existing = opencore_entries(boot_entries(), esp, esp_by_partuuid, removable, ours_hashes)
+        if existing:
+            front += [num for num in existing if num not in front]
+            log("OpenCore on %s: its entry Boot%04X goes first" % (esp["device"], existing[0]))
+            continue
+        loader = "\\EFI\\OC\\OpenCore.efi"
+        if removable_is_opencore(esp, ours_hashes):
+            loader = "\\EFI\\BOOT\\" + removable
+        known = set(boot_entries())
+        efibootmgr("--create", "--disk", esp["disk"], "--part", str(esp["partn"]),
+                   "--label", "OpenCore", "--loader", loader)
+        new = sorted(set(boot_entries()) - known)
+        if new:
+            front += new
+            state.setdefault("created", []).extend("%04X" % n for n in new)
+            save_state(state)
+            log("OpenCore had no boot entry: added Boot%s for %s on %s"
+                % (",".join("%04X" % n for n in new), loader, esp["device"]))
+
+    entries = boot_entries()
+    ours = sorted(num for num, entry in entries.items()
+                  if kind(entry, esp_by_partuuid, removable, ours_hashes) == "ours")
+    order = boot_order()
+    new_order = []
+    for num in front + state["order"] + order:
+        if num in entries and num not in ours and num not in new_order:
+            new_order.append(num)
+    new_order += [num for num in order if num in ours]
+    new_order += [num for num in ours if num not in new_order]
+
+    ok = set_boot_order(new_order)
+    if not ok:
+        # Once more with the order exactly as it was before the
+        # installation (and a new OpenCore entry first), our entries after it.
+        fallback = [num for num in front + state["order"] if num in entries and num not in ours]
+        fallback = [num for i, num in enumerate(fallback) if num not in fallback[:i]]
+        fallback += [num for num in ours if num not in fallback]
+        ok = set_boot_order(fallback) if fallback else False
+    next_entry = read_variable("BootNext")
+    if next_entry is not None and len(next_entry) >= 2 and int.from_bytes(next_entry[:2], "little") in ours:
+        efibootmgr("--delete-bootnext")
+    log("boot order after the installation: %s" % ",".join("%04X" % n for n in boot_order()))
+    for num in boot_order():
+        if num in entries:
+            log("  " + describe(num, entries[num]))
+    if foreign_removable:
+        log("%s belongs to another system and is left untouched" % state["removable"]["name"])
+    if not ok:
+        log("the boot order could not be written and stays as it is; it can be changed "
+            "in the firmware settings")
+    return 0
+
+
+def main(argv):
+    if len(argv) != 3 or argv[1] not in ("save", "apply"):
+        sys.stderr.write(__doc__)
+        return 2
+    try:
+        return cmd_save(argv[2]) if argv[1] == "save" else cmd_apply(argv[2])
+    except Exception as error:  # noqa: BLE001
+        # Whatever went wrong, the installation goes on with GRUB's own
+        # boot entry: the computer stays startable from the firmware menu.
+        log("could not keep the boot order: %s: %s" % (type(error).__name__, error))
+        return 0
+    finally:
+        if argv[1] == "apply":
+            keep_log(argv[2])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

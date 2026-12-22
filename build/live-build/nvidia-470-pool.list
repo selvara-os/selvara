@@ -1,0 +1,26 @@
+# NVIDIA's 470 driver packages (Debian unstable, verified by
+# build/scripts/fetch-nvidia-470.sh into out/extra-debs/) that
+# build-iso.sh puts on the amd64 live medium (ADR-0310): what
+# `driver-install --from-medium nvidia-470` installs, with everything it
+# depends on. The Debian 13 packages they need are in
+# config/package-lists/nvidia-470.list.binary.
+nvidia-tesla-470-driver
+nvidia-tesla-470-driver-bin
+nvidia-tesla-470-driver-libs
+nvidia-tesla-470-alternative
+nvidia-tesla-470-kernel-dkms
+nvidia-tesla-470-kernel-support
+nvidia-tesla-470-egl-icd
+nvidia-tesla-470-vdpau-driver
+nvidia-tesla-470-vulkan-icd
+nvidia-tesla-470-smi
+xserver-xorg-video-nvidia-tesla-470
+libegl-nvidia-tesla-470-0
+libgl1-nvidia-tesla-470-glvnd-glx
+libglx-nvidia-tesla-470-0
+libnvidia-tesla-470-cfg1
+libnvidia-tesla-470-eglcore
+libnvidia-tesla-470-glcore
+libnvidia-tesla-470-glvkspirv
+libnvidia-tesla-470-ml1
+libnvidia-tesla-470-rtcore

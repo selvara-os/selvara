@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Usage: user-extras ROOT USER
+# The profile picture and the optional password hint of the User page
+# (ADR-0257), kept by AccountsService in the system installed in ROOT,
+# where the login and lock screens and Settings read them.
+set -u
+
+root="$1"
+user="$2"
+choice=/tmp/@DISTRO_ID@-installer/user.json
+[ -r "${choice}" ] || exit 0
+case "${user}" in ""|*[!a-z0-9_-]*) exit 0 ;; esac
+
+picture="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("picture",""))' "${choice}")"
+hint="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("hint","").replace("\n"," ")[:120])' "${choice}")"
+
+icons="${root}/var/lib/AccountsService/icons"
+users="${root}/var/lib/AccountsService/users"
+mkdir -p "${icons}" "${users}"
+if [ -n "${picture}" ] && [ -r "${picture}" ]; then
+    cp "${picture}" "${icons}/${user}"
+    chmod 0644 "${icons}/${user}"
+    home="$(chroot "${root}" getent passwd "${user}" | cut -d: -f6)"
+    if [ -n "${home}" ] && [ -d "${root}${home}" ]; then
+        cp "${picture}" "${root}${home}/.face"
+        # Readable by the login screen, which runs as its own user.
+        chmod 0644 "${root}${home}/.face"
+        chroot "${root}" chown "${user}:" "${home}/.face"
+        ln -sf .face "${root}${home}/.face.icon"
+    fi
+fi
+{
+    echo "[User]"
+    echo "Icon=/var/lib/AccountsService/icons/${user}"
+    [ -n "${hint}" ] && echo "PasswordHint=${hint}"
+    echo "SystemAccount=false"
+} > "${users}/${user}"
+chmod 0600 "${users}/${user}"
+exit 0

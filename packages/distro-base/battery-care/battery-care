@@ -1,0 +1,290 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Battery care (ADR-0484 to ADR-0486): a limit on how full the battery
+# charges, through the kernel's charge_control_*_threshold files.
+#
+# Usage: battery-care probe        what this computer allows, as key=value
+#                                  lines (needs no privilege)
+#        battery-care set LIMIT    60, 80, 85, 90, 95 or off, as root (through
+#                                  pkexec); remembers the choice
+#        battery-care apply        sets the remembered choice again (boot and
+#                                  after sleep, where the firmware forgets it)
+#
+# Exit status: 0 done, 1 a file could not be written, 2 usage, 3 not possible
+# on this computer.
+#
+# For tests, BATTERY_CARE_ROOT names a directory that stands in for / (its
+# sys/ and var/lib/ are used, root is not needed) and BATTERY_CARE_WAIT the
+# seconds to wait for the files (default 10). BATTERY_CARE_TRACE=1 prints
+# each write.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+
+PREFIX="${BATTERY_CARE_ROOT:-}"
+SUPPLIES="${PREFIX}/sys/class/power_supply"
+MODULES="${PREFIX}/sys/module"
+STATE_DIR="${PREFIX}/var/lib/@DISTRO_ID@"
+STATE="${STATE_DIR}/battery-care.conf"
+WAIT="${BATTERY_CARE_WAIT:-10}"
+# The choices, in the order the settings show them.
+ALL_CHOICES=(60 80 85 90 95)
+# The distance kept between the level where charging starts again and the
+# level where it stops, so the battery does not top up after every small use.
+GAP=5
+
+die() {
+    printf 'battery-care: %s\n' "$2" >&2
+    exit "$1"
+}
+
+# What a driver accepts, from the module that makes the files (kernel 6.12:
+# drivers/platform/x86 and drivers/power/supply). The firmware of these two
+# only knows 80 % and full: lg-laptop accepts 80 and 100, toshiba_acpi turns
+# anything under 90 into 80.
+FIXED_DRIVERS=(lg_laptop toshiba_acpi)
+KNOWN_DRIVERS=(thinkpad_acpi asus_wmi dell_laptop fujitsu_laptop huawei_wmi msi_ec system76_acpi cros_charge_control)
+
+# The driver that provides the files: the first known module that is loaded,
+# or "unknown" (the files are then trusted and checked by reading them back).
+driver() {
+    local name
+    for name in "${FIXED_DRIVERS[@]}" "${KNOWN_DRIVERS[@]}"; do
+        if [[ -d "${MODULES}/${name}" ]]; then
+            printf '%s\n' "${name}"
+            return 0
+        fi
+    done
+    printf 'unknown\n'
+}
+
+is_fixed_driver() {
+    local name
+    for name in "${FIXED_DRIVERS[@]}"; do
+        [[ "$1" == "${name}" ]] && return 0
+    done
+    return 1
+}
+
+# The computer's own batteries (not a mouse's or a phone's).
+batteries() {
+    local dir name
+    for dir in "${SUPPLIES}"/*; do
+        [[ -d "${dir}" || -L "${dir}" ]] || continue
+        name="${dir##*/}"
+        [[ "$(cat "${dir}/type" 2>/dev/null || true)" == "Battery" ]] || continue
+        [[ "$(cat "${dir}/scope" 2>/dev/null || true)" == "Device" ]] && continue
+        printf '%s\n' "${name}"
+    done
+}
+
+# A file the system can write: it exists and its owner may write to it.
+writable() {
+    [[ -f "$1" ]] && [[ -n "$(find "$1" -maxdepth 0 -perm -u+w 2>/dev/null)" ]]
+}
+
+# The batteries that have the file for the stop level.
+limitable() {
+    local name
+    while read -r name; do
+        [[ -z "${name}" ]] && continue
+        if writable "${SUPPLIES}/${name}/charge_control_end_threshold"; then
+            printf '%s\n' "${name}"
+        fi
+    done < <(batteries)
+}
+
+read_value() {
+    local value
+    value="$(cat "$1" 2>/dev/null || true)"
+    value="${value//[[:space:]]/}"
+    [[ "${value}" =~ ^[0-9]+$ ]] && printf '%s\n' "${value}"
+    return 0
+}
+
+state_get() {
+    [[ -f "${STATE}" ]] || return 0
+    sed -n "s/^$1=//p" "${STATE}" | head -n 1
+}
+
+# The choice in use: a number, or "off".
+chosen_limit() {
+    local limit
+    limit="$(state_get limit)"
+    if [[ "${limit}" =~ ^(60|80|85|90|95)$ ]]; then
+        printf '%s\n' "${limit}"
+    else
+        printf 'off\n'
+    fi
+}
+
+cmd_probe() {
+    local all limited name drv choices="" reason="none" supported="no"
+    all="$(batteries)"
+    limited="$(limitable)"
+    drv="$(driver)"
+    if [[ -z "${all}" ]]; then
+        reason="no-battery"
+    elif [[ -z "${limited}" ]]; then
+        reason="no-interface"
+    else
+        supported="yes"
+        if is_fixed_driver "${drv}"; then
+            choices="80"
+        else
+            choices="${ALL_CHOICES[*]}"
+        fi
+    fi
+    name="$(printf '%s\n' "${limited}" | head -n 1)"
+    printf 'supported=%s\n' "${supported}"
+    printf 'reason=%s\n' "${reason}"
+    printf 'driver=%s\n' "${drv}"
+    printf 'batteries=%s\n' "$(printf '%s\n' "${all}" | tr '\n' ' ' | sed 's/ $//')"
+    printf 'choices=%s\n' "${choices// /,}"
+    printf 'limit=%s\n' "$(chosen_limit)"
+    if [[ -n "${name}" ]]; then
+        printf 'end=%s\n' "$(read_value "${SUPPLIES}/${name}/charge_control_end_threshold")"
+        printf 'start=%s\n' "$(read_value "${SUPPLIES}/${name}/charge_control_start_threshold")"
+    fi
+}
+
+write_file() {
+    [[ -n "${BATTERY_CARE_TRACE:-}" ]] && printf 'write %s %s\n' "${1#"${SUPPLIES}/"}" "$2"
+    printf '%s\n' "$2" >"$1" 2>/dev/null || die 1 "could not write $2 to $1"
+}
+
+# The mode of the charging algorithm, where the firmware has one (Dell: the
+# thresholds count in "Custom"). Remembered the first time it is changed.
+charge_mode() {
+    local file="${SUPPLIES}/$1/charge_types" value
+    [[ -f "${file}" ]] || return 0
+    value="$(sed -n 's/.*\[\([^]]*\)\].*/\1/p' "${file}" | head -n 1)"
+    printf '%s\n' "${value}"
+}
+
+mode_offered() {
+    local file="${SUPPLIES}/$1/charge_types"
+    [[ -f "${file}" ]] && grep -qw "$2" "${file}"
+}
+
+remember() {
+    # Writes key=value into the state file, keeping other lines.
+    mkdir -p "${STATE_DIR}"
+    local tmp="${STATE}.new"
+    { [[ -f "${STATE}" ]] && grep -v "^$1=" "${STATE}" || true; printf '%s=%s\n' "$1" "$2"; } >"${tmp}"
+    chmod 0644 "${tmp}"
+    mv -f "${tmp}" "${STATE}"
+}
+
+# What the firmware had before the first change, kept so "off" can put it
+# back: the level where charging starts again and the charging mode.
+remember_originals() {
+    local name="$1" dir="${SUPPLIES}/$1" start mode
+    if [[ -z "$(state_get "orig.${name}.seen")" ]]; then
+        start="$(read_value "${dir}/charge_control_start_threshold")"
+        mode="$(charge_mode "${name}")"
+        remember "orig.${name}.start" "${start}"
+        remember "orig.${name}.mode" "${mode}"
+        remember "orig.${name}.seen" 1
+    fi
+}
+
+set_battery() {
+    local name="$1" limit="$2"
+    local dir="${SUPPLIES}/${name}"
+    local end_file="${dir}/charge_control_end_threshold"
+    local start_file="${dir}/charge_control_start_threshold"
+    local cur_end cur_start new_end new_start="" mode
+
+    cur_end="$(read_value "${end_file}")"
+    cur_start=""
+    writable "${start_file}" && cur_start="$(read_value "${start_file}")"
+
+    if [[ "${limit}" == "off" ]]; then
+        new_end=100
+        new_start="$(state_get "orig.${name}.start")"
+        mode="$(state_get "orig.${name}.mode")"
+    else
+        new_end="${limit}"
+        new_start=$((limit - GAP))
+        mode="Custom"
+    fi
+    [[ -z "${cur_start}" ]] && new_start=""
+    # A level above the end is never written.
+    if [[ -n "${new_start}" && "${new_start}" -gt "${new_end}" ]]; then
+        new_start="${new_end}"
+    fi
+
+    # The drivers refuse a start above the end, and Dell's moves the end
+    # without a word, so lowering the stop level starts with the start level
+    # and raising it starts with the stop level.
+    if [[ -n "${cur_end}" && "${new_end}" -lt "${cur_end}" ]] || [[ "${new_end}" == "${cur_end}" ]]; then
+        [[ -n "${new_start}" && "${new_start}" != "${cur_start}" ]] && write_file "${start_file}" "${new_start}"
+        [[ "${new_end}" != "${cur_end}" ]] && write_file "${end_file}" "${new_end}"
+    else
+        write_file "${end_file}" "${new_end}"
+        [[ -n "${new_start}" && "${new_start}" != "${cur_start}" ]] && write_file "${start_file}" "${new_start}"
+    fi
+
+    if [[ -n "${mode}" ]] && mode_offered "${name}" "${mode}" && [[ "$(charge_mode "${name}")" != "${mode}" ]]; then
+        write_file "${dir}/charge_types" "${mode}"
+    fi
+    printf 'applied.%s=%s\n' "${name}" "$(read_value "${end_file}")"
+}
+
+# The files appear a little after the battery does (the driver adds them
+# when the battery is registered), so apply waits for them.
+wait_for_files() {
+    local tries=$((WAIT * 2))
+    while [[ -z "$(limitable)" && "${tries}" -gt 0 ]]; do
+        sleep 0.5
+        tries=$((tries - 1))
+    done
+}
+
+run_set() {
+    local limit="$1" name any="" drv
+    drv="$(driver)"
+    if [[ "${limit}" != "off" ]] && is_fixed_driver "${drv}" && [[ "${limit}" != "80" ]]; then
+        die 3 "this computer can only stop charging at 80 %"
+    fi
+    while read -r name; do
+        [[ -z "${name}" ]] && continue
+        any=1
+        [[ "${limit}" != "off" ]] && remember_originals "${name}"
+        set_battery "${name}" "${limit}"
+    done < <(limitable)
+    [[ -n "${any}" ]] || die 3 "this computer does not let the system limit charging"
+    printf 'requested=%s\n' "${limit}"
+}
+
+cmd_set() {
+    local limit="${1:-}"
+    [[ "${limit}" =~ ^(60|80|85|90|95|off)$ ]] || die 2 "usage: battery-care set 60|80|85|90|95|off"
+    if [[ -z "${PREFIX}" && "$(id -u)" != 0 ]]; then
+        die 1 "run as root or through pkexec"
+    fi
+    run_set "${limit}"
+    if [[ "${limit}" == "off" ]]; then
+        # Back to how it was: nothing is remembered, nothing is applied again.
+        rm -f "${STATE}"
+    else
+        remember limit "${limit}"
+    fi
+}
+
+cmd_apply() {
+    local limit
+    limit="$(chosen_limit)"
+    # Nothing was ever chosen: the firmware is left alone.
+    [[ "${limit}" == "off" ]] && exit 0
+    wait_for_files
+    run_set "${limit}" >/dev/null
+}
+
+case "${1:-}" in
+probe) cmd_probe ;;
+set) cmd_set "${2:-}" ;;
+apply) cmd_apply ;;
+*) die 2 "usage: battery-care probe | set 60|80|85|90|95|off | apply" ;;
+esac

@@ -1,0 +1,10 @@
+# Installed by @DISTRO_ID@-base: no Plasma splash screen at login. startplasma
+# runs ksplashqml only when [KSplash] Engine is KSplashQML (ADR-0128).
+# Applying a look-and-feel writes Engine=KSplashQML into ~/.config/kdedefaults,
+# which comes before /etc/xdg (KPackage finds Breeze's splash through the
+# look-and-feel fallback), so the key is immutable here ([$i]): from the boot
+# splash and the login screen the desktop fades in out of black, drawn by
+# the @DISTRO_NAME@ shell (ADR-0164).
+[KSplash]
+Engine[$i]=none
+Theme[$i]=None

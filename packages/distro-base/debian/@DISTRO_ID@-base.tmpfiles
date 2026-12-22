@@ -1,0 +1,6 @@
+# Keep the working set of the last second in memory (multi-generational
+# LRU); when that is impossible the kernel ends a process instead of
+# thrashing the desktop into a freeze (ADR-0173).
+w /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000
+# The records of wrong passwords pam_faillock keeps across restarts (ADR-0352).
+d /var/lib/faillock 0755 root root -

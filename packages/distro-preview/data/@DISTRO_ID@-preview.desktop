@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Preview
+Name[it]=Anteprima
+Name[fr]=Aperçu
+Name[de]=Vorschau
+Name[es]=Vista Previa
+Name[nl]=Voorvertoning
+GenericName=@DISTRO_BRAND@ Preview
+GenericName[it]=@DISTRO_BRAND@ Anteprima
+GenericName[fr]=@DISTRO_BRAND@ Aperçu
+GenericName[de]=@DISTRO_BRAND@ Vorschau
+GenericName[es]=@DISTRO_BRAND@ Vista Previa
+GenericName[nl]=@DISTRO_BRAND@ Voorvertoning
+Comment=View images and PDFs, sign and annotate, crop and convert
+Comment[it]=Guarda immagini e PDF, firma e annota, ritaglia e converti
+Comment[fr]=Voir images et PDF, signer et annoter, recadrer et convertir
+Comment[de]=Bilder und PDFs ansehen, unterschreiben und kommentieren, zuschneiden und umwandeln
+Comment[es]=Ver imágenes y PDF, firmar y anotar, recortar y convertir
+Comment[nl]=Afbeeldingen en pdf's bekijken, ondertekenen en annoteren, bijsnijden en omzetten
+Exec=@DISTRO_ID@-preview %u
+Icon=@DISTRO_ID@-preview
+Categories=Qt;KDE;Graphics;Viewer;Office;
+MimeType=image/png;image/jpeg;image/webp;image/gif;image/bmp;image/tiff;image/heif;image/avif;image/svg+xml;application/pdf;
+Keywords=image;picture;photo;pdf;sign;annotate;crop;convert;
+Keywords[it]=immagine;foto;pdf;firma;annota;ritaglia;converti;
+StartupNotify=true

@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+DEST := debian/@DISTRO_ID@-temporary
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+	install -D -m 755 src/temporary.py $(DEST)/usr/bin/@DISTRO_ID@-temporary
+	install -D -m 644 systemd/@DISTRO_ID@-temporary.service $(DEST)/usr/lib/systemd/user/@DISTRO_ID@-temporary.service
+	install -D -m 644 systemd/@DISTRO_ID@-temporary.timer $(DEST)/usr/lib/systemd/user/@DISTRO_ID@-temporary.timer
+	# On for every person, with no script run at installation.
+	install -d $(DEST)/usr/lib/systemd/user/timers.target.wants
+	ln -s ../@DISTRO_ID@-temporary.timer $(DEST)/usr/lib/systemd/user/timers.target.wants/@DISTRO_ID@-temporary.timer

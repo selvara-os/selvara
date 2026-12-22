@@ -1,0 +1,138 @@
+# Italian translation of @DISTRO_ID@-quicklook.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-quicklook\n"
+"PO-Revision-Date: 2026-11-17 13:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Quick Look"
+msgstr "@DISTRO_BRAND@ Anteprima rapida"
+
+msgctxt "@info"
+msgid "Look at a file without opening it"
+msgstr "Guarda un file senza aprirlo"
+
+msgctxt "@info:shell"
+msgid "File or folder to show"
+msgstr "File o cartella da mostrare"
+
+msgctxt "@info:shell"
+msgid "Read the files to move through from standard input"
+msgstr "Leggi dall'input standard i file tra cui spostarti"
+
+msgctxt "@info:shell"
+msgid "Also move with the up and down keys"
+msgstr "Spostati anche con i tasti su e giù"
+
+msgctxt "@info a folder with nothing inside"
+msgid "Empty folder"
+msgstr "Cartella vuota"
+
+msgctxt "@info the number of items in a folder and their total size"
+msgid "%1 item, %2"
+msgid_plural "%1 items, %2"
+msgstr[0] "%1 elemento, %2"
+msgstr[1] "%1 elementi, %2"
+
+msgctxt "@info while a folder is being measured"
+msgid "Counting…"
+msgstr "Conteggio in corso…"
+
+msgctxt "@info screen reader: position in the files Quick Look moves through"
+msgid "File %1 of %2"
+msgstr "File %1 di %2"
+
+msgctxt "@info screen reader: a page of a PDF document"
+msgid "Page %1 of %2"
+msgstr "Pagina %1 di %2"
+
+msgctxt "@info"
+msgid "This file could not be shown. Open it to see what is inside."
+msgstr "Non è stato possibile mostrare questo file. Aprilo per vedere cosa contiene."
+
+msgctxt "@info"
+msgid "There is no preview for this kind of file."
+msgstr "Per questo tipo di file non c'è un'anteprima."
+
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Pausa"
+
+msgctxt "@action:button"
+msgid "Play"
+msgstr "Riproduci"
+
+msgctxt "@info:tooltip"
+msgid "Position"
+msgstr "Posizione"
+
+msgctxt "@info"
+msgid "Showing the start of the file only."
+msgstr "Viene mostrato solo l'inizio del file."
+
+msgctxt "@action:button %1 is the name of an app"
+msgid "Open with %1"
+msgstr "Apri con %1"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@action:button close the preview"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "@action:button"
+msgid "Leave full screen"
+msgstr "Esci da schermo intero"
+
+msgctxt "@action:button"
+msgid "Full screen"
+msgstr "Schermo intero"
+
+msgctxt "@action:button rotate the picture"
+msgid "Rotate"
+msgstr "Ruota"
+
+msgctxt "@action:button copy the file to share it"
+msgid "Share"
+msgstr "Condividi"
+
+msgctxt "@info:tooltip"
+msgid "Copy the file"
+msgstr "Copia il file"
+
+msgctxt "@info number of pages of a PDF document"
+msgid "%1 page"
+msgid_plural "%1 pages"
+msgstr[0] "%1 pagina"
+msgstr[1] "%1 pagine"
+
+msgctxt "@action:button %1 is an app name"
+msgid "Open with %1"
+msgstr "Apri con %1"
+
+msgctxt "@info elapsed and total time of a video or a song"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+msgctxt "@info position in the files the preview moves through"
+msgid "%1 of %2"
+msgstr "%1 di %2"
+
+msgctxt "@info:shell"
+msgid "The selected icon's place on the screen"
+msgstr "La posizione sullo schermo dell'icona selezionata"
+
+msgctxt "@info:shell"
+msgid "Wait for Files to ask for a look, and stay ready between looks"
+msgstr "Aspetta che File chieda un'anteprima e resta pronta tra una e l'altra"

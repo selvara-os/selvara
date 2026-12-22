@@ -1,0 +1,6 @@
+# Disks with a seek or a slow bus (SATA, USB, eMMC, SD) use BFQ, the
+# scheduler that honours IOWeight= (ADR-0760): the desktop's reads go
+# ahead of a copy or a swap burst. NVMe and virtio disks stay on "none":
+# they are fast enough that the queue never builds up, and the scheduler
+# would only cost them time. BFQ is a module the kernel loads on first use.
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ENV{DEVTYPE}=="disk", ATTR{queue/scheduler}="bfq"

@@ -1,0 +1,8 @@
+# Installed by @DISTRO_ID@-artwork: the lock screen's picture until the
+# shell writes the user's wallpaper here (ADR-0148).
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/@DISTRO_ID@-rings
+FillMode=2
+
+[Greeter][LnF][General]
+Background=file:///usr/share/wallpapers/@DISTRO_ID@-rings/contents/greeter_dark/1920x1080.jpg

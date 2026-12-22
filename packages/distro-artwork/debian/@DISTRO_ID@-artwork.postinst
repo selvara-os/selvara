@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+
+# The system default pointer (/usr/share/icons/default), used where no
+# desktop setting reaches, such as Xwayland and the login screen: the
+# @DISTRO_NAME@ cursors, above Adwaita's priority 90 (ADR-0132).
+if [ "$1" = configure ]; then
+    update-alternatives --install /usr/share/icons/default/index.theme \
+        x-cursor-theme /usr/share/icons/@DISTRO_ID@-cursors/cursor.theme 100
+fi
+
+# The login and lock screens load their QML from files in this package,
+# and Qt keeps a compiled copy of each in the user's cache, which it
+# trusts while the file's modification time is the same. Our files all
+# carry the build's fixed time (SOURCE_DATE_EPOCH), so after an update the
+# old compiled copy would be loaded with the new files and the login
+# screen crashes (seen with ADR-0481). The copies are only a cache: they
+# are removed and made again at the next start.
+if [ "$1" = configure ]; then
+    rm -rf /var/lib/sddm/.cache/sddm-greeter-qt6/qmlcache
+    for home in /root /home/*; do
+        [ -d "${home}/.cache/kscreenlocker_greet/qmlcache" ] || continue
+        rm -rf "${home}/.cache/kscreenlocker_greet/qmlcache"
+    done
+fi
+
+#DEBHELPER#
+
+exit 0

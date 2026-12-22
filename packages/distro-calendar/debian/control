@@ -1,0 +1,32 @@
+Source: @DISTRO_ID@-calendar
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6calendarcore-dev (>= 6.10),
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6dbusaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-calendar
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         libkf6calendarcore6,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-layouts,
+         systemd,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Local calendar and event reminder app
+ Selvara Calendar organizes local events in month, week, and day views.
+ Events are stored as iCalendar files and can be imported and exported.

@@ -1,0 +1,32 @@
+# Build artifacts, caches, dev VM disks and logs
+/out/
+
+# Local-only material, never published: reference screenshots of other
+# products (design-reference/)
+/local/
+
+# Key material must never be committed
+*.key
+*.gpg
+*.pgp
+*.asc
+secring.*
+# Public archive keys are published on purpose
+!/build/keys/*.pgp
+!/build/keys/*.asc
+private-keys-v1.d/
+
+# Editor and OS files
+*~
+*.swp
+*.swo
+.#*
+\#*#
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+
+# Local working notes and helpers, kept outside the published history
+/docs/phases/shell-progress.md
+/build/scripts/backup-local.sh

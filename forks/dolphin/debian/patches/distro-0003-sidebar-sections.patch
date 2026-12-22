@@ -1,0 +1,71 @@
+Description: Call the first sidebar section Favourites and put the network
+ and the fixed and removable drives under one Locations heading; the
+ Recent and Search For groups start hidden.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-14
+---
+--- a/src/dolphinplacesmodelsingleton.cpp
++++ b/src/dolphinplacesmodelsingleton.cpp
+@@ -9,6 +9,9 @@
+ #include "views/draganddrophelper.h"
+ 
+ #include <KAboutData>
++#include <KConfigGroup>
++#include <KLocalizedString>
++#include <KSharedConfig>
+ 
+ #include <QIcon>
+ #include <QMimeData>
+@@ -17,6 +20,17 @@
+     : KFilePlacesModel(parent)
+ {
+     connect(&Trash::instance(), &Trash::emptinessChanged, this, &DolphinPlacesModel::slotTrashEmptinessChanged);
++
++    // @DISTRO_BRAND@ Files: the sidebar shows Favourites and Locations; the
++    // Recent and Search For groups start hidden, once per user, so a user
++    // who shows them again keeps them.
++    KConfigGroup files = KSharedConfig::openConfig()->group(QStringLiteral("@DISTRO_ID@"));
++    if (!files.readEntry("SidebarGroupsSet", false)) {
++        setGroupHidden(KFilePlacesModel::RecentlySavedType, true);
++        setGroupHidden(KFilePlacesModel::SearchForType, true);
++        files.writeEntry("SidebarGroupsSet", true);
++        files.sync();
++    }
+ }
+ 
+ DolphinPlacesModel::~DolphinPlacesModel() = default;
+@@ -79,13 +93,28 @@
+         }
+         break;
+     case KFilePlacesModel::GroupRole: {
++        const auto groupType = KFilePlacesModel::groupType(index);
+         // When panels are unlocked, avoid a double "Places" heading,
+         // one from the panel title bar, one from the places view section.
+-        if (!m_panelsLocked) {
+-            const auto groupType = KFilePlacesModel::groupType(index);
+-            if (groupType == KFilePlacesModel::PlacesType) {
+-                return QString();
+-            }
++        if (!m_panelsLocked && groupType == KFilePlacesModel::PlacesType) {
++            return QString();
++        }
++        // @DISTRO_BRAND@ Files: the sidebar has Favourites and one Locations
++        // section for the network and the fixed and removable drives. The
++        // view starts a new heading where the label changes, so the groups
++        // between them, which share the label and start hidden, never
++        // split the section.
++        switch (groupType) {
++        case KFilePlacesModel::PlacesType:
++            return i18nd("@DISTRO_ID@-files", "Favourites");
++        case KFilePlacesModel::RemoteType:
++        case KFilePlacesModel::RecentlySavedType:
++        case KFilePlacesModel::SearchForType:
++        case KFilePlacesModel::DevicesType:
++        case KFilePlacesModel::RemovableDevicesType:
++            return i18nd("@DISTRO_ID@-files", "Locations");
++        default:
++            break;
+         }
+         break;
+     }

@@ -1,0 +1,75 @@
+# Italian translation of the @DISTRO_NAME@ application chooser.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-appchooser\n"
+"PO-Revision-Date: 2026-11-21 23:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title application name"
+msgid "Choose an App"
+msgstr "Scegli un'app"
+
+msgctxt "@title:window"
+msgid "Open With"
+msgstr "Apri con"
+
+msgctxt "@title %1 is a file name or a link"
+msgid "Open %1 with"
+msgstr "Apri %1 con"
+
+msgctxt "@title"
+msgid "Open with"
+msgstr "Apri con"
+
+msgctxt "@info:placeholder"
+msgid "Search apps"
+msgstr "Cerca app"
+
+msgctxt "@label accessible name"
+msgid "Search apps"
+msgstr "Cerca app"
+
+msgctxt "@label accessible name"
+msgid "Applications"
+msgstr "App"
+
+msgctxt "@title:group"
+msgid "Recommended"
+msgstr "Consigliate"
+
+msgctxt "@title:group"
+msgid "Other apps"
+msgstr "Altre app"
+
+msgctxt "@info"
+msgid "No app found"
+msgstr "Nessuna app trovata"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "@option:check"
+msgid "Always open these links with this app"
+msgstr "Apri sempre questi link con questa app"
+
+msgctxt "@option:check"
+msgid "Always open this kind of file with this app"
+msgstr "Apri sempre questo tipo di file con questa app"
+
+msgctxt "@option:check %1 is the name of a kind of file, such as PDF document"
+msgid "Always open %1 with this app"
+msgstr "Apri sempre %1 con questa app"
+

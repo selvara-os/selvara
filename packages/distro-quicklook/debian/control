@@ -1,0 +1,44 @@
+Source: @DISTRO_ID@-quicklook
+Section: utils
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kio-dev (>= 6.10),
+               libkf6service-dev (>= 6.10),
+               libkf6syntaxhighlighting-dev (>= 6.10),
+               liblayershellqtinterface-dev (>= 6.3),
+               libpoppler-qt6-dev,
+               libwayland-dev,
+               qt6-base-private-dev (>= 6.8),
+               pkgconf,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-quicklook
+Architecture: any
+# The view Files shows inside its window (QML module org.@DISTRO_ID@.quicklook,
+# openLook and handleKey): Files depends on this name, raised when they change.
+Provides: @DISTRO_ID@-quicklook-view-1
+Depends: @DISTRO_ID@-design,
+         flatpak,
+         qml6-module-org-kde-kirigami,
+         qml6-module-org-kde-layershell,
+         qml6-module-qtmultimedia,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qt6-image-formats-plugins,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Quick look at a file from Files
+ Shows the selected file without opening an app:
+ pictures, PDF documents, videos, music, text and code, and folders with
+ their number of items and size. The arrow keys move to the next file.
+ Files shows it inside its own window; on the desktop and above open and
+ save dialogs it is a window of its own.

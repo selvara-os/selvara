@@ -1,0 +1,373 @@
+# Boot splash of @DISTRO_NAME@ (ADR-0164): one design for every state.
+# Black screen, the logo and the wordmark in the centre, a spinner below;
+# "Shutting down" or "Restarting" under the spinner when the system goes
+# down; for an encrypted disk the password field takes the spinner's place
+# and shakes when the password was wrong. While an update installs at a
+# restart, the update screen instead (ADR-0381): the logo, a bar filling
+# with the accent colour, the time remaining and a warning not to turn the
+# computer off. No other text is ever shown.
+# Sizes follow docs/research/boot-to-login.md at scale 1; the images come
+# in four scales and the set is chosen from the screen's height.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+height = Window.GetHeight();
+if (height >= 2100) { scale = 2; name = "2"; }
+else if (height >= 1600) { scale = 1.5; name = "1.5"; }
+else if (height >= 1350) { scale = 1.25; name = "1.25"; }
+else { scale = 1; name = "1"; }
+
+fun centre_x(image) {
+    return Window.GetX() + Window.GetWidth() / 2 - image.GetWidth() / 2;
+}
+
+# Objects are built at the top level: a hash returned from a function does
+# not keep its sprites alive in Plymouth's script engine.
+logo.image = Image("logo-" + name + ".png");
+logo.sprite = Sprite(logo.image);
+wordmark.image = Image("wordmark-" + name + ".png");
+wordmark.sprite = Sprite(wordmark.image);
+label.image = Image("unlock-label-" + name + ".png");
+label.sprite = Sprite(label.image);
+field.image = Image("field-" + name + ".png");
+field.sprite = Sprite(field.image);
+
+mode = Plymouth.GetMode();
+updating = 0;
+if (mode == "updates" || mode == "system-upgrade") updating = 1;
+status_name = "";
+if (mode == "shutdown") status_name = "status-shutdown";
+if (mode == "reboot") status_name = "status-reboot";
+if (status_name != "") {
+    status.image = Image(status_name + "-" + name + ".png");
+    status.sprite = Sprite(status.image);
+    status.sprite.SetX(centre_x(status.image));
+    status.sprite.SetOpacity(0);
+}
+
+logo.sprite.SetX(centre_x(logo.image));
+wordmark.sprite.SetX(centre_x(wordmark.image));
+label.sprite.SetX(centre_x(label.image));
+field.sprite.SetX(centre_x(field.image));
+logo.sprite.SetOpacity(0);
+wordmark.sprite.SetOpacity(0);
+label.sprite.SetOpacity(0);
+field.sprite.SetOpacity(0);
+
+spinner_frames = 36;
+for (i = 0; i < spinner_frames; i++)
+    spinner_image[i] = Image("spinner-" + name + "-" + i + ".png");
+spinner = Sprite(spinner_image[0]);
+spinner.SetX(Window.GetX() + Window.GetWidth() / 2 - spinner_image[0].GetWidth() / 2);
+spinner.SetOpacity(0);
+
+bullet_image = Image("bullet-" + name + ".png");
+bullets_max = 20;
+for (i = 0; i < bullets_max; i++) {
+    bullets[i] = Sprite(bullet_image);
+    bullets[i].SetOpacity(0);
+}
+
+# The update screen. Its texts come from the update helper in the
+# system's language, as "@DISTRO_ID@-update:<key>:<text>" messages (the
+# splash cannot know the language); the progress comes from PackageKit's
+# system update calls, in percent.
+bar.track = Image("bar-track-" + name + ".png");
+bar.left = Image("bar-left-" + name + ".png");
+bar.middle = Image("bar-middle-" + name + ".png");
+bar.right = Image("bar-right-" + name + ".png");
+bar.track_sprite = Sprite(bar.track);
+bar.left_sprite = Sprite(bar.left);
+bar.middle_sprite = Sprite(bar.middle);
+bar.right_sprite = Sprite(bar.right);
+bar.track_sprite.SetOpacity(0);
+bar.left_sprite.SetOpacity(0);
+bar.middle_sprite.SetOpacity(0);
+bar.right_sprite.SetOpacity(0);
+line.sprite = Sprite();
+note.sprite = Sprite();
+line.sprite.SetOpacity(0);
+note.sprite.SetOpacity(0);
+update_font = "Geist " + Math.Int(15 * scale) + "px";
+note_font = "Geist " + Math.Int(13 * scale) + "px";
+message_prefix = "@DISTRO_ID@-update:";
+# English until the helper's texts arrive.
+update_text["start"] = "Installing update.";
+update_text["one"] = "Installing update. About 1 minute remaining.";
+update_text["many-before"] = "Installing update. About ";
+update_text["many-after"] = " minutes remaining.";
+update_text["note"] = "Don't turn off your computer.";
+update_text["failed"] = "The update couldn't be installed. We'll try again later.";
+texts_changed = 1;
+progress = 0;
+progress_start = -1;
+progress_start_time = 0;
+minutes = 0;
+estimate_at = 0;
+failed = 0;
+middle_shown = 0;
+
+# Vertical layout: the logo group, then the spinner and its status line,
+# or the unlock prompt, the whole column centred on the screen.
+group_height = logo.image.GetHeight() + 28 * scale + wordmark.image.GetHeight();
+splash_height = group_height + 72 * scale + spinner_image[0].GetHeight() + 18 * scale + 16 * scale;
+unlock_height = group_height + 56 * scale + label.image.GetHeight() + 12 * scale + field.image.GetHeight();
+
+fun layout(total) {
+    top = Window.GetY() + Window.GetHeight() / 2 - total / 2;
+    logo.sprite.SetY(top);
+    wordmark.sprite.SetY(top + logo.image.GetHeight() + 28 * scale);
+    below = top + group_height;
+    spinner.SetY(below + 72 * scale);
+    if (status) status.sprite.SetY(below + 72 * scale + spinner_image[0].GetHeight() + 18 * scale);
+    label.sprite.SetY(below + 56 * scale);
+    field.sprite.SetY(below + 56 * scale + label.image.GetHeight() + 12 * scale);
+}
+layout(splash_height);
+
+bar_x = Window.GetX() + Window.GetWidth() / 2 - bar.track.GetWidth() / 2;
+update_height = logo.image.GetHeight() + 48 * scale + bar.track.GetHeight() + 28 * scale + 20 * scale + 8 * scale + 18 * scale;
+update_top = Window.GetY() + Window.GetHeight() / 2 - update_height / 2;
+bar_y = update_top + logo.image.GetHeight() + 48 * scale;
+line_y = bar_y + bar.track.GetHeight() + 28 * scale;
+if (updating) {
+    logo.sprite.SetY(update_top);
+    bar.track_sprite.SetPosition(bar_x, bar_y, 1);
+    bar.left_sprite.SetPosition(bar_x, bar_y, 2);
+    bar.middle_sprite.SetPosition(bar_x + bar.left.GetWidth(), bar_y, 2);
+    bar.right_sprite.SetPosition(bar_x + bar.left.GetWidth(), bar_y, 2);
+}
+
+# The filled part of the bar: two caps and the stretched middle.
+fun show_progress() {
+    local.total = bar.track.GetWidth();
+    local.caps = bar.left.GetWidth() + bar.right.GetWidth();
+    local.width = Math.Int(local.total * progress / 100);
+    if (local.width < local.caps) local.width = local.caps;
+    local.middle = local.width - local.caps;
+    middle_shown = 0;
+    if (local.middle >= 1) {
+        middle_shown = 1;
+        bar.middle_sprite.SetImage(bar.middle.Scale(local.middle, bar.middle.GetHeight()));
+    }
+    bar.right_sprite.SetX(bar_x + bar.left.GetWidth() + local.middle);
+}
+
+fun line_text() {
+    if (failed) return update_text["failed"];
+    if (minutes == 1) return update_text["one"];
+    if (minutes > 1 && update_text["many-before"]) return update_text["many-before"] + minutes + update_text["many-after"];
+    return update_text["start"];
+}
+
+fun show_texts() {
+    local.text = line_text();
+    if (local.text) {
+        line.image = Image.Text(local.text, 0.949, 0.949, 0.949, 1, update_font, "center");
+        line.sprite.SetImage(line.image);
+        line.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - line.image.GetWidth() / 2, line_y, 1);
+    }
+    if (update_text["note"] && !failed) {
+        note.image = Image.Text(update_text["note"], 0.922, 0.922, 0.961, 0.6, note_font, "center");
+        note.sprite.SetImage(note.image);
+        note.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - note.image.GetWidth() / 2, line_y + 20 * scale + 8 * scale, 1);
+    }
+}
+
+# Time remaining: from the pace since the first progress, once there is
+# enough of it to judge, rounded up to whole minutes and refreshed every
+# five seconds so the number does not flicker.
+fun estimate() {
+    if (progress_start < 0 || progress >= 100) return 0;
+    local.done = progress - progress_start;
+    local.elapsed = (time - progress_start_time) / 50;
+    if (local.done < 3 || local.elapsed < 15) return 0;
+    local.remaining = local.elapsed * (100 - progress) / local.done;
+    local.result = Math.Int(local.remaining / 60 + 0.99);
+    if (local.result < 1) local.result = 1;
+    return local.result;
+}
+
+fun update_refresh() {
+    fade = time / 25;
+    if (fade > 1) fade = 1;
+    logo.sprite.SetOpacity(fade);
+    wordmark.sprite.SetOpacity(0);
+    spinner.SetOpacity(0);
+    if (status) status.sprite.SetOpacity(0);
+    label.sprite.SetOpacity(0);
+    field.sprite.SetOpacity(0);
+    if (time >= estimate_at) {
+        estimate_at = time + 250;
+        local.next = estimate();
+        if (local.next != minutes) {
+            minutes = local.next;
+            texts_changed = 1;
+        }
+    }
+    if (texts_changed) {
+        texts_changed = 0;
+        show_texts();
+    }
+    local.bar_opacity = fade;
+    if (failed) local.bar_opacity = 0;
+    bar.track_sprite.SetOpacity(local.bar_opacity);
+    # Nothing filled before the first progress.
+    if (progress <= 0) local.bar_opacity = 0;
+    bar.left_sprite.SetOpacity(local.bar_opacity);
+    bar.right_sprite.SetOpacity(local.bar_opacity);
+    if (middle_shown) bar.middle_sprite.SetOpacity(local.bar_opacity);
+    else bar.middle_sprite.SetOpacity(0);
+    line.sprite.SetOpacity(fade);
+    if (failed) note.sprite.SetOpacity(0);
+    else note.sprite.SetOpacity(fade);
+}
+
+fun system_update_callback(value) {
+    if (value < 0) value = 0;
+    if (value > 100) value = 100;
+    if (progress_start < 0 && value > 0) {
+        progress_start = value;
+        progress_start_time = time;
+    }
+    progress = value;
+    show_progress();
+}
+Plymouth.SetSystemUpdateFunction(system_update_callback);
+
+# State: "splash" or "unlock"; after an answer the prompt waits for the
+# disk: a new prompt then means the password was wrong.
+state = "splash";
+answered = 0;
+bullet_count = 0;
+shake_frame = -1;
+time = 0;
+
+fun field_x(offset) {
+    return centre_x(field.image) + offset;
+}
+
+fun show_bullets() {
+    local.first = field_x(0) + 16 * scale;
+    local.y = field.sprite.GetY() + field.image.GetHeight() / 2 - bullet_image.GetHeight() / 2;
+    for (i = 0; i < bullets_max; i++) {
+        bullets[i].SetX(local.first + i * 12 * scale);
+        bullets[i].SetY(local.y);
+        if (state == "unlock" && i < bullet_count) bullets[i].SetOpacity(1);
+        else bullets[i].SetOpacity(0);
+    }
+}
+
+fun refresh_callback() {
+    time++;
+    if (updating) {
+        update_refresh();
+        return;
+    }
+    if (splash_at >= 0 && time >= splash_at) {
+        splash_at = -1;
+        state = "splash";
+        layout(splash_height);
+        show_bullets();
+    }
+    # Every stage fades in over half a second (about 25 frames).
+    fade = time / 25;
+    if (fade > 1) fade = 1;
+    logo.sprite.SetOpacity(fade);
+    wordmark.sprite.SetOpacity(fade);
+    if (state == "splash") {
+        spinner.SetImage(spinner_image[Math.Int(time / 1.4) % spinner_frames]);
+        spinner.SetOpacity(fade);
+        if (status) status.sprite.SetOpacity(fade);
+        if (restore_shown) restore_sprite.SetOpacity(fade);
+        label.sprite.SetOpacity(0);
+        field.sprite.SetOpacity(0);
+    } else {
+        spinner.SetOpacity(0);
+        if (status) status.sprite.SetOpacity(0);
+        label.sprite.SetOpacity(fade);
+        field.sprite.SetOpacity(fade);
+    }
+    # A wrong password: the field shakes for 0.4 s, the swing decaying.
+    if (shake_frame >= 0) {
+        shake_frame++;
+        swing[0] = 0; swing[1] = -10; swing[2] = 9; swing[3] = -6; swing[4] = 4; swing[5] = 0;
+        step = shake_frame / 4;
+        index = Math.Int(step);
+        if (index >= 5) {
+            shake_frame = -1;
+            offset = 0;
+        } else {
+            part = step - index;
+            offset = (swing[index] + (swing[index + 1] - swing[index]) * part) * scale;
+        }
+        field.sprite.SetX(field_x(offset));
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun display_password_callback(prompt, count) {
+    splash_at = -1;
+    if (state != "unlock") {
+        state = "unlock";
+        layout(unlock_height);
+        field.sprite.SetX(field_x(0));
+    }
+    if (answered) {
+        answered = 0;
+        shake_frame = 0;
+    }
+    bullet_count = count;
+    show_bullets();
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+# After an answer the prompt stays for half a second: a wrong password
+# brings a new prompt within it, and the field shakes without the layout
+# jumping to the spinner and back.
+splash_at = -1;
+
+fun display_normal_callback() {
+    if (state == "unlock" && splash_at < 0) {
+        answered = 1;
+        splash_at = time + 25;
+    }
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+# Messages from the boot (fsck, units) stay hidden: no text on screen.
+# Only the update helper's texts are kept, for the update screen, and the
+# one line of the shutdown screen that says the system is going back to a
+# ring (ADR-0949), written by "rings announce" before the going back.
+restore_prefix = "@DISTRO_ID@-restore:";
+restore_font = "Geist " + Math.Int(15 * scale) + "px";
+restore_sprite = Sprite();
+restore_sprite.SetOpacity(0);
+fun show_restore(text) {
+    local.image = Image.Text(text, 0.949, 0.949, 0.949, 1, restore_font, "center");
+    restore_sprite.SetImage(local.image);
+    local.y = Window.GetY() + Window.GetHeight() / 2 + splash_height / 2 + 16 * scale;
+    restore_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - local.image.GetWidth() / 2, local.y, 2);
+    restore_shown = 1;
+}
+restore_shown = 0;
+
+fun display_message_callback(text) {
+    local.restore_length = restore_prefix.Length();
+    if (text.SubString(0, local.restore_length) == restore_prefix) {
+        show_restore(text.SubString(local.restore_length, text.Length()));
+        return;
+    }
+    local.length = message_prefix.Length();
+    if (text.SubString(0, local.length) == message_prefix) {
+        local.rest = text.SubString(local.length, text.Length());
+        local.i = 0;
+        while (local.i < local.rest.Length() && local.rest.CharAt(local.i) != ":") local.i++;
+        local.key = local.rest.SubString(0, local.i);
+        update_text[local.key] = local.rest.SubString(local.i + 1, local.rest.Length());
+        if (local.key == "failed") failed = 1;
+        texts_changed = 1;
+    }
+}
+Plymouth.SetDisplayMessageFunction(display_message_callback);

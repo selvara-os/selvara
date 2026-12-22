@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "Ask questions from Search with your own AI provider",
+        "Description[de]": "Fragen in der Suche mit Ihrem eigenen KI-Anbieter stellen",
+        "Description[es]": "Haz preguntas desde Buscar con tu propio proveedor de IA",
+        "Description[fr]": "Posez des questions depuis Recherche avec votre propre fournisseur d'IA",
+        "Description[it]": "Fai domande da Cerca con il tuo fornitore di IA",
+        "Description[nl]": "Stel vragen vanuit Zoeken met je eigen AI-aanbieder",
+        "Icon": "search",
+        "Name": "Search",
+        "Name[de]": "Suche",
+        "Name[es]": "Buscar",
+        "Name[fr]": "Recherche",
+        "Name[it]": "Cerca",
+        "Name[nl]": "Zoeken"
+    },
+    "X-KDE-Keywords": "search,spotlight,ask,ai,assistant,api key,provider,model,privacy",
+    "X-KDE-Keywords[it]": "cerca,ricerca,spotlight,chiedi,ia,assistente,chiave api,fornitore,modello,privacy",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 3
+}

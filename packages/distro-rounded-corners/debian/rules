@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+# The KWin the effect is built against; the package depends on exactly it.
+KWIN_VERSION := $(shell dpkg-query -W -f='$${Version}' kwin-dev)
+
+%:
+	dh $@ --sourcedirectory=upstream --buildsystem=cmake
+
+# Our changes to the upstream sources (debian/upstream-patches/, applied in
+# order; the source format is native, so quilt does not apply them).
+override_dh_auto_configure:
+	set -e; for p in debian/upstream-patches/*.patch; do patch -d upstream -p1 --forward --no-backup-if-mismatch < "$$p"; done
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DKWIN_X11=OFF
+
+override_dh_gencontrol:
+	dh_gencontrol -- -Vkwin:Version=$(KWIN_VERSION)
+
+# KWinEffectSupport asks a running KWin over the session bus whether it
+# can load the effect: there is no session in the build, so only that test
+# is left out; the session check is make smoke's (ADR-0179).
+override_dh_auto_test:
+	dh_auto_test -- ARGS+="-E KWinEffectSupport"

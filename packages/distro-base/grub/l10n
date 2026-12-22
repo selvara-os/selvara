@@ -1,0 +1,111 @@
+# shellcheck shell=sh
+# Installed by @DISTRO_ID@-base and read by the @DISTRO_NAME@ scripts in
+# /etc/grub.d (ADR-0321): the words of the boot menu in the system's
+# language. GRUB cannot translate menu titles while it runs, so they are
+# written in the language of /etc/default/locale whenever the menu is
+# made (update-grub); English for any other language.
+
+grub_l10n_language() {
+    lang=""
+    if [ -r /etc/default/locale ]; then
+        # Read, never sourced.
+        lang="$(sed -n 's/^[[:space:]]*LANG=["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' /etc/default/locale | tail -n 1)"
+    fi
+    [ -n "${lang}" ] || lang="${LANG:-}"
+    case "${lang}" in
+        it*) echo it ;;
+        fr*) echo fr ;;
+        de*) echo de ;;
+        es*) echo es ;;
+        nl*) echo nl ;;
+        *) echo en ;;
+    esac
+}
+
+GRUB_L10N_LANGUAGE="$(grub_l10n_language)"
+
+# grub_text KEY: the text of KEY in the system's language.
+grub_text() {
+    case "${GRUB_L10N_LANGUAGE}:$1" in
+        it:recovery) echo "Ripristino" ;;
+        fr:recovery) echo "Mode de récupération" ;;
+        de:recovery) echo "Wiederherstellungsmodus" ;;
+        es:recovery) echo "Modo de recuperación" ;;
+        nl:recovery) echo "Herstelmodus" ;;
+        *:recovery) echo "Recovery" ;;
+        it:versions) echo "Altre versioni" ;;
+        fr:versions) echo "Autres versions" ;;
+        de:versions) echo "Andere Versionen" ;;
+        es:versions) echo "Otras versiones" ;;
+        nl:versions) echo "Andere versies" ;;
+        *:versions) echo "Other versions" ;;
+        it:firmware) echo "Impostazioni del firmware" ;;
+        fr:firmware) echo "Paramètres du micrologiciel" ;;
+        de:firmware) echo "Firmware-Einstellungen" ;;
+        es:firmware) echo "Ajustes del firmware" ;;
+        nl:firmware) echo "Firmware-instellingen" ;;
+        *:firmware) echo "Firmware settings" ;;
+        it:other) echo "Altri sistemi" ;;
+        fr:other) echo "Autres systèmes" ;;
+        de:other) echo "Andere Systeme" ;;
+        es:other) echo "Otros sistemas" ;;
+        nl:other) echo "Andere systemen" ;;
+        *:other) echo "Other systems" ;;
+        *:opencore) echo "macOS (OpenCore)" ;;
+        *:windows) echo "Windows" ;;
+        it:unsigned) echo "Questo sistema non si è avviato. Con l'avvio protetto (Secure Boot) attivo partono solo i sistemi firmati: avvialo dal menu di avvio del computer, oppure disattiva l'avvio protetto nelle impostazioni del firmware." ;;
+        fr:unsigned) echo "Ce système n'a pas démarré. Avec le démarrage sécurisé (Secure Boot) activé, seuls les systèmes signés démarrent : lancez-le depuis le menu de démarrage de l'ordinateur ou désactivez le démarrage sécurisé dans les paramètres du micrologiciel." ;;
+        de:unsigned) echo "Dieses System ist nicht gestartet. Mit aktiviertem sicherem Start (Secure Boot) starten nur signierte Systeme: Starte es über das Startmenü des Computers oder schalte den sicheren Start in den Firmware-Einstellungen aus." ;;
+        es:unsigned) echo "Este sistema no se ha iniciado. Con el arranque seguro (Secure Boot) activado solo se inician sistemas firmados: inícialo desde el menú de arranque del ordenador o desactiva el arranque seguro en los ajustes del firmware." ;;
+        nl:unsigned) echo "Dit systeem is niet gestart. Met beveiligd opstarten (Secure Boot) aan starten alleen ondertekende systemen: start het vanuit het opstartmenu van de computer of zet beveiligd opstarten uit in de firmware-instellingen." ;;
+        *:unsigned) echo "This system did not start. With Secure Boot on, only signed systems start: start it from the computer's boot menu, or turn Secure Boot off in the firmware settings." ;;
+        # Rings (ADR-0466): the submenu and why each ring was made.
+        it:rings) echo "Torna a un anello" ;;
+        fr:rings) echo "Revenir à un anneau" ;;
+        de:rings) echo "Zu einem Ring zurückkehren" ;;
+        es:rings) echo "Volver a un anillo" ;;
+        nl:rings) echo "Terug naar een ring" ;;
+        *:rings) echo "Go back to a ring" ;;
+        it:ring-update) echo "Prima di un aggiornamento" ;;
+        fr:ring-update) echo "Avant une mise à jour" ;;
+        de:ring-update) echo "Vor einem Update" ;;
+        es:ring-update) echo "Antes de una actualización" ;;
+        nl:ring-update) echo "Voor een update" ;;
+        *:ring-update) echo "Before an update" ;;
+        it:ring-apps) echo "Prima di installare o rimuovere app" ;;
+        fr:ring-apps) echo "Avant d'installer ou de supprimer des apps" ;;
+        de:ring-apps) echo "Vor dem Installieren oder Entfernen von Apps" ;;
+        es:ring-apps) echo "Antes de instalar o quitar apps" ;;
+        nl:ring-apps) echo "Voor het installeren of verwijderen van apps" ;;
+        *:ring-apps) echo "Before installing or removing apps" ;;
+        it:ring-driver) echo "Prima di installare un driver" ;;
+        fr:ring-driver) echo "Avant d'installer un pilote" ;;
+        de:ring-driver) echo "Vor dem Installieren eines Treibers" ;;
+        es:ring-driver) echo "Antes de instalar un controlador" ;;
+        nl:ring-driver) echo "Voor het installeren van een stuurprogramma" ;;
+        *:ring-driver) echo "Before installing a driver" ;;
+        it:ring-manual) echo "Creato da te" ;;
+        fr:ring-manual) echo "Créé par vous" ;;
+        de:ring-manual) echo "Von dir erstellt" ;;
+        es:ring-manual) echo "Creado por ti" ;;
+        nl:ring-manual) echo "Door jou gemaakt" ;;
+        *:ring-manual) echo "Made by you" ;;
+        it:ring-way-back) echo "Prima di tornare indietro" ;;
+        fr:ring-way-back) echo "Avant de revenir en arrière" ;;
+        de:ring-way-back) echo "Vor dem Zurückkehren" ;;
+        es:ring-way-back) echo "Antes de volver atrás" ;;
+        nl:ring-way-back) echo "Voor het teruggaan" ;;
+        *:ring-way-back) echo "Before going back" ;;
+        # The entry for computers whose graphics card the normal start cannot
+        # use (nomodeset, ADR-0486): "<name> (Safe Graphics)". English and
+        # Italian are the system's own names (Nightly 3); the other
+        # languages keep their words for it, as in the session's notice.
+        it:basic) echo "Grafica sicura" ;;
+        fr:basic) echo "affichage de base" ;;
+        de:basic) echo "Basisgrafik" ;;
+        es:basic) echo "gráficos básicos" ;;
+        nl:basic) echo "basisgrafiek" ;;
+        *:basic) echo "Safe Graphics" ;;
+        *) echo "$1" ;;
+    esac
+}

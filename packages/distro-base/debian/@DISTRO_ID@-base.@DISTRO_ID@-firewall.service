@@ -1,0 +1,17 @@
+[Unit]
+Description=@DISTRO_NAME@ firewall
+Documentation=file:/usr/share/@DISTRO_ID@/firewall/@DISTRO_ID@-firewall.nft
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /usr/share/@DISTRO_ID@/firewall/@DISTRO_ID@-firewall.nft
+ExecReload=/bin/sh -c '/usr/sbin/nft delete table inet @DISTRO_ID@ 2>/dev/null; exec /usr/sbin/nft -f /usr/share/@DISTRO_ID@/firewall/@DISTRO_ID@-firewall.nft'
+ExecStop=/usr/sbin/nft delete table inet @DISTRO_ID@
+
+[Install]
+WantedBy=sysinit.target

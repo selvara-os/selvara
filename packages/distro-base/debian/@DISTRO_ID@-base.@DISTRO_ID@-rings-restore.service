@@ -1,0 +1,26 @@
+# Going back to a ring (ADR-0465) happens when this unit stops at shutdown:
+# it starts after the file systems and before the login screen and the
+# user sessions, so it stops after the session has ended and before the
+# file systems are unmounted. Starting it does nothing.
+[Unit]
+Description=Go back to a ring at shutdown when asked to
+Documentation=file:/usr/libexec/@DISTRO_ID@/rings
+ConditionPathIsMountPoint=/.snapshots
+DefaultDependencies=no
+RequiresMountsFor=/.snapshots
+After=local-fs.target
+Before=display-manager.service systemd-user-sessions.service packagekit.service unattended-upgrades.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+# The shutdown screen says first that the system is going back (ADR-0949);
+# a failure to say it never stops the going back.
+ExecStop=-/usr/libexec/@DISTRO_ID@/rings announce
+ExecStop=/usr/libexec/@DISTRO_ID@/rings apply
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,96 @@
+# French translation of kcm_@DISTRO_ID@_rings.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_rings\n"
+"PO-Revision-Date: 2026-11-15 06:00+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@info"
+msgid "The setting could not be changed."
+msgstr "Le réglage n'a pas pu être modifié."
+
+msgctxt "@info"
+msgid "Rings are made on an installed system. In this trial session nothing is kept."
+msgstr "Les anneaux sont créés sur un système installé. Dans cette session d'essai, rien n'est conservé."
+
+msgctxt "@info"
+msgid "Rings need the disk layout @DISTRO_NAME@ sets up when it is installed. This computer's disk is set up differently, so no rings can be made."
+msgstr "Les anneaux nécessitent l'organisation du disque que @DISTRO_NAME@ met en place à l'installation. Le disque de cet ordinateur est organisé autrement, donc aucun anneau ne peut être créé."
+
+msgctxt "@info"
+msgid "Before updates, drivers and apps installed or removed from the system. A ring takes a moment and little space; your home folder is not part of it."
+msgstr "Avant les mises à jour, les pilotes et les apps installées ou supprimées du système. Un anneau prend un instant et peu d'espace ; votre dossier personnel n'en fait pas partie."
+
+msgctxt "@option:check"
+msgid "Make rings automatically"
+msgstr "Créer des anneaux automatiquement"
+
+msgctxt "@info"
+msgid "So you can go back if a change goes wrong."
+msgstr "Pour pouvoir revenir en arrière si un changement se passe mal."
+
+msgctxt "@title:group"
+msgid "Space"
+msgstr "Espace"
+
+msgctxt "@info"
+msgid "Rings are never deleted without you. The ring made before the last update is always kept."
+msgstr "Les anneaux ne sont jamais supprimés sans vous. L'anneau créé avant la dernière mise à jour est toujours conservé."
+
+msgctxt "@label:spinbox"
+msgid "Ask me when there are more rings than"
+msgstr "Me demander quand il y a plus d'anneaux que"
+
+msgctxt "@label:listbox"
+msgid "Ask me when free space is below"
+msgstr "Me demander quand l'espace libre est inférieur à"
+
+msgctxt "@item:inlistbox %1 is a percentage"
+msgid "%1% of the disk"
+msgstr "%1 % du disque"
+
+msgctxt "@title:group"
+msgid "Rings"
+msgstr "Anneaux"
+
+msgctxt "@info"
+msgid "%1 ring"
+msgid_plural "%1 rings"
+msgstr[0] "%1 anneau"
+msgstr[1] "%1 anneaux"
+
+msgctxt "@info"
+msgid "No rings yet"
+msgstr "Aucun anneau pour l'instant"
+
+msgctxt "@info %1 is a date and time"
+msgid "The newest from %1"
+msgstr "Le plus récent date du %1"
+
+msgctxt "@action:button"
+msgid "Open Rings"
+msgstr "Ouvrir Anneaux"
+
+msgctxt "@label"
+msgid "Free space"
+msgstr "Espace libre"
+
+msgctxt "@info %1 and %2 are sizes"
+msgid "%1 free of %2"
+msgstr "%1 libres sur %2"
+
+msgctxt "@title:group"
+msgid "If the computer does not start"
+msgstr "Si l'ordinateur ne démarre pas"
+
+msgctxt "@info"
+msgid "Hold Shift while the computer starts, then choose “Go back to a ring” in the menu. The system starts as it was in that ring; from there you can go back to it for good."
+msgstr "Maintenez Maj pendant le démarrage de l'ordinateur, puis choisissez « Revenir à un anneau » dans le menu. Le système démarre tel qu'il était dans cet anneau ; de là, vous pouvez y revenir pour de bon."

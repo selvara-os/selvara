@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+    SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- The desktop's picture, written by the shell (ADR-0152). -->
+    <entry name="Background" type="String">
+      <default></default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: thin, bold, mono or outline. -->
+    <entry name="ClockStyle" type="String">
+      <default>tall</default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: white, accent or wallpaper. -->
+    <entry name="ClockColor" type="String">
+      <default>white</default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: centre or left. -->
+    <entry name="ClockPosition" type="String">
+      <default>centre</default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: auto, 12 or 24. -->
+    <entry name="ClockHour12" type="String">
+      <default>auto</default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: true or false. -->
+    <entry name="ClockSeconds" type="String">
+      <default>false</default>
+    </entry>
+    <!-- The clock, from Settings > Personalisation: true or false. -->
+    <entry name="ClockDateBelow" type="String">
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

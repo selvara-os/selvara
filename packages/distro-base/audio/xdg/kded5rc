@@ -1,0 +1,11 @@
+# Installed by @DISTRO_ID@-desktop (ADR-0941), read first in the
+# @DISTRO_NAME@ session only (audio-keys.sh adds this folder to the
+# configuration path there). kded6 reads kded5rc, not kded6rc (ADR-0350).
+#
+# Plasma's audio shortcut service answers the same volume and mute keys as
+# the shell, and its mute key mutes every sound output and every output
+# plugged in later until the same key is pressed again. The shell's volume
+# keys and the Control Center cannot end that, so the sound stayed muted at
+# every boot. The shell owns these keys here; the service is not loaded.
+[Module-audioshortcutsservice]
+autoload=false

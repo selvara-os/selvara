@@ -1,0 +1,36 @@
+Source: @DISTRO_ID@-rings
+Section: admin
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6coreaddons-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               libkf6kcmutils-dev (>= 6.10),
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-rings
+Architecture: any
+Depends: @DISTRO_ID@-base,
+         @DISTRO_ID@-design,
+         pkexec,
+         qml6-module-org-kde-kcmutils,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qt-labs-folderlistmodel,
+         qml6-module-qtcore,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-layouts,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Go back to how the system was before a change
+ Rings are points in time the system can go back to, made before every
+ update and before important changes such as a new driver, or by hand.
+ The app draws them as the rings of a tree, tells what changed after each
+ one, goes back to a ring at the next restart and copies files out of a
+ ring. Also the Rings page of the settings.

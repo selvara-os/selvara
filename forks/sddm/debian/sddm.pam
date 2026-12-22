@@ -1,0 +1,34 @@
+#%PAM-1.0
+# The login screen of @DISTRO_NAME@ (ADR-0263, ADR-0831): Debian's lines plus
+# pam_faillock, and a wrong password is answered at once (nodelay); the
+# login screen itself waits 1 minute after 5 wrong passwords, then 5
+# minutes, then asks for a restart (ADR-0217).
+auth    requisite       pam_nologin.so
+auth    required        pam_succeed_if.so user != root quiet_success
+# After 5 wrong passwords in 15 minutes sign-in pauses for 1 minute, here,
+# on the text consoles and across restarts (pam_faillock, ADR-0352); the
+# login screen shows the same wait and its longer ones (ADR-0217).
+auth	requisite			pam_faillock.so preauth dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60
+auth	[success=2 default=ignore]	pam_unix.so nullok nodelay
+auth	[default=die]			pam_faillock.so authfail dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60
+auth	requisite			pam_deny.so
+auth	required			pam_permit.so
+auth	optional			pam_faillock.so authsucc dir=/var/lib/faillock deny=5 unlock_time=60 fail_interval=60
+-auth   optional        pam_gnome_keyring.so
+-auth   optional        pam_kwallet5.so
+
+@include common-account
+
+session [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so close
+session optional        pam_keyinit.so force revoke
+session required        pam_limits.so
+session required        pam_loginuid.so
+@include common-session
+session [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so open
+-session optional       pam_gnome_keyring.so auto_start
+-session optional       pam_kwallet5.so auto_start
+
+@include common-password
+
+session required        pam_env.so
+session required        pam_env.so envfile=/etc/default/locale user_readenv=1

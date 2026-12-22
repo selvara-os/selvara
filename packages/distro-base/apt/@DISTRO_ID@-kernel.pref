@@ -1,0 +1,29 @@
+# The kernel of @DISTRO_NAME@ (ADR-0940): Debian's newer kernel from
+# trixie-backports (signed, built from linux-signed-<arch>), with Debian's own
+# 6.12 kept as the other boot entry. Only the kernel meta packages come from
+# backports, and the source packages their kernels are built from; nothing
+# else in backports gains priority.
+#
+# Priority 600 beats trixie's 500 and stays under the held stack's 990, so the
+# held stack (ADR-0711) still decides which kernel version an update brings.
+#
+# On a computer whose drivers do not build for the newer kernel, kernel-policy
+# writes @DISTRO_ID@-00-kernel-hold.pref, which sorts before this file and
+# puts these packages at -1 (apt-cache policy shows the winning entry).
+
+# Debian's other packages built from the kernel source stay at trixie's
+# version: the C library headers (linux-libc-dev) are what the whole
+# system is built against.
+Package: linux-libc-dev linux-perf linux-source linux-doc linux-config linux-support
+Pin: release n=trixie-backports
+Pin-Priority: -1
+
+# linux-base (the kernel packages' pre-dependency, 4.17 in backports; trixie's
+# 4.12 is too old for the newer kernel) comes with them.
+Package: linux-image-amd64 linux-headers-amd64 linux-image-arm64 linux-headers-arm64 linux-base
+Pin: release n=trixie-backports
+Pin-Priority: 600
+
+Package: src:linux src:linux-signed-amd64 src:linux-signed-arm64
+Pin: release n=trixie-backports
+Pin-Priority: 600

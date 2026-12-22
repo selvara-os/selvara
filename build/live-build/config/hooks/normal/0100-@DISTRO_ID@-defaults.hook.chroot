@@ -1,0 +1,42 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Defaults of the image that packages cannot set on their own (ADR-0141).
+set -e
+
+# Network time stays off until the user turns it on (ADR-0129); the
+# package of systemd-timesyncd enabled it when it was installed.
+systemctl disable systemd-timesyncd.service || true
+
+# Boot to the graphical login.
+systemctl set-default graphical.target
+
+# The @DISTRO_NAME@ package source is off in the image: live-build and the
+# installer run apt-get update, and the live system must not reach the
+# network on its own. The installer turns it on in the installed system
+# after its last update (sources-media -u, ADR-0202), unless the address
+# is a private development one (ADR-0189).
+sed -i '/^Enabled:/d; 1a Enabled: no' /etc/apt/sources.list.d/@DISTRO_ID@.sources
+
+# Programs that run as root in the live session (the installer) get the
+# dark colours, not KDE's light fallback (ADR-0267).
+install -D -m 0644 "/usr/share/color-schemes/@DISTRO_NAME@Dark.colors" /root/.config/kdeglobals
+
+# The live session names the system like the installed one (ADR-0344).
+# live-build copies Debian's os-release to /etc/os-release when it
+# bootstraps the image, before @DISTRO_ID@-base is there, and adds the
+# fields that mark a live image; the copy stays until the installer removes
+# live-boot. Rebuild it from the distribution's own file and keep those
+# fields.
+if [ -f /etc/os-release ] && [ ! -L /etc/os-release ]; then
+    {
+        cat /usr/lib/os-release
+        grep -E '^(IMAGE_ID|BUILD_ID)=' /etc/os-release || true
+    } > /etc/os-release.new
+    mv /etc/os-release.new /etc/os-release
+fi
+# shellcheck disable=SC1091
+[ "$(. /etc/os-release && echo "${NAME}")" = "@DISTRO_NAME@" ] || {
+    echo "/etc/os-release does not carry the distribution's name" >&2
+    exit 1
+}

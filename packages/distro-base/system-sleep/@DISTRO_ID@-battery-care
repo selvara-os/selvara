@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Battery care (ADR-0484): after sleep or hibernation some firmware has
+# forgotten the level where charging stops; set the chosen one again.
+# systemd runs this with "pre" or "post" and "suspend", "hibernate" or similar.
+[ "$1" = post ] || exit 0
+[ -e /var/lib/@DISTRO_ID@/battery-care.conf ] || exit 0
+exec /usr/libexec/@DISTRO_ID@/battery-care apply

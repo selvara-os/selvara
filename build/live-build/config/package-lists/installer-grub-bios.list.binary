@@ -1,0 +1,6 @@
+# Packages on the live medium, not in the live system (ADR-0182): GRUB for
+# BIOS, which the installer installs when the computer starts without UEFI.
+# Each list is downloaded on its own: GRUB for BIOS and for UEFI conflict.
+#if ARCHITECTURES amd64
+grub-pc
+#endif

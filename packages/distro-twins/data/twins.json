@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "twins": [
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "store": "org.mozilla.firefox",
+      "product": [
+        "^(mozilla )?firefox\\b"
+      ],
+      "company": [
+        "mozilla"
+      ],
+      "files": [
+        "^firefox[ _-]*(setup|installer)"
+      ]
+    },
+    {
+      "id": "librewolf",
+      "name": "LibreWolf",
+      "store": "io.gitlab.librewolf-community",
+      "product": [
+        "^librewolf\\b"
+      ],
+      "files": [
+        "^librewolf[-_ .]\\d.*(setup|installer|win)"
+      ]
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "store": "com.google.Chrome",
+      "product": [
+        "^google chrome\\b"
+      ],
+      "company": [
+        "google"
+      ],
+      "files": [
+        "^chromesetup",
+        "^googlechrome(standalone)?(enterprise)?(64)?\\.msi$"
+      ]
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "store": "org.chromium.Chromium",
+      "product": [
+        "^chromium\\b"
+      ],
+      "files": [
+        "^chromium[-_ .].*(installer|setup)"
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "store": "com.brave.Browser",
+      "product": [
+        "^brave\\b"
+      ],
+      "company": [
+        "brave software"
+      ],
+      "files": [
+        "^brave[ _-]*(browser)?[ _-]*(setup|installer)"
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "store": "org.videolan.VLC",
+      "product": [
+        "^vlc\\b"
+      ],
+      "company": [
+        "videolan"
+      ],
+      "files": [
+        "^vlc-\\d.*(win|setup)"
+      ]
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "store": "org.libreoffice.LibreOffice",
+      "product": [
+        "^libreoffice\\b"
+      ],
+      "company": [
+        "document foundation"
+      ],
+      "files": [
+        "^libreoffice[_-]\\d"
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "store": "com.valvesoftware.Steam",
+      "product": [
+        "^steam\\b"
+      ],
+      "company": [
+        "valve"
+      ],
+      "files": [
+        "^steamsetup"
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "store": "com.discordapp.Discord",
+      "product": [
+        "^discord\\b"
+      ],
+      "company": [
+        "discord"
+      ],
+      "files": [
+        "^discordsetup"
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "store": "com.spotify.Client",
+      "product": [
+        "^spotify\\b"
+      ],
+      "company": [
+        "spotify"
+      ],
+      "files": [
+        "^spotify(full)?setup"
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "store": "com.visualstudio.code",
+      "product": [
+        "^(microsoft )?visual studio code\\b"
+      ],
+      "company": [
+        "microsoft"
+      ],
+      "files": [
+        "^vscode(user)?setup"
+      ]
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "store": "org.gimp.GIMP",
+      "product": [
+        "^gimp\\b",
+        "^gnu image manipulation program\\b"
+      ],
+      "files": [
+        "^gimp-\\d.*setup"
+      ]
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "store": "com.obsproject.Studio",
+      "product": [
+        "^obs studio\\b"
+      ],
+      "files": [
+        "^obs-studio-\\d"
+      ]
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "store": "org.mozilla.Thunderbird",
+      "product": [
+        "^(mozilla )?thunderbird\\b"
+      ],
+      "company": [
+        "mozilla"
+      ],
+      "files": [
+        "^thunderbird[ _-]*(setup|installer)"
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "store": "org.telegram.desktop",
+      "product": [
+        "^telegram\\b"
+      ],
+      "company": [
+        "telegram"
+      ],
+      "files": [
+        "^tsetup[-.\\d]"
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "store": "us.zoom.Zoom",
+      "product": [
+        "^zoom\\b"
+      ],
+      "company": [
+        "zoom"
+      ],
+      "files": [
+        "^zoominstaller"
+      ]
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "store": "com.slack.Slack",
+      "product": [
+        "^slack\\b"
+      ],
+      "company": [
+        "slack"
+      ],
+      "files": [
+        "^slacksetup"
+      ]
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "store": "org.audacityteam.Audacity",
+      "product": [
+        "^audacity\\b"
+      ],
+      "files": [
+        "^audacity-win-"
+      ]
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "store": "org.inkscape.Inkscape",
+      "product": [
+        "^inkscape\\b"
+      ],
+      "files": [
+        "^inkscape-\\d"
+      ]
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "store": "org.blender.Blender",
+      "product": [
+        "^blender\\b"
+      ],
+      "files": [
+        "^blender-\\d.*windows"
+      ]
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "store": "org.kde.krita",
+      "product": [
+        "^krita\\b"
+      ],
+      "files": [
+        "^krita-x64-"
+      ]
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "store": "fr.handbrake.ghb",
+      "product": [
+        "^handbrake\\b"
+      ],
+      "files": [
+        "^handbrake-\\d.*win"
+      ]
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "store": "org.qbittorrent.qBittorrent",
+      "product": [
+        "^qbittorrent\\b"
+      ],
+      "files": [
+        "^qbittorrent_\\d"
+      ]
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "store": "org.signal.Signal",
+      "product": [
+        "^signal\\b"
+      ],
+      "company": [
+        "signal"
+      ],
+      "files": [
+        "^signal-desktop-.*win"
+      ]
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "store": "com.dropbox.Client",
+      "product": [
+        "^dropbox\\b"
+      ],
+      "company": [
+        "dropbox"
+      ],
+      "files": [
+        "^dropboxinstaller"
+      ]
+    },
+    {
+      "id": "filezilla",
+      "name": "FileZilla",
+      "store": "org.filezillaproject.Filezilla",
+      "product": [
+        "^filezilla\\b"
+      ],
+      "files": [
+        "^filezilla_.*(setup|win)"
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "store": "com.bitwarden.desktop",
+      "product": [
+        "^bitwarden\\b"
+      ],
+      "company": [
+        "bitwarden"
+      ],
+      "files": [
+        "^bitwarden-installer"
+      ]
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "store": "org.kde.kdenlive",
+      "product": [
+        "^kdenlive\\b"
+      ],
+      "files": [
+        "^kdenlive-\\d"
+      ]
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "store": "org.shotcut.Shotcut",
+      "product": [
+        "^shotcut\\b"
+      ],
+      "files": [
+        "^shotcut-win"
+      ]
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "store": "com.nextcloud.desktopclient.nextcloud",
+      "product": [
+        "^nextcloud\\b"
+      ],
+      "company": [
+        "nextcloud"
+      ],
+      "files": [
+        "^nextcloud-\\d"
+      ]
+    }
+  ]
+}

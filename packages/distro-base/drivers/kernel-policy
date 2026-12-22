@@ -1,0 +1,258 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Which kernel the computer starts and updates to (ADR-0940).
+#
+# @DISTRO_NAME@ installs Debian's newer kernel (trixie-backports) and keeps
+# Debian's 6.12 as the other boot entry. A driver built from source (DKMS)
+# that does not build for the newer kernel must never meet it: the computer
+# then stays on 6.12, starts it by default and apt never brings the newer one.
+# The decision is read from the packages that build kernel modules (DKMS) and
+# are installed, against the table in kernel-needs (builds checked in a
+# container, by package version); a package the table does not know counts as
+# not working with the newer kernel until it is added.
+#
+# Usage: kernel-policy status          what applies and why (key=value lines)
+#        kernel-policy sync [--quiet]  derive the state from the installed
+#                                      drivers and apply it (apt hook, package
+#                                      configuration, installer)
+#        kernel-policy hold REASON     keep the computer on 6.12 for REASON now
+#                                      (a driver is about to be installed)
+#        kernel-policy release REASON  end that hold, then sync
+#        kernel-policy clean-headers   remove the headers of every kernel but
+#                                      6.12, so no module is built for them
+#        kernel-policy family NAME     6.12 or any: what a driver family of
+#                                      driver-install and the table needs
+#        kernel-policy settle          outside apt: when only the headers of the
+#                                      newer kernel keep the computer on 6.12,
+#                                      install them and end the hold
+# The state is two files: /etc/@DISTRO_ID@/kernel-series (read by the boot menu
+# drop-in, which starts the newest 6.12 kernel) and an APT preference that
+# stops the newer kernel's packages (@DISTRO_ID@-00-kernel-hold.pref).
+# For tests: SELVARA_ROOT (prefix of every path), KERNEL_NEEDS (the table),
+# KERNEL_POLICY_DKMS (lines "package version" instead of the installed ones),
+# KERNEL_POLICY_HEADERS (names of the installed kernel header packages instead
+# of the installed ones), SELVARA_NO_GRUB=1, SELVARA_NO_APT=1 (no apt call: the
+# hooks run while apt holds the package lock).
+set -u
+
+root="${SELVARA_ROOT:-}"
+state_dir="${root}/etc/@DISTRO_ID@"
+series_file="${state_dir}/kernel-series"
+marks="${state_dir}/kernel-hold.d"
+pref="${root}/etc/apt/preferences.d/@DISTRO_ID@-00-kernel-hold.pref"
+table="${KERNEL_NEEDS:-${root}/usr/share/@DISTRO_ID@/kernel-needs}"
+libexec=/usr/libexec/@DISTRO_ID@
+series=6.12
+
+quiet=0
+note() {
+    [ "${quiet}" = 1 ] || echo "$*"
+    if [ -x "${libexec}/drivers-log" ] && [ -z "${root}" ]; then
+        "${libexec}/drivers-log" kernel-policy "$*" || true
+    fi
+}
+
+# "package version" of every installed package that builds a kernel module
+# (DKMS), one per line. KERNEL_POLICY_DKMS replaces the query in tests.
+dkms_packages() {
+    if [ -n "${KERNEL_POLICY_DKMS:-}" ]; then
+        cat "${KERNEL_POLICY_DKMS}"
+    else
+        dpkg-query -W -f '${db:Status-Abbrev} ${Package} ${Version}\n' '*-dkms' 2>/dev/null \
+            | awk '$1 == "ii" { print $2, $3 }'
+    fi | sort -u
+}
+
+# ok when the table says the package's module builds for the newer kernel, no
+# when it says it does not, unknown otherwise (the first matching row wins).
+verdict() {
+    [ -r "${table}" ] || { echo unknown; return; }
+    while read -r kind name version result _; do
+        [ "${kind}" = dkms ] || continue
+        # shellcheck disable=SC2254
+        case "$1" in ${name}) ;; *) continue ;; esac
+        # shellcheck disable=SC2254
+        case "$2" in ${version}) echo "${result}"; return ;; esac
+    done < "${table}"
+    echo unknown
+}
+
+# The drivers that keep the computer on 6.12: "package version verdict".
+blockers() {
+    dkms_packages | while read -r package version; do
+        [ -n "${package}" ] || continue
+        result="$(verdict "${package}" "${version}")"
+        [ "${result}" = ok ] || echo "${package} ${version} ${result}"
+    done
+}
+
+forced() {
+    [ -d "${marks}" ] || return 0
+    for mark in "${marks}"/*; do
+        [ -e "${mark}" ] && basename "${mark}"
+    done
+}
+
+# Header packages of kernels that are not 6.12 (installed), one per line.
+newer_headers() {
+    if [ -n "${KERNEL_POLICY_HEADERS:-}" ]; then
+        cat "${KERNEL_POLICY_HEADERS}"
+    else
+        dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' 'linux-headers-[0-9]*' 2>/dev/null | awk '$1 == "ii" { print $2 }'
+    fi | grep -v "^linux-headers-${series}\." || true
+}
+
+# A hold also stays while the newer kernel could not build the drivers that
+# remain: with a driver installed (they were built for 6.12 only) and the
+# newer kernel's headers missing, going back would start a kernel without its
+# module. kernel-policy settle installs the headers, outside apt.
+waiting_for_headers() {
+    [ "$(current)" = hold ] || return 1
+    [ -n "$(dkms_packages)" ] || return 1
+    [ -z "$(newer_headers)" ]
+}
+
+wanted() {
+    if [ -n "$(forced)" ] || [ -n "$(blockers)" ] || waiting_for_headers; then echo hold; else echo any; fi
+}
+
+current() {
+    if [ -e "${pref}" ] && [ -e "${series_file}" ]; then echo hold; else echo any; fi
+}
+
+grub_update() {
+    [ "${SELVARA_NO_GRUB:-0}" = 1 ] && return 0
+    if command -v update-grub >/dev/null 2>&1 && [ -e /boot/grub/grub.cfg ]; then
+        update-grub >/dev/null 2>&1 || note "the boot menu could not be updated; run update-grub"
+    fi
+}
+
+write_hold() {
+    mkdir -p "${state_dir}" "${pref%/*}"
+    printf '%s\n' "${series}" > "${series_file}.new"
+    mv "${series_file}.new" "${series_file}"
+    cat > "${pref}.new" <<PREF
+# Written by kernel-policy (ADR-0940): a driver of this computer does not build
+# for Debian's newer kernel, so apt does not offer it. Removed when no driver
+# needs this any more.
+Package: linux-image-amd64 linux-headers-amd64 linux-image-arm64 linux-headers-arm64 linux-base src:linux src:linux-signed-amd64 src:linux-signed-arm64
+Pin: release n=trixie-backports
+Pin-Priority: -1
+PREF
+    mv "${pref}.new" "${pref}"
+}
+
+drop_hold() {
+    rm -f "${pref}" "${series_file}"
+}
+
+# The kernel the computer is to start must exist before it is chosen.
+have_series_kernel() {
+    for image in "${root}"/boot/vmlinuz-"${series}".*; do
+        [ -e "${image}" ] && return 0
+    done
+    return 1
+}
+
+ensure_series_kernel() {
+    have_series_kernel && return 0
+    [ "${SELVARA_NO_APT:-0}" = 1 ] && return 1
+    arch="$(dpkg --print-architecture)"
+    note "installing Debian's ${series} kernel, which the drivers of this computer need"
+    apt-get -y install --no-install-recommends "linux-image-${arch}" || return 1
+    have_series_kernel
+}
+
+apply() {
+    want="$(wanted)"
+    have="$(current)"
+    if [ "${want}" = hold ]; then
+        ensure_series_kernel || { note "no ${series} kernel is installed and none could be installed"; return 1; }
+        if [ "${have}" = hold ] && grep -qx "${series}" "${series_file}"; then return 0; fi
+        write_hold
+        note "the computer stays on kernel ${series}: $( { blockers; forced; } | tr '\n' ';')"
+        grub_update
+    elif [ "${have}" = hold ]; then
+        drop_hold
+        note "no driver needs kernel ${series} any more: the newer kernel is used again"
+        grub_update
+    fi
+    return 0
+}
+
+# The hold ends when only the headers are missing: install them, then the
+# kernel meta packages come again. A failure puts the hold back.
+settle() {
+    [ -z "$(forced)" ] && [ -z "$(blockers)" ] || return 0
+    waiting_for_headers || return 0
+    [ "${SELVARA_NO_APT:-0}" = 1 ] && return 0
+    arch="$(dpkg --print-architecture)"
+    drop_hold
+    if apt-get -y install --no-install-recommends "linux-headers-${arch}"; then
+        note "the headers of the newer kernel are installed: the newer kernel is used again"
+        grub_update
+    else
+        write_hold
+        note "the headers of the newer kernel could not be installed: the computer stays on kernel ${series}"
+        return 1
+    fi
+}
+
+clean_headers() {
+    list="$(dpkg-query -W -f '${db:Status-Abbrev} ${Package} ${Version}\n' 'linux-headers-*' 2>/dev/null | awk -v keep="${series}" '
+        $1 != "ii" { next }
+        $2 ~ /^linux-headers-(amd64|arm64)$/ { if (index($3, keep ".") != 1) print $2; next }
+        $2 ~ /^linux-headers-[0-9]/ { if (index($2, "linux-headers-" keep ".") != 1) print $2 }
+    ' | tr '\n' ' ')"
+    [ -n "${list% }" ] || return 0
+    note "removing the headers of the newer kernel, which the drivers cannot be built for: ${list% }"
+    [ "${SELVARA_NO_APT:-0}" = 1 ] && return 0
+    # shellcheck disable=SC2086
+    apt-get -y purge ${list}
+}
+
+case "${1:-}" in
+    status)
+        echo "series=$(wanted | sed "s/hold/${series}/")"
+        echo "applied=$(current | sed "s/hold/${series}/")"
+        blockers | sed 's/^/blocker=/'
+        forced | sed 's/^/hold=/'
+        ;;
+    sync)
+        [ "${2:-}" = --quiet ] && quiet=1
+        [ -z "${root}" ] && [ "$(id -u)" != 0 ] && { echo "run as root" >&2; exit 1; }
+        apply
+        ;;
+    hold)
+        [ -n "${2:-}" ] || { echo "usage: kernel-policy hold REASON" >&2; exit 2; }
+        case "$2" in */*|.*) echo "bad reason" >&2; exit 2 ;; esac
+        mkdir -p "${marks}"
+        : > "${marks}/$2"
+        apply || { rm -f "${marks}/$2"; exit 1; }
+        ;;
+    release)
+        [ -n "${2:-}" ] || { echo "usage: kernel-policy release REASON" >&2; exit 2; }
+        case "$2" in */*|.*) echo "bad reason" >&2; exit 2 ;; esac
+        rm -f "${marks}/$2"
+        apply
+        ;;
+    clean-headers)
+        clean_headers
+        ;;
+    settle)
+        [ -z "${root}" ] && [ "$(id -u)" != 0 ] && { echo "run as root" >&2; exit 1; }
+        settle
+        ;;
+    family)
+        [ -r "${table}" ] || { echo "${series}"; exit 0; }
+        found="$(while read -r kind name needs _; do
+            [ "${kind}" = family ] && [ "${name}" = "${2:-}" ] && { echo "${needs}"; break; }
+        done < "${table}")"
+        case "${found}" in any) echo any ;; *) echo "${series}" ;; esac
+        ;;
+    *)
+        echo "usage: kernel-policy status|sync|hold REASON|release REASON|clean-headers|settle|family NAME" >&2
+        exit 2
+        ;;
+esac

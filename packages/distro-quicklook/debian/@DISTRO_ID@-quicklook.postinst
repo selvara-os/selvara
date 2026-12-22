@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# Sandboxed apps cannot load the plugin the session names for open and save
+# dialogs (they get Quick Look through the desktop's own dialog), and Qt would
+# print a line about it in each of them: the variable stays outside.
+if [ "$1" = configure ]; then
+    flatpak override --system --unset-env=QT_QPA_GENERIC_PLUGINS || true
+fi
+
+#DEBHELPER#
+
+exit 0

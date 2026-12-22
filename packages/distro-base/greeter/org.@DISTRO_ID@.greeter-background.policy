@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     The picture behind the login screen (ADR-0611). Allowed without a
+     password to whoever sits at the computer (the active local session),
+     because it only changes a picture: the helper accepts a wallpaper
+     backdrop from /usr/share/wallpapers or a small JPEG file the caller
+     owns, and writes nothing else. Non-English, non-Italian messages:
+     machine-translated, to be reviewed. -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.greeter-background.set">
+    <description>Change the picture behind the login screen</description>
+    <description xml:lang="it">Cambiare l'immagine dietro la schermata di accesso</description>
+    <description xml:lang="fr">Changer l'image derrière l'écran de connexion</description>
+    <description xml:lang="de">Das Bild hinter dem Anmeldebildschirm ändern</description>
+    <description xml:lang="es">Cambiar la imagen detrás de la pantalla de inicio de sesión</description>
+    <description xml:lang="nl">De afbeelding achter het inlogscherm wijzigen</description>
+    <message>Changing the login screen picture needs your permission.</message>
+    <message xml:lang="it">Per cambiare l'immagine della schermata di accesso serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Changer l'image de l'écran de connexion nécessite votre autorisation.</message>
+    <message xml:lang="de">Für das Ändern des Bildes des Anmeldebildschirms ist deine Zustimmung nötig.</message>
+    <message xml:lang="es">Para cambiar la imagen de la pantalla de inicio de sesión se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het wijzigen van de afbeelding van het inlogscherm is je toestemming nodig.</message>
+    <icon_name>preferences-desktop-wallpaper</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/greeter-background</annotate>
+  </action>
+</policyconfig>

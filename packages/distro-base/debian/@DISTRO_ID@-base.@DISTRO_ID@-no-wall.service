@@ -1,0 +1,15 @@
+# Installed by @DISTRO_ID@-base (ADR-0170): no "Broadcast message ... The
+# system will reboot now!" on the screen before the shutdown splash.
+# systemd-logind has no setting for it in logind.conf, only the runtime
+# property EnableWallMessages, set here once at boot.
+[Unit]
+Description=@DISTRO_NAME@: no wall messages on the screen at shutdown
+After=systemd-logind.service
+Wants=systemd-logind.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager SetWallMessage sb "" false
+
+[Install]
+WantedBy=multi-user.target

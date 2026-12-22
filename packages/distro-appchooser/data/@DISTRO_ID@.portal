@@ -1,0 +1,4 @@
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.@DISTRO_ID@
+Interfaces=org.freedesktop.impl.portal.AppChooser
+UseIn=KDE

@@ -1,0 +1,7 @@
+// Installed by @DISTRO_ID@-base (ADR-0254): security updates install
+// automatically and silently, never restarting the computer; every other
+// update stays manual. The Welcome app and Settings turn this off or on
+// again (21-@DISTRO_ID@-auto-upgrades-choice, written by auto-updates).
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+Unattended-Upgrade::Automatic-Reboot "false";

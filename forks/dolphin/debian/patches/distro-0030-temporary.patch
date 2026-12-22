@@ -1,0 +1,1162 @@
+Description: The Temporary folder in Files, more movement and the last old
+ parts restyled (ADR-0929). Files asks @DISTRO_ID@-temporary about the folder:
+ a sidebar entry, a line over it with Keep in Documents and the choices, the
+ time left on each item, and Add a Copy to Temporary. Once, for an existing
+ person, the menu bar gives way to the clean toolbar (Ctrl+M brings it back)
+ and the sidebar's pictures return to a small size. Context menus and sliders
+ are drawn by Files' style, the drive line takes the accent, the space bar on
+ a place opens Quick Look from its row, folders grow in, pictures lift under
+ the pointer. All movement follows the animation level.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-05
+---
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 780496c..1f207f8 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -66,6 +66,8 @@ if(NOT QT_NO_ACCESSIBILITY)
+ endif()
+ 
+ target_sources(dolphinprivate PRIVATE
++    distro/distrotemporary.cpp
++    distro/distrotemporary.h
+     kitemviews/kfileitemlistview.cpp
+     kitemviews/kfileitemlistwidget.cpp
+     kitemviews/kfileitemlisttostring.cpp
+diff --git a/src/distro/distrostyle.cpp b/src/distro/distrostyle.cpp
+index 389235c..638c739 100644
+--- a/src/distro/distrostyle.cpp
++++ b/src/distro/distrostyle.cpp
+@@ -11,6 +11,7 @@
+ 
+ #include <QAbstractScrollArea>
+ #include <QAction>
++#include <QMenu>
+ #include <QPainter>
+ #include <QPainterPath>
+ #include <QScrollBar>
+@@ -87,9 +88,23 @@ void DistroStyle::install()
+     }
+ }
+ 
++void DistroStyle::polish(QWidget *widget)
++{
++    QProxyStyle::polish(widget);
++    // Menus have round corners, so their window must be able to be clear.
++    if (qobject_cast<QMenu *>(widget)) {
++        widget->setAttribute(Qt::WA_TranslucentBackground);
++    }
++}
++
+ int DistroStyle::pixelMetric(PixelMetric metric, const QStyleOption *option, const QWidget *widget) const
+ {
+     switch (metric) {
++    case PM_MenuPanelWidth:
++        return 1;
++    case PM_MenuHMargin:
++    case PM_MenuVMargin:
++        return 5;
+     case PM_DockWidgetSeparatorExtent:
+         return 5;
+     case PM_ToolBarFrameWidth:
+@@ -192,6 +207,18 @@ void DistroStyle::drawPrimitive(PrimitiveElement element, const QStyleOption *op
+         painter->fillRect(QRect(option->rect.left(), option->rect.top(), 1, option->rect.height()), DistroColors::separator(option->palette));
+         return;
+     }
++    if (element == PE_PanelMenu && qobject_cast<const QMenu *>(widget)) {
++        const bool dark = DistroColors::dark(option->palette);
++        painter->save();
++        painter->setCompositionMode(QPainter::CompositionMode_Source);
++        painter->fillRect(option->rect, Qt::transparent);
++        painter->restore();
++        fillRounded(painter, option->rect, 12, QColor(dark ? 0x2c : 0xfb, dark ? 0x2c : 0xfb, dark ? 0x2e : 0xfd), DistroColors::veil(option->palette, 0.14, 0.14));
++        return;
++    }
++    if (element == PE_FrameMenu && qobject_cast<const QMenu *>(widget)) {
++        return;
++    }
+     if (element == PE_FrameTabBarBase && widget && widget->inherits("DolphinTabBar")) {
+         return;
+     }
+@@ -250,6 +277,16 @@ void DistroStyle::drawControl(ControlElement element, const QStyleOption *option
+         drawToolBar(option, painter, widget);
+         return;
+     }
++    if (element == CE_MenuItem && qobject_cast<const QMenu *>(widget)) {
++        const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option);
++        if (item && item->menuItemType != QStyleOptionMenuItem::Separator && (item->state & State_Selected) && (item->state & State_Enabled)) {
++            fillRounded(painter, QRectF(item->rect).adjusted(1, 0, -1, 0), 7, DistroColors::accent(DistroColors::dark(item->palette) ? 0.45 : 0.28));
++            QStyleOptionMenuItem plain = *item;
++            plain.state &= ~State_Selected;
++            QProxyStyle::drawControl(element, &plain, painter, widget);
++            return;
++        }
++    }
+     if (element == CE_Header && isItemView(widget)) {
+         // The column titles sit on the view's own ground over one hairline.
+         const auto *header = qstyleoption_cast<const QStyleOptionHeader *>(option);
+@@ -295,8 +332,27 @@ void DistroStyle::drawControl(ControlElement element, const QStyleOption *option
+ 
+ void DistroStyle::drawComplexControl(ComplexControl control, const QStyleOptionComplex *option, QPainter *painter, const QWidget *widget) const
+ {
++    const auto *slider = qstyleoption_cast<const QStyleOptionSlider *>(option);
++    if (control == CC_Slider && slider && slider->orientation == Qt::Horizontal) {
++        // A thin track filled with the accent up to a round white knob.
++        const QRect handle = proxy()->subControlRect(CC_Slider, slider, SC_SliderHandle, widget);
++        const QRectF track(slider->rect.left() + 2, slider->rect.center().y() - 1.5, slider->rect.width() - 4, 4);
++        fillRounded(painter, track, 2, DistroColors::pressed(slider->palette));
++        const bool reversed = slider->upsideDown;
++        QRectF filled = track;
++        if (reversed) {
++            filled.setLeft(handle.center().x());
++        } else {
++            filled.setRight(handle.center().x());
++        }
++        fillRounded(painter, filled, 2, DistroColors::accent(1.0));
++        const qreal size = qMin<qreal>(14, slider->rect.height());
++        const QRectF knob(handle.center().x() - size / 2, track.center().y() - size / 2, size, size);
++        fillRounded(painter, knob, size / 2, QColor(0xf5, 0xf5, 0xf7), QColor(0, 0, 0, 60));
++        return;
++    }
+     const auto *button = qstyleoption_cast<const QStyleOptionToolButton *>(option);
+-    if (control != CC_ToolButton || !button || !isToolBarButton(widget)) {
++    if (control != CC_ToolButton || !button || !(isToolBarButton(widget) || (widget && widget->property("distroPill").toBool()))) {
+         QProxyStyle::drawComplexControl(control, option, painter, widget);
+         return;
+     }
+@@ -305,6 +361,9 @@ void DistroStyle::drawComplexControl(ComplexControl control, const QStyleOptionC
+     const qreal hover = hoverShare(const_cast<QWidget *>(widget), enabled && (button->state & State_MouseOver));
+     const QRectF rect = QRectF(button->rect).adjusted(1, 0, -1, 0);
+     const QRectF fill(rect.left(), rect.center().y() - qMin(rect.height(), 30.0) / 2, rect.width(), qMin(rect.height(), 30.0));
++    if (widget->property("distroPill").toBool()) {
++        fillRounded(painter, fill, fill.height() / 2, DistroColors::control(button->palette));
++    }
+     if (down) {
+         fillRounded(painter, fill, fill.height() / 2, DistroColors::pressed(button->palette));
+     } else if (hover > 0) {
+diff --git a/src/distro/distrostyle.h b/src/distro/distrostyle.h
+index 2bc37a5..e6a0fc2 100644
+--- a/src/distro/distrostyle.h
++++ b/src/distro/distrostyle.h
+@@ -24,6 +24,9 @@ public:
+     /** Puts this style over the application's one, if it is not there yet. */
+     static void install();
+ 
++    using QProxyStyle::polish;
++    void polish(QWidget *widget) override;
++
+     int pixelMetric(PixelMetric metric, const QStyleOption *option, const QWidget *widget) const override;
+     void drawPrimitive(PrimitiveElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override;
+     void drawControl(ControlElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override;
+diff --git a/src/distro/distrotemporary.cpp b/src/distro/distrotemporary.cpp
+new file mode 100644
+index 0000000..235a1a9
+--- /dev/null
++++ b/src/distro/distrotemporary.cpp
+@@ -0,0 +1,315 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "distrotemporary.h"
++
++#include "distrocolors.h"
++#include "distromotion.h"
++
++#include <KLocalizedString>
++
++#include <QActionGroup>
++#include <QCoreApplication>
++#include <QHBoxLayout>
++#include <QJsonArray>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QLabel>
++#include <QMenu>
++#include <QPainter>
++#include <QProcess>
++#include <QStandardPaths>
++#include <QToolButton>
++#include <QVariantAnimation>
++
++DistroTemporary *DistroTemporary::instance()
++{
++    static auto *temporary = new DistroTemporary(qApp);
++    return temporary;
++}
++
++DistroTemporary::DistroTemporary(QObject *parent)
++    : QObject(parent)
++    , m_program(QStandardPaths::findExecutable(QStringLiteral("@DISTRO_ID@-temporary")))
++{
++    m_minute.setInterval(60 * 1000);
++    connect(&m_minute, &QTimer::timeout, this, &DistroTemporary::refresh);
++}
++
++bool DistroTemporary::isAvailable() const
++{
++    return !m_program.isEmpty();
++}
++
++QString DistroTemporary::folder() const
++{
++    return m_folder;
++}
++
++bool DistroTemporary::isFolder(const QUrl &url) const
++{
++    return !m_folder.isEmpty() && url.isLocalFile() && url.adjusted(QUrl::StripTrailingSlash).toLocalFile() == m_folder;
++}
++
++bool DistroTemporary::isInside(const QUrl &url) const
++{
++    return !m_folder.isEmpty() && url.isLocalFile() && url.toLocalFile().startsWith(m_folder + QLatin1Char('/'));
++}
++
++QString DistroTemporary::timeLeft(const QUrl &url) const
++{
++    if (m_left.isEmpty() || !isInside(url)) {
++        return QString();
++    }
++    const QString name = url.toLocalFile().mid(m_folder.size() + 1);
++    const auto found = m_left.constFind(name);
++    if (found == m_left.constEnd()) {
++        return QString();
++    }
++    const int seconds = found.value();
++    if (seconds <= 0) {
++        return i18nd("@DISTRO_ID@-files", "Leaving soon");
++    }
++    if (seconds > 86400) {
++        return i18ndp("@DISTRO_ID@-files", "%1 day left", "%1 days left", (seconds + 86399) / 86400);
++    }
++    if (seconds >= 3600) {
++        return i18nd("@DISTRO_ID@-files", "%1 h left", (seconds + 3599) / 3600);
++    }
++    return i18nd("@DISTRO_ID@-files", "%1 min left", (seconds + 59) / 60);
++}
++
++int DistroTemporary::days() const
++{
++    return m_days;
++}
++
++bool DistroTemporary::trashCleanup() const
++{
++    return m_cleanup;
++}
++
++void DistroTemporary::refresh()
++{
++    if (!isAvailable()) {
++        return;
++    }
++    if (m_listing) {
++        m_again = true;
++        return;
++    }
++    m_listing = true;
++    auto *process = new QProcess(this);
++    connect(process, &QProcess::finished, this, [this, process] {
++        const QJsonObject answer = QJsonDocument::fromJson(process->readAllStandardOutput()).object();
++        process->deleteLater();
++        m_listing = false;
++        const QString folder = answer.value(QLatin1String("folder")).toString();
++        if (!folder.isEmpty()) {
++            QHash<QString, int> left;
++            const QJsonArray items = answer.value(QLatin1String("items")).toArray();
++            for (const QJsonValue &value : items) {
++                const QJsonObject item = value.toObject();
++                left.insert(item.value(QLatin1String("name")).toString(), item.value(QLatin1String("secondsLeft")).toInt());
++            }
++            m_folder = folder;
++            m_left = left;
++            m_days = answer.value(QLatin1String("days")).toInt(1);
++            m_cleanup = answer.value(QLatin1String("trashCleanup")).toBool(true);
++            Q_EMIT changed();
++        }
++        if (m_again) {
++            m_again = false;
++            refresh();
++        }
++    });
++    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
++        if (error == QProcess::FailedToStart) {
++            m_listing = false;
++            process->deleteLater();
++        }
++    });
++    process->start(m_program, {QStringLiteral("list")});
++}
++
++void DistroTemporary::watch(bool on)
++{
++    m_watchers = qMax(0, m_watchers + (on ? 1 : -1));
++    if (m_watchers > 0) {
++        m_minute.start();
++        refresh();
++    } else {
++        m_minute.stop();
++    }
++}
++
++void DistroTemporary::run(const QStringList &arguments, const QString &failure)
++{
++    if (!isAvailable()) {
++        return;
++    }
++    auto *process = new QProcess(this);
++    connect(process, &QProcess::finished, this, [this, process, failure, arguments](int code, QProcess::ExitStatus status) {
++        process->deleteLater();
++        if (code != 0 || status != QProcess::NormalExit) {
++            Q_EMIT failed(failure);
++        } else if (arguments.constFirst() == QLatin1String("add")) {
++            Q_EMIT copied();
++        }
++        refresh();
++    });
++    process->start(m_program, arguments);
++}
++
++void DistroTemporary::keep(const QList<QUrl> &urls)
++{
++    QStringList arguments{QStringLiteral("keep")};
++    for (const QUrl &url : urls) {
++        if (isInside(url)) {
++            arguments << url.toLocalFile();
++        }
++    }
++    if (arguments.size() > 1) {
++        run(arguments, i18nd("@DISTRO_ID@-files", "Not everything could be kept. Check that Documents is there and has room."));
++    }
++}
++
++void DistroTemporary::addCopies(const QList<QUrl> &urls)
++{
++    QStringList arguments{QStringLiteral("add")};
++    for (const QUrl &url : urls) {
++        if (url.isLocalFile()) {
++            arguments << url.toLocalFile();
++        }
++    }
++    if (arguments.size() > 1) {
++        run(arguments, i18nd("@DISTRO_ID@-files", "Not everything could be copied to Temporary. Check that your disk has room."));
++    }
++}
++
++void DistroTemporary::setDays(int days)
++{
++    run({QStringLiteral("settings"), QStringLiteral("--days"), QString::number(days)}, i18nd("@DISTRO_ID@-files", "The choice could not be saved."));
++}
++
++void DistroTemporary::setTrashCleanup(bool on)
++{
++    run({QStringLiteral("settings"), QStringLiteral("--trash-cleanup"), on ? QStringLiteral("on") : QStringLiteral("off")},
++        i18nd("@DISTRO_ID@-files", "The choice could not be saved."));
++}
++
++DistroTemporaryBar::DistroTemporaryBar(QWidget *parent)
++    : QWidget(parent)
++    , m_text(new QLabel(this))
++    , m_keep(new QToolButton(this))
++    , m_options(new QToolButton(this))
++    , m_slide(new QVariantAnimation(this))
++{
++    auto *layout = new QHBoxLayout(this);
++    layout->setContentsMargins(18, 7, 12, 7);
++    layout->setSpacing(8);
++    m_text->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
++    m_text->setWordWrap(true);
++    layout->addWidget(m_text, 1);
++    for (QToolButton *button : {m_keep, m_options}) {
++        button->setToolButtonStyle(Qt::ToolButtonTextOnly);
++        button->setAutoRaise(true);
++        button->setProperty("distroPill", true);
++        button->setMinimumHeight(30);
++        layout->addWidget(button);
++    }
++    m_keep->setText(i18nd("@DISTRO_ID@-files", "Keep in Documents"));
++    m_options->setText(i18nd("@DISTRO_ID@-files", "Options"));
++    m_options->setPopupMode(QToolButton::InstantPopup);
++    connect(m_keep, &QToolButton::clicked, this, [this] {
++        DistroTemporary::instance()->keep(m_selection);
++    });
++
++    auto *menu = new QMenu(this);
++    auto *group = new QActionGroup(menu);
++    menu->addSection(i18nd("@DISTRO_ID@-files", "Keep Things For"));
++    for (int days : {1, 3, 7}) {
++        QAction *action = menu->addAction(i18ndp("@DISTRO_ID@-files", "%1 Day", "%1 Days", days));
++        action->setCheckable(true);
++        action->setData(days);
++        group->addAction(action);
++        connect(action, &QAction::triggered, this, [days] {
++            DistroTemporary::instance()->setDays(days);
++        });
++    }
++    menu->addSeparator();
++    QAction *cleanup = menu->addAction(i18nd("@DISTRO_ID@-files", "Remove Them From the Trash After 2 Days"));
++    cleanup->setCheckable(true);
++    connect(cleanup, &QAction::triggered, this, [](bool on) {
++        DistroTemporary::instance()->setTrashCleanup(on);
++    });
++    connect(menu, &QMenu::aboutToShow, this, [group, cleanup] {
++        const auto actions = group->actions();
++        for (QAction *action : actions) {
++            action->setChecked(action->data().toInt() == DistroTemporary::instance()->days());
++        }
++        cleanup->setChecked(DistroTemporary::instance()->trashCleanup());
++    });
++    m_options->setMenu(menu);
++
++    m_slide->setEasingCurve(QEasingCurve::OutCubic);
++    connect(m_slide, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
++        setMaximumHeight(value.toInt());
++    });
++    connect(m_slide, &QVariantAnimation::finished, this, [this] {
++        setMaximumHeight(QWIDGETSIZE_MAX);
++    });
++    connect(DistroTemporary::instance(), &DistroTemporary::changed, this, &DistroTemporaryBar::updateText);
++    setSelection({});
++    hide();
++}
++
++void DistroTemporaryBar::setShownFor(const QUrl &url)
++{
++    const bool on = DistroTemporary::instance()->isFolder(url);
++    if (on == m_on) {
++        return;
++    }
++    m_on = on;
++    DistroTemporary::instance()->watch(on);
++    m_slide->stop();
++    updateText();
++    setVisible(on);
++    const int length = DistroMotion::movement() ? DistroMotion::duration(220) : 0;
++    if (on && length > 0) {
++        m_slide->setDuration(length);
++        m_slide->setStartValue(0);
++        m_slide->setEndValue(qMax(44, sizeHint().height()));
++        setMaximumHeight(0);
++        m_slide->start();
++    } else {
++        setMaximumHeight(QWIDGETSIZE_MAX);
++    }
++}
++
++void DistroTemporaryBar::setSelection(const QList<QUrl> &urls)
++{
++    m_selection = urls;
++    m_keep->setEnabled(!urls.isEmpty());
++}
++
++void DistroTemporaryBar::updateText()
++{
++    const int days = DistroTemporary::instance()->days();
++    m_text->setText(i18ndp("@DISTRO_ID@-files", "Things here go to the Trash after %1 day.", "Things here go to the Trash after %1 days.", days));
++    QPalette quiet = m_text->palette();
++    quiet.setColor(QPalette::WindowText, DistroColors::secondaryText(palette()));
++    m_text->setPalette(quiet);
++}
++
++void DistroTemporaryBar::paintEvent(QPaintEvent *)
++{
++    QPainter painter(this);
++    painter.setRenderHint(QPainter::Antialiasing);
++    painter.setPen(Qt::NoPen);
++    painter.setBrush(DistroColors::accent(0.12));
++    painter.drawRoundedRect(QRectF(rect()).adjusted(8, 4, -8, -2), 10, 10);
++}
++
++#include "moc_distrotemporary.cpp"
+diff --git a/src/distro/distrotemporary.h b/src/distro/distrotemporary.h
+new file mode 100644
+index 0000000..c39fa77
+--- /dev/null
++++ b/src/distro/distrotemporary.h
+@@ -0,0 +1,97 @@
++/*
++ * SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#ifndef DISTROTEMPORARY_H
++#define DISTROTEMPORARY_H
++
++#include "dolphin_export.h"
++
++#include <QHash>
++#include <QObject>
++#include <QStringList>
++#include <QTimer>
++#include <QUrl>
++#include <QWidget>
++
++class QHBoxLayout;
++class QLabel;
++class QToolButton;
++class QVariantAnimation;
++
++/**
++ * What Files knows of the Temporary folder. The folder and its rules belong
++ * to the @DISTRO_ID@-temporary program (its own package); Files asks it, without
++ * waiting, and shows its answer. Nothing runs while no Temporary view is in
++ * sight.
++ */
++class DOLPHIN_EXPORT DistroTemporary : public QObject
++{
++    Q_OBJECT
++public:
++    static DistroTemporary *instance();
++
++    bool isAvailable() const;
++    /** The folder, empty until the first answer. */
++    QString folder() const;
++    bool isFolder(const QUrl &url) const;
++    bool isInside(const QUrl &url) const;
++    /** The few words on an item of the folder; empty for anything else. */
++    QString timeLeft(const QUrl &url) const;
++    int days() const;
++    bool trashCleanup() const;
++
++    void refresh();
++    /** A view of the folder is, or is no longer, on screen. */
++    void watch(bool on);
++
++    void keep(const QList<QUrl> &urls);
++    void addCopies(const QList<QUrl> &urls);
++    void setDays(int days);
++    void setTrashCleanup(bool on);
++
++Q_SIGNALS:
++    void changed();
++    void failed(const QString &message);
++    void copied();
++
++private:
++    explicit DistroTemporary(QObject *parent);
++    void run(const QStringList &arguments, const QString &failure);
++
++    QString m_program;
++    QString m_folder;
++    QHash<QString, int> m_left;
++    int m_days = 1;
++    bool m_cleanup = true;
++    bool m_listing = false;
++    bool m_again = false;
++    int m_watchers = 0;
++    QTimer m_minute;
++};
++
++/** The line over the Temporary folder: what happens here, and what to do. */
++class DOLPHIN_EXPORT DistroTemporaryBar : public QWidget
++{
++    Q_OBJECT
++public:
++    explicit DistroTemporaryBar(QWidget *parent);
++
++    void setShownFor(const QUrl &url);
++    void setSelection(const QList<QUrl> &urls);
++
++protected:
++    void paintEvent(QPaintEvent *event) override;
++
++private:
++    void updateText();
++
++    QLabel *m_text;
++    QToolButton *m_keep;
++    QToolButton *m_options;
++    QList<QUrl> m_selection;
++    QVariantAnimation *m_slide;
++    bool m_on = false;
++};
++
++#endif
+diff --git a/src/dolphincontextmenu.cpp b/src/dolphincontextmenu.cpp
+index b2b3f73..588631e 100644
+--- a/src/dolphincontextmenu.cpp
++++ b/src/dolphincontextmenu.cpp
+@@ -6,6 +6,8 @@
+ 
+ #include "dolphincontextmenu.h"
+ 
++#include "distro/distrotemporary.h"
++
+ #include "dolphin_contextmenusettings.h"
+ #include "dolphin_generalsettings.h"
+ #include "dolphinmainwindow.h"
+@@ -247,6 +249,23 @@ void DolphinContextMenu::addItemContextMenu()
+ 
+     m_fileItemActions->setItemListProperties(selectedItemsProps);
+ 
++    DistroTemporary *temporary = DistroTemporary::instance();
++    if (temporary->isAvailable()) {
++        const QList<QUrl> urls = m_selectedItems.urlList();
++        if (temporary->isInside(m_fileInfo.url())) {
++            QAction *keep = addAction(QIcon::fromTheme(QStringLiteral("folder-documents-symbolic")), i18nd("@DISTRO_ID@-files", "Keep in Documents"));
++            connect(keep, &QAction::triggered, temporary, [temporary, urls] {
++                temporary->keep(urls);
++            });
++            addSeparator();
++        } else if (m_fileInfo.mostLocalUrl().isLocalFile()) {
++            QAction *add = addAction(QIcon::fromTheme(QStringLiteral("document-open-recent-symbolic")), i18nd("@DISTRO_ID@-files", "Add a Copy to Temporary"));
++            connect(add, &QAction::triggered, temporary, [temporary, urls] {
++                temporary->addCopies(urls);
++            });
++        }
++    }
++
+     if (m_selectedItems.count() == 1) {
+         // single files
+         if (m_fileInfo.isDir()) {
+diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
+index 268efd4..df2ecdf 100644
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -10,7 +10,9 @@
+ 
+ #include "admin/workerintegration.h"
+ #include "distro/distrostyle.h"
++#include "distro/distrotemporary.h"
+ #include "dolphin_generalsettings.h"
++#include "dolphin_placespanelsettings.h"
+ #include "dolphinbookmarkhandler.h"
+ #include "dolphincontextmenu.h"
+ #include "dolphindockwidget.h"
+@@ -369,6 +371,30 @@ DolphinMainWindow::DolphinMainWindow()
+         addHamburgerMenuToToolbar();
+     }
+ 
++    // Once for a person who had the old window before: the clean toolbar
++    // instead of the menu bar (Ctrl+M brings it back, the toolbar's menu has
++    // everything), and the sidebar's pictures at their normal size.
++    KConfigGroup look(KSharedConfig::openConfig(), QStringLiteral("Look"));
++    if (look.readEntry("Version", 0) < 2) {
++        menuBar()->setVisible(false);
++        showMenuBarAction->setChecked(false);
++        if (!toolBar()->actions().contains(hamburgerMenu)) {
++            addHamburgerMenuToToolbar();
++        }
++        PlacesPanelSettings::self()->setIconSize(-1);
++        PlacesPanelSettings::self()->save();
++        if (m_placesPanel->model()) {
++            m_placesPanel->readSettings();
++        }
++        look.writeEntry("Version", 2);
++        setSettingsDirty();
++        saveAutoSaveSettings();
++        look.sync();
++    }
++    connect(m_placesPanel, &PlacesPanel::previewRequested, this, &DolphinMainWindow::previewPlace);
++    connect(DistroTemporary::instance(), &DistroTemporary::changed, this, &DolphinMainWindow::addTemporaryPlace);
++    DistroTemporary::instance()->refresh();
++
+     updateAllowedToolbarAreas();
+ 
+     // enable middle-click on back/forward/up to open in a new tab
+@@ -1353,6 +1379,41 @@ void DolphinMainWindow::disableStopAction()
+     actionCollection()->action(QStringLiteral("stop"))->setEnabled(false);
+ }
+ 
++void DolphinMainWindow::previewPlace(const QUrl &url, const QRect &row)
++{
++    if (m_quickLook->isOpen()) {
++        m_quickLook->close();
++    } else if (m_quickLook->load()) {
++        m_quickLook->showPlace(m_activeViewContainer->view(), url.toLocalFile(), row);
++    }
++}
++
++void DolphinMainWindow::addTemporaryPlace()
++{
++    // In the sidebar once, under Downloads; a person who removes it keeps it
++    // removed.
++    DistroTemporary *temporary = DistroTemporary::instance();
++    KConfigGroup look(KSharedConfig::openConfig(), QStringLiteral("Look"));
++    if (temporary->folder().isEmpty() || look.readEntry("TemporaryPlace", QString()) == temporary->folder()) {
++        return;
++    }
++    KFilePlacesModel *places = DolphinPlacesModelSingleton::instance().placesModel();
++    QModelIndex after;
++    for (int row = 0; row < places->rowCount(); ++row) {
++        const QModelIndex index = places->index(row, 0);
++        const QUrl url = places->url(index);
++        if (temporary->isFolder(url)) {
++            return;
++        }
++        if (url.isLocalFile() && url.toLocalFile() == QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)) {
++            after = index;
++        }
++    }
++    places->addPlace(QFileInfo(temporary->folder()).fileName(), QUrl::fromLocalFile(temporary->folder()), QStringLiteral("document-open-recent"), QString(), after);
++    look.writeEntry("TemporaryPlace", temporary->folder());
++    look.sync();
++}
++
+ void DolphinMainWindow::previewSelectedFile()
+ {
+     // The space bar in Files while it shows a file closes it, as in Finder.
+diff --git a/src/dolphinmainwindow.h b/src/dolphinmainwindow.h
+index f4fe74e..a7a70c8 100644
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -402,6 +402,8 @@ private Q_SLOTS:
+      * Shows the selected file in Quick Look (the space bar).
+      */
+     void previewSelectedFile();
++    void previewPlace(const QUrl &url, const QRect &row);
++    void addTemporaryPlace();
+ 
+     /** Installs Quick Look in place and then shows the selected file
+      * (the button of the note the space bar shows when it is missing). */
+diff --git a/src/dolphinquicklook.cpp b/src/dolphinquicklook.cpp
+index 40409cd..f41365d 100644
+--- a/src/dolphinquicklook.cpp
++++ b/src/dolphinquicklook.cpp
+@@ -103,7 +103,19 @@ bool DolphinQuickLook::isOpen() const
+     return viewFlag("active") && !viewFlag("closing");
+ }
+ 
++void DolphinQuickLook::showPlace(DolphinView *view, const QString &path, const QRect &row)
++{
++    m_placeRect = row;
++    open(view, path);
++}
++
+ void DolphinQuickLook::show(DolphinView *view, const QString &path)
++{
++    m_placeRect = QRect();
++    open(view, path);
++}
++
++void DolphinQuickLook::open(DolphinView *view, const QString &path)
+ {
+     if (!load()) {
+         return;
+@@ -120,7 +132,11 @@ void DolphinQuickLook::show(DolphinView *view, const QString &path)
+ 
+     QStringList files;
+     m_urls.clear();
+-    const KFileItemList items = view->items();
++    // A place of the sidebar is looked at alone.
++    const KFileItemList items = m_placeRect.isNull() ? view->items() : KFileItemList();
++    if (!m_placeRect.isNull()) {
++        files << path;
++    }
+     for (const KFileItem &item : items) {
+         const QUrl local = item.mostLocalUrl();
+         if (local.isLocalFile()) {
+@@ -161,6 +177,9 @@ void DolphinQuickLook::closeNow()
+ 
+ QRect DolphinQuickLook::origin() const
+ {
++    if (!m_placeRect.isNull()) {
++        return m_placeRect;
++    }
+     if (!m_view || !m_view->isVisible()) {
+         return QRect();
+     }
+@@ -175,7 +194,7 @@ QRect DolphinQuickLook::origin() const
+ void DolphinQuickLook::slotSelected(const QString &path)
+ {
+     qCInfo(FILES_QUICKLOOK) << "shows" << path;
+-    if (m_view) {
++    if (m_view && m_placeRect.isNull()) {
+         m_view->selectOnlyUrl(m_urls.value(path, QUrl::fromLocalFile(path)));
+     }
+     m_widget->setFocus(Qt::OtherFocusReason);
+diff --git a/src/dolphinquicklook.h b/src/dolphinquicklook.h
+index eec9bb1..2a6ef63 100644
+--- a/src/dolphinquicklook.h
++++ b/src/dolphinquicklook.h
+@@ -47,6 +47,8 @@ public:
+     bool isOpen() const;
+     /** Shows the local file @p path of @p view, moving in the view's order. */
+     void show(DolphinView *view, const QString &path);
++    /** Shows a folder of the sidebar, growing from its @p row. */
++    void showPlace(DolphinView *view, const QString &path, const QRect &row);
+ 
+ public Q_SLOTS:
+     /** Closes the look with its animation. */
+@@ -70,6 +72,8 @@ private:
+     /** The selected icon in the window; empty when it is not in sight. */
+     QRect origin() const;
+     bool viewFlag(const char *name) const;
++    void open(DolphinView *view, const QString &path);
++    QRect m_placeRect;
+ 
+     QWidget *m_window;
+     QQmlEngine *m_engine = nullptr;
+diff --git a/src/kitemviews/kitemlistwidget.cpp b/src/kitemviews/kitemlistwidget.cpp
+index 8845f38..e75d79a 100644
+--- a/src/kitemviews/kitemlistwidget.cpp
++++ b/src/kitemviews/kitemlistwidget.cpp
+@@ -253,6 +253,11 @@ const KItemListStyleOption &KItemListWidget::styleOption() const
+     return m_styleOption;
+ }
+ 
++qreal KItemListWidget::selectionShare() const
++{
++    return m_selectionFade && m_selectionFade->state() == QAbstractAnimation::Running ? m_selectionFade->currentValue().toReal() : 1.0;
++}
++
+ void KItemListWidget::fadeInSelection()
+ {
+     const int length = DistroMotion::duration(130);
+diff --git a/src/kitemviews/kitemlistwidget.h b/src/kitemviews/kitemlistwidget.h
+index f57891a..2a8ac65 100644
+--- a/src/kitemviews/kitemlistwidget.h
++++ b/src/kitemviews/kitemlistwidget.h
+@@ -94,6 +94,8 @@ public:
+     void setSelected(bool selected);
+     /** The selection of a newly selected item fades in. */
+     void fadeInSelection();
++    /** How far the selection has faded in: 1 once it is there. */
++    qreal selectionShare() const;
+     bool isSelected() const;
+ 
+     void setCurrent(bool current);
+diff --git a/src/kitemviews/kstandarditemlistwidget.cpp b/src/kitemviews/kstandarditemlistwidget.cpp
+index aaf08d0..fea0d88 100644
+--- a/src/kitemviews/kstandarditemlistwidget.cpp
++++ b/src/kitemviews/kstandarditemlistwidget.cpp
+@@ -7,6 +7,8 @@
+ #include "kstandarditemlistwidget.h"
+ 
+ #include "distro/distrocolors.h"
++#include "distro/distromotion.h"
++#include "distro/distrotemporary.h"
+ 
+ #include "../filenamewrap.h"
+ #include "kfileitemlistview.h"
+@@ -338,6 +340,40 @@ bool KStandardItemListWidget::supportsItemExpanding() const
+     return m_supportsItemExpanding;
+ }
+ 
++void KStandardItemListWidget::drawTimeLeft(QPainter *painter) const
++{
++    // How long an item of the Temporary folder still stays.
++    const QString left = DistroTemporary::instance()->timeLeft(data().value("url").toUrl());
++    if (left.isEmpty()) {
++        return;
++    }
++    QFont font = m_customizedFont;
++    font.setPointSizeF(font.pointSizeF() * 0.82);
++    const QFontMetricsF metrics(font);
++    const qreal width = metrics.horizontalAdvance(left) + 14;
++    const qreal height = metrics.height() + 2;
++    QRectF pill;
++    if (m_layout == IconsLayout) {
++        pill = QRectF((size().width() - width) / 2.0, styleOption().padding + styleOption().iconSize - height + 3, width, height);
++    } else {
++        const TextInfo *name = m_textInfo.value("text");
++        if (!name) {
++            return;
++        }
++        const qreal after = name->pos.x() + name->staticText.size().width() + 10;
++        pill = QRectF(after, (size().height() - height) / 2.0, width, height);
++    }
++    painter->save();
++    painter->setRenderHint(QPainter::Antialiasing);
++    painter->setPen(QPen(DistroColors::accent(0.9), 1));
++    painter->setBrush(styleOption().palette.color(QPalette::Base));
++    painter->drawRoundedRect(pill, height / 2, height / 2);
++    painter->setPen(styleOption().palette.color(QPalette::Text));
++    painter->setFont(font);
++    painter->drawText(pill, Qt::AlignCenter, left);
++    painter->restore();
++}
++
+ void KStandardItemListWidget::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
+ {
+     const_cast<KStandardItemListWidget *>(this)->triggerCacheRefreshing();
+@@ -348,7 +384,9 @@ void KStandardItemListWidget::paint(QPainter *painter, const QStyleOptionGraphic
+     // stands on a quiet rounded ground.
+     if (m_layout == IconsLayout && (isSelected() || hoverOpacity() > 0.0)) {
+         const qreal iconSize = styleOption().iconSize;
+-        const QRectF ground = QRectF((size().width() - iconSize) / 2.0, styleOption().padding, iconSize, iconSize).adjusted(-7, -5, 7, 2);
++        const qreal arriving = 1.0 - selectionShare();
++        const qreal shrink = arriving > 0 && DistroMotion::movement() ? arriving * 7 : 0;
++        const QRectF ground = QRectF((size().width() - iconSize) / 2.0, styleOption().padding, iconSize, iconSize).adjusted(-7 + shrink, -5 + shrink, 7 - shrink, 2 - shrink);
+         QColor color = DistroColors::veil(styleOption().palette, 0.09, 0.065);
+         color.setAlphaF(color.alphaF() * (isSelected() ? 1.0 : 0.7 * hoverOpacity()));
+         painter->save();
+@@ -379,6 +417,17 @@ void KStandardItemListWidget::paint(QPainter *painter, const QStyleOptionGraphic
+     }
+ 
+     const KItemListStyleOption &itemListStyleOption = styleOption();
++    // In the grid the picture comes up a little under the pointer.
++    const bool lifted = m_layout == IconsLayout && hoverOpacity() > 0.0 && DistroMotion::movement();
++    if (lifted) {
++        const QPointF middle(size().width() / 2.0, itemListStyleOption.padding + itemListStyleOption.iconSize / 2.0);
++        const qreal scale = 1.0 + 0.06 * hoverOpacity();
++        painter->save();
++        painter->setRenderHint(QPainter::SmoothPixmapTransform);
++        painter->translate(middle);
++        painter->scale(scale, scale);
++        painter->translate(-middle);
++    }
+     if (isHovered() && !pixmap.isNull()) {
+         if (hoverOpacity() < 1.0) {
+             /*
+@@ -425,6 +474,10 @@ void KStandardItemListWidget::paint(QPainter *painter, const QStyleOptionGraphic
+     } else if (!pixmap.isNull()) {
+         drawPixmap(painter, pixmap);
+     }
++    if (lifted) {
++        painter->restore();
++    }
++    drawTimeLeft(painter);
+ 
+     painter->setFont(m_customizedFont);
+     painter->setPen(textColor(*widget));
+diff --git a/src/kitemviews/kstandarditemlistwidget.h b/src/kitemviews/kstandarditemlistwidget.h
+index 18f86db..eea60d6 100644
+--- a/src/kitemviews/kstandarditemlistwidget.h
++++ b/src/kitemviews/kstandarditemlistwidget.h
+@@ -157,6 +157,7 @@ protected:
+ 
+     void setTextColor(const QColor &color);
+     QColor textColor(const QWidget &widget) const;
++    void drawTimeLeft(QPainter *painter) const;
+ 
+     void setOverlays(QHash<Qt::Corner, QString> &overlay);
+     QHash<Qt::Corner, QString> overlays() const;
+diff --git a/src/panels/places/driveusagebar.cpp b/src/panels/places/driveusagebar.cpp
+index e0ebd1d..a763449 100644
+--- a/src/panels/places/driveusagebar.cpp
++++ b/src/panels/places/driveusagebar.cpp
+@@ -6,6 +6,8 @@
+ 
+ #include "driveusagebar.h"
+ 
++#include "distro/distrocolors.h"
++
+ #include <KColorScheme>
+ #include <KFormat>
+ #include <KLocalizedString>
+@@ -60,7 +62,7 @@ void DriveUsageBar::paintEvent(QPaintEvent *event)
+     QColor track = palette().color(QPalette::WindowText);
+     track.setAlphaF(0.22);
+     const KColorScheme scheme(QPalette::Active, KColorScheme::View);
+-    QColor fill = scheme.foreground(KColorScheme::PositiveText).color();
++    QColor fill = DistroColors::accent(1.0);
+     if (m_share >= 0.95) {
+         fill = scheme.foreground(KColorScheme::NegativeText).color();
+     } else if (m_share >= 0.85) {
+diff --git a/src/panels/places/placespanel.cpp b/src/panels/places/placespanel.cpp
+index c7e3889..814d24b 100644
+--- a/src/panels/places/placespanel.cpp
++++ b/src/panels/places/placespanel.cpp
+@@ -25,6 +25,7 @@
+ 
+ #include <QIcon>
+ #include <QMenu>
++#include <QKeyEvent>
+ #include <QMimeData>
+ #include <QShowEvent>
+ 
+@@ -64,10 +65,11 @@ PlacesPanel::PlacesPanel(QWidget *parent)
+ 
+     // The shared usage line under the places (item 8): the delegate's own
+     // line is hidden in DolphinPlacesModel::data().
+-    m_usageBar = new DriveUsageBar(viewport());
++    m_usageBar = new DriveUsageBar(this);
+     // The places keep clear of the sidebar's edges, so that their rounded
+     // highlight does too; the style draws it from the row's rectangle.
+-    setViewportMargins(9, 4, 9, 0);
++    // The line below the places has room of its own and covers none.
++    setViewportMargins(9, 4, 9, 20);
+     viewport()->setAttribute(Qt::WA_Hover);
+ 
+     connect(this, &PlacesPanel::iconSizeChanged, this, [](const QSize &newSize) {
+@@ -110,8 +112,8 @@ void PlacesPanel::updateUsageBar(const QModelIndex &index)
+                                      : (m_url.isValid() ? m_url : QUrl());
+     m_usageBar->setPlace(url);
+     const int margin = 8;
+-    m_usageBar->setGeometry(margin, viewport()->height() - m_usageBar->height() - margin,
+-                            viewport()->width() - margin * 2, m_usageBar->height());
++    m_usageBar->setGeometry(margin + 6, height() - m_usageBar->height() - margin,
++                            width() - margin * 2 - 12, m_usageBar->height());
+     if (m_usageBar->isVisible()) {
+         m_usageBar->raise();
+     }
+@@ -122,8 +124,8 @@ void PlacesPanel::resizeEvent(QResizeEvent *event)
+     KFilePlacesView::resizeEvent(event);
+     if (m_usageBar && m_usageBar->isVisible()) {
+         const int margin = 8;
+-        m_usageBar->setGeometry(margin, viewport()->height() - m_usageBar->height() - margin,
+-                                viewport()->width() - margin * 2, m_usageBar->height());
++        m_usageBar->setGeometry(margin + 6, height() - m_usageBar->height() - margin,
++                                width() - margin * 2 - 12, m_usageBar->height());
+     }
+ }
+ 
+@@ -147,6 +149,27 @@ void PlacesPanel::proceedWithTearDown()
+     }
+ }
+ 
++bool PlacesPanel::event(QEvent *event)
++{
++    // The space bar here looks at the selected place, not at the files.
++    if (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress) {
++        const auto *key = static_cast<QKeyEvent *>(event);
++        if (key->key() == Qt::Key_Space && key->modifiers() == Qt::NoModifier) {
++            const QModelIndex index = currentIndex().isValid() ? currentIndex() : selectionModel()->selectedIndexes().value(0);
++            const QUrl url = index.data(KFilePlacesModel::UrlRole).toUrl();
++            if (index.isValid() && url.isLocalFile()) {
++                if (event->type() == QEvent::KeyPress && !key->isAutoRepeat()) {
++                    const QRect row = visualRect(index);
++                    Q_EMIT previewRequested(url, QRect(viewport()->mapTo(window(), row.topLeft()), row.size()));
++                }
++                event->accept();
++                return true;
++            }
++        }
++    }
++    return KFilePlacesView::event(event);
++}
++
+ void PlacesPanel::readSettings()
+ {
+     if (GeneralSettings::autoExpandFolders()) {
+@@ -155,7 +178,10 @@ void PlacesPanel::readSettings()
+         setDragAutoActivationDelay(0);
+     }
+ 
+-    const int iconSize = qMax(0, PlacesPanelSettings::iconSize());
++    // Small pictures unless the person chose a size: left to itself the view
++    // grows them to fill the height of the window.
++    setAutoResizeItemsEnabled(false);
++    const int iconSize = PlacesPanelSettings::iconSize() > 0 ? PlacesPanelSettings::iconSize() : 16;
+     setIconSize(QSize(iconSize, iconSize));
+ }
+ 
+diff --git a/src/panels/places/placespanel.h b/src/panels/places/placespanel.h
+index f216ee3..16db042 100644
+--- a/src/panels/places/placespanel.h
++++ b/src/panels/places/placespanel.h
+@@ -50,12 +50,15 @@ public Q_SLOTS:
+ 
+ Q_SIGNALS:
+     void errorMessage(const QString &error);
++    /** The space bar on a place; @p row is its place in the window. */
++    void previewRequested(const QUrl &url, const QRect &row);
+     void storageTearDownRequested(const QString &mountPath);
+     void storageTearDownExternallyRequested(const QString &mountPath);
+     void storageTearDownSuccessful();
+     void openInSplitViewRequested(const QUrl &url);
+ 
+ protected:
++    bool event(QEvent *event) override;
+     void resizeEvent(QResizeEvent *event) override;
+     void currentChanged(const QModelIndex &current, const QModelIndex &previous) override;
+     void showEvent(QShowEvent *event) override;
+diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
+index 693b18d..4ff1c01 100644
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -12,6 +12,7 @@
+ #include "dolphin_generalsettings.h"
+ #include "distro/distroemptystate.h"
+ #include "distro/distromotion.h"
++#include "distro/distrotemporary.h"
+ #include "dolphinitemlistview.h"
+ #include "dolphinnewfilemenuobserver.h"
+ #include "draganddrophelper.h"
+@@ -257,7 +258,31 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+     connect(m_twoClicksRenamingTimer, &QTimer::timeout, this, &DolphinView::slotTwoClicksRenamingTimerTimeout);
+ 
+     applyViewProperties();
++    m_temporaryBar = new DistroTemporaryBar(this);
++    m_topLayout->addWidget(m_temporaryBar);
+     m_topLayout->addWidget(m_container);
++    connect(DistroTemporary::instance(), &DistroTemporary::changed, this, [this] {
++        m_temporaryBar->setShownFor(m_url);
++        if (DistroTemporary::instance()->isFolder(m_url)) {
++            m_view->update();
++        }
++    });
++    connect(DistroTemporary::instance(), &DistroTemporary::failed, this, [this](const QString &message) {
++        if (isActive()) {
++            Q_EMIT errorMessage(message, KIO::ERR_UNKNOWN);
++        }
++    });
++    connect(this, &DolphinView::urlChanged, m_temporaryBar, &DistroTemporaryBar::setShownFor);
++    // A new arrival gets its time at once.
++    connect(this, &DolphinView::itemCountChanged, this, [this] {
++        if (DistroTemporary::instance()->isFolder(m_url)) {
++            DistroTemporary::instance()->refresh();
++        }
++    });
++    connect(this, &DolphinView::selectionChanged, m_temporaryBar, [this](const KFileItemList &items) {
++        m_temporaryBar->setSelection(items.urlList());
++    });
++    m_temporaryBar->setShownFor(url);
+ 
+     loadDirectory(url);
+ }
+@@ -805,7 +830,7 @@ void DolphinView::prepareArrival(const QUrl &from, const QUrl &to)
+ {
+     m_arrival.stop();
+     m_arrivalTimeout.stop();
+-    if (!isVisible() || DistroMotion::duration(220) == 0) {
++    if (!isVisible() || DistroMotion::duration(260) == 0) {
+         m_arrivalPending = false;
+         showArrival(1.0);
+         return;
+@@ -824,7 +849,7 @@ void DolphinView::startArrival()
+     }
+     m_arrivalPending = false;
+     m_arrivalTimeout.stop();
+-    const int length = DistroMotion::duration(220);
++    const int length = DistroMotion::duration(260);
+     if (length == 0) {
+         showArrival(1.0);
+         return;
+@@ -836,11 +861,21 @@ void DolphinView::startArrival()
+ void DolphinView::showArrival(qreal share)
+ {
+     m_view->setOpacity(share);
+-    QPointF offset;
++    QTransform transform;
+     if (DistroMotion::movement() && share < 1.0) {
+-        offset = m_arrivalSide == 0 ? QPointF(0, (1.0 - share) * 10) : QPointF((1.0 - share) * 22 * m_arrivalSide, 0);
++        // Into a folder it grows towards the person, back out it settles from
++        // closer; anything else rises a little.
++        if (m_arrivalSide == 0) {
++            transform.translate(0, (1.0 - share) * 12);
++        } else {
++            const qreal scale = 1.0 - (1.0 - share) * 0.06 * m_arrivalSide;
++            const QPointF middle(m_view->size().width() / 2, m_view->size().height() / 2);
++            transform.translate(middle.x(), middle.y());
++            transform.scale(scale, scale);
++            transform.translate(-middle.x(), -middle.y());
++        }
+     }
+-    m_view->setTransform(QTransform::fromTranslate(offset.x(), offset.y()));
++    m_view->setTransform(transform);
+ }
+ 
+ void DolphinView::setUrl(const QUrl &url)
+diff --git a/src/views/dolphinview.h b/src/views/dolphinview.h
+index 34bb2e2..c3f02d7 100644
+--- a/src/views/dolphinview.h
++++ b/src/views/dolphinview.h
+@@ -41,6 +41,7 @@ class VersionControlObserver;
+ class ViewProperties;
+ class QLabel;
+ class DistroEmptyState;
++class DistroTemporaryBar;
+ class QGraphicsSceneDragDropEvent;
+ class QHelpEvent;
+ class QProxyStyle;
+@@ -1006,6 +1007,7 @@ private:
+ 
+     QTimer *m_twoClicksRenamingTimer;
+     QUrl m_twoClicksRenamingItemUrl;
++    DistroTemporaryBar *m_temporaryBar = nullptr;
+     DistroEmptyState *m_placeholderLabel;
+ 
+     /** The arrival of a folder: see the constructor. */

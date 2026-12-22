@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Rings (ADR-0465): one action per command of the rings helper, picked by
+     its first argument (pkexec(1), org.freedesktop.policykit.exec.argv1).
+     Looking at rings, making one and staying with the system need no
+     password from the person at the computer; going back, deleting and the
+     settings need an administrator. Any other command falls back to
+     pkexec's own rule (an administrator). -->
+<policyconfig>
+  <vendor>@DISTRO_NAME@</vendor>
+  <action id="org.@DISTRO_ID@.rings.view-open">
+    <description>Look at the system's rings</description>
+    <description xml:lang="it">Guardare gli anelli del sistema</description>
+    <description xml:lang="fr">Consulter les anneaux du système</description>
+    <description xml:lang="de">Die Ringe des Systems ansehen</description>
+    <description xml:lang="es">Ver los anillos del sistema</description>
+    <description xml:lang="nl">De ringen van het systeem bekijken</description>
+    <message>Looking at the rings of the system needs your permission.</message>
+    <message xml:lang="it">Per guardare gli anelli del sistema serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Consulter les anneaux du système nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Ansehen der Ringe des Systems ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para ver los anillos del sistema se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het bekijken van de ringen van het systeem is je toestemming nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">open</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.view-close">
+    <description>Look at the system's rings</description>
+    <description xml:lang="it">Guardare gli anelli del sistema</description>
+    <description xml:lang="fr">Consulter les anneaux du système</description>
+    <description xml:lang="de">Die Ringe des Systems ansehen</description>
+    <description xml:lang="es">Ver los anillos del sistema</description>
+    <description xml:lang="nl">De ringen van het systeem bekijken</description>
+    <message>Looking at the rings of the system needs your permission.</message>
+    <message xml:lang="it">Per guardare gli anelli del sistema serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Consulter les anneaux du système nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Ansehen der Ringe des Systems ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para ver los anillos del sistema se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het bekijken van de ringen van het systeem is je toestemming nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">close</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.view-index">
+    <description>Look at the system's rings</description>
+    <description xml:lang="it">Guardare gli anelli del sistema</description>
+    <description xml:lang="fr">Consulter les anneaux du système</description>
+    <description xml:lang="de">Die Ringe des Systems ansehen</description>
+    <description xml:lang="es">Ver los anillos del sistema</description>
+    <description xml:lang="nl">De ringen van het systeem bekijken</description>
+    <message>Looking at the rings of the system needs your permission.</message>
+    <message xml:lang="it">Per guardare gli anelli del sistema serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Consulter les anneaux du système nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Ansehen der Ringe des Systems ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para ver los anillos del sistema se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het bekijken van de ringen van het systeem is je toestemming nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">index</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.take">
+    <description>Make a ring of the system</description>
+    <description xml:lang="it">Creare un anello del sistema</description>
+    <description xml:lang="fr">Créer un anneau du système</description>
+    <description xml:lang="de">Einen Ring des Systems erstellen</description>
+    <description xml:lang="es">Crear un anillo del sistema</description>
+    <description xml:lang="nl">Een ring van het systeem maken</description>
+    <message>Making a ring needs your permission.</message>
+    <message xml:lang="it">Per creare un anello serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Créer un anneau nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Erstellen eines Rings ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para crear un anillo se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het maken van een ring is je toestemming nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">take</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.cancel">
+    <description>Stay with the system as it is</description>
+    <description xml:lang="it">Restare con il sistema com'è</description>
+    <description xml:lang="fr">Garder le système tel qu'il est</description>
+    <description xml:lang="de">Beim System bleiben, wie es ist</description>
+    <description xml:lang="es">Seguir con el sistema como está</description>
+    <description xml:lang="nl">Het systeem houden zoals het is</description>
+    <message>Not going back needs your permission.</message>
+    <message xml:lang="it">Per non tornare indietro serve la tua autorizzazione.</message>
+    <message xml:lang="fr">Ne pas revenir en arrière nécessite votre autorisation.</message>
+    <message xml:lang="de">Zum Abbrechen des Zurückkehrens ist deine Erlaubnis nötig.</message>
+    <message xml:lang="es">Para no volver atrás se necesita tu permiso.</message>
+    <message xml:lang="nl">Voor het annuleren van het teruggaan is je toestemming nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">cancel</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.go-back">
+    <description>Go back to a ring</description>
+    <description xml:lang="it">Tornare a un anello</description>
+    <description xml:lang="fr">Revenir à un anneau</description>
+    <description xml:lang="de">Zu einem Ring zurückkehren</description>
+    <description xml:lang="es">Volver a un anillo</description>
+    <description xml:lang="nl">Teruggaan naar een ring</description>
+    <message>Going back to a ring changes the system. Enter your password to continue.</message>
+    <message xml:lang="it">Tornare a un anello modifica il sistema. Inserisci la tua password per continuare.</message>
+    <message xml:lang="fr">Revenir à un anneau modifie le système. Saisissez votre mot de passe pour continuer.</message>
+    <message xml:lang="de">Das Zurückkehren zu einem Ring verändert das System. Gib dein Passwort ein, um fortzufahren.</message>
+    <message xml:lang="es">Volver a un anillo cambia el sistema. Escribe tu contraseña para continuar.</message>
+    <message xml:lang="nl">Teruggaan naar een ring verandert het systeem. Voer je wachtwoord in om door te gaan.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">schedule</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.delete">
+    <description>Delete a ring</description>
+    <description xml:lang="it">Eliminare un anello</description>
+    <description xml:lang="fr">Supprimer un anneau</description>
+    <description xml:lang="de">Einen Ring löschen</description>
+    <description xml:lang="es">Eliminar un anillo</description>
+    <description xml:lang="nl">Een ring verwijderen</description>
+    <message>Deleting a ring cannot be undone. Enter your password to continue.</message>
+    <message xml:lang="it">Eliminare un anello non si può annullare. Inserisci la tua password per continuare.</message>
+    <message xml:lang="fr">La suppression d'un anneau est définitive. Saisissez votre mot de passe pour continuer.</message>
+    <message xml:lang="de">Das Löschen eines Rings lässt sich nicht rückgängig machen. Gib dein Passwort ein, um fortzufahren.</message>
+    <message xml:lang="es">Eliminar un anillo no se puede deshacer. Escribe tu contraseña para continuar.</message>
+    <message xml:lang="nl">Het verwijderen van een ring kan niet ongedaan worden gemaakt. Voer je wachtwoord in om door te gaan.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">delete</annotate>
+  </action>
+  <action id="org.@DISTRO_ID@.rings.settings">
+    <description>Change the settings of rings</description>
+    <description xml:lang="it">Cambiare le impostazioni degli anelli</description>
+    <description xml:lang="fr">Modifier les réglages des anneaux</description>
+    <description xml:lang="de">Die Einstellungen der Ringe ändern</description>
+    <description xml:lang="es">Cambiar los ajustes de los anillos</description>
+    <description xml:lang="nl">De instellingen van ringen wijzigen</description>
+    <message>Changing when rings are made needs your password.</message>
+    <message xml:lang="it">Per cambiare quando vengono creati gli anelli serve la tua password.</message>
+    <message xml:lang="fr">Modifier quand les anneaux sont créés nécessite votre mot de passe.</message>
+    <message xml:lang="de">Zum Ändern, wann Ringe erstellt werden, ist dein Passwort nötig.</message>
+    <message xml:lang="es">Para cambiar cuándo se crean los anillos se necesita tu contraseña.</message>
+    <message xml:lang="nl">Voor het wijzigen van wanneer ringen worden gemaakt is je wachtwoord nodig.</message>
+    <icon_name>@DISTRO_ID@-rings</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/@DISTRO_ID@/rings</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">set</annotate>
+  </action>
+</policyconfig>

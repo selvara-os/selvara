@@ -1,0 +1,4 @@
+# Installed by @DISTRO_ID@-base. DrKonqi never sends crash events on its
+# own: automatic reporting is the [DrKonqi] Sentry key, locked to false.
+[DrKonqi]
+Sentry[$i]=false

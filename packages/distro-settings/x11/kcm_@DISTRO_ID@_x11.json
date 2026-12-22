@@ -1,0 +1,22 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Why this computer uses the compatibility mode, and what it means",
+        "Description[de]": "Warum dieser Computer den Kompatibilitätsmodus verwendet und was das bedeutet",
+        "Description[es]": "Por qué este ordenador usa el modo de compatibilidad y qué significa",
+        "Description[fr]": "Pourquoi cet ordinateur utilise le mode de compatibilité, et ce que cela implique",
+        "Description[it]": "Perché questo computer usa la modalità compatibilità e cosa significa",
+        "Description[nl]": "Waarom deze computer de compatibiliteitsmodus gebruikt en wat dat betekent",
+        "Icon": "video-display",
+        "Name": "Compatibility Mode",
+        "Name[de]": "Kompatibilitätsmodus",
+        "Name[es]": "Modo de compatibilidad",
+        "Name[fr]": "Mode de compatibilité",
+        "Name[it]": "Modalità compatibilità",
+        "Name[nl]": "Compatibiliteitsmodus"
+    },
+    "X-KDE-Keywords": "x11,wayland,compatibility,display,session,graphics",
+    "X-KDE-Keywords[it]": "x11,wayland,compatibilità,schermo,sessione,grafica",
+    "X-KDE-System-Settings-Parent-Category": "hardware",
+    "X-KDE-Weight": 90
+}

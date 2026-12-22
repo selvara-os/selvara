@@ -1,0 +1,69 @@
+#!/bin/sh
+set -e
+
+# System Settings names this category "Workspace"; @DISTRO_NAME@ calls it
+# "Desktop & Dock" (ADR-0154). The original file goes to a diverted name,
+# where System Settings upgrades keep writing it.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/systemsettings/categories/settings-workspace.desktop.kde \
+        /usr/share/systemsettings/categories/settings-workspace.desktop
+    # Spectacle appears as Screenshot with the macOS-like shortcuts (ADR-0259).
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/applications/org.kde.spectacle.desktop.kde \
+        /usr/share/applications/org.kde.spectacle.desktop
+    # The terminal is kitty, shown as the @DISTRO_BRAND@ Terminal (ADR-0942).
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/applications/kitty.desktop.debian \
+        /usr/share/applications/kitty.desktop
+    # The portal's file dialogs appear in the taskbar as an app named
+    # "Portal" with the KDE logo: the postinst writes our own entry over a
+    # diverted copy of the original (ADR-PORTAL).
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/applications/org.freedesktop.impl.portal.desktop.kde.desktop.kde \
+        /usr/share/applications/org.freedesktop.impl.portal.desktop.kde.desktop
+    # System Monitor's overview names no KDE versions (ADR-0350).
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/plasma-systemmonitor/overview.page.kde \
+        /usr/share/plasma-systemmonitor/overview.page
+    # Activity Monitor replaces Plasma's System Monitor (ADR-0916): where it
+    # stays installed, its entry and its Meta+Esc go to diverted names.
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/applications/org.kde.plasma-systemmonitor.desktop.kde \
+        /usr/share/applications/org.kde.plasma-systemmonitor.desktop
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop.kde \
+        /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop
+    # Plasma's splash screen never runs (ksplashrc, ADR-0128), but startplasma
+    # and plasma-ksplash-ready.service still call org.kde.KSplash, and D-Bus
+    # started plasma_waitforname for it, which waited 60 seconds for a name
+    # nobody registers and failed: without the activation file the calls
+    # end at once (ADR-0522).
+    dpkg-divert --package @DISTRO_ID@-desktop --add --rename \
+        --divert /usr/share/dbus-1/services/org.kde.KSplash.service.kde \
+        /usr/share/dbus-1/services/org.kde.KSplash.service
+fi
+
+# Up to Nightly 3 the login screen's PAM file (ADR-0263) was this package's
+# conffile over a diversion of sddm's. A diverted conffile cannot be given
+# back: on removal dpkg-divert refused to rename sddm's file over the one
+# dpkg keeps, and a purge deleted sddm's file, leaving no login. The file
+# now comes with sddm itself (forks/sddm, ADR-0831). Here the old file is
+# taken out of the way before the unpack, so that dpkg forgets it as a
+# conffile of this package; the postinst gives sddm's file its name back.
+# A file changed by hand is kept as /etc/pam.d/sddm.dpkg-bak.
+if [ "$1" = upgrade ] && [ "$(dpkg-divert --listpackage /etc/pam.d/sddm)" = @DISTRO_ID@-desktop ] \
+    && [ -e /etc/pam.d/sddm ]; then
+    shipped="$(dpkg-query -W -f='${Conffiles}\n' @DISTRO_ID@-desktop 2>/dev/null \
+        | awk '$1 == "/etc/pam.d/sddm" { print $2 }')"
+    current="$(md5sum < /etc/pam.d/sddm | cut -d' ' -f1)"
+    if [ -n "${shipped}" ] && [ "${shipped}" != "${current}" ]; then
+        mv -f /etc/pam.d/sddm /etc/pam.d/sddm.dpkg-bak
+    else
+        mv -f /etc/pam.d/sddm /etc/pam.d/sddm.dpkg-remove
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

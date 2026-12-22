@@ -1,0 +1,91 @@
+# French translation of kcm_@DISTRO_ID@_privacy.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_privacy\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@title"
+msgid "@DISTRO_NAME@ collects nothing"
+msgstr "@DISTRO_NAME@ ne collecte rien"
+
+msgctxt "@info"
+msgid "There is no telemetry, no usage statistics and no automatic crash reporting. This page lists what can use the internet, and what does so from the start."
+msgstr "Il n'y a ni télémétrie, ni statistiques d'utilisation, ni envoi automatique de rapports de plantage. Cette page indique ce qui peut utiliser Internet et ce qui le fait dès le départ."
+
+msgctxt "@title:group"
+msgid "Only if you turn it on"
+msgstr "Seulement si vous l'activez"
+
+msgctxt "@option:check"
+msgid "Set the time from the internet"
+msgstr "Régler l'heure depuis Internet"
+
+msgctxt "@info"
+msgid "Asks a time server for the exact time now and then. The server sees your IP address. Changing this asks for the administrator password."
+msgstr "Demande de temps en temps l'heure exacte à un serveur de temps. Le serveur voit votre adresse IP. Modifier ce réglage demande le mot de passe administrateur."
+
+msgctxt "@option:check"
+msgid "Offer to report crashes"
+msgstr "Proposer de signaler les plantages"
+
+msgctxt "@info"
+msgid "When an application crashes, you see the whole report first and can edit it. If you agree, it opens a report on the project's issue tracker in your browser, ready for you to submit. Nothing is ever sent on its own."
+msgstr "Quand une application plante, vous voyez d'abord le rapport complet et pouvez le modifier. Si vous êtes d'accord, un signalement s'ouvre dans votre navigateur sur le suivi des problèmes du projet, prêt à être envoyé par vous. Rien n'est jamais envoyé tout seul."
+
+msgctxt "@title:group"
+msgid "Only while you use them"
+msgstr "Seulement pendant que vous les utilisez"
+
+msgctxt "@label"
+msgid "Store"
+msgstr "Store"
+
+msgctxt "@info"
+msgid "Contacts Flathub and the Debian archive to list, install and update applications, only while it is open."
+msgstr "Contacte Flathub et l'archive Debian pour afficher, installer et mettre à jour les applications, seulement pendant son ouverture."
+
+msgctxt "@label"
+msgid "Software updates"
+msgstr "Mises à jour"
+
+msgctxt "@info"
+msgid "On an installed system, security fixes from Debian are looked for once a day and installed without restarting; you can turn this off in Software Update. Nothing else is installed until you choose. A trial session checks for nothing."
+msgstr "Les correctifs de sécurité de Debian sont recherchés une fois par jour et installés sans redémarrage ; vous pouvez le désactiver dans Mise à jour logicielle. Rien d'autre n'est installé tant que vous ne le choisissez pas. Une session d'essai ne vérifie rien."
+
+msgctxt "@label"
+msgid "Web browser"
+msgstr "Navigateur web"
+
+msgctxt "@info"
+msgid "Connects to the sites you visit. Every browser has its own privacy rules; read them in the browser's own settings."
+msgstr "Se connecte aux sites que vous visitez. Chaque navigateur a ses propres règles de confidentialité ; lisez-les dans les réglages du navigateur."
+
+msgctxt "@label"
+msgid "Applications you install"
+msgstr "Applications que vous installez"
+
+msgctxt "@info"
+msgid "Follow their own privacy rules."
+msgstr "Suivent leurs propres règles de confidentialité."
+
+msgctxt "@label"
+msgid "Security updates"
+msgstr "Mises à jour de sécurité"
+
+msgctxt "@info"
+msgid "On from the start. Once a day the computer asks the update servers of Debian and of @DISTRO_NAME@ what is new, and installs the fixes published by Debian. The servers see your IP address. You can turn this off in Software Update."
+msgstr "Activées dès le départ. Une fois par jour, l'ordinateur demande aux serveurs de mise à jour de Debian et de @DISTRO_NAME@ ce qu'il y a de nouveau, et installe les correctifs publiés par Debian. Les serveurs voient votre adresse IP. Vous pouvez les désactiver dans Mise à jour des logiciels."
+
+msgctxt "@label"
+msgid "Coding assistants"
+msgstr "Assistants de programmation"

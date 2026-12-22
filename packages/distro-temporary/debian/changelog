@@ -1,0 +1,5 @@
+@DISTRO_ID@-temporary (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: the Temporary folder, its clean-up and its command.
+
+ -- @DISTRO_MAINTAINER@  Sat, 05 Dec 2026 18:00:00 +0100

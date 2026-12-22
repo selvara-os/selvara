@@ -1,0 +1,13 @@
+# Installed by @DISTRO_ID@-panorama, read before the system's kwinrc
+# because @DISTRO_ID@-panorama.sh puts this folder first in the session's
+# configuration path (ADR-0401). Panorama (ADR-0417 item 1) takes the
+# place of KWin's overview, its shortcut and its gestures: KWin's overview
+# would answer the four-finger swipe up and Meta+W as well (ADR-0478).
+# Switching desktops stays KWin's: three or four fingers left or right
+# move the desktops with the fingers through the slide effect (KWin 6.3.6
+# src/virtualdesktops.cpp, src/plugins/slide), which follows the global
+# animation speed, so it is instant when animations are off.
+[Plugins]
+@DISTRO_ID@_panoramaEnabled=true
+overviewEnabled=false
+slideEnabled=true

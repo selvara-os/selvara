@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Rings notice
+Name[it]=Avviso degli anelli
+Name[fr]=Avis des anneaux
+Name[de]=Hinweis der Ringe
+Name[es]=Aviso de los anillos
+Name[nl]=Melding van de ringen
+Exec=@DISTRO_ID@-rings notice
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

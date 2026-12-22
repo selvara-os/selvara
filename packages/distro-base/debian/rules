@@ -1,0 +1,61 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# Fields whose branding value is empty are left out of os-release.
+execute_after_dh_auto_build:
+	sed -e '/^[A-Z_]*=""$$/d' os-release.in > os-release
+	# The texts of the update screen in the system's language (ADR-0381).
+	set -e; for po in updates/po/*.po; do \
+		lang=$$(basename $$po .po); \
+		install -d build/locale/$$lang/LC_MESSAGES; \
+		msgfmt -c -o build/locale/$$lang/LC_MESSAGES/@DISTRO_ID@-update.mo $$po; \
+	done
+	# The texts of @DISTRO_ID@-nightly (ADR-0441).
+	set -e; for po in updates/nightly-po/*.po; do \
+		lang=$$(basename $$po .po); \
+		install -d build/locale/$$lang/LC_MESSAGES; \
+		msgfmt -c -o build/locale/$$lang/LC_MESSAGES/@DISTRO_ID@-nightly.mo $$po; \
+	done
+
+	# The texts of the "What's new" screen, shown by the Welcome app.
+	set -e; for po in release-notes/po/*.po; do \
+		lang=$$(basename $$po .po); \
+		install -d build/locale/$$lang/LC_MESSAGES; \
+		msgfmt -c -o build/locale/$$lang/LC_MESSAGES/@DISTRO_ID@-release-notes.mo $$po; \
+	done
+
+execute_after_dh_install:
+	cp -r build/locale debian/@DISTRO_ID@-base/usr/share/
+
+# The wall message switch (ADR-0170), the firewall (ADR-0191), the Wi-Fi
+# driver choice (ADR-0208), the graphics driver check (ADR-0310) and the
+# swap file of older installations (ADR-0430), units named after the
+# distribution. The swap file is made at the next boot, never inside dpkg.
+override_dh_installsystemd:
+	dh_installsystemd
+	dh_installsystemd --name=@DISTRO_ID@-no-wall
+	dh_installsystemd --name=@DISTRO_ID@-firewall
+	dh_installsystemd --name=@DISTRO_ID@-wifi-driver
+	dh_installsystemd --name=@DISTRO_ID@-update-cleanup
+	dh_installsystemd --name=@DISTRO_ID@-graphics-boot
+	# Sets the boot menu's pending flag back once the desktop started
+	# (ADR-0570).
+	dh_installsystemd --name=@DISTRO_ID@-boot-ok
+	# Started by graphics-boot only when parts of NVIDIA's driver are
+	# missing (ADR-0209); never inside dpkg.
+	dh_installsystemd --name=@DISTRO_ID@-driver-complete --no-enable --no-start
+	dh_installsystemd --name=@DISTRO_ID@-swapfile --no-start
+	# Rings (ADR-0465): the view for the session, and the unit whose stop
+	# at shutdown goes back to a ring; it is never restarted by an upgrade.
+	dh_installsystemd --name=@DISTRO_ID@-rings-index
+	dh_installsystemd --name=@DISTRO_ID@-rings-restore --no-restart-on-upgrade
+	# Battery care (ADR-0484): sets the chosen charge limit again at boot; the
+	# unit does nothing when no limit was chosen.
+	dh_installsystemd --name=@DISTRO_ID@-battery-care
+	# Reclaim watermarks of a 4 GB machine on larger ones (ADR-0650).
+	dh_installsystemd --name=@DISTRO_ID@-memory-scale
+	# After a wake-up (ADR-0791): started by the system-sleep hook only.
+	dh_installsystemd --name=@DISTRO_ID@-wake-check --no-enable --no-start
+	dh_installsystemd --name=@DISTRO_ID@-wake-rescue --no-enable --no-start

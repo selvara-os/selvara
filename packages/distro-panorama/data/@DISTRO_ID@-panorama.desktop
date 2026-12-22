@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Panorama
+Comment=See every window of the desktop at once, and your desktops
+Comment[it]=Vedi tutte le finestre della scrivania insieme, e le tue scrivanie
+Comment[fr]=Voyez toutes les fenêtres du bureau d'un coup, et vos bureaux
+Comment[de]=Sieh alle Fenster des Schreibtischs auf einmal und deine Schreibtische
+Comment[es]=Mira todas las ventanas del escritorio a la vez, y tus escritorios
+Comment[nl]=Zie alle vensters van het bureaublad tegelijk, en je bureaubladen
+Keywords=windows;desktops;overview;
+Keywords[it]=finestre;scrivanie;panoramica;
+Keywords[fr]=fenêtres;bureaux;vue d'ensemble;
+Keywords[de]=Fenster;Schreibtische;Übersicht;
+Keywords[es]=ventanas;escritorios;vista general;
+Keywords[nl]=vensters;bureaubladen;overzicht;
+Icon=@DISTRO_ID@-panorama
+# Panorama is a KWin effect: this asks KWin's global shortcut "Panorama"
+# (effect/contents/ui/main.qml) to run, through kglobalaccel
+# (org.kde.kglobalaccel.Component.invokeShortcut, KF 6.13). dbus-send
+# comes with dbus-bin, which dbus depends on.
+Exec=dbus-send --session --type=method_call --dest=org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut string:Panorama
+Categories=System;
+StartupNotify=false

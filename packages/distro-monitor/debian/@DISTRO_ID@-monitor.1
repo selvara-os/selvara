@@ -1,0 +1,31 @@
+.TH @DISTRO_ID@-monitor 1 "December 2026" "SelvaraOS" "User Commands"
+.SH NAME
+@DISTRO_ID@-monitor \- view and manage running processes
+.SH SYNOPSIS
+.B @DISTRO_ID@-monitor
+.RI [ options ]
+.SH DESCRIPTION
+.B @DISTRO_ID@-monitor
+shows running applications and background processes, system resource use,
+startup applications, users, and services. It can end a selected process,
+change its priority, and manage startup entries and services when permitted.
+System information is read only while the window is visible.
+.SH OPTIONS
+.TP
+.BI "--page " name
+Open a page by its internal name.
+.TP
+.B --help
+Show command-line help.
+.TP
+.B --version
+Show version information.
+.SH SHORTCUTS
+.TP
+.B Ctrl+Shift+Esc
+Open the Activity Monitor.
+.SH SEE ALSO
+.BR systemd (1),
+.BR ps (1)
+.SH AUTHORS
+SelvaraOS contributors.

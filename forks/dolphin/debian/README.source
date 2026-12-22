@@ -1,0 +1,12 @@
+@DISTRO_ID@-files for Debian
+----------------------------
+
+The source tree holds no upstream code. build/scripts/build-packages.sh
+downloads the release tarball named in debian/upstream-tarball.conf,
+checks its SHA256 and unpacks it into upstream/. debian/rules applies the
+quilt series in debian/patches/ there (Debian's patches of dolphin first,
+then the @DISTRO_NAME@ ones, distro-*.patch) before configuring.
+
+To work on a patch, unpack the tarball, point QUILT_PATCHES at
+debian/patches and use quilt push, quilt refresh; ../REBASE.md has the
+steps for a new upstream release.

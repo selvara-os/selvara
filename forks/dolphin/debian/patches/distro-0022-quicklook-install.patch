@@ -1,0 +1,112 @@
+Description: When Quick Look is missing, Space shows one small message with an
+ Install button instead of a banner that sends the user to the Store: the
+ button installs the package in place with a progress dialog and then shows
+ the file that was selected. Files also depends on Quick Look, so on an
+ installed system the note is only a safety net.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-22
+---
+--- a/src/dolphinmainwindow.cpp
++++ b/src/dolphinmainwindow.cpp
+@@ -93,6 +93,7 @@
+ #include <QPainter>
+ #include <QPointer>
+ #include <QProcess>
++#include <QProgressDialog>
+ #include <QPushButton>
+ #include <QShowEvent>
+ #include <QStandardPaths>
+@@ -1347,7 +1348,15 @@
+         return;
+     }
+     if (QStandardPaths::findExecutable(QStringLiteral("@DISTRO_ID@-quicklook")).isEmpty()) {
+-        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look is not installed. You can add it from the Store."), KMessageWidget::Information);
++        // One small note, only when the space bar asked for it, with the
++        // install in place: no banner over every folder and no other app.
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look is not here yet. Install it to look at files without opening them."), KMessageWidget::Information);
++        const auto widgets = m_activeViewContainer->findChildren<KMessageWidget *>();
++        if (!widgets.isEmpty()) {
++            auto *install = new QAction(i18nd("@DISTRO_ID@-files", "Install"), widgets.last());
++            connect(install, &QAction::triggered, this, &DolphinMainWindow::installQuickLook);
++            widgets.last()->addAction(install);
++        }
+         return;
+     }
+ 
+@@ -1391,6 +1400,62 @@
+     m_quickLook->write(order);
+     m_quickLook->closeWriteChannel();
+ }
++
++void DolphinMainWindow::installQuickLook()
++{
++    auto *progress = new QProgressDialog(i18nd("@DISTRO_ID@-files", "Installing Quick Look…"),
++                                         i18nc("@action:button", "Cancel"), 0, 100, this);
++    progress->setWindowTitle(i18nc("@title:window", "Install Quick Look"));
++    progress->setWindowModality(Qt::WindowModal);
++    progress->setMinimumDuration(0);
++    progress->setAutoClose(false);
++    progress->setAutoReset(false);
++    auto *process = new QProcess(this);
++    // apt is what our own update path uses; pkexec asks for the password the
++    // usual way, and nothing is downloaded until the user agreed.
++    process->setProgram(QStringLiteral("pkexec"));
++    process->setArguments({QStringLiteral("apt-get"), QStringLiteral("-y"),
++                           QStringLiteral("-o"), QStringLiteral("Dpkg::Progress-Fancy=0"),
++                           QStringLiteral("-o"), QStringLiteral("APT::Color=0"),
++                           QStringLiteral("install"), QStringLiteral("@DISTRO_ID@-quicklook")});
++    connect(process, &QProcess::readyReadStandardOutput, this, [progress, process]() {
++        const QString text = QString::fromLocal8Bit(process->readAllStandardOutput());
++        if (text.contains(u"Setting up")) {
++            progress->setValue(85);
++        } else if (text.contains(u"Unpacking")) {
++            progress->setValue(55);
++        } else if (text.contains(u"Get:")) {
++            progress->setValue(qMax(progress->value(), 20));
++        } else if (text.contains(u"Processing triggers")) {
++            progress->setValue(95);
++        }
++    });
++    connect(progress, &QProgressDialog::canceled, process, &QProcess::kill);
++    connect(process, &QProcess::finished, this, [this, progress, process](int code, QProcess::ExitStatus status) {
++        process->deleteLater();
++        progress->close();
++        progress->deleteLater();
++        if (status == QProcess::NormalExit && code == 0) {
++            m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look is installed."), KMessageWidget::Positive);
++            previewSelectedFile();
++        } else {
++            m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look was not installed. Your computer was not changed. Check the connection and try again."),
++                                               KMessageWidget::Error);
++        }
++    });
++    connect(process, &QProcess::errorOccurred, this, [this, progress, process](QProcess::ProcessError error) {
++        if (error != QProcess::FailedToStart) {
++            return;
++        }
++        process->deleteLater();
++        progress->close();
++        progress->deleteLater();
++        m_activeViewContainer->showMessage(i18nd("@DISTRO_ID@-files", "Quick Look could not be installed here. Your computer was not changed."), KMessageWidget::Error);
++    });
++    progress->show();
++    process->start();
++}
++
+ 
+ void DolphinMainWindow::compressSelectedItemsToZip()
+ {
+--- a/src/dolphinmainwindow.h
++++ b/src/dolphinmainwindow.h
+@@ -402,6 +402,10 @@
+      */
+     void previewSelectedFile();
+ 
++    /** Installs Quick Look in place and then shows the selected file
++     * (the button of the note the space bar shows when it is missing). */
++    void installQuickLook();
++
+     void showFilterBar();
+     void toggleFilterBar();
+ 

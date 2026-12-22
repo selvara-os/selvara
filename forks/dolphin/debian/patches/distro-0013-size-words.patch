@@ -1,0 +1,115 @@
+Description: Show sizes as bytes, KB, MB and GB (units of 1024 bytes) instead of B,
+ KiB and MiB.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-11-15
+---
+--- a/src/kitemviews/kfileitemlistwidget.cpp
++++ b/src/kitemviews/kfileitemlistwidget.cpp
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "kfileitemlistwidget.h"
++#include "../sizeformat.h"
+ #include "kfileitemlistview.h"
+ #include "kfileitemmodel.h"
+ #include "kitemlistview.h"
+@@ -77,12 +78,12 @@ QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const QHa
+                 } else {
+                     // if we have directory size available
+                     const KIO::filesize_t size = roleValue.value<KIO::filesize_t>();
+-                    text = formatter.formatByteSize(size);
++                    text = SelvaraFiles::formatSize(size, local);
+                 }
+             }
+         } else {
+             const KIO::filesize_t size = roleValue.value<KIO::filesize_t>();
+-            text = formatter.formatByteSize(size);
++            text = SelvaraFiles::formatSize(size, local);
+         }
+     } else if (role == "modificationtime" || role == "creationtime" || role == "accesstime") {
+         bool ok;
+--- /dev/null
++++ b/src/sizeformat.h
+@@ -0,0 +1,32 @@
++/*
++ * SPDX-FileCopyrightText: 2026 Davide
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef SELVARA_SIZEFORMAT_H
++#define SELVARA_SIZEFORMAT_H
++
++#include <KFormat>
++#include <KLocalizedString>
++
++#include <QLocale>
++#include <QString>
++
++namespace SelvaraFiles
++{
++/**
++ * A size in the words people use: "219 bytes", "1.5 KB", "10.2 MB", "3.1 GB"
++ * (units of 1024 bytes, like the memory in Settings > About), where KFormat
++ * and KIO::convertSize would say "219 B" and "10.2 MiB".
++ */
++inline QString formatSize(quint64 size, const QLocale &locale = QLocale())
++{
++    if (size < 1024) {
++        return i18ndp("@DISTRO_ID@-files", "%1 byte", "%1 bytes", size);
++    }
++    return KFormat(locale).formatByteSize(size, 1, KFormat::JEDECBinaryDialect);
++}
++}
++
++#endif
+--- a/src/statusbar/statusbarspaceinfo.cpp
++++ b/src/statusbar/statusbarspaceinfo.cpp
+@@ -9,6 +9,7 @@
+ #include "config-dolphin.h"
+ #include "dolphinpackageinstaller.h"
+ #include "global.h"
++#include "../sizeformat.h"
+ #include "spaceinfoobserver.h"
+ 
+ #include <KCapacityBar>
+@@ -240,12 +241,12 @@ void StatusBarSpaceInfo::slotValuesChanged()
+     const quint64 used = size - available;
+     const int percentUsed = qRound(100.0 * qreal(used) / qreal(size));
+ 
+-    m_textInfoButton->setText(i18nc("@info:status Free disk space", "%1 free", KIO::convertSize(available)));
+-    setToolTip(i18nc("tooltip:status Free disk space", "%1 free out of %2 (%3% used)", KIO::convertSize(available), KIO::convertSize(size), percentUsed));
++    m_textInfoButton->setText(i18nc("@info:status Free disk space", "%1 free", SelvaraFiles::formatSize(available)));
++    setToolTip(i18nc("tooltip:status Free disk space", "%1 free out of %2 (%3% used)", SelvaraFiles::formatSize(available), SelvaraFiles::formatSize(size), percentUsed));
+     m_textInfoButton->setToolTip(i18nc("@info:tooltip for the free disk space button",
+                                        "%1 free out of %2 (%3% used)\nPress to manage disk space usage.",
+-                                       KIO::convertSize(available),
+-                                       KIO::convertSize(size),
++                                       SelvaraFiles::formatSize(available),
++                                       SelvaraFiles::formatSize(size),
+                                        percentUsed));
+     setUpdatesEnabled(false);
+     m_capacityBar->setValue(percentUsed);
+--- a/src/views/dolphinview.cpp
++++ b/src/views/dolphinview.cpp
+@@ -7,6 +7,7 @@
+ 
+ #include "dolphinview.h"
+ 
++#include "../sizeformat.h"
+ #include "dolphin_detailsmodesettings.h"
+ #include "dolphin_generalsettings.h"
+ #include "dolphinitemlistview.h"
+@@ -672,9 +673,9 @@ void DolphinView::emitStatusBarText(const int folderCount, const int fileCount,
+     }
+ 
+     if (fileCount > 0 && folderCount > 0) {
+-        summary = i18nc("@info:status folders, files (size)", "%1, %2 (%3)", foldersText, filesText, KFormat().formatByteSize(totalFileSize));
++        summary = i18nc("@info:status folders, files (size)", "%1, %2 (%3)", foldersText, filesText, SelvaraFiles::formatSize(totalFileSize));
+     } else if (fileCount > 0) {
+-        summary = i18nc("@info:status files (size)", "%1 (%2)", filesText, KFormat().formatByteSize(totalFileSize));
++        summary = i18nc("@info:status files (size)", "%1 (%2)", filesText, SelvaraFiles::formatSize(totalFileSize));
+     } else if (folderCount > 0) {
+         summary = foldersText;
+     } else {

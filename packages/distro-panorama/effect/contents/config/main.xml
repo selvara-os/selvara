@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+    SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<!-- Read by KWin from kwinrc [Effect-@DISTRO_ID@_panorama]. -->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+    <kcfgfile name=""/>
+    <group name="">
+        <!-- The hot corner, a KWin ElectricBorder value (src/effect/globals.h):
+             7 is the top left corner, the default (Nightly 2, F4); 9 is none.
+             Settings > Dock writes it with the corner of KWin's overview. -->
+        <entry name="BorderActivate" type="Int">
+            <default>7</default>
+        </entry>
+    </group>
+</kcfg>

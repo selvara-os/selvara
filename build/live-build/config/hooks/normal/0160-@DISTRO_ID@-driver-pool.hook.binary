@@ -1,0 +1,35 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The package pool of the live medium (ADR-0182) with NVIDIA's 470 driver
+# for Kepler cards (ADR-0310). live-build indexes the pool before the
+# 470 packages are copied in from config/includes.binary, so the index and
+# the Release file are made again here, as binary_package-lists makes
+# them, over every component. The installer reads them as an APT source
+# (sources-media). Runs in binary/.
+set -e
+
+suite=@DEBIAN_SUITE@
+[ -d pool ] || exit 0
+[ -d pool/non-free/n/nvidia-graphics-drivers-tesla-470 ] || exit 0
+arch="$(find "dists/${suite}/main" -maxdepth 1 -name 'binary-*' | head -n1 | sed 's#.*/binary-##')"
+
+components=""
+for section in pool/*; do
+    component="$(basename "${section}")"
+    components="${components} ${component}"
+    mkdir -p "dists/${suite}/${component}/binary-${arch}"
+    apt-ftparchive packages "pool/${component}" > "dists/${suite}/${component}/binary-${arch}/Packages"
+    gzip -9 -n -c "dists/${suite}/${component}/binary-${arch}/Packages" > "dists/${suite}/${component}/binary-${arch}/Packages.gz"
+done
+rm -f "dists/${suite}/Release"
+apt-ftparchive \
+    -o APT::FTPArchive::Release::Origin="Debian" \
+    -o APT::FTPArchive::Release::Label="Debian" \
+    -o APT::FTPArchive::Release::Suite="${suite}" \
+    -o APT::FTPArchive::Release::Codename="${suite}" \
+    -o APT::FTPArchive::Release::Architectures="${arch}" \
+    -o APT::FTPArchive::Release::Components="${components# }" \
+    release "dists/${suite}" > "dists/${suite}/Release.new"
+mv "dists/${suite}/Release.new" "dists/${suite}/Release"
+echo "driver pool: $(find pool/non-free/n/nvidia-graphics-drivers-tesla-470 -name '*.deb' | wc -l) NVIDIA 470 packages, components${components}"

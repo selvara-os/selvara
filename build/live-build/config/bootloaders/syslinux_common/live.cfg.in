@@ -1,0 +1,55 @@
+label try
+	menu label ^Try @DISTRO_PRETTY_NAME@
+	menu default
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@
+
+label install
+	menu label ^Install @DISTRO_PRETTY_NAME@
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ @DISTRO_ID@.install
+
+label safe-graphics
+	menu label Try with ^safe graphics
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ nomodeset
+
+menu begin language
+	menu label ^Language
+	label lang-us
+		menu label English
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=en_US.UTF-8 keyboard-layouts=us
+	label lang-it
+		menu label Italiano
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=it_IT.UTF-8 keyboard-layouts=it
+	label lang-fr
+		menu label Francais
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=fr_FR.UTF-8 keyboard-layouts=fr
+	label lang-de
+		menu label Deutsch
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=de_DE.UTF-8 keyboard-layouts=de
+	label lang-es
+		menu label Espanol
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=es_ES.UTF-8 keyboard-layouts=es
+	label lang-nl
+		menu label Nederlands
+		linux @LINUX@
+		initrd @INITRD@
+		append @APPEND_LIVE@ locales=nl_NL.UTF-8 keyboard-layouts=nl
+	label back
+		menu label Back
+		menu exit
+menu end

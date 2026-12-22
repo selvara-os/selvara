@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+cmake_minimum_required(VERSION 3.25)
+project(@DISTRO_ID@-settings LANGUAGES CXX)
+
+# Debian trixie: ECM and KF 6.13, Qt 6.8.2.
+find_package(ECM 6.10.0 REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
+
+include(KDEInstallDirs)
+include(KDECMakeSettings)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+include(FeatureSummary)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Gui Network Qml Quick Concurrent Widgets)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(UDEV REQUIRED IMPORTED_TARGET libudev)
+option(BUILD_ASSISTANT "Build deferred Assistant and Search Ask for development" OFF)
+find_package(KF6 6.10.0 REQUIRED COMPONENTS Config CoreAddons DBusAddons I18n KCMUtils KIO Service WindowSystem)
+if(BUILD_ASSISTANT)
+    find_package(KF6 6.10.0 REQUIRED COMPONENTS Wallet)
+endif()
+find_package(packagekitqt6 1.1 REQUIRED)
+
+add_subdirectory(about)
+add_subdirectory(wallpaper)
+add_subdirectory(personalisation)
+add_subdirectory(notifications)
+add_subdirectory(appearance)
+add_subdirectory(shortcuts)
+add_subdirectory(privacy)
+add_subdirectory(clipboard)
+add_subdirectory(cursors)
+add_subdirectory(general)
+if(BUILD_ASSISTANT)
+    add_subdirectory(ask)
+endif()
+add_subdirectory(taskbar)
+add_subdirectory(accessibility)
+add_subdirectory(trackpad)
+add_subdirectory(drivers)
+add_subdirectory(battery)
+add_subdirectory(storage)
+add_subdirectory(users)
+add_subdirectory(graphics)
+add_subdirectory(displays)
+add_subdirectory(x11)
+add_subdirectory(updates)
+add_subdirectory(app)
+
+ki18n_install(po)

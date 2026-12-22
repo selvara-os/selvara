@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Last hook of the image: nothing that only the build needed stays in it
+# (ADR-0701). The package indexes stay: the drivers offer and the update
+# check read them, and the installer refreshes them anyway.
+set -eu
+
+apt-get clean
+rm -f /var/cache/apt/pkgcache.bin /var/cache/apt/srcpkgcache.bin
+rm -rf /var/cache/debconf/*-old /var/lib/apt/lists/partial /tmp/* /var/tmp/*
+rm -f /var/log/apt/* /var/log/dpkg.log /var/log/alternatives.log /var/log/bootstrap.log

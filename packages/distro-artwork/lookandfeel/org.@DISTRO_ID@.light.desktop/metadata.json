@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "@DISTRO_NAME@"
+            }
+        ],
+        "Description": "The @DISTRO_NAME@ light theme",
+        "Description[it]": "Il tema chiaro di @DISTRO_NAME@",
+        "Id": "org.@DISTRO_ID@.light.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "@DISTRO_NAME@ Light",
+        "Name[it]": "@DISTRO_NAME@ chiaro",
+        "Website": "@DISTRO_HOME_URL@"
+    }
+}

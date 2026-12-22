@@ -1,0 +1,212 @@
+Description: Wayland greeter with the X11 greeter as its fallback
+ With DisplayServer=wayland the greeter runs on its own compositor.
+ Two cases still need the X11 greeter (the X server started as root):
+ .
+ 1. The remembered session (state.conf [Last] Session) is an X11 session.
+    In this system that is only the emergency session the system itself
+    chooses when Wayland cannot run (it is never offered on the login
+    screen). The X11 session then runs on the greeter's X server, as it
+    did before the move to a Wayland greeter, instead of on an X server
+    started by the user.
+ 2. The Wayland greeter failed. Upstream, a compositor or greeter that ends
+    by itself makes sddm-helper-start-wayland exit with success, which
+    leaves a black screen with no greeter, and a compositor that never
+    offers its socket ends with HELPER_SESSION_ERROR, which restarts the
+    same Wayland greeter in a loop. Both now end with
+    HELPER_DISPLAYSERVER_ERROR unless the helper is stopping, and the
+    daemon falls back to the X11 greeter (upstream fell back to x11-user)
+    and keeps it until it restarts.
+Author: Davide <selvara-os@users.noreply.github.com>
+Forwarded: no
+Last-Update: 2026-11-16
+---
+diff --color -ruN a/src/daemon/Display.cpp b/src/daemon/Display.cpp
+--- a/src/daemon/Display.cpp
++++ b/src/daemon/Display.cpp
+@@ -32,6 +32,7 @@
+ #include "Utils.h"
+ 
+ #include <QDebug>
++#include <QDir>
+ #include <QFile>
+ #include <QTimer>
+ #include <QLocalSocket>
+@@ -87,6 +88,47 @@
+         return VirtualTerminal::setUpNewVt();
+     }
+ 
++    // Set once a Wayland greeter failed: the X11 greeter is used until the
++    // daemon restarts (normally the next boot).
++    static bool s_waylandGreeterFailed = false;
++
++    void Display::setWaylandGreeterFailed()
++    {
++        s_waylandGreeterFailed = true;
++    }
++
++    // True when NAME, a session file name or path as kept in state.conf,
++    // is a session of one of DIRPATHS (the same rules as findSessionEntry).
++    static bool sessionEntryExists(const QStringList &dirPaths, const QString &name)
++    {
++        const QFileInfo fileInfo(name);
++        QString fileName = name;
++        const QString extension = QStringLiteral(".desktop");
++        if (!fileName.endsWith(extension))
++            fileName += extension;
++        for (const auto &path : dirPaths) {
++            QDir dir = path;
++            if (fileInfo.isAbsolute() && fileInfo.absolutePath() != dir.absolutePath())
++                continue;
++            if (dir.exists(fileName))
++                return true;
++        }
++        return false;
++    }
++
++    // The remembered session is an X11 session (in this system only the
++    // emergency session, chosen by the system, never offered on the login
++    // screen): its X server is the greeter's.
++    static bool lastSessionIsX11()
++    {
++        stateConfig.load();
++        const QString last = stateConfig.Last.Session.get();
++        if (last.isEmpty())
++            return false;
++        return !sessionEntryExists(mainConfig.Wayland.SessionDir.get(), last)
++            && sessionEntryExists(mainConfig.X11.SessionDir.get(), last);
++    }
++
+     Display::DisplayServerType Display::defaultDisplayServerType()
+     {
+         const QString &displayServerType = mainConfig.DisplayServer.get().toLower();
+@@ -95,6 +137,13 @@
+             ret = X11UserDisplayServerType;
+         } else if (displayServerType == QStringLiteral("wayland")) {
+             ret = WaylandDisplayServerType;
++            if (s_waylandGreeterFailed) {
++                qWarning("The Wayland greeter failed earlier: using the X11 greeter");
++                ret = X11DisplayServerType;
++            } else if (lastSessionIsX11()) {
++                qInfo("The session to start is an X11 session: using the X11 greeter");
++                ret = X11DisplayServerType;
++            }
+         } else {
+             if (displayServerType != QLatin1String("x11")) {
+                 qWarning("\"%s\" is an invalid value for General.DisplayServer: fall back to \"x11\"",
+diff --color -ruN a/src/daemon/Display.h b/src/daemon/Display.h
+--- a/src/daemon/Display.h
++++ b/src/daemon/Display.h
+@@ -50,6 +50,8 @@
+         Q_ENUM(DisplayServerType)
+ 
+         static DisplayServerType defaultDisplayServerType();
++        // A Wayland greeter failed: defaultDisplayServerType() gives X11 from now on.
++        static void setWaylandGreeterFailed();
+         explicit Display(Seat *parent, DisplayServerType serverType);
+         ~Display();
+ 
+diff --color -ruN a/src/daemon/Seat.cpp b/src/daemon/Seat.cpp
+--- a/src/daemon/Seat.cpp
++++ b/src/daemon/Seat.cpp
+@@ -58,10 +58,18 @@
+         connect(display, &Display::displayServerFailed, this, [this, display] {
+             removeDisplay(display);
+ 
+-            // If we failed to create a display with wayland or rootful x11, try with
++            // A Wayland greeter that failed (its compositor did not start,
++            // stopped or crashed, or the greeter crashed) is replaced by the
++            // X11 greeter with the X server started as root, which works
++            // wherever X11 does; the X11 greeter stays until the next boot.
++            if (display->displayServerType() == Display::WaylandDisplayServerType) {
++                qWarning() << "Failed to launch the Wayland greeter, falling back to DisplayServer=x11";
++                Display::setWaylandGreeterFailed();
++                createDisplay(Display::X11DisplayServerType);
++            // If we failed to create a display with rootful x11, try with
+             // x11-user. There's a chance it might work. It's a handy fallback
+             // since the alternative is a black screen
+-            if (display->displayServerType() != Display::X11UserDisplayServerType) {
++            } else if (display->displayServerType() != Display::X11UserDisplayServerType) {
+                 qWarning() << "Failed to launch the display server, falling back to DisplayServer=x11-user";
+                 createDisplay(Display::X11UserDisplayServerType);
+             } else if (m_displays.isEmpty()) {
+diff --color -ruN a/src/helper/HelperStartWayland.cpp b/src/helper/HelperStartWayland.cpp
+--- a/src/helper/HelperStartWayland.cpp
++++ b/src/helper/HelperStartWayland.cpp
+@@ -58,9 +58,11 @@
+         qDebug("quitting helper-start-wayland");
+         helper.stop();
+     });
++    // The compositor never offered its socket: a display server failure,
++    // so the daemon falls back to the X11 greeter instead of retrying.
+     QObject::connect(&helper, &WaylandHelper::failed, &app, [&app] {
+         QTextStream(stderr) << "Failed to start wayland session" << Qt::endl;
+-        app.exit(Auth::HELPER_SESSION_ERROR);
++        app.exit(Auth::HELPER_DISPLAYSERVER_ERROR);
+     });
+ 
+     if (!helper.startCompositor(app.arguments()[1])) {
+diff --color -ruN a/src/helper/waylandhelper.cpp b/src/helper/waylandhelper.cpp
+--- a/src/helper/waylandhelper.cpp
++++ b/src/helper/waylandhelper.cpp
+@@ -21,6 +21,7 @@
+ #include <QFile>
+ #include <QStandardPaths>
+ 
++#include "Auth.h"
+ #include "Configuration.h"
+ 
+ #include "waylandhelper.h"
+@@ -61,6 +62,7 @@
+ 
+ void WaylandHelper::stop()
+ {
++    m_stopping = true;
+     m_watcher->stop();
+     stopProcess(m_greeterProcess);
+     stopProcess(m_serverProcess);
+@@ -79,9 +81,14 @@
+     });
+     qDebug() << "Starting Wayland process" << cmd << m_environment.value(QStringLiteral("USER"));
+     connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+-            process, [](int exitCode, QProcess::ExitStatus exitStatus) {
++            process, [this](int exitCode, QProcess::ExitStatus exitStatus) {
+         qDebug() << "wayland compositor finished" << exitCode << exitStatus;
+-        if (exitCode != 0 || exitStatus != QProcess::NormalExit)
++        // A compositor that ends by itself while the greeter should be on
++        // screen leaves a black screen: the daemon falls back to the X11
++        // greeter on this exit status.
++        if (!m_stopping && (exitCode != 0 || exitStatus != QProcess::NormalExit))
++            QCoreApplication::exit(Auth::HELPER_DISPLAYSERVER_ERROR);
++        else if (exitCode != 0 || exitStatus != QProcess::NormalExit)
+             QCoreApplication::instance()->quit();
+     });
+ 
+@@ -116,9 +123,14 @@
+         qInfo() << m_greeterProcess->readAllStandardOutput();
+     });
+     connect(m_greeterProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+-            m_greeterProcess, [](int exitCode, QProcess::ExitStatus exitStatus) {
++            m_greeterProcess, [this](int exitCode, QProcess::ExitStatus exitStatus) {
+         qDebug() << "wayland greeter finished" << exitCode << exitStatus;
+-        QCoreApplication::instance()->quit();
++        // A greeter that crashed on its own (for example without a working
++        // graphics driver for Wayland): the X11 greeter instead.
++        if (!m_stopping && (exitCode != 0 || exitStatus != QProcess::NormalExit))
++            QCoreApplication::exit(Auth::HELPER_DISPLAYSERVER_ERROR);
++        else
++            QCoreApplication::instance()->quit();
+     });
+     if (m_watcher->status() == WaylandSocketWatcher::Started) {
+         m_environment.insert(QStringLiteral("WAYLAND_DISPLAY"), m_watcher->socketName());
+diff --color -ruN a/src/helper/waylandhelper.h b/src/helper/waylandhelper.h
+--- a/src/helper/waylandhelper.h
++++ b/src/helper/waylandhelper.h
+@@ -43,6 +43,8 @@
+     QProcess *m_serverProcess = nullptr;
+     QProcess *m_greeterProcess = nullptr;
+     WaylandSocketWatcher * const m_watcher;
++    // Set by stop(): processes that end from then on are not failures.
++    bool m_stopping = false;
+ 
+     bool startProcess(const QString &cmd, QProcess **p = nullptr);
+ };

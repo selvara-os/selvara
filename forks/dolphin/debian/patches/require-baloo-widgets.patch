@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -132,7 +132,7 @@
+ find_package(KF6BalooWidgets ${BALOO_WIDGETS_VERSION})
+ set_package_properties(KF6BalooWidgets PROPERTIES DESCRIPTION "Baloos Widgets"
+                        URL "https://www.kde.org"
+-                       TYPE OPTIONAL
++                       TYPE REQUIRED
+                       )
+ 
+ if (KF6Baloo_FOUND AND KF6BalooWidgets_FOUND)

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Name[it]=Calcolatrice
+GenericName=Calculator
+GenericName[it]=Calcolatrice
+Comment=Calculate with scientific and programmer tools
+Comment[it]=Fai calcoli con strumenti scientifici e di programmazione
+Exec=@DISTRO_ID@-calculator
+Icon=@DISTRO_ID@-calculator
+Categories=Qt;KDE;Utility;Calculator;
+Keywords=calculator;math;scientific;programmer;bits;
+Keywords[it]=calcolatrice;matematica;scientifica;programmatore;bit;
+StartupNotify=true
+StartupWMClass=@DISTRO_ID@-calculator

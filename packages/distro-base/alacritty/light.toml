@@ -1,0 +1,34 @@
+# The @DISTRO_NAME@ light terminal colours (docs/beta1-spec.md 6.2): the
+# content background and primary text of the design tokens, and sixteen
+# colours dark enough to read on white (the normal ones at 4.5:1 or more).
+[colors.primary]
+background = "#ffffff"
+foreground = "#1c1c1e"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#1c1c1e"
+
+[colors.selection]
+text = "CellForeground"
+background = "#d1e7df"
+
+[colors.normal]
+black = "#1c1c1e"
+red = "#c4302b"
+green = "#1a7f5a"
+yellow = "#8a6100"
+blue = "#1f5fbf"
+magenta = "#8e3fb8"
+cyan = "#0f7385"
+white = "#6e6e73"
+
+[colors.bright]
+black = "#6e6e73"
+red = "#d9443e"
+green = "#23926a"
+yellow = "#a87700"
+blue = "#2f74d9"
+magenta = "#a452cc"
+cyan = "#178ba0"
+white = "#aeaeb2"

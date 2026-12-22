@@ -1,0 +1,121 @@
+# French translation of kcm_@DISTRO_ID@_clipboard.
+# Machine-translated: to be reviewed by a native speaker.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_clipboard\n"
+"PO-Revision-Date: 2026-11-13 01:52+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "@label"
+msgid "History:"
+msgstr "Historique :"
+
+msgctxt "@info"
+msgid "Pinned items are kept until you remove them."
+msgstr "Les éléments épinglés sont conservés jusqu'à ce que vous les supprimiez."
+
+msgctxt "@option:check"
+msgid "Keep a history of copied text"
+msgstr "Garder un historique du texte copié"
+
+msgctxt "@label:spinbox"
+msgid "Keep up to:"
+msgstr "Conserver jusqu'à :"
+
+msgctxt "@item:valuesuffix"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 élément"
+msgstr[1] "%1 éléments"
+
+msgctxt "@label accessible name"
+msgid "Number of items to keep"
+msgstr "Nombre d'éléments à conserver"
+
+msgctxt "@label:listbox"
+msgid "Forget items after:"
+msgstr "Oublier les éléments après :"
+
+msgctxt "@item:inlistbox"
+msgid "1 day"
+msgstr "1 jour"
+
+msgctxt "@item:inlistbox"
+msgid "1 week"
+msgstr "1 semaine"
+
+msgctxt "@item:inlistbox"
+msgid "1 month"
+msgstr "1 mois"
+
+msgctxt "@item:inlistbox"
+msgid "3 months"
+msgstr "3 mois"
+
+msgctxt "@item:inlistbox"
+msgid "1 year"
+msgstr "1 an"
+
+msgctxt "@action:button"
+msgid "Clear History…"
+msgstr "Effacer l'historique…"
+
+msgctxt "@title:group"
+msgid "Never record"
+msgstr "Ne jamais enregistrer"
+
+msgctxt "@info"
+msgid "Text copied in every application is recorded."
+msgstr "Le texte copié dans toutes les applications est enregistré."
+
+msgctxt "@action:button %1 is an application name"
+msgid "Record %1 again"
+msgstr "Enregistrer à nouveau %1"
+
+msgctxt "@action:button"
+msgid "Add Application…"
+msgstr "Ajouter une application…"
+
+msgctxt "@title:group"
+msgid "Always"
+msgstr "Toujours"
+
+msgctxt "@info"
+msgid "Passwords copied from a password manager are never recorded. The history is stored only on this computer, in a file only you can read, and clearing it removes it from the disk."
+msgstr "Les mots de passe copiés depuis un gestionnaire de mots de passe ne sont jamais enregistrés. L'historique est conservé uniquement sur cet ordinateur, dans un fichier que vous seul pouvez lire, et l'effacer le supprime du disque."
+
+msgctxt "@title:window"
+msgid "Clear Clipboard History?"
+msgstr "Effacer l'historique du presse-papiers ?"
+
+msgctxt "@info"
+msgid "Every item, pinned ones too, is deleted from the disk. This cannot be undone."
+msgstr "Tous les éléments, même épinglés, sont supprimés du disque. Cette action est irréversible."
+
+msgctxt "@action:button"
+msgid "Clear History"
+msgstr "Effacer l'historique"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "@title:window"
+msgid "Never Record Copies From"
+msgstr "Ne jamais enregistrer les copies de"
+
+msgctxt "@label accessible name"
+msgid "Search applications"
+msgstr "Rechercher des applications"
+
+msgctxt "@info accessible name"
+msgid "Applications"
+msgstr "Applications"

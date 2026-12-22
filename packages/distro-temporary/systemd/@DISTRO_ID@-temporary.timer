@@ -1,0 +1,12 @@
+[Unit]
+Description=Look after the Temporary folder
+
+[Timer]
+# Also takes note of what arrived; a run missed while the computer was off
+# happens a minute after the next start.
+OnStartupSec=1min
+OnUnitActiveSec=10min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

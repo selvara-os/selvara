@@ -1,0 +1,83 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# Give System Settings its own category file back.
+if [ "$1" = remove ] || [ "$1" = purge ] || [ "$1" = abort-install ] || [ "$1" = abort-upgrade ]; then
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/systemsettings/categories/settings-workspace.desktop.kde \
+        /usr/share/systemsettings/categories/settings-workspace.desktop
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/applications/org.kde.spectacle.desktop.kde \
+        /usr/share/applications/org.kde.spectacle.desktop
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/applications/kitty.desktop.debian \
+        /usr/share/applications/kitty.desktop
+    # The portal's entry: ours stands over the diverted original. Only if
+    # the diversion is this package's, for this very name, is our entry
+    # removed and the original given back; a file that is not ours, or
+    # without our diversion, is never touched, and the original is never
+    # removed (portal-begin).
+    portal=/usr/share/applications/org.freedesktop.impl.portal.desktop.kde.desktop
+    if [ "$(dpkg-divert --listpackage "${portal}")" = @DISTRO_ID@-desktop ] \
+        && [ "$(dpkg-divert --truename "${portal}")" = "${portal}.kde" ]; then
+        if [ -e "${portal}.kde" ]; then
+            rm -f "${portal}"
+            dpkg-divert --package @DISTRO_ID@-desktop --remove --rename --divert "${portal}.kde" "${portal}"
+        else
+            # The original is not where the diversion put it: nothing to
+            # give back, and our entry stays rather than leave no file.
+            dpkg-divert --package @DISTRO_ID@-desktop --remove --no-rename --divert "${portal}.kde" "${portal}" || true
+        fi
+    fi
+    # (portal-end)
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/plasma-systemmonitor/overview.page.kde \
+        /usr/share/plasma-systemmonitor/overview.page
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/applications/org.kde.plasma-systemmonitor.desktop.kde \
+        /usr/share/applications/org.kde.plasma-systemmonitor.desktop
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop.kde \
+        /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop
+    dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+        --divert /usr/share/dbus-1/services/org.kde.KSplash.service.kde \
+        /usr/share/dbus-1/services/org.kde.KSplash.service
+fi
+
+# An upgrade from a version that diverted sddm's PAM file, stopped before
+# the postinst gave the file back (ADR-0831): on abort-upgrade the old
+# version's file returns; on removal sddm's own file gets its name back.
+if [ "$(dpkg-divert --listpackage /etc/pam.d/sddm)" = @DISTRO_ID@-desktop ]; then
+    if [ "$1" = abort-upgrade ]; then
+        for kept in /etc/pam.d/sddm.dpkg-remove /etc/pam.d/sddm.dpkg-bak; do
+            if [ -e "${kept}" ] && [ ! -e /etc/pam.d/sddm ]; then
+                mv -f "${kept}" /etc/pam.d/sddm
+            fi
+        done
+    elif [ "$1" = remove ] || [ "$1" = purge ] || [ "$1" = abort-install ]; then
+        rm -f /etc/pam.d/sddm.dpkg-remove
+        if [ -e /etc/pam.d/sddm ] && [ -e /etc/pam.d/sddm.sddm ]; then
+            mv -f /etc/pam.d/sddm /etc/pam.d/sddm.dpkg-old
+        fi
+        dpkg-divert --package @DISTRO_ID@-desktop --remove --rename \
+            --divert /etc/pam.d/sddm.sddm \
+            /etc/pam.d/sddm
+    fi
+fi
+
+# The once-only printer discovery default (postinst) is forgotten on purge.
+if [ "$1" = purge ]; then
+    rm -f /var/lib/@DISTRO_ID@/printer-discovery-default
+fi
+
+# The global Flatpak permission of the postinst goes with the package.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    global=/var/lib/flatpak/overrides/global
+    if [ -f "${global}" ]; then
+        sed -i 's|xdg-config/fontconfig:ro;||' "${global}"
+    fi
+fi
+
+exit 0

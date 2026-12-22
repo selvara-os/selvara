@@ -1,0 +1,14 @@
+# Screen recording, provided by the screenshot application of the system.
+# The area is chosen on the screen after the action.
+# Non-English, non-Italian names: machine-translated, to be reviewed.
+[Action]
+Name=Screen Recording
+Name[it]=Registrazione schermo
+Name[fr]=Enregistrement d'écran
+Name[de]=Bildschirmaufnahme
+Name[es]=Grabación de pantalla
+Name[nl]=Schermopname
+Icon=@DISTRO_ID@-record-symbolic
+Feature=screenshot
+Order=50
+Exec=spectacle -R region

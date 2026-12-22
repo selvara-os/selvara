@@ -1,0 +1,43 @@
+# Which kernel a driver needs (ADR-0940). Read by kernel-policy and kernel-guard.
+#
+# dkms PACKAGE VERSION RESULT
+#   A package that builds a kernel module (DKMS), by version (shell pattern;
+#   the first matching row wins), and whether the module builds for the
+#   newer kernel, Debian's from trixie-backports (checked on linux 7.3.4+deb13
+#   in the build container, 11 December 2026; "ok" means the build for it and
+#   for 6.12 both finished). "no" keeps the computer on kernel 6.12; a package
+#   or version that has no row counts as "no" until it is added here, so a
+#   new driver never meets the newer kernel unchecked.
+# family KIND NEEDS
+#   What a kind of driver-install needs while it is being installed: "6.12"
+#   (the computer is held on 6.12 first and the newer kernel's headers are
+#   removed, so no module is built for it) or "any".
+#
+# Broadcom Wi-Fi (broadcom-sta-dkms): trixie and its backports do not build.
+dkms broadcom-sta-dkms 6.30.223.271-26 no
+dkms broadcom-sta-dkms 6.30.223.271-30~bpo13+1 no
+dkms broadcom-sta-dkms 6.30.223.271-33 ok
+# NVIDIA 550, Debian's (nvidia-kernel-dkms): trixie and its backports do not
+# build; unstable's -6 does and is not shipped.
+dkms nvidia-kernel-dkms 550.163.01-2 no
+dkms nvidia-kernel-dkms 550.163.01-4~bpo13+1 no
+dkms nvidia-kernel-dkms 550.163.01-6 ok
+# NVIDIA 580 (their Debian 12 repository), 590 to 620 (their Debian 13
+# repository), one row per branch: a new build of a branch keeps building, a
+# new branch is checked first.
+dkms nvidia-kernel-dkms 580.* ok
+dkms nvidia-kernel-open-dkms 580.* ok
+dkms nvidia-kernel-open-dkms 590.* ok
+dkms nvidia-kernel-open-dkms 595.* ok
+dkms nvidia-kernel-open-dkms 610.* ok
+dkms nvidia-kernel-open-dkms 615.* ok
+dkms nvidia-kernel-open-dkms 620.* ok
+# NVIDIA 470 for Kepler (Debian unstable's -11, the package of the medium and
+# the repository, ADR-0258).
+dkms nvidia-tesla-470-kernel-dkms 470.256.02-11 ok
+#
+family nvidia 6.12
+family nvidia-newer any
+family nvidia-595 any
+family nvidia-470 any
+family wl 6.12

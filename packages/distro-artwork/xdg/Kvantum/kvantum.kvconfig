@@ -1,0 +1,5 @@
+# Installed by @DISTRO_ID@-artwork: the widget style of Qt applications is
+# the @DISTRO_NAME@ theme, dark by default; Settings > Appearance switches it
+# with light and dark (ADR-0350).
+[General]
+theme=@DISTRO_NAME@-dark

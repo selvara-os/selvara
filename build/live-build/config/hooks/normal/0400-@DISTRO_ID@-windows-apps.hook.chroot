@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Davide
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Windows apps (ADR-0351): many Windows programs and installers are 32-bit,
+# and Debian's Wine 10 runs them only with its i386 part (wine32), which
+# needs the i386 architecture. The rest of the system stays amd64; only
+# Wine's 32-bit libraries come in. Other architectures have no Wine.
+set -eu
+
+[ "$(dpkg --print-architecture)" = amd64 ] || exit 0
+dpkg --add-architecture i386
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends wine32:i386
+apt-get clean
+# The image's size with Wine is in the build log: what wine32 added.
+du -sh /usr/lib/i386-linux-gnu /usr/lib/x86_64-linux-gnu/wine 2>/dev/null || true

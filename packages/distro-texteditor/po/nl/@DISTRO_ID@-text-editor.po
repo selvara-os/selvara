@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: @DISTRO_ID@-text-editor\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Review: machine-translated, to be reviewed\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgctxt "@info:whatsthis"
+msgid "Markdown preview"
+msgstr "Markdown-voorbeeld"
+
+msgctxt "@title:tab a new document"
+msgid "Untitled"
+msgstr "Naamloos"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Bestand"
+
+msgctxt "@action:inmenu"
+msgid "New Tab"
+msgstr "Nieuw tabblad"
+
+msgctxt "@action:inmenu"
+msgid "Open…"
+msgstr "Openen…"
+
+msgctxt "@action:inmenu"
+msgid "Save Now"
+msgstr "Nu bewaren"
+
+msgctxt "@action:inmenu"
+msgid "Save As…"
+msgstr "Bewaren als…"
+
+msgctxt "@action:inmenu"
+msgid "Earlier Versions…"
+msgstr "Eerdere versies…"
+
+msgctxt "@action:inmenu"
+msgid "Close Tab"
+msgstr "Tabblad sluiten"
+
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr "Stoppen"
+
+msgctxt "@title:menu"
+msgid "Edit"
+msgstr "Bewerken"
+
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Opnieuw"
+
+msgctxt "@action:inmenu"
+msgid "Find…"
+msgstr "Zoeken…"
+
+msgctxt "@action:inmenu"
+msgid "Find and Replace…"
+msgstr "Zoeken en vervangen…"
+
+msgctxt "@title:menu"
+msgid "View"
+msgstr "Weergave"
+
+msgctxt "@action:inmenu"
+msgid "Line Numbers"
+msgstr "Regelnummers"
+
+msgctxt "@action:inmenu"
+msgid "Wrap Long Lines"
+msgstr "Lange regels afbreken"
+
+msgctxt "@action:inmenu"
+msgid "Markdown Preview"
+msgstr "Markdown-voorbeeld"
+
+msgctxt "@action:inmenu"
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "@title:window"
+msgid "Save As"
+msgstr "Bewaren als"
+
+msgctxt "@title:window"
+msgid "Earlier Versions"
+msgstr "Eerdere versies"
+
+msgctxt "@info"
+msgid "Every time the document is saved, the version before is kept. Choose one to go back to it; the current text becomes a version too."
+msgstr "Telkens als het document wordt bewaard, blijft de vorige versie bewaard. Kies er een om ernaar terug te gaan; de huidige tekst wordt ook een versie."
+
+msgctxt "@info"
+msgid "No earlier versions yet."
+msgstr "Nog geen eerdere versies."
+
+msgctxt "@action:button"
+msgid "Go Back to This Version"
+msgstr "Terug naar deze versie"
+
+msgctxt "@title:window"
+msgid "Text Editor Settings"
+msgstr "Instellingen van de Teksteditor"
+
+msgctxt "@label:spinbox"
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+msgctxt "@label:spinbox"
+msgid "Text size:"
+msgstr "Tekstgrootte:"
+
+msgctxt "@title the app's full name"
+msgid "@DISTRO_BRAND@ Text Editor"
+msgstr "@DISTRO_BRAND@ Teksteditor"
+
+msgctxt "@info"
+msgid "Plain text and code, saved as you type"
+msgstr "Tekst en code, bewaard terwijl je typt"
+
+msgctxt "@info:shell"
+msgid "Files to open"
+msgstr "Te openen bestanden"
+
+msgctxt "@info:status typing replaces the text after the cursor"
+msgid "Typing over text"
+msgstr "Tekst overschrijven"
+
+msgctxt "@info:tooltip"
+msgid "Typing replaces the letters after the cursor. Press Insert to go back to normal typing."
+msgstr "Wat je typt vervangt de letters na de cursor. Druk op Invoegen om weer gewoon te typen."
+
+msgctxt "@info:status where the cursor is"
+msgid "Line %1, Column %2"
+msgstr "Regel %1, kolom %2"
+
+msgctxt "@info:status kind of document"
+msgid "Plain text"
+msgstr "Platte tekst"

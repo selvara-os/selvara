@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# After a wake-up (ADR-0791): checks that the desktop came back, in its own
+# service so that it runs once the sessions are thawed (systemd thaws them
+# after the hooks in this folder).
+# systemd runs this with "pre" or "post" and "suspend", "hibernate" or similar.
+[ "$1" = post ] || exit 0
+exec systemctl start --no-block @DISTRO_ID@-wake-check.service

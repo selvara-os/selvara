@@ -1,0 +1,14 @@
+# Installed by @DISTRO_ID@-desktop (Nightly 2, P1-13, P1-21): keeps the GTK
+# settings of the user right; see /usr/libexec/@DISTRO_ID@/gtk-settings.
+[Unit]
+Description=Keep the GTK settings right
+# A theme change writes the files many times in a second; the check is
+# cheap and must never be refused for starting too often (Nightly 4, item 75).
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/gtk-settings
+
+[Install]
+WantedBy=default.target

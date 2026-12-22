@@ -1,0 +1,13 @@
+# Installed by @DISTRO_ID@-base (ADR-0455): the daily check for updates of
+# the user who turned it on; it exits at once while the switch is off.
+[Unit]
+Description=Check for updates once a day
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/@DISTRO_ID@/update-check
+# A background job: only spare CPU time and disk time, so the session
+# stays smooth while it runs (ADR-0172).
+Nice=10
+IOSchedulingClass=idle
+CPUWeight=idle

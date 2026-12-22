@@ -1,0 +1,6 @@
+@DISTRO_ID@-fonts (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Initial release: Geist and Geist Mono 1.9.2, static TrueType files for
+    weights 300 to 700.
+
+ -- @DISTRO_MAINTAINER@  Fri, 13 Nov 2026 12:00:00 +0100
