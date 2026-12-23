@@ -7,6 +7,7 @@
         ],
         "Id": "@DISTRO_ID@-grafite",
         "License": "CC-BY-SA-4.0",
-        "Name": "Grafite"
+        "Name": "Graphite",
+        "Name[it]": "Grafite"
     }
 }

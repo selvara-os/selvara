@@ -17,11 +17,19 @@ FocusScope {
     signal menuRequested()
     signal endRequested()
 
+    // A place for the icon, so that names stay in line where some have none.
+    property bool iconSlot: true
+    // The same for the arrow of rows that open.
+    property bool arrowSlot: true
+    // The ring shows only while the keyboard is used.
+    property bool keyboard: false
+    // The scroll bar has its own room beside the last column.
+    readonly property real room: width - Tokens.spacing.l
     readonly property real fixedWidth: columns.reduce((sum, c) => sum + c.width, 0)
     readonly property int flexible: columns.filter(c => c.width === 0).length
-    readonly property real flexWidth: Math.max(150, (width - nameMinimum - fixedWidth) / Math.max(1, flexible))
+    readonly property real flexWidth: Math.max(150, (room - nameMinimum - fixedWidth) / Math.max(1, flexible))
     readonly property real nameMinimum: 220
-    readonly property real nameWidth: flexible > 0 ? nameMinimum : Math.max(nameMinimum, width - fixedWidth)
+    readonly property real nameWidth: flexible > 0 ? nameMinimum : Math.max(nameMinimum, room - fixedWidth)
     readonly property real contentWidth: nameWidth + fixedWidth + flexible * flexWidth
 
     function columnWidth(c) {
@@ -38,6 +46,7 @@ FocusScope {
     }
 
     function step(direction) {
+        keyboard = true;
         let i = backend.rows.indexOfKey(backend.selected);
         do {
             i += direction;
@@ -93,7 +102,7 @@ FocusScope {
                             text: head.total
                             horizontalAlignment: head.modelData.numeric ? Text.AlignRight : Text.AlignLeft
                             color: Tokens.color.text
-                            font.family: Tokens.font.data
+                            font.family: Tokens.font.family
                             font.pixelSize: Tokens.font.headline
                             font.weight: Tokens.font.semibold
                         }
@@ -141,6 +150,7 @@ FocusScope {
                 y: list.y
                 height: list.height
                 implicitWidth: 10
+                padding: 2
                 contentItem: Rectangle {
                     implicitWidth: 6
                     radius: width / 2
@@ -172,7 +182,6 @@ FocusScope {
                     event.accepted = true;
                 }
             }
-            onActiveFocusChanged: if (activeFocus && !backend.selected) table.step(1)
 
             delegate: Item {
                 id: line
@@ -182,7 +191,7 @@ FocusScope {
                 readonly property bool current: backend.selected === row.key
 
                 width: list.width
-                height: isSection ? Tokens.spacing.rowCompact : 30
+                height: isSection ? Tokens.spacing.rowCompact + Tokens.spacing.xs : 32
 
                 Accessible.role: isSection ? Accessible.Heading : Accessible.Row
                 Accessible.selected: current
@@ -211,7 +220,7 @@ FocusScope {
                     radius: Tokens.radius.row
                     visible: !line.isSection
                     color: line.current ? Tokens.color.selectionTint : mouse.containsMouse ? Tokens.color.control : "transparent"
-                    border.width: line.current && list.activeFocus ? 1 : 0
+                    border.width: line.current && list.activeFocus && table.keyboard ? 2 : 0
                     border.color: Tokens.color.focusRing
                 }
 
@@ -222,10 +231,10 @@ FocusScope {
                     anchors.bottomMargin: Tokens.spacing.xs
                     text: line.row.name
                     textFormat: Text.PlainText
-                    color: Tokens.color.text
+                    color: Tokens.color.textSecondary
                     font.family: Tokens.font.family
-                    font.pixelSize: Tokens.font.label
-                    font.weight: Tokens.font.semibold
+                    font.pixelSize: Tokens.font.caption
+                    font.weight: Tokens.font.medium
                 }
 
                 MouseArea {
@@ -235,6 +244,7 @@ FocusScope {
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     onPressed: event => {
+                        table.keyboard = false;
                         list.forceActiveFocus(Qt.MouseFocusReason);
                         table.selectIndex(line.index);
                         if (event.button === Qt.RightButton) {
@@ -253,9 +263,9 @@ FocusScope {
                         height: parent.height
                         T.AbstractButton {
                             id: arrow
-                            x: Tokens.spacing.xs + line.row.depth * Tokens.spacing.xl
+                            x: (table.arrowSlot ? Tokens.spacing.xs : Tokens.spacing.m) + line.row.depth * Tokens.spacing.xl
                             anchors.verticalCenter: parent.verticalCenter
-                            width: 22
+                            width: table.arrowSlot ? 22 : 0
                             height: 22
                             visible: line.row.expandable
                             focusPolicy: Qt.NoFocus
@@ -274,9 +284,9 @@ FocusScope {
                         }
                         Kirigami.Icon {
                             id: icon
-                            x: arrow.x + arrow.width + Tokens.spacing.xs
+                            x: arrow.x + arrow.width + (table.arrowSlot ? Tokens.spacing.xs : 0)
                             anchors.verticalCenter: parent.verticalCenter
-                            width: line.row.icon ? Tokens.size.iconSmall : 0
+                            width: line.row.icon || table.iconSlot ? Tokens.size.iconSmall : 0
                             height: Tokens.size.iconSmall
                             visible: line.row.icon !== ""
                             source: line.row.icon
@@ -284,7 +294,7 @@ FocusScope {
                         }
                         Text {
                             anchors.left: icon.right
-                            anchors.leftMargin: line.row.icon ? Tokens.spacing.s : 0
+                            anchors.leftMargin: icon.width > 0 ? Tokens.spacing.s : 0
                             anchors.right: parent.right
                             anchors.rightMargin: Tokens.spacing.s
                             anchors.verticalCenter: parent.verticalCenter
@@ -305,12 +315,6 @@ FocusScope {
                             readonly property var cell: line.row.cells[modelData.key] || ({ text: "", heat: 0 })
                             width: table.columnWidth(modelData)
                             height: line.height
-                            Rectangle {
-                                anchors.fill: parent
-                                anchors.margins: 1
-                                color: Tokens.color.accent
-                                opacity: box.cell.heat > 0.005 ? 0.04 + 0.26 * box.cell.heat : 0
-                            }
                             Text {
                                 anchors.fill: parent
                                 anchors.leftMargin: Tokens.spacing.m
@@ -321,9 +325,14 @@ FocusScope {
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
                                 maximumLineCount: 1
-                                color: box.cell.text === "—" ? Tokens.color.textSecondary : Tokens.color.text
-                                font.family: box.modelData.numeric ? Tokens.font.data : Tokens.font.family
-                                font.pixelSize: Tokens.font.caption
+                                // What weighs on the computer stands out, the
+                                // idle rest stays quiet.
+                                readonly property bool usage: ["cpu", "memory", "disk"].includes(box.modelData.key)
+                                color: usage && box.cell.heat < 0.02 || box.cell.text === "—" ? Tokens.color.textSecondary : Tokens.color.text
+                                font.family: Tokens.font.family
+                                font.features: Tokens.font.tabular
+                                font.pixelSize: Tokens.font.label
+                                font.weight: usage && box.cell.heat > 0.4 ? Tokens.font.semibold : Tokens.font.regular
                             }
                         }
                     }

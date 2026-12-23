@@ -21,7 +21,8 @@ SettingsGroup {
     readonly property int scaleIndex: Math.max(0, kcm.scaleChoices.indexOf(display.scale))
 
     title: display.model
-    footer: display.name
+    // The connector only tells displays apart.
+    footer: many ? display.name : ""
 
     // A choice of values that are numbers (a resolution, a refresh rate):
     // the value is written in Geist Mono, as every number on our pages.
@@ -54,7 +55,7 @@ SettingsGroup {
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             color: choice.enabled ? Tokens.color.text : Tokens.color.textTertiary
-            font.family: Tokens.font.mono
+            font.family: Tokens.font.family
             font.pixelSize: Tokens.font.body
         }
         delegate: QQC2.ItemDelegate {
@@ -69,7 +70,7 @@ SettingsGroup {
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
                 color: Tokens.color.text
-                font.family: Tokens.font.mono
+                font.family: Tokens.font.family
                 font.pixelSize: Tokens.font.body
             }
             highlighted: choice.highlightedIndex === entry.index
@@ -153,7 +154,7 @@ SettingsGroup {
                 text: Math.round(brightness.value) + "%"
                 textFormat: Text.PlainText
                 color: Tokens.color.textSecondary
-                font.family: Tokens.font.mono
+                font.family: Tokens.font.family
                 font.pixelSize: Tokens.font.body
                 Accessible.ignored: true
             }

@@ -107,6 +107,7 @@ Item {
     property real panelY
     property real triggerX
     property bool besideBar
+    property bool leavesWithBar: false
     readonly property real besideHeight: 1000
     function besideX(width) { return 0; }
     function besideY(height) { return 0; }

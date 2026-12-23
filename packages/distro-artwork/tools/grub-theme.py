@@ -14,7 +14,7 @@ medium for 5 (ADR-0182), with the countdown under the hint. It is a near-black s
 design (docs/research/boot-to-login.md). Writes theme.txt, logo.png and the
 pixmaps of the normal and highlighted entries (rounded boxes drawn as the
 west, centre and east parts GRUB stretches). The fonts (.pf2) are made by
-debian/rules with grub-mkfont: Geist Medium 15 and Geist Regular 12.
+debian/rules with grub-mkfont: Interface Medium 16 and Interface Regular 13.
 """
 
 import shutil
@@ -38,7 +38,7 @@ COLUMN = LOGO + GAP + MENU_ROWS * (ITEM_HEIGHT + ITEM_SPACING) + GAP + HINT
 THEME = f"""# GRUB theme of @DISTRO_NAME@ (ADR-0164), written by tools/grub-theme.py.
 title-text: ""
 desktop-color: "#0A0F0D"
-terminal-font: "Geist Regular 12"
+terminal-font: "Interface Regular 13"
 terminal-left: "0"
 terminal-top: "0"
 terminal-width: "100%"
@@ -58,9 +58,9 @@ terminal-border: "0"
     top = 50%-{COLUMN // 2 - LOGO - GAP}
     width = {MENU_WIDTH}
     height = {MENU_ROWS * (ITEM_HEIGHT + ITEM_SPACING)}
-    item_font = "Geist Medium 15"
+    item_font = "Interface Medium 16"
     item_color = "#E8EEEC"
-    selected_item_font = "Geist Medium 15"
+    selected_item_font = "Interface Medium 16"
     selected_item_color = "#FFFFFF"
     item_height = {ITEM_HEIGHT}
     item_padding = 18
@@ -79,7 +79,7 @@ terminal-border: "0"
     top = 50%+{COLUMN // 2 - HINT}
     width = 100%
     align = "center"
-    font = "Geist Regular 12"
+    font = "Interface Regular 13"
     color = "#6F7A76"
 }}
 
@@ -90,7 +90,7 @@ terminal-border: "0"
     top = 50%+{COLUMN // 2 + HINT // 2}
     width = 100%
     align = "center"
-    font = "Geist Regular 12"
+    font = "Interface Regular 13"
     color = "#6F7A76"
 }}
 """

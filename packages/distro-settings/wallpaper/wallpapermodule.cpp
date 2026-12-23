@@ -78,46 +78,6 @@ QString WallpaperModule::current() const
     return m_group.readEntry("Image", QString());
 }
 
-QString WallpaperModule::loginBackground() const
-{
-    const QString value = m_group.readEntry("LoginBackground", QString());
-    // A wallpaper that is not there any more is Rings again.
-    if (value.isEmpty() || value == u"desktop"_s || m_model->contains(value)) {
-        return value;
-    }
-    return QString();
-}
-
-void WallpaperModule::setLoginBackground(const QString &value)
-{
-    if (value == loginBackground() || (!value.isEmpty() && value != u"desktop"_s && !m_model->contains(value))) {
-        return;
-    }
-    if (value.isEmpty()) {
-        m_group.deleteEntry("LoginBackground", KConfig::Notify);
-        m_config->sync();
-    } else {
-        write("LoginBackground", value);
-    }
-    Q_EMIT loginBackgroundChanged();
-}
-
-QVariantList WallpaperModule::loginChoices() const
-{
-    QVariantList choices{
-        QVariantMap{{u"name"_s, i18ndc("kcm_@DISTRO_ID@_wallpaper", "@item:inlistbox login screen picture", "Rings")}, {u"value"_s, QString()}},
-        QVariantMap{{u"name"_s, i18ndc("kcm_@DISTRO_ID@_wallpaper", "@item:inlistbox login screen picture", "My desktop wallpaper")}, {u"value"_s, u"desktop"_s}},
-    };
-    for (int row = 0; row < m_model->rowCount(); ++row) {
-        const QModelIndex index = m_model->index(row, 0);
-        if (index.data(WallpaperModel::UserRole).toBool()) {
-            continue;
-        }
-        choices.append(QVariantMap{{u"name"_s, index.data(WallpaperModel::NameRole)}, {u"value"_s, index.data(WallpaperModel::PathRole)}});
-    }
-    return choices;
-}
-
 bool WallpaperModule::showIcons() const
 {
     return m_config->group(u"Desktop"_s).readEntry("ShowIcons", true);

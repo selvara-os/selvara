@@ -40,8 +40,8 @@ const QList<Folder> &folders()
     return list;
 }
 
-// Names that are translated; the Italian names of the other wallpapers are
-// the same in every language.
+// Names that are translated here; the other wallpapers carry their Italian
+// name in their metadata.json (Name[it]).
 QString translatedName(const QString &name)
 {
     static const QHash<QString, KLazyLocalizedString> names = {

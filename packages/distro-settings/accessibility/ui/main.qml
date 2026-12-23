@@ -81,6 +81,24 @@ KCMUtils.SimpleKCM {
         SettingsGroup {
             title: i18ndc(root.domain, "@title:group", "Keyboard")
             SettingsRow {
+                visible: kcm.keyboardInstalled
+                text: i18ndc(root.domain, "@option:check", "Open the on-screen keyboard at login")
+                description: i18ndc(root.domain, "@info", "Type with the mouse, a finger or a pen.")
+                QQC2.Switch {
+                    checked: kcm.keyboardAtLogin
+                    onToggled: kcm.keyboardAtLogin = checked
+                    Accessible.name: i18ndc(root.domain, "@option:check", "Open the on-screen keyboard at login")
+                }
+            }
+            SettingsRow {
+                visible: kcm.keyboardInstalled
+                text: i18ndc(root.domain, "@option:check", "On-screen keyboard")
+                QQC2.Button {
+                    text: i18ndc(root.domain, "@action:button", "Open the keyboard")
+                    onClicked: kcm.openKeyboard()
+                }
+            }
+            SettingsRow {
                 text: i18ndc(root.domain, "@option:check", "Sticky keys")
                 description: i18ndc(root.domain, "@info", "Press modifier keys one after the other instead of together.")
                 QQC2.Switch {

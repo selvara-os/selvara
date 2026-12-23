@@ -4767,8 +4767,8 @@ msgid "Performance is limited because the computer seems to be on your lap."
 msgstr "Le prestazioni sono limitate perché il computer sembra appoggiato sulle gambe."
 
 msgctxt "@info:status why Performance is held back"
-msgid "Performance is limited because the computer is too hot."
-msgstr "Le prestazioni sono limitate perché il computer è troppo caldo."
+msgid "The processor's extra speed is off right now."
+msgstr "La velocità extra del processore è disattivata in questo momento."
 
 msgctxt "@info:status why Performance is held back"
 msgid "Performance is limited by the computer right now."
@@ -4859,3 +4859,173 @@ msgid ""
 msgstr ""
 "Chiudi un'applicazione che non ti serve per far andare tutto più fluido. "
 "Premi Meta+Alt+Esc per vedere quali ne usano di più."
+
+msgctxt "@action:button the on-screen keyboard"
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgctxt "@title notification, %1 a percentage"
+msgid "%1% battery left: plug in soon"
+msgstr "Batteria al %1%: collega presto il caricatore"
+
+msgctxt "@info notification, %1 a percentage"
+msgid "This battery holds %1% of what it did when new, so the computer can turn off suddenly. Save your work and connect the charger."
+msgstr "Questa batteria tiene il %1% di quando era nuova, quindi il computer può spegnersi all'improvviso. Salva il lavoro e collega il caricatore."
+
+msgctxt "@title the sender of a notification"
+msgid "Battery"
+msgstr "Batteria"
+
+msgctxt "@title the sender of a notification"
+msgid "Temporary"
+msgstr "Temporaneo"
+
+msgctxt "@info:accessibility %1 file name, %2 size received"
+msgid "%1, %2 downloaded"
+msgstr "%1, %2 scaricati"
+
+msgctxt "@info:status a download that receives nothing for a while"
+msgid "Waiting"
+msgstr "In attesa"
+
+msgctxt "@action:button short name of Airplane Mode on a small card, one word"
+msgid "Airplane"
+msgstr "Aereo"
+
+msgctxt "@action:button short name of Do Not Disturb on a small card, one word"
+msgid "Silent"
+msgstr "Silenzioso"
+
+msgctxt "@action:button short name of Dark Mode on a small card, one word"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@action:button short name of Show Desktop on a small card, one word"
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgctxt "@action:button short name of Tiled Windows on a small card, one word"
+msgid "Tiling"
+msgstr "Affianca"
+
+msgctxt "@action:button short name of Keep Awake on a small card, one word"
+msgid "Awake"
+msgstr "Sveglio"
+
+msgctxt "@action:button short name of Night Light on a small card, at most eleven letters"
+msgid "Night Light"
+msgstr "Luce notte"
+
+msgctxt "@info just copied"
+msgid "Now"
+msgstr "Ora"
+
+msgctxt "@info %1 minutes ago, very short"
+msgid "%1 min"
+msgstr "%1 min"
+
+msgctxt "@info %1 hours ago, very short"
+msgid "%1 h"
+msgstr "%1 h"
+
+msgctxt "@info accessible"
+msgid "What to show"
+msgstr "Cosa mostrare"
+
+msgctxt "@option:radio every copied item"
+msgid "All"
+msgstr "Tutto"
+
+msgctxt "@option:radio copied text"
+msgid "Text"
+msgstr "Testo"
+
+msgctxt "@option:radio copied pictures"
+msgid "Pictures"
+msgstr "Immagini"
+
+msgctxt "@option:radio copied files"
+msgid "Files"
+msgstr "File"
+
+msgctxt "@info no copied item matches"
+msgid "Nothing found"
+msgstr "Nessun risultato"
+
+msgctxt "@info %1 days ago, very short"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 giorno"
+msgstr[1] "%1 giorni"
+
+msgctxt "@title:window"
+msgid "Emoji"
+msgstr "Emoji"
+
+msgctxt "@info:placeholder"
+msgid "Search emoji"
+msgstr "Cerca emoji"
+
+msgctxt "@info accessible"
+msgid "Categories"
+msgstr "Categorie"
+
+msgctxt "@info accessible"
+msgid "Emoji"
+msgstr "Emoji"
+
+msgctxt "@title:tab emoji used last"
+msgid "Recent"
+msgstr "Recenti"
+
+msgctxt "@title:tab emoji"
+msgid "Smileys"
+msgstr "Faccine"
+
+msgctxt "@title:tab emoji"
+msgid "People"
+msgstr "Persone"
+
+msgctxt "@title:tab emoji"
+msgid "Animals and nature"
+msgstr "Animali e natura"
+
+msgctxt "@title:tab emoji"
+msgid "Food and drink"
+msgstr "Cibo e bevande"
+
+msgctxt "@title:tab emoji"
+msgid "Travel and places"
+msgstr "Viaggi e luoghi"
+
+msgctxt "@title:tab emoji"
+msgid "Activities"
+msgstr "Attività"
+
+msgctxt "@title:tab emoji"
+msgid "Objects"
+msgstr "Oggetti"
+
+msgctxt "@title:tab emoji"
+msgid "Symbols"
+msgstr "Simboli"
+
+msgctxt "@title:tab emoji"
+msgid "Flags"
+msgstr "Bandiere"
+
+msgctxt "@info no emoji matches"
+msgid "Nothing found"
+msgstr "Nessun risultato"
+
+msgctxt "@info"
+msgid "The emoji you use will be here"
+msgstr "Qui trovi le emoji che usi"
+
+msgctxt "@info"
+msgid "Click to copy, then paste with Ctrl+V"
+msgstr "Clicca per copiare, poi incolla con Ctrl+V"
+
+msgctxt "@option:radio accessible, %1 is a number from 1 to 6"
+msgid "Skin tone %1"
+msgstr "Tonalità della pelle %1"

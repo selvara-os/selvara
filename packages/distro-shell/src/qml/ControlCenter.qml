@@ -93,14 +93,15 @@ ShellPopup {
         // as the taskbar's, BluetoothIcon.js); the tile's own colour says
         // on or off, so the faint symbol of "off" is not used here.
         case "bluetooth": return BluetoothIcon.name(true, bluetoothOn ? BluezQt.Manager.connectedDevices.length : 0);
-        case "airplane": return "flightmode-on";
-        case "donotdisturb": return "notifications-disabled";
-        case "darkmode": return dark ? "weather-clear-night" : "weather-clear";
-        case "showdesktop": return "user-desktop-symbolic";
-        case "tiling": return "view-split-left-right-symbolic";
-        case "timer": return "timer-symbolic";
-        case "keepawake": return "caffeine-cup-full";
-        default: return "night-light-symbolic";
+        case "airplane": return "@DISTRO_ID@-tile-airplane-symbolic";
+        case "donotdisturb": return "@DISTRO_ID@-tile-quiet-symbolic";
+        case "darkmode": return "@DISTRO_ID@-tile-dark-symbolic";
+        case "showdesktop": return "@DISTRO_ID@-tile-desktop-symbolic";
+        case "tiling": return "@DISTRO_ID@-tile-tiling-symbolic";
+        case "timer": return "@DISTRO_ID@-tile-timer-symbolic";
+        case "keepawake": return "@DISTRO_ID@-tile-awake-symbolic";
+        case "keyboard": return "input-keyboard-virtual-symbolic";
+        default: return "@DISTRO_ID@-tile-night-light-symbolic";
         }
     }
     function tileTitle(tile) {
@@ -114,7 +115,23 @@ ShellPopup {
         case "tiling": return i18nc("@action:button", "Tiled Windows");
         case "timer": return i18nc("@action:button a countdown", "Timer");
         case "keepawake": return i18nc("@action:button the computer does not sleep on its own", "Keep Awake");
+        case "keyboard": return i18nc("@action:button the on-screen keyboard", "Keyboard");
         default: return i18nc("@action:button", "Night Light");
+        }
+    }
+    // The name on a small card: one line in every language, so that all the
+    // small cards look alike. The full name is said to the screen reader and
+    // on hover.
+    function tileShortTitle(tile) {
+        switch (tile) {
+        case "airplane": return i18nc("@action:button short name of Airplane Mode on a small card, one word", "Airplane");
+        case "donotdisturb": return i18nc("@action:button short name of Do Not Disturb on a small card, one word", "Silent");
+        case "darkmode": return i18nc("@action:button short name of Dark Mode on a small card, one word", "Dark");
+        case "showdesktop": return i18nc("@action:button short name of Show Desktop on a small card, one word", "Desktop");
+        case "tiling": return i18nc("@action:button short name of Tiled Windows on a small card, one word", "Tiling");
+        case "keepawake": return i18nc("@action:button short name of Keep Awake on a small card, one word", "Awake");
+        case "nightlight": return i18nc("@action:button short name of Night Light on a small card, at most eleven letters", "Night Light");
+        default: return tileTitle(tile);
         }
     }
     function tileSubtitle(tile) {
@@ -137,6 +154,7 @@ ShellPopup {
             : !KeepAwake.active ? off
             : KeepAwake.timed ? i18nc("@info:status %1 a length of time such as 1 h 12 min", "%1 left", KeepAwake.remainingText)
             : i18nc("@info:status Keep Awake has no end", "Until turned off");
+        case "keyboard": return KeyboardControl.shown ? on : off;
         default: return NightLight.on ? on : off;
         }
     }
@@ -202,6 +220,7 @@ ShellPopup {
         case "powermode": return PowerProfile.available;
         case "brightness": return BrightnessControl.available;
         case "sound": return AudioControl.available;
+        case "keyboard": return KeyboardControl.available;
         case "media": return arranging || (mediaShown && MediaPlayer.available);
         default: return true;
         }
@@ -279,6 +298,7 @@ ShellPopup {
         case "tiling": return Tiling.on;
         case "timer": return IslandTimer.running;
         case "keepawake": return KeepAwake.active;
+        case "keyboard": return KeyboardControl.shown;
         default: return NightLight.on;
         }
     }
@@ -296,6 +316,8 @@ ShellPopup {
         case "timer": if (IslandTimer.running) IslandTimer.stop(); else timerChoices = !timerChoices; break;
         // Off: how long is chosen first; on: it stops.
         case "keepawake": if (KeepAwake.active) KeepAwake.stop(); else openPage("keepawake"); break;
+        // The panel closes: the keyboard is for typing in what is behind it.
+        case "keyboard": KeyboardControl.toggle(); close(); break;
         default: NightLight.on = !NightLight.on; break;
         }
     }
@@ -329,9 +351,10 @@ ShellPopup {
     readonly property real pageShare: Motion.reduced ? (page !== "" ? 1 : 0) : Math.max(0, Math.min(1, slide))
     readonly property real mainHeight: grid.dragId !== "" ? heldHeight : wantedHeight
     panelHeight: shownPage === "" ? mainHeight : mainHeight + (Math.min(subPage.wantedHeight, pageRoom) - mainHeight) * pageShare
-    // The surface keeps one size while the height moves.
-    reservedArea: shownPage === "" ? Qt.rect(0, 0, 0, 0)
-        : Qt.rect(panelX, besideY(pageRoom), panelWidth, pageRoom)
+    // The surface keeps one size while the height moves: for a page, and for
+    // the timer's lengths. A surface resized in every frame shows what is in
+    // it a few pixels off until the next one.
+    reservedArea: Qt.rect(panelX, besideY(pageRoom), panelWidth, pageRoom)
     besideBar: true
     panelX: besideX(panelWidth)
     panelY: besideY(panelHeight)
@@ -362,6 +385,7 @@ ShellPopup {
             popupScale: controlCenter.screenScale
             iconName: controlCenter.tileIcon(tile)
             title: controlCenter.tileTitle(tile)
+            shortTitle: controlCenter.tileShortTitle(tile)
             // Alone on its row, a wired connection has room for its full
             // description.
             subtitle: compact ? controlCenter.tileNote(tile)

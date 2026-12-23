@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:window"
+msgid "On-Screen Keyboard"
+msgstr "Tastiera su schermo"
+
+msgctxt "@info why the program may type"
+msgid "Type with the on-screen keyboard"
+msgstr "Scrivere con la tastiera su schermo"
+
+msgctxt "@info"
+msgid "The keyboard cannot type right now. Restart the computer and try again."
+msgstr "La tastiera ora non può scrivere. Riavvia il computer e riprova."
+
+msgctxt "@label the space bar"
+msgid "Space"
+msgstr "Spazio"
+
+msgctxt "@action:button"
+msgid "Hide the keyboard"
+msgstr "Nascondi la tastiera"
+
+msgctxt "@action:button name of a key"
+msgid "Escape"
+msgstr "Esc"
+
+msgctxt "@action:button name of a key"
+msgid "Tab"
+msgstr "Tab"
+
+msgctxt "@action:button name of a key"
+msgid "Delete backwards"
+msgstr "Cancella indietro"
+
+msgctxt "@action:button name of a key"
+msgid "Enter"
+msgstr "Invio"
+
+msgctxt "@action:button name of a key"
+msgid "Up"
+msgstr "Su"
+
+msgctxt "@action:button name of a key"
+msgid "Down"
+msgstr "Giù"
+
+msgctxt "@action:button name of a key"
+msgid "Left"
+msgstr "Sinistra"
+
+msgctxt "@action:button name of a key"
+msgid "Right"
+msgstr "Destra"
+
+msgctxt "@action:button name of a key"
+msgid "Shift"
+msgstr "Maiusc"

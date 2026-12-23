@@ -621,14 +621,8 @@ Item {
                     text: i18ncp("@info number of pages of a PDF document", "%1 page", "%1 pages", backend.pageCount)
                     textFormat: Text.PlainText
                     color: Tokens.color.textSecondary
-                    font.family: Tokens.font.mono
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.caption
-                }
-                QQC2.ToolButton {
-                    text: backend.appName.length > 0 ? i18nc("@action:button %1 is an app name", "Open with %1", backend.appName) : i18nc("@action:button", "Open")
-                    display: QQC2.AbstractButton.TextBesideIcon
-                    icon.name: "document-open-symbolic"
-                    onClicked: backend.openWithDefault()
                 }
             }
 
@@ -923,23 +917,9 @@ Item {
                                 Qt.formatTime(new Date(player.duration), "mm:ss"))
                     textFormat: Text.PlainText
                     color: Tokens.color.textSecondary
-                    font.family: Tokens.font.mono
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.caption
                 }
-            }
-
-            Text {
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.spacing.xl
-                Layout.rightMargin: Tokens.spacing.xl
-                horizontalAlignment: Text.AlignRight
-                visible: backend.count > 1
-                opacity: panel.chromeP
-                text: i18nc("@info position in the files the preview moves through", "%1 of %2", backend.position, backend.count)
-                textFormat: Text.PlainText
-                color: Tokens.color.textSecondary
-                font.family: Tokens.font.mono
-                font.pixelSize: Tokens.font.caption
             }
 
             Rectangle {
@@ -978,6 +958,30 @@ Item {
                         font.family: Tokens.font.family
                         font.pixelSize: Tokens.font.caption
                     }
+                }
+                // Where this file is among the ones around it.
+                Text {
+                    visible: backend.count > 1
+                    text: i18nc("@info position in the files the preview moves through", "%1 of %2", backend.position, backend.count)
+                    textFormat: Text.PlainText
+                    color: Tokens.color.textSecondary
+                    font.family: Tokens.font.family
+                    font.features: Tokens.font.tabular
+                    font.pixelSize: Tokens.font.label
+                }
+                QQC2.ToolButton {
+                    visible: backend.count > 1
+                    icon.name: "go-previous-symbolic"
+                    display: QQC2.AbstractButton.IconOnly
+                    Accessible.name: i18nc("@action:button show the file before this one", "Previous")
+                    onClicked: panel.step(false)
+                }
+                QQC2.ToolButton {
+                    visible: backend.count > 1
+                    icon.name: "go-next-symbolic"
+                    display: QQC2.AbstractButton.IconOnly
+                    Accessible.name: i18nc("@action:button show the file after this one", "Next")
+                    onClicked: panel.step(true)
                 }
                 QQC2.Button {
                     highlighted: true

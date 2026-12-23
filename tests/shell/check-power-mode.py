@@ -99,7 +99,7 @@ for msgid in strings:
         expect(f'msgid "{msgid}"' in po_shell or msgid in {"Power mode"}, f"no Italian translation in the shell for {msgid!r}")
 for msgid in ("Power saver", "Balanced", "Performance", "Power Mode", "Power mode", "Uses less power. The computer is slower.",
               "A good mix of speed and power use.", "The fastest. Uses more power and may be louder.",
-              "Performance is limited because the computer seems to be on your lap.", "Performance is limited because the computer is too hot.",
+              "Performance is limited because the computer seems to be on your lap.", "The processor's extra speed is off right now.",
               "Performance is limited by the computer right now.", "The power mode could not be changed. Try again.",
               "This computer has no battery, so Power saver only makes it slower."):
     expect(f'msgid "{msgid}"' in po_shell, f"no Italian translation in the shell for {msgid!r}")

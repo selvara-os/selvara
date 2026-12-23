@@ -2,33 +2,33 @@
 # content background and primary text of the design tokens, and sixteen
 # colours dark enough to read on white (the normal ones at 4.5:1 or more).
 [colors.primary]
-background = "#ffffff"
-foreground = "#1c1c1e"
+background = "#fffdf8"
+foreground = "#26231c"
 
 [colors.cursor]
-text = "#ffffff"
-cursor = "#1c1c1e"
+text = "#fffdf8"
+cursor = "#26231c"
 
 [colors.selection]
 text = "CellForeground"
-background = "#d1e7df"
+background = "#d5e5d8"
 
 [colors.normal]
-black = "#1c1c1e"
+black = "#26231c"
 red = "#c4302b"
 green = "#1a7f5a"
 yellow = "#8a6100"
 blue = "#1f5fbf"
 magenta = "#8e3fb8"
 cyan = "#0f7385"
-white = "#6e6e73"
+white = "#6f6859"
 
 [colors.bright]
-black = "#6e6e73"
+black = "#6f6859"
 red = "#d9443e"
 green = "#23926a"
 yellow = "#a87700"
 blue = "#2f74d9"
 magenta = "#a452cc"
 cyan = "#178ba0"
-white = "#aeaeb2"
+white = "#a9a08f"

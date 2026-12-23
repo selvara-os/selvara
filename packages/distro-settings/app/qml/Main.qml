@@ -12,10 +12,10 @@ import org.@DISTRO_ID@.design
 
 import SettingsPrivate
 
-// @DISTRO_NAME@ Settings (ADR-0167, docs/beta1-spec.md 10.1): the sections
-// in an opaque sidebar with a search field on top, the chosen page beside
-// it under its title, and for the KDE pages that need it
-// an Apply bar at the bottom.
+// @DISTRO_NAME@ Settings (ADR-0167, ADR-0982): the home page and twelve
+// sections in an opaque sidebar with a search field on top; beside it the
+// section's title, its pages as tabs and the page itself, and for the KDE
+// pages that need it an Apply bar at the bottom.
 QQC2.ApplicationWindow {
     id: window
 
@@ -42,6 +42,11 @@ QQC2.ApplicationWindow {
         property string id: ""
         property string name: ""
         property var module: null
+        // The section it is in: its id, title and the pages shown as tabs.
+        property var section: null
+        // Opened from another page and not one of the tabs.
+        property bool aside: false
+        readonly property var tabs: section ? section.pages.filter(entry => !entry.hidden) : []
         // Another page arrives: its name, then its content. The first
         // page of the window is simply there.
         property string shownId: ""
@@ -63,15 +68,45 @@ QQC2.ApplicationWindow {
         shift: Tokens.spacing.s
     }
 
+    // The page last open in each section: coming back to a section goes on
+    // where it was left.
+    property var lastPages: ({})
+
+    function openSection(section) {
+        const pages = section.pages.filter(entry => !entry.hidden);
+        const last = pages.find(entry => entry.id === lastPages[section.id]);
+        // A page in a window of its own is not a place to come back to.
+        const first = last ?? pages.find(entry => !entry.widgets) ?? pages[0];
+        if (first)
+            open(first.id);
+    }
+
+    function openHome() {
+        page.section = null;
+        page.aside = false;
+        page.module = null;
+        page.name = i18nc("@title settings page, the first one", "Home");
+        page.id = "home";
+        stack.clear();
+        stack.push(homePage);
+    }
+
     function open(id) {
+        if (id === "home") {
+            openHome();
+            return;
+        }
         for (const section of Backend.sections) {
             for (const entry of section.pages) {
                 if (entry.id !== id)
                     continue;
                 if (id === "kcm_networkmanagement") {
-                    page.id = id;
+                    page.section = section;
+                    page.aside = false;
+                    lastPages[section.id] = id;
                     page.name = entry.name;
                     page.module = null;
+                    page.id = id;
                     stack.clear();
                     stack.push(networkPage);
                     return;
@@ -83,9 +118,13 @@ QQC2.ApplicationWindow {
                 const module = Backend.module(id);
                 if (!module)
                     return;
-                page.id = id;
+                page.section = section;
+                page.aside = entry.hidden;
+                if (!entry.hidden)
+                    lastPages[section.id] = id;
                 page.name = entry.name;
                 page.module = module;
+                page.id = id;
                 stack.clear();
                 stack.push(module.mainUi);
                 return;
@@ -96,6 +135,20 @@ QQC2.ApplicationWindow {
     Component {
         id: networkPage
         NetworkPage {}
+    }
+    Component {
+        id: homePage
+        HomePage {
+            onOpened: id => window.open(id)
+        }
+    }
+    // Devices come and go: the tabs follow.
+    Connections {
+        target: Backend
+        function onSectionsChanged() {
+            if (page.section)
+                page.section = Backend.sections.find(section => section.id === page.section.id) ?? null;
+        }
     }
 
     // The window draws its first frame with the sidebar, then loads the
@@ -161,7 +214,7 @@ QQC2.ApplicationWindow {
         Item {
             id: sidebar
             Layout.fillHeight: true
-            Layout.preferredWidth: 248
+            Layout.preferredWidth: 232
 
             Rectangle {
                 anchors.fill: parent
@@ -187,8 +240,8 @@ QQC2.ApplicationWindow {
                     placeholderText: i18nc("@info:placeholder", "Search")
                     Accessible.name: i18nc("@info:whatsthis accessible name", "Search settings")
                     background: Rectangle {
-                        implicitHeight: 32
-                        radius: height / 2
+                        implicitHeight: 34
+                        radius: Tokens.radius.control
                         color: Tokens.color.control
                         border.width: search.activeFocus ? 2 : 0
                         border.color: Tokens.color.focusRing
@@ -202,6 +255,8 @@ QQC2.ApplicationWindow {
                             color: Tokens.color.textSecondary
                         }
                     }
+                    Keys.onDownPressed: nextItemInFocusChain().forceActiveFocus(Qt.TabFocusReason)
+                    Keys.onEscapePressed: clear()
                     onAccepted: {
                         const first = results.firstMatch();
                         if (first.length > 0)
@@ -254,7 +309,7 @@ QQC2.ApplicationWindow {
                     Column {
                         id: results
                         width: list.width - Tokens.spacing.m
-                        spacing: Tokens.spacing.m
+                        spacing: Tokens.spacing.hair
 
                         readonly property string filter: search.text.trim().toLowerCase()
                         function matches(entry) {
@@ -270,85 +325,88 @@ QQC2.ApplicationWindow {
                             return "";
                         }
 
+                        // Home and the sections; a search shows the pages
+                        // that match instead, each with its section.
+                        readonly property var rows: {
+                            if (filter.length === 0) {
+                                return [{ id: "home", title: i18nc("@title settings page, the first one", "Home"), detail: "", picture: "home", section: null }]
+                                    .concat(Backend.sections.filter(section => section.pages.some(entry => !entry.hidden))
+                                        .map(section => ({ id: section.id, title: section.title, detail: "", picture: section.id, section: section })));
+                            }
+                            const found = [];
+                            for (const section of Backend.sections)
+                                for (const entry of section.pages)
+                                    if (matches(entry))
+                                        found.push({ id: entry.id, title: entry.name, detail: entry.name === section.title ? "" : section.title, picture: section.id, section: null });
+                            return found;
+                        }
+
                         Repeater {
-                            model: Backend.sections
-                            delegate: Column {
-                                id: sectionColumn
+                            model: results.rows
+                            delegate: QQC2.AbstractButton {
+                                id: entry
                                 required property var modelData
+                                readonly property bool current: modelData.section ? page.section !== null && page.section.id === modelData.id : page.id === modelData.id
                                 width: results.width
-                                spacing: Tokens.spacing.hair
-                                visible: entries.count > 0 && modelData.pages.some(p => results.matches(p))
-
-                                Text {
-                                    width: parent.width
-                                    visible: sectionColumn.modelData.title.length > 0 && results.filter.length === 0
-                                    wrapMode: Text.WordWrap
-                                    text: sectionColumn.modelData.title
-                                    textFormat: Text.PlainText
-                                    leftPadding: Tokens.spacing.s
-                                    bottomPadding: Tokens.spacing.xs
-                                    color: Tokens.color.textSecondary
-                                    font.family: Tokens.font.family
-                                    font.pixelSize: Tokens.font.caption
-                                    font.weight: Tokens.font.medium
-                                    Accessible.role: Accessible.Heading
-                                    Accessible.name: text
+                                // A name too long for one line takes two
+                                // (docs/beta1-spec.md 6.4: never clipped).
+                                height: Math.max(Tokens.spacing.row, implicitContentHeight + Tokens.spacing.s * 2)
+                                hoverEnabled: true
+                                focusPolicy: Qt.StrongFocus
+                                Accessible.role: Accessible.ListItem
+                                Accessible.name: modelData.detail.length > 0 ? modelData.title + ", " + modelData.detail : modelData.title
+                                Accessible.selected: current
+                                onClicked: {
+                                    if (modelData.section)
+                                        window.openSection(modelData.section);
+                                    else
+                                        window.open(modelData.id);
                                 }
-                                Repeater {
-                                    id: entries
-                                    model: sectionColumn.modelData.pages
-                                    delegate: QQC2.AbstractButton {
-                                        id: entry
-                                        required property var modelData
-                                        readonly property bool current: page.id === modelData.id
-                                        width: results.width
-                                        visible: results.matches(modelData)
-                                        // A name too long for one line takes two
-                                        // (docs/beta1-spec.md 6.4: never clipped).
-                                        height: visible ? Math.max(Tokens.spacing.rowCompact, implicitContentHeight + Tokens.spacing.s * 2) : 0
-                                        hoverEnabled: true
-                                        focusPolicy: Qt.StrongFocus
-                                        Accessible.role: Accessible.ListItem
-                                        Accessible.name: modelData.name
-                                        onClicked: window.open(modelData.id)
+                                Keys.onDownPressed: nextItemInFocusChain().forceActiveFocus(Qt.TabFocusReason)
+                                Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
 
-                                        background: Rectangle {
-                                            radius: Tokens.radius.row + 2
-                                            // The page on show: a tint of the accent, not a bar
-                                            // of full colour.
-                                            color: entry.current ? Tokens.color.selectionTint
-                                                : entry.hovered || entry.visualFocus ? Tokens.color.control : "transparent"
-                                            border.width: entry.visualFocus ? 2 : 0
-                                            border.color: Tokens.color.focusRing
-                                        }
-                                        // Plain text: names such as "Dock & Launcher" must
+                                background: Rectangle {
+                                    radius: Tokens.radius.control
+                                    color: entry.current ? Tokens.color.selectionTint
+                                        : entry.hovered || entry.visualFocus ? Tokens.color.control : "transparent"
+                                    border.width: entry.visualFocus ? 2 : 0
+                                    border.color: Tokens.color.focusRing
+                                }
+                                contentItem: RowLayout {
+                                    spacing: Tokens.spacing.m
+                                    Image {
+                                        Layout.leftMargin: Tokens.spacing.s
+                                        Layout.preferredWidth: 22
+                                        Layout.preferredHeight: 22
+                                        source: Qt.resolvedUrl("../icons/" + entry.modelData.picture + ".svg")
+                                        sourceSize: Qt.size(22, 22)
+                                    }
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 0
+                                        // Plain text: "Keyboard & mouse" must
                                         // not turn "&" into a mnemonic.
-                                        contentItem: RowLayout {
-                                            spacing: Tokens.spacing.s
-                                            // A monochrome symbol in the text's colour
-                                            // (spec 9.3); a page without one keeps its icon.
-                                            Kirigami.Icon {
-                                                readonly property bool symbolic: entry.modelData.symbol.length > 0
-                                                Layout.leftMargin: Tokens.spacing.s
-                                                Layout.preferredWidth: Tokens.size.icon
-                                                Layout.preferredHeight: Tokens.size.icon
-                                                source: symbolic ? entry.modelData.symbol : entry.modelData.icon.length > 0 ? entry.modelData.icon : "preferences-system"
-                                                isMask: symbolic
-                                                color: Tokens.color.text
-                                            }
-                                            Text {
-                                                Layout.fillWidth: true
-                                                text: entry.modelData.name
-                                                textFormat: Text.PlainText
-                                                wrapMode: Text.Wrap
-                                                maximumLineCount: 2
-                                                elide: Text.ElideRight
-                                                color: Tokens.color.text
-                                                font.family: Tokens.font.family
-                                                font.pixelSize: Tokens.font.label
-                                                // Geist regular, the current page semibold (Nightly 3 typography rule).
-                                                font.weight: entry.current ? Tokens.font.semibold : Tokens.font.regular
-                                            }
+                                        Text {
+                                            Layout.fillWidth: true
+                                            text: entry.modelData.title
+                                            textFormat: Text.PlainText
+                                            wrapMode: Text.Wrap
+                                            maximumLineCount: 2
+                                            elide: Text.ElideRight
+                                            color: Tokens.color.text
+                                            font.family: Tokens.font.family
+                                            font.pixelSize: Tokens.font.label
+                                            font.weight: entry.current ? Tokens.font.semibold : Tokens.font.regular
+                                        }
+                                        Text {
+                                            Layout.fillWidth: true
+                                            visible: text.length > 0
+                                            text: entry.modelData.detail
+                                            textFormat: Text.PlainText
+                                            elide: Text.ElideRight
+                                            color: Tokens.color.textSecondary
+                                            font.family: Tokens.font.family
+                                            font.pixelSize: Tokens.font.caption
                                         }
                                     }
                                 }
@@ -377,6 +435,7 @@ QQC2.ApplicationWindow {
             color: Tokens.color.background
 
             ColumnLayout {
+                id: content
                 anchors.fill: parent
                 spacing: 0
 
@@ -385,12 +444,13 @@ QQC2.ApplicationWindow {
                 // column in the same width, ADR-0449).
                 RowLayout {
                     id: header
-                    readonly property real columnWidth: Math.min(Tokens.size.settingsPageWidth, stack.width - Tokens.spacing.ml * 2)
+                    readonly property real columnWidth: Math.min(Tokens.size.settingsPageWidth, content.width - Tokens.spacing.ml * 2)
                     Layout.fillWidth: true
-                    Layout.leftMargin: Math.round((stack.width - columnWidth) / 2)
+                    // In line with the words of the rows, which stand a step in.
+                    Layout.leftMargin: Math.round((content.width - columnWidth) / 2) + Tokens.spacing.l
                     Layout.rightMargin: Layout.leftMargin
-                    Layout.topMargin: Tokens.spacing.l
-                    Layout.bottomMargin: Tokens.spacing.s
+                    Layout.topMargin: Tokens.spacing.xl
+                    Layout.bottomMargin: tabRow.visible ? Tokens.spacing.s : Tokens.spacing.m
                     spacing: Tokens.spacing.m
 
                     QQC2.Button {
@@ -411,7 +471,8 @@ QQC2.ApplicationWindow {
                         transform: Translate {
                             y: nameEntrance.offset
                         }
-                        text: page.name
+                        // The tabs name the page.
+                        text: page.section && !page.aside ? page.section.title : page.name
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         color: Tokens.color.text
@@ -423,8 +484,26 @@ QQC2.ApplicationWindow {
                     }
                 }
 
+                SectionTabs {
+                    id: tabRow
+                    Layout.fillWidth: true
+                    Layout.leftMargin: header.Layout.leftMargin
+                    Layout.rightMargin: header.Layout.leftMargin
+                    Layout.bottomMargin: Tokens.spacing.s
+                    visible: page.tabs.length > 1 && stack.depth < 2
+                    pages: page.tabs
+                    currentId: page.aside ? "" : page.id
+                    onChosen: id => window.open(id)
+                }
+
                 QQC2.StackView {
                     id: stack
+                    // KDE's pages fill the width they get: they stand in the
+                    // same column as ours.
+                    readonly property bool ours: page.id === "home" || page.id === "kcm_landingpage"
+                        || page.id === "kcm_networkmanagement" || page.id.startsWith("kcm_@DISTRO_ID@_")
+                    Layout.leftMargin: ours ? 0 : header.Layout.leftMargin - Tokens.spacing.s
+                    Layout.rightMargin: Layout.leftMargin
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
@@ -466,6 +545,8 @@ QQC2.ApplicationWindow {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.margins: Tokens.spacing.l
+                    Layout.leftMargin: header.Layout.leftMargin
+                    Layout.rightMargin: header.Layout.leftMargin
                     visible: page.module !== null && (page.module.buttons & 4) !== 0
                     spacing: Tokens.spacing.s
 

@@ -6,7 +6,7 @@ notifications, widgets, clipboard history) with KWin on
 Wayland, sends nothing over the network unless you ask it to, and is tuned
 to stay smooth on old PCs with 4 GB of memory.
 
-> **SelvaraOS Canopy Beta 1 is a beta.** It is for trying SelvaraOS and
+> **SelvaraOS Canopy Beta 2 is a beta.** It is for trying SelvaraOS and
 > reporting what breaks; keep a backup of anything important on a computer
 > you install it on.
 
@@ -19,6 +19,14 @@ to check the file before writing it to a USB stick.
 Updates of our own components come from the APT repository at
 <https://updates.selvaraos.org>, suite `canopy-beta`, which the
 installed system already knows.
+
+## How it is made
+
+SelvaraOS is made by one person, who decides what goes in, how it looks and
+how it behaves, and works with AI coding tools: much of the code is written
+with their help. Every release is installed, started, upgraded and checked
+for network traffic in virtual machines before it goes out, with the tests in
+[`tests/`](tests). If something looks careless or wrong, please open an issue.
 
 ## Reporting bugs
 

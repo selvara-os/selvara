@@ -18,9 +18,10 @@ PageLayout {
     id: page
     title: Style.tr("user") + qsTr("")
 
-    readonly property string avatarDir: "/usr/share/calamares/branding/@DISTRO_ID@/avatars/"
-    readonly property var avatars: ["leaf", "mountain", "wave", "sun", "moon", "flower"]
-    property string picture: avatarDir + "leaf.png"
+    // The photographs of @DISTRO_ID@-artwork.
+    readonly property string avatarDir: "/usr/share/@DISTRO_ID@/avatars/photos/"
+    readonly property var avatars: ["Mountains", "Autumn", "Labrador", "Forest Lane", "Sunflower Bloom", "Butterfly"]
+    property string picture: avatarDir + "Mountains.jpg"
     property bool loginEdited: false
     property bool hostEdited: false
     property string chassis: "pc"
@@ -67,7 +68,6 @@ PageLayout {
 
     Component.onCompleted: {
         readChassis();
-        config.setRequireStrongPasswords(false);
         // The picture already shown as chosen is the one installed, also
         // when the user never clicks on it.
         save();
@@ -135,7 +135,7 @@ PageLayout {
                         model: page.avatars
                         delegate: QQC2.AbstractButton {
                             required property string modelData
-                            readonly property string path: page.avatarDir + modelData + ".png"
+                            readonly property string path: page.avatarDir + modelData + ".jpg"
                             width: 44
                             height: 44
                             Accessible.name: modelData

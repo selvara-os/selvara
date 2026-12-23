@@ -117,9 +117,13 @@ msgid_plural "%1 pages"
 msgstr[0] "%1 pagina"
 msgstr[1] "%1 pagine"
 
-msgctxt "@action:button %1 is an app name"
-msgid "Open with %1"
-msgstr "Apri con %1"
+msgctxt "@action:button show the file before this one"
+msgid "Previous"
+msgstr "Precedente"
+
+msgctxt "@action:button show the file after this one"
+msgid "Next"
+msgstr "Successivo"
 
 msgctxt "@info elapsed and total time of a video or a song"
 msgid "%1 / %2"

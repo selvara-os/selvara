@@ -3,6 +3,7 @@
 
 #include "appearance.h"
 #include "wheelscroll.h"
+#include "worddelete.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -66,6 +67,7 @@ Appearance::Appearance(QObject *parent)
     , m_kwinWatcher(KConfigWatcher::create(m_kwin))
 {
     WheelScroll::install(this);
+    WordDelete::install();
     read();
     readTheme();
     // What differs from the defaults at the start is not a change: the open

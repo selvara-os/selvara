@@ -70,8 +70,6 @@ Item {
         height: content.implicitHeight + Tokens.spacing.m * 2
         radius: Tokens.radius.row
         color: card.current && card.selected < 0 ? Tokens.color.selectionTint : hover.hovered ? Tokens.color.controlHover : "transparent"
-        border.width: 1
-        border.color: card.current ? Tokens.color.accent : Tokens.color.separator
         opacity: Math.min(1, card.presence)
         scale: Motion.reduced ? 1 : 0.96 + 0.04 * card.presence
         transformOrigin: Item.Top

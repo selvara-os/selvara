@@ -94,8 +94,7 @@ Kirigami.Dialog {
                 height: 64
                 source: cell.modelData.kind === "set" ? cell.modelData.url : ""
                 initial: kcm.initial
-                colorA: kcm.colorA
-                colorB: kcm.colorB
+                ground: kcm.initialColor
             }
             Rectangle {
                 anchors.centerIn: parent

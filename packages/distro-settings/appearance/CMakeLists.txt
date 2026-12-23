@@ -6,6 +6,8 @@ kcmutils_add_qml_kcm(kcm_@DISTRO_ID@_appearance
         appearancemodule.cpp
 )
 
+target_include_directories(kcm_@DISTRO_ID@_appearance PRIVATE ../common)
+
 target_compile_definitions(kcm_@DISTRO_ID@_appearance PRIVATE TRANSLATION_DOMAIN="kcm_@DISTRO_ID@_appearance")
 
 target_link_libraries(kcm_@DISTRO_ID@_appearance PRIVATE

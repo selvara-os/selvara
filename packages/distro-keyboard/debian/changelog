@@ -1,0 +1,5 @@
+@DISTRO_ID@-keyboard (@DISTRO_VERSION@) @DEBIAN_SUITE@; urgency=medium
+
+  * Add the on-screen keyboard.
+
+ -- @DISTRO_MAINTAINER_NAME@ <@DISTRO_MAINTAINER_EMAIL@>  Wed, 23 Dec 2026 16:30:00 +0100

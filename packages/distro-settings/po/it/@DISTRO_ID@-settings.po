@@ -388,3 +388,139 @@ msgstr "Privacy e sicurezza"
 msgctxt "@title:group settings section"
 msgid "Energy"
 msgstr "Energia"
+
+msgctxt "@title settings page"
+msgid "Control Center"
+msgstr "Centro di controllo"
+
+msgctxt "@title settings page"
+msgid "Notification Details"
+msgstr "Dettagli delle notifiche"
+
+msgctxt "@title:group settings section"
+msgid "Apps & search"
+msgstr "App e ricerca"
+
+msgctxt "@title:group settings section"
+msgid "Keyboard & mouse"
+msgstr "Tastiera e mouse"
+
+msgctxt "@title:group settings section"
+msgid "Privacy & users"
+msgstr "Privacy e utenti"
+
+msgctxt "@title:group settings section"
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgctxt "@title:group settings section"
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+msgctxt "@title:tab settings page Appearance, in the section Appearance"
+msgid "Style"
+msgstr "Stile"
+
+msgctxt "@title:tab settings page Pointer Style"
+msgid "Pointer"
+msgstr "Puntatore"
+
+msgctxt "@title:tab clicking, scrolling, windows and corners"
+msgid "Windows & Clicks"
+msgstr "Finestre e clic"
+
+msgctxt "@title:tab settings page Keyboard Shortcuts"
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+msgctxt "@title:tab settings page Default Applications"
+msgid "Default Apps"
+msgstr "App predefinite"
+
+msgctxt "@title:tab settings page System Drivers"
+msgid "Drivers"
+msgstr "Driver"
+
+msgctxt "@title settings page, the first one"
+msgid "Home"
+msgstr "Inizio"
+
+msgctxt "@info the memory of the computer"
+msgid "%1 GB memory"
+msgstr "%1 GB di memoria"
+
+msgctxt "@info how much of the drive is free, %1 and %2 are sizes"
+msgid "%1 free of %2"
+msgstr "%1 liberi su %2"
+
+msgctxt "@action:button"
+msgid "Change the wallpaper"
+msgstr "Cambia lo sfondo"
+
+msgctxt "@label"
+msgid "Light or dark"
+msgstr "Chiaro o scuro"
+
+msgctxt "@option:radio color scheme"
+msgid "Light"
+msgstr "Chiaro"
+
+msgctxt "@option:radio color scheme"
+msgid "Dark"
+msgstr "Scuro"
+
+msgctxt "@label"
+msgid "Software updates"
+msgstr "Aggiornamenti del software"
+
+msgctxt "@info"
+msgid "Nothing restarts while you work."
+msgstr "Niente si riavvia mentre lavori."
+
+msgctxt "@action:button opens Software Update"
+msgid "See Updates"
+msgstr "Vedi aggiornamenti"
+
+msgctxt "@title:group on the first page of Settings"
+msgid "I want to…"
+msgstr "Voglio…"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Connect to a Wi-Fi network"
+msgstr "Collegarmi a una rete Wi-Fi"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Connect headphones or a mouse"
+msgstr "Collegare cuffie o un mouse"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Make text and icons larger"
+msgstr "Ingrandire testo e icone"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Choose where sound plays"
+msgstr "Scegliere dove esce il suono"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Move or resize the taskbar"
+msgstr "Spostare o ridimensionare la barra"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Change the accent color"
+msgstr "Cambiare il colore di accento"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Choose my browser and mail app"
+msgstr "Scegliere browser e app di posta"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Add a keyboard layout"
+msgstr "Aggiungere un layout di tastiera"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Change my password"
+msgstr "Cambiare la password"
+
+msgctxt "@action a task on the first page of Settings"
+msgid "Free up space"
+msgstr "Liberare spazio"

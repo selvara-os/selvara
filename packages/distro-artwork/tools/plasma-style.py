@@ -37,18 +37,18 @@ from pathlib import Path
 # The colours KSvg substitutes at load time; these defaults (the dark
 # scheme) only matter to programs that render the files without KSvg.
 STYLESHEET_DEFAULTS = {
-    "Text": "#F2F2F2", "Background": "#1C1C1E", "Highlight": "@DISTRO_COLOR_ACCENT@", "HighlightedText": "#0B1F18",
+    "Text": "#F3EDE0", "Background": "#201E19", "Highlight": "@DISTRO_COLOR_ACCENT@", "HighlightedText": "#14261D",
     "PositiveText": "#30D158", "NeutralText": "#FFD60A", "NegativeText": "#F26D72",
-    "ButtonText": "#F2F2F2", "ButtonBackground": "#2C2C2E", "ButtonFocus": "@DISTRO_COLOR_ACCENT@", "ButtonHover": "@DISTRO_COLOR_ACCENT@",
-    "ViewText": "#F2F2F2", "ViewBackground": "#1C1C1E", "ViewFocus": "@DISTRO_COLOR_ACCENT@", "ViewHover": "@DISTRO_COLOR_ACCENT@",
-    "TooltipText": "#F2F2F2", "TooltipBackground": "#2C2C2E",
+    "ButtonText": "#F3EDE0", "ButtonBackground": "#35312A", "ButtonFocus": "@DISTRO_COLOR_ACCENT@", "ButtonHover": "@DISTRO_COLOR_ACCENT@",
+    "ViewText": "#F3EDE0", "ViewBackground": "#201E19", "ViewFocus": "@DISTRO_COLOR_ACCENT@", "ViewHover": "@DISTRO_COLOR_ACCENT@",
+    "TooltipText": "#F3EDE0", "TooltipBackground": "#35312A",
     "ComplementaryText": "#F5F5F7", "ComplementaryBackground": "#141416",
-    "HeaderText": "#F2F2F2", "HeaderBackground": "#242426",
+    "HeaderText": "#F3EDE0", "HeaderBackground": "#2A2721",
 }
 
 # Paints: a stylesheet class (or a fixed colour) and an opacity.
 TEXT = "Text"
-SURFACE = "TooltipBackground"   # the glass surface: #2C2C2E dark, #FFFFFF light
+SURFACE = "TooltipBackground"   # the glass surface: #35312A dark, #FFFFFF light
 GROUND = "Background"           # the window ground
 BUTTON = "ButtonBackground"
 VIEW = "ViewBackground"
@@ -634,7 +634,7 @@ def build_files():
     knob = circle(11, 11, 9, ("#FFFFFF", 1)) + circle(11, 11, 9, ("#000000", 0.10), "stroke", 0.5)
     doc.element("handle", 22, 22, knob)
     doc.element("handle-hover", 22, 22, knob)
-    doc.element("handle-pressed", 22, 22, circle(11, 11, 9, ("#F2F2F2", 1)) + circle(11, 11, 9, ("#000000", 0.14), "stroke", 0.5))
+    doc.element("handle-pressed", 22, 22, circle(11, 11, 9, ("#F3EDE0", 1)) + circle(11, 11, 9, ("#000000", 0.14), "stroke", 0.5))
     doc.element("handle-focus", 26, 26, circle(13, 13, 12, (FOCUS, 1), "stroke", 2))
     soft_circle(doc, "handle-shadow", 28, 9, 0.18)
     files["widgets/switch.svgz"] = doc
@@ -703,7 +703,7 @@ def build_files():
     # The screen in the screen edge and touch screen settings.
     doc = Doc()
     r = 8
-    doc.frame("", [("fill", ("#1C1C1E", 1), 0, r), ("stroke", (TEXT, 0.22), 1, 0, r)], r)
+    doc.frame("", [("fill", ("#201E19", 1), 0, r), ("stroke", (TEXT, 0.22), 1, 0, r)], r)
     doc.element("glass", 190, 124)
     doc.element("base", 100, 30, f'<path d="M35,0 H65 L70,22 H30 Z"{paint_attr((TEXT, 0.35))}/>'
                                  f'<rect x="20" y="22" width="60" height="6" rx="3"{paint_attr((TEXT, 0.45))}/>')
@@ -809,7 +809,7 @@ def build_files():
 
     doc = Doc()
     note_colours = {"yellow": "#F4D35E", "green": "#8FD694", "red": "#F28B82", "blue": "#8AB4F8", "white": "#FAFAFA",
-                    "pink": "#F7A8C8", "orange": "#F6B26B", "black": "#2C2C2E"}
+                    "pink": "#F7A8C8", "orange": "#F6B26B", "black": "#35312A"}
     for name, colour in note_colours.items():
         doc.element(f"{name}-notes", 300, 300, f'<rect width="300" height="300" rx="12"{paint_attr((colour, 1))}/>')
     doc.element("transluscent-notes", 300, 300, f'<rect width="300" height="300" rx="12"{paint_attr((SURFACE, 0.6))}/>')

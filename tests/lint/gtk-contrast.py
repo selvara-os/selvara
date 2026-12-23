@@ -36,8 +36,8 @@ HELPER_BEGIN = "links begin */"
 # surfaces, and the address bar row under the pointer in Firefox (the text
 # colour at 17% over the view).
 GROUNDS = {
-    "light": ("#FFFFFF", "#F6F5F4", "#F2F2F4", "#E9E9EC", "#D4D4D4"),
-    "dark": ("#1C1C1E", "#242426", "#2C2C2E", "#2D2D2D", "#353535", "#515151"),
+    "light": ("#FFFFFF", "#FAF6ED", "#F5F1E8", "#EAE4D6", "#D8D0BF"),
+    "dark": ("#201E19", "#2A2721", "#35312A", "#36322B", "#3F3A32", "#5C5649"),
 }
 # Secondary text is not drawn on a row under the pointer.
 SECONDARY_GROUNDS = {name: grounds[:-1] for name, grounds in GROUNDS.items()}

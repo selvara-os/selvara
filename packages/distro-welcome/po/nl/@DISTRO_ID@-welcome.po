@@ -465,3 +465,55 @@ msgstr "Links"
 msgctxt "@option:radio the taskbar's position"
 msgid "Right"
 msgstr "Rechts"
+
+msgctxt "@title"
+msgid "Bring your things with you"
+msgstr "Neem je spullen mee"
+
+msgctxt "@info"
+msgid "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here."
+msgstr "Kom je van een andere Linux? Als die nog op deze computer staat, of op een schijf die je aansluit, kan alles hierheen."
+
+msgctxt "@info, %1 is the name of a disk, %2 its size"
+msgid "Another Linux disk is on this computer: %1, %2. Your things can come from there."
+msgstr "Er staat nog een Linux-schijf op deze computer: %1, %2. Je spullen kunnen daarvandaan komen."
+
+msgctxt "@info, %1 is the size of a disk"
+msgid "Another Linux disk of %1 is on this computer. Your things can come from there."
+msgstr "Er staat nog een Linux-schijf van %1 op deze computer. Je spullen kunnen daarvandaan komen."
+
+msgctxt "@info"
+msgid "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first."
+msgstr "Het andere systeem wordt alleen gelezen: er wordt niets verplaatst, gewijzigd of verwijderd. Jij kiest wat er komt en ziet eerst een overzicht."
+
+msgctxt "@label"
+msgid "Files"
+msgstr "Bestanden"
+
+msgctxt "@info"
+msgid "Documents, pictures, music, videos, downloads and any other folder"
+msgstr "Documenten, afbeeldingen, muziek, video's, downloads en elke andere map"
+
+msgctxt "@label"
+msgid "Browser"
+msgstr "Browser"
+
+msgctxt "@info"
+msgid "Bookmarks, and saved passwords and extensions where possible"
+msgstr "Bladwijzers en waar mogelijk opgeslagen wachtwoorden en extensies"
+
+msgctxt "@label"
+msgid "Wi-Fi and apps"
+msgstr "Wifi en apps"
+
+msgctxt "@info"
+msgid "Your networks with their passwords, and the apps you had"
+msgstr "Je netwerken met wachtwoorden en de apps die je had"
+
+msgctxt "@action:button"
+msgid "Bring My Things"
+msgstr "Mijn spullen halen"
+
+msgctxt "@action:button"
+msgid "Look for Another System"
+msgstr "Ander systeem zoeken"

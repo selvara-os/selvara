@@ -73,7 +73,7 @@ T.Button {
         }
         implicitWidth: 64
         implicitHeight: 30
-        radius: height / 2
+        radius: Tokens.radius.control
         color: !control.enabled ? (control.flat ? "transparent" : Tokens.color.control)
             : control.highlighted || control.checked
             ? (control.down ? Qt.darker(Tokens.color.accent, 1.12) : control.hovered ? Qt.lighter(Tokens.color.accent, 1.06) : Tokens.color.accent)
@@ -82,7 +82,7 @@ T.Button {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: height / 2
+            radius: Tokens.radius.control + 3
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing

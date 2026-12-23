@@ -494,3 +494,13 @@ msgstr "Después no podrás volver a este anillo. No se puede deshacer. Los dem�
 msgctxt "@action:button"
 msgid "Delete Ring"
 msgstr "Eliminar anillo"
+
+msgctxt "@info notification how long ago the system went back"
+msgid "This happened less than an hour ago."
+msgstr "Esto ocurrió hace menos de una hora."
+
+msgctxt "@info notification how long ago the system went back"
+msgid "This happened %1 hour ago."
+msgid_plural "This happened %1 hours ago."
+msgstr[0] "Esto ocurrió hace %1 hora."
+msgstr[1] "Esto ocurrió hace %1 horas."

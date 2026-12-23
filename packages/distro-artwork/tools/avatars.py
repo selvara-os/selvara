@@ -6,7 +6,7 @@ nature and abstract shapes in the system palette.
 
 Usage: avatars.py OUTPUT_DIR
 
-Each picture is a 512 x 512 square with a gradient ground and white or
+Each picture is a 512 x 512 square on a plain ground and white or
 tinted shapes that stay inside the central circle, so that a round crop
 never cuts a shape. Everything is drawn here with plain paths and circles:
 nothing is taken from another icon set, mascot or stock avatar. The files
@@ -16,32 +16,28 @@ import math
 import os
 import sys
 
-# The accents of the design tokens (Tokens.qml), each with a lighter and a
-# darker end for the gradient ground.
+# The plain grounds, the same family as the initial-letter pictures
+# (UsersPlan::colorFor).
 GROUND = {
-    "green": ("#46D3A2", "#1F7F60"),
-    "blue": ("#58A6F0", "#1C5BA8"),
-    "violet": ("#AE8DF0", "#5E3AA8"),
-    "pink": ("#F083B0", "#B03A6C"),
-    "red": ("#EE746F", "#A52E2A"),
-    "orange": ("#F7A35E", "#B85A16"),
-    "yellow": ("#EFCB6A", "#A87E12"),
-    "gray": ("#B1B7BF", "#5F656D"),
-    "night": ("#3A3A3E", "#1C1C1E"),
+    "green": "#3F7F63",
+    "blue": "#4F6F96",
+    "violet": "#7A6399",
+    "pink": "#9E5872",
+    "red": "#B04F38",
+    "orange": "#A0602C",
+    "yellow": "#A9852F",
+    "gray": "#7D7567",
+    "night": "#2A2721",
 }
-WHITE = "#FFFFFF"
-INK = "#1C1C1E"
+WHITE = "#F6EFE2"
+INK = "#201E19"
 
 
 def svg(ground, body, title):
-    top, bottom = GROUND[ground]
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">\n'
         f"<title>{title}</title>\n"
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/>'
-        "</linearGradient></defs>\n"
-        '<rect width="512" height="512" fill="url(#g)"/>\n'
+        f'<rect width="512" height="512" fill="{GROUND[ground]}"/>\n'
         f"{body}\n</svg>\n"
     )
 

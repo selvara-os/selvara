@@ -1797,3 +1797,145 @@ msgstr "Wachtrij tonen"
 msgctxt "@action global shortcut, %1 is a number from 1 to 9"
 msgid "Open or show application %1 of the taskbar"
 msgstr "Programma %1 van de taakbalk openen of tonen"
+
+msgctxt "@action:button short name of Airplane Mode on a small card, one word"
+msgid "Airplane"
+msgstr "Vliegtuig"
+
+msgctxt "@action:button short name of Do Not Disturb on a small card, one word"
+msgid "Silent"
+msgstr "Stil"
+
+msgctxt "@action:button short name of Dark Mode on a small card, one word"
+msgid "Dark"
+msgstr "Donker"
+
+msgctxt "@action:button short name of Show Desktop on a small card, one word"
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgctxt "@action:button short name of Tiled Windows on a small card, one word"
+msgid "Tiling"
+msgstr "Tegels"
+
+msgctxt "@action:button short name of Keep Awake on a small card, one word"
+msgid "Awake"
+msgstr "Wakker"
+
+msgctxt "@action:button short name of Night Light on a small card, at most eleven letters"
+msgid "Night Light"
+msgstr "Nachtlicht"
+
+msgctxt "@info just copied"
+msgid "Now"
+msgstr "Nu"
+
+msgctxt "@info %1 minutes ago, very short"
+msgid "%1 min"
+msgstr "%1 min"
+
+msgctxt "@info %1 hours ago, very short"
+msgid "%1 h"
+msgstr "%1 u"
+
+msgctxt "@info accessible"
+msgid "What to show"
+msgstr "Wat tonen"
+
+msgctxt "@option:radio every copied item"
+msgid "All"
+msgstr "Alles"
+
+msgctxt "@option:radio copied text"
+msgid "Text"
+msgstr "Tekst"
+
+msgctxt "@option:radio copied pictures"
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgctxt "@option:radio copied files"
+msgid "Files"
+msgstr "Bestanden"
+
+msgctxt "@info no copied item matches"
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+msgctxt "@info %1 days ago, very short"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 dag"
+msgstr[1] "%1 dagen"
+
+msgctxt "@title:window"
+msgid "Emoji"
+msgstr "Emoji's"
+
+msgctxt "@info:placeholder"
+msgid "Search emoji"
+msgstr "Emoji's zoeken"
+
+msgctxt "@info accessible"
+msgid "Categories"
+msgstr "Categorieën"
+
+msgctxt "@info accessible"
+msgid "Emoji"
+msgstr "Emoji's"
+
+msgctxt "@title:tab emoji used last"
+msgid "Recent"
+msgstr "Recent"
+
+msgctxt "@title:tab emoji"
+msgid "Smileys"
+msgstr "Smileys"
+
+msgctxt "@title:tab emoji"
+msgid "People"
+msgstr "Mensen"
+
+msgctxt "@title:tab emoji"
+msgid "Animals and nature"
+msgstr "Dieren en natuur"
+
+msgctxt "@title:tab emoji"
+msgid "Food and drink"
+msgstr "Eten en drinken"
+
+msgctxt "@title:tab emoji"
+msgid "Travel and places"
+msgstr "Reizen en plaatsen"
+
+msgctxt "@title:tab emoji"
+msgid "Activities"
+msgstr "Activiteiten"
+
+msgctxt "@title:tab emoji"
+msgid "Objects"
+msgstr "Voorwerpen"
+
+msgctxt "@title:tab emoji"
+msgid "Symbols"
+msgstr "Symbolen"
+
+msgctxt "@title:tab emoji"
+msgid "Flags"
+msgstr "Vlaggen"
+
+msgctxt "@info no emoji matches"
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+msgctxt "@info"
+msgid "The emoji you use will be here"
+msgstr "Hier komen de emoji's die je gebruikt"
+
+msgctxt "@info"
+msgid "Click to copy, then paste with Ctrl+V"
+msgstr "Klik om te kopiëren en plak met Ctrl+V"
+
+msgctxt "@option:radio accessible, %1 is a number from 1 to 6"
+msgid "Skin tone %1"
+msgstr "Huidskleur %1"

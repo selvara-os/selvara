@@ -24,7 +24,14 @@ note() {
 set -- "${dir}"/*.deb
 [ -e "$1" ] || { note "kernel-fallback: no packages"; rm -rf "${dir}"; exit 0; }
 
-if DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install "$@"; then
+# The start-up file of this kernel is made once, by the last step of the
+# installation (initramfs, for every kernel): INITRD=No keeps the package
+# from making one that would be thrown away. An empty file holds its place,
+# so that the boot menu written in between already names it.
+if INITRD=No DEBIAN_FRONTEND=noninteractive apt-get -y --no-install-recommends install "$@"; then
+    for kernel in /boot/vmlinuz-*; do
+        [ -e "/boot/initrd.img-${kernel#/boot/vmlinuz-}" ] || : > "/boot/initrd.img-${kernel#/boot/vmlinuz-}"
+    done
     note "kernel-fallback: installed $(find /boot -maxdepth 1 -name 'vmlinuz-6.12.*' -printf '%f ' 2>/dev/null)"
 else
     note "kernel-fallback: not installed (apt failed); the boot menu has only the newer kernel"

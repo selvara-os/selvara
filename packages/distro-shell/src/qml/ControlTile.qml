@@ -18,6 +18,8 @@ Rectangle {
 
     property string iconName: ""
     property string title: ""
+    // The name on a small card, on one line (ControlCenter.tileShortTitle).
+    property string shortTitle: title
     property string subtitle: ""
     property bool checked: false
     property string detailsLabel: ""
@@ -37,12 +39,16 @@ Rectangle {
     // of standing fixed while the panel around it changes.
     property real popupScale: 1
 
-    // A pill: the round symbol at its start is the switch, in the accent
-    // when on, and the only colour of the panel.
-    implicitHeight: Math.round(Tokens.size.tileHeight * (compact ? 1.5 : 1) * popupScale)
-    // A pill stretched to the height of a row of cards keeps their corners.
-    radius: compact || height > implicitHeight + 1 ? Tokens.radius.tile : height / 2
-    color: tap.pressed && enabled ? Tokens.color.controlPressed : hover.hovered && enabled ? Tokens.color.controlHover : Tokens.color.control
+    // Never so small that the words touch the edge: they keep their size when
+    // the panel shrinks.
+    implicitHeight: Math.max(Math.round(Tokens.size.tileHeight * (compact ? 1.3 : 1) * popupScale), Tokens.size.tileHeight + (compact ? Tokens.spacing.m : -Tokens.spacing.xs))
+    radius: Tokens.radius.tile
+    // The card itself is the switch: filled with the accent when on. No
+    // round button inside it (ADR-0981).
+    readonly property color ink: checked ? Tokens.color.textOnAccent : Tokens.color.text
+    readonly property color faintInk: checked ? Qt.alpha(Tokens.color.textOnAccent, 0.86) : Tokens.color.textSecondary
+    color: checked ? (tap.pressed && enabled ? Qt.darker(Tokens.color.accent, 1.12) : hover.hovered && enabled ? Qt.lighter(Tokens.color.accent, 1.06) : Tokens.color.accent)
+        : tap.pressed && enabled ? Tokens.color.controlPressed : hover.hovered && enabled ? Tokens.color.controlHover : Tokens.color.control
     Behavior on color {
         ColorAnimation { duration: Tokens.motion.fast }
     }
@@ -77,7 +83,7 @@ Rectangle {
     // the card so that no neighbour is covered above it.
     QQC2.ToolTip {
         y: tile.height + Tokens.spacing.xs
-        visible: hover.hovered && tile.compact && !tile.arranging && (titleText.truncated || noteText.truncated)
+        visible: hover.hovered && tile.compact && !tile.arranging && (titleText.truncated || noteText.truncated || tile.shortTitle !== tile.title)
         delay: 700
         text: tile.subtitle.length > 0 ? tile.title + " · " + tile.subtitle : tile.title
     }
@@ -94,26 +100,22 @@ Rectangle {
         }
     }
 
-    Rectangle {
+    Item {
         id: badge
         x: tile.compact ? Math.round((tile.width - width) / 2) : Tokens.spacing.s
-        y: tile.compact ? Tokens.spacing.xs + Tokens.spacing.xxs : Math.round((tile.height - height) / 2)
-        width: Math.round(tile.compact ? Tokens.size.tileHeight * 0.56 * tile.popupScale : Math.min(tile.height, tile.implicitHeight) - Tokens.spacing.s * 2)
+        // The symbol and the name stand together in the middle of a small card.
+        y: Math.round((tile.height - height - (tile.compact ? names.anchors.topMargin + names.height : 0)) / 2)
+        width: tile.compact ? Tokens.size.icon : Math.round(Math.min(tile.height, tile.implicitHeight) - Tokens.spacing.s * 2)
         height: width
-        radius: width / 2
-        color: tile.checked ? Tokens.color.accent : Tokens.color.controlHover
         opacity: tile.enabled ? 1 : 0.5
-        Behavior on color {
-            ColorAnimation { duration: Tokens.motion.fast }
-        }
 
         Kirigami.Icon {
             anchors.centerIn: parent
-            width: Tokens.size.iconSmall
+            width: Tokens.size.icon
             height: width
             source: tile.iconName
             isMask: true
-            color: tile.checked ? Tokens.color.textOnAccent : Tokens.color.text
+            color: tile.ink
         }
     }
 
@@ -139,17 +141,22 @@ Rectangle {
     }
 
     // A small chevron in the corner, clear of the symbol, says that the
-    // card opens a page.
+    // card opens a page; only while the card is pointed at or has the
+    // focus, so that at rest the small cards are all alike.
     Kirigami.Icon {
         id: chevron
         visible: tile.namesPage && tile.enabled
-        x: tile.width - width - Tokens.spacing.xs
-        y: Tokens.spacing.xs
-        width: Tokens.font.caption
+        x: tile.width - width - Tokens.spacing.s
+        y: Tokens.spacing.s
+        width: Tokens.size.iconSmall - Tokens.spacing.xs
         height: width
         source: "go-next-symbolic"
         isMask: true
-        color: hover.hovered && hover.point.position.x >= chevron.x - Tokens.spacing.xs ? Tokens.color.text : Tokens.color.textSecondary
+        opacity: hover.hovered || tile.activeFocus || nameArea.activeFocus ? 1 : 0
+        Behavior on opacity {
+            NumberAnimation { duration: Tokens.motion.fast }
+        }
+        color: hover.hovered && hover.point.position.x >= chevron.x - Tokens.spacing.xs ? tile.ink : tile.faintInk
     }
 
     Column {
@@ -160,20 +167,17 @@ Rectangle {
         anchors.leftMargin: Tokens.spacing.xs
         anchors.rightMargin: Tokens.spacing.xs
         anchors.top: badge.bottom
-        anchors.topMargin: Tokens.spacing.xxs
+        anchors.topMargin: tile.subtitle.length > 0 ? Tokens.spacing.xxs : Tokens.spacing.xs + Tokens.spacing.xxs
         opacity: tile.enabled ? 1 : 0.5
 
         Text {
             id: titleText
             width: parent.width
-            text: tile.title
+            text: tile.shortTitle
             textFormat: Text.PlainText
             horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            maximumLineCount: tile.subtitle.length > 0 ? 1 : 2
             elide: Text.ElideRight
-            lineHeight: 0.95
-            color: Tokens.color.text
+            color: tile.ink
             font.family: Tokens.font.family
             font.pixelSize: Tokens.font.caption
             font.weight: Tokens.font.medium
@@ -186,7 +190,7 @@ Rectangle {
             textFormat: Text.PlainText
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
-            color: Tokens.color.textSecondary
+            color: tile.faintInk
             font.family: Tokens.font.textFamily
             font.pixelSize: Tokens.font.caption
         }
@@ -207,7 +211,7 @@ Rectangle {
             text: tile.title
             elide: Text.ElideRight
             textFormat: Text.PlainText
-            color: Tokens.color.text
+            color: tile.ink
             font.family: Tokens.font.family
             font.pixelSize: Tokens.font.label
             font.weight: Tokens.font.medium
@@ -218,7 +222,7 @@ Rectangle {
             text: tile.subtitle
             elide: Text.ElideRight
             textFormat: Text.PlainText
-            color: Tokens.color.textSecondary
+            color: tile.faintInk
             font.family: Tokens.font.textFamily
             font.pixelSize: Tokens.font.caption
         }
@@ -235,6 +239,7 @@ Rectangle {
         implicitWidth: implicitHeight
         iconName: "go-next-symbolic"
         label: tile.detailsLabel
+        ink: tile.ink
         onClicked: tile.detailsRequested()
     }
 

@@ -572,3 +572,55 @@ msgstr "A sinistra"
 msgctxt "@option:radio the taskbar's position"
 msgid "Right"
 msgstr "A destra"
+
+msgctxt "@title"
+msgid "Bring your things with you"
+msgstr "Porta con te le tue cose"
+
+msgctxt "@info"
+msgid "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here."
+msgstr "Arrivi da un altro Linux? Se è ancora su questo computer, o su un disco che colleghi, puoi portare tutto qui."
+
+msgctxt "@info, %1 is the name of a disk, %2 its size"
+msgid "Another Linux disk is on this computer: %1, %2. Your things can come from there."
+msgstr "Su questo computer c'è un altro disco Linux: %1, %2. Puoi portare qui le tue cose da lì."
+
+msgctxt "@info, %1 is the size of a disk"
+msgid "Another Linux disk of %1 is on this computer. Your things can come from there."
+msgstr "Su questo computer c'è un altro disco Linux da %1. Puoi portare qui le tue cose da lì."
+
+msgctxt "@info"
+msgid "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first."
+msgstr "L'altro sistema viene solo letto: lì non si sposta, cambia o cancella nulla. Scegli cosa portare e prima vedi un riepilogo."
+
+msgctxt "@label"
+msgid "Files"
+msgstr "File"
+
+msgctxt "@info"
+msgid "Documents, pictures, music, videos, downloads and any other folder"
+msgstr "Documenti, immagini, musica, video, scaricati e qualsiasi altra cartella"
+
+msgctxt "@label"
+msgid "Browser"
+msgstr "Browser"
+
+msgctxt "@info"
+msgid "Bookmarks, and saved passwords and extensions where possible"
+msgstr "Segnalibri e, dove possibile, password salvate ed estensioni"
+
+msgctxt "@label"
+msgid "Wi-Fi and apps"
+msgstr "Wi-Fi e app"
+
+msgctxt "@info"
+msgid "Your networks with their passwords, and the apps you had"
+msgstr "Le tue reti con le password e le app che avevi"
+
+msgctxt "@action:button"
+msgid "Bring My Things"
+msgstr "Porta le mie cose"
+
+msgctxt "@action:button"
+msgid "Look for Another System"
+msgstr "Cerca un altro sistema"

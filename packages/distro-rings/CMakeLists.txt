@@ -62,4 +62,12 @@ install(FILES data/@DISTRO_ID@-rings-notice.desktop DESTINATION ${KDE_INSTALL_AU
 # Settings > Rings.
 add_subdirectory(src/kcm)
 
+if(BUILD_TESTING)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+    include(ECMAddTests)
+    ecm_add_test(autotests/goingbacknewstest.cpp
+        TEST_NAME goingbacknewstest
+        LINK_LIBRARIES ringscore Qt6::Test)
+endif()
+
 ki18n_install(po)

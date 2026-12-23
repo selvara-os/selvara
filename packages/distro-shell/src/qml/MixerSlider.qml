@@ -11,8 +11,8 @@ import org.@DISTRO_ID@.design
 // The volume slider of one application in the Control Center (ADR-0935):
 // 0 to 200 percent, with a mark at 100, the normal volume. What lies above
 // the mark is drawn in the warning colour, because a sound that loud can
-// distort. The track is the one of PanelSlider (a thick pill, a round
-// knob), at the height of a row.
+// distort. A thin line and a round knob, as PanelSlider, at the height of a
+// row.
 T.Slider {
     id: control
 
@@ -22,10 +22,12 @@ T.Slider {
     // of the pointer for a moment.
     readonly property int normal: 100
     readonly property int snapRange: 2
+    readonly property int lineHeight: 4
+    readonly property int knob: 14
     readonly property int thickness: 24
-    readonly property real span: availableWidth - thickness
-    readonly property real fillWidth: thickness + visualPosition * span
-    readonly property real normalX: thickness + span * (normal - from) / (to - from)
+    readonly property real span: availableWidth - knob
+    readonly property real fillWidth: knob + visualPosition * span
+    readonly property real normalX: knob / 2 + span * (normal - from) / (to - from)
     readonly property bool above: value > normal
     readonly property int colorDuration: Tokens.motion.enabled ? Tokens.motion.normal : 0
 
@@ -62,26 +64,30 @@ T.Slider {
         opacity: control.enabled ? 1 : 0.4
 
         Rectangle {
-            anchors.fill: parent
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            height: control.lineHeight
             radius: height / 2
-            color: Tokens.color.control
+            color: Tokens.color.controlPressed
         }
         Rectangle {
-            width: control.fillWidth
-            height: parent.height
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(0, control.fillWidth - control.knob / 2)
+            height: control.lineHeight
             radius: height / 2
-            color: control.dimmed ? Tokens.color.textTertiary : Tokens.color.accent
+            color: control.dimmed ? Tokens.color.textTertiary : Tokens.color.text
             Behavior on color {
                 ColorAnimation {
                     duration: control.colorDuration
                 }
             }
         }
-        // The part above the normal volume: the same pill, cut at the mark.
+        // The part above the normal volume: the same line, cut at the mark.
         Item {
             x: control.normalX
-            width: Math.max(0, control.fillWidth - control.normalX)
-            height: parent.height
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(0, control.fillWidth - control.knob / 2 - control.normalX)
+            height: control.lineHeight
             clip: true
             visible: width > 0
             Rectangle {
@@ -98,23 +104,20 @@ T.Slider {
             x: control.normalX - width / 2
             anchors.verticalCenter: parent.verticalCenter
             width: 2
-            height: parent.height - 8
+            height: control.lineHeight + 6
             radius: 1
-            color: control.value >= control.normal ? Tokens.color.textOnAccent : Tokens.color.textTertiary
+            color: Tokens.color.textTertiary
         }
     }
 
     handle: Rectangle {
-        x: control.fillWidth - width - 2
-        y: 2
-        width: control.thickness - 4
+        x: control.fillWidth - width
+        y: Math.round((control.thickness - height) / 2)
+        width: control.knob
         height: width
         radius: width / 2
-        color: "#FFFFFF"
-        opacity: control.dimmed ? 0.7 : 1
-        border.width: 1
-        border.color: Tokens.color.border
-        scale: control.pressed ? 1.08 : 1
+        color: control.dimmed ? Tokens.mix(Tokens.color.surface2, Tokens.color.text, 0.35) : Tokens.color.text
+        scale: control.pressed ? 1.15 : 1
         Spring on scale {
             preset: Motion.micro
         }

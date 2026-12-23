@@ -252,7 +252,10 @@ private Q_SLOTS:
         QTRY_VERIFY(profile.available());
         QCOMPARE(profile.performanceNote(), u"Performance is limited because the computer seems to be on your lap."_s);
         daemon.degrade(u"high-operating-temperature"_s);
-        QTRY_COMPARE(profile.performanceNote(), u"Performance is limited because the computer is too hot."_s);
+        // Given whenever turbo is off, also on a cold computer.
+        QTRY_COMPARE(profile.performanceNote(), u"The processor's extra speed is off right now."_s);
+        daemon.degrade(u"lap-detected"_s);
+        QTRY_VERIFY(profile.performanceNote().contains(u"lap"_s));
         daemon.degrade(u"something-new"_s);
         QTRY_COMPARE(profile.performanceNote(), u"Performance is limited by the computer right now."_s);
         daemon.degrade(QString());

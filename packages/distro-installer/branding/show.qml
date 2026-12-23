@@ -45,7 +45,8 @@ Presentation {
     // storage (ADR-0358); Calamares' own job names are not shown.
     property string step: ""
     readonly property var stepKeys: ({ disk: "statusDisk", copy: "statusCopy", setup: "statusSetup",
-                                       apps: "statusApps", finish: "statusFinish" })
+                                       apps: "statusApps", updates: "statusUpdates",
+                                       finish: "statusFinish" })
     Timer {
         interval: 500
         running: presentation.activatedInCalamares

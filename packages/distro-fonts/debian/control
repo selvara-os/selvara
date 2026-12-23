@@ -10,9 +10,9 @@ Homepage: https://github.com/vercel/geist-font
 Package: @DISTRO_ID@-fonts
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}
-Description: Geist and Geist Mono typefaces for @DISTRO_NAME@
- The Geist and Geist Mono families by Vercel (release 1.9.2), the typefaces
- of @DISTRO_NAME@: Geist for paragraphs and Geist Mono for titles, labels,
- menus and numbers. Weights Light (300), Regular (400), Medium (500),
+Depends: ${misc:Depends}, fonts-adobe-sourcesans3
+Description: typefaces of @DISTRO_NAME@
+ Source Sans 3, from Debian, is the typeface of the interface; Geist Mono is
+ the one of the terminal and the Text Editor. This package has the Geist and
+ Geist Mono families by Vercel (release 1.9.2). Weights Light (300), Regular (400), Medium (500),
  SemiBold (600) and Bold (700), upright and italic, shipped unmodified.

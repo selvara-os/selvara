@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "How many desktops there are, their names and how you switch between them",
+        "Description[it]": "Quante scrivanie ci sono, i loro nomi e come passi dall'una all'altra",
+        "Icon": "preferences-desktop-virtual",
+        "Name": "Desktops",
+        "Name[it]": "Scrivanie"
+    },
+    "X-KDE-Keywords": "desktops,virtual desktops,workspaces,add desktop,rename desktop,switch,animation,slide,fade,wrap around",
+    "X-KDE-Keywords[it]": "scrivanie,desktop virtuali,spazi di lavoro,aggiungi scrivania,rinomina scrivania,passaggio,animazione,scorrimento,dissolvenza",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 30
+}

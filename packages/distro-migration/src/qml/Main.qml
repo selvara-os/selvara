@@ -30,6 +30,14 @@ QQC2.ApplicationWindow {
     property int userIndex: 0
     property var plan: ({})
     property bool confirmed: false
+    // With one system and one account there is nothing to choose: straight to
+    // what to bring, the first time.
+    property bool chooseAlone: true
+
+    Component.onCompleted: if (lookAtOnce) {
+        step = "scanning";
+        backend.scan();
+    }
 
     // What the person ticked.
     property var browserChecks: ({})
@@ -84,6 +92,14 @@ QQC2.ApplicationWindow {
     Connections {
         target: backend
         function onScanned() {
+            const found = backend.systems;
+            if (window.chooseAlone && found.length === 1 && found[0].users.length === 1 && found[0].users[0].readable) {
+                window.chooseAlone = false;
+                window.systemIndex = 0;
+                window.userIndex = 0;
+                backend.inspect(0, 0);
+                return;
+            }
             window.step = "systems";
         }
         function onInspected() {

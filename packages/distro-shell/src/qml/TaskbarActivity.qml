@@ -376,6 +376,11 @@ Item {
             if (item && item !== removed && item.jobDetails && item.jobState !== NotificationManager.Notifications.JobStateStopped)
                 list.push(item);
         }
+        for (const item of WebDownloads.downloads) {
+            if (item.serial === 0)
+                item.serial = ++lastSerial;
+            list.push(item);
+        }
         if (list.length !== jobs.length || list.some((item, i) => item !== jobs[i])) {
             const finished = jobs.find(item => item && list.indexOf(item) < 0 && item.lastPercent >= 100);
             const name = finished ? finished.lastTitle : "";
@@ -384,6 +389,13 @@ Item {
                 doneName = name;
                 showEvent("done");
             }
+        }
+    }
+    // Browsers report their downloads to nobody (ADR-0986).
+    Connections {
+        target: WebDownloads
+        function onDownloadsChanged() {
+            pill.refreshJobs(null);
         }
     }
     // The transfer whose turn it is.
@@ -540,7 +552,8 @@ Item {
         case "agentdone": return finishedTurn ? trackClock(turnSeconds(finishedTurn, finishedTurn.endedAt)) : "";
         case "focus": return focusSource ? focusSource.timeText(focusSource.remaining) : "";
         case "stopwatch": return Stopwatch.text;
-        case "download": return transfer ? i18nc("@info:status percentage", "%1%", transfer.percent) : "";
+        case "download": return !transfer ? "" : transfer.percent >= 0 ? i18nc("@info:status percentage", "%1%", transfer.percent)
+            : Qt.locale().formattedDataSize(transfer.processedBytes, 0);
         case "call": return clock(callSeconds);
         case "recording": return recordingTime;
         case "lowbattery":
@@ -560,6 +573,10 @@ Item {
         case "focus": return focusSource ? focusSource.timeText(focusSource.length) : "";
         case "stopwatch": return Stopwatch.clockText(Math.max(Stopwatch.seconds, 600));
         case "download":
+            // Without a total, the size received so far.
+            if (jobFor(name) && jobFor(name).percent < 0)
+                return Qt.locale().formattedDataSize(999 * 1024 * 1024, 0);
+            return i18nc("@info:status percentage", "%1%", 100);
         case "osd": return i18nc("@info:status percentage", "%1%", 100);
         case "call": return clock(Math.max(callSeconds, 600));
         case "awake": return KeepAwake.timed ? KeepAwake.durationText(Math.max(KeepAwake.total, 3600 + 59 * 60)) : "";
@@ -574,7 +591,7 @@ Item {
         case "media": return MediaPlayer.length > 0 ? Math.min(1, MediaPlayer.position / MediaPlayer.length) : -1;
         case "timer": return IslandTimer.total > 0 ? 1 - IslandTimer.remaining / IslandTimer.total : -1;
         case "focus": return focusSource && focusSource.length > 0 ? 1 - focusSource.remaining / focusSource.length : -1;
-        case "download": return transfer ? transfer.percent / 100 : -1;
+        case "download": return transfer && transfer.percent >= 0 ? transfer.percent / 100 : -1;
         case "done": return 1;
         case "awake": return KeepAwake.timed && KeepAwake.total > 0 ? KeepAwake.remaining / KeepAwake.total : -1;
         case "lowbattery":
@@ -597,7 +614,6 @@ Item {
         case "sharing": return ImageTokens.sharing;
         case "privacy": return cameraActive ? ImageTokens.success : ImageTokens.sharing;
         case "osd":
-        case "awake":
         case "updates": return Tokens.color.text;
         }
         return Tokens.color.accent;
@@ -623,7 +639,7 @@ Item {
         case "osd": return osdIcon;
         case "updates": return "system-software-update-symbolic";
         case "updatefailed": return "dialog-warning-symbolic";
-        case "awake": return "caffeine-cup-full";
+        case "awake": return "@DISTRO_ID@-tile-awake-symbolic";
         }
         return "";
     }
@@ -677,6 +693,7 @@ Item {
                                                     : i18nc("@info:accessibility %1 time counted", "Stopwatch paused, %1", Stopwatch.text))
         : kind === "agents" || kind === "agentdone" ? [titleOf(key), subtitleOf(key), figureOf(key)].filter(words => words.length > 0).join(", ")
         : kind === "shelf" ? i18ncp("@info:accessibility %1 number of files kept", "%1 file kept", "%1 files kept", FileShelf.count)
+        : kind === "download" && jobFor(key) && jobFor(key).percent < 0 ? i18nc("@info:accessibility %1 file name, %2 size received", "%1, %2 downloaded", titleOf(key), figureOf(key))
         : kind === "download" ? i18nc("@info:accessibility %1 file name, %2 percent", "%1, %2 percent", titleOf(key), jobFor(key) ? jobFor(key).percent : 0)
         : kind === "done" ? i18nc("@info:accessibility %1 file name", "%1, done", doneName)
         : kind === "call" ? i18nc("@info:accessibility %1 application, %2 duration", "Call in %1, %2", callName, clock(callSeconds))
@@ -706,10 +723,10 @@ Item {
         reduced: Spring.Fade
     }
     readonly property real wantedWidth: Math.max(Tokens.size.taskbarStatusHeight,
-        (secondFace ? faceB.implicitWidth : faceA.implicitWidth) + Tokens.spacing.xs + Tokens.spacing.xxs + Tokens.spacing.s + dotRoom)
+        (secondFace ? faceB.implicitWidth : faceA.implicitWidth) + Tokens.size.taskbarSpaceXs + Tokens.size.taskbarSpaceXxs + Tokens.size.taskbarSpaceS + dotRoom)
     // The privacy dots stand in a column of their own before the picture.
     readonly property real dotRoom: IslandService.microphoneInUse || cameraActive || sharingActive
-        ? Tokens.spacing.s + Tokens.spacing.xxs + Tokens.spacing.xs + Tokens.spacing.xxs : 0
+        ? Tokens.size.taskbarSpaceS + Tokens.size.taskbarSpaceXxs + Tokens.size.taskbarSpaceXs + Tokens.size.taskbarSpaceXxs : 0
     property real contentWidth: wantedWidth
     // A pill that is coming takes its width at once: only its coming grows.
     Spring on contentWidth {
@@ -722,7 +739,15 @@ Item {
         preset: Motion.snappy
         reduced: Spring.Fade
     }
-    readonly property real bubbleRoom: Tokens.size.taskbarStatusHeight + Tokens.spacing.xs
+    readonly property real bubbleRoom: Tokens.size.taskbarStatusHeight + Tokens.size.taskbarSpaceXs
+    // The empty room the pill may open into, and how much it opens at most.
+    property real openRoom: 0
+    readonly property real mediaGrowth: faceA.mediaGrowth
+    // The room the pill asks for beside the widgets: its width at rest, with
+    // or without its bubble and with its buttons shown or not, so that the
+    // widgets do not change their form each time the pill does.
+    readonly property real reservedLength: !shown ? 0 : bubbleRoom + (vertical ? uprightHeight
+        : Math.max(wantedWidth - (secondFace ? faceB.opened : faceA.opened), faceA.mediaWidth + Tokens.size.taskbarSpaceXs + Tokens.size.taskbarSpaceXxs + Tokens.size.taskbarSpaceS + dotRoom))
     readonly property real uprightHeight: upright.item ? upright.item.implicitHeight : 0
     width: vertical ? Tokens.size.taskbarColumnWidth : Math.round((contentWidth + bubbleRoom * Math.max(0, split)) * Math.max(0, amount))
     height: !vertical ? Tokens.size.taskbarStatusHeight : Math.round((uprightHeight + bubbleRoom * Math.max(0, split)) * Math.max(0, amount))
@@ -783,8 +808,8 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: Math.min(width, height) / 2
-            color: hover.hovered || pill.popoverOpen || tap.pressed || drop.containsDrag ? Tokens.color.controlHover : Tokens.color.control
+            radius: Tokens.radius.taskbarStatus
+            color: hover.hovered || pill.popoverOpen || tap.pressed || drop.containsDrag ? Tokens.color.controlHover : "transparent"
             border.width: drop.containsDrag ? 2 : 0
             border.color: Tokens.color.accent
             Behavior on color {
@@ -796,8 +821,8 @@ Item {
         }
         Rectangle {
             anchors.fill: parent
-            anchors.margins: -Tokens.spacing.xxs
-            radius: Math.min(width, height) / 2
+            anchors.margins: -Tokens.size.taskbarSpaceXxs
+            radius: Tokens.radius.taskbarStatus
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing
@@ -825,7 +850,7 @@ Item {
         Item {
             visible: !pill.vertical
             anchors.fill: parent
-            anchors.rightMargin: Tokens.spacing.xs
+            anchors.rightMargin: Tokens.size.taskbarSpaceXs
             clip: true
             // The words come once the pill is nearly there, so none is seen
             // cut at its round end while it grows.
@@ -844,20 +869,22 @@ Item {
     }
 
     // One of the two faces: the one on top comes from below as the other
-    // leaves upwards.
+    // leaves upwards, a whole height each, so that the words of the two are
+    // never drawn over one another.
     component Face: ActivityFace {
         property real presence: current ? 1 : 0
-        x: Tokens.spacing.xs + Tokens.spacing.xxs + (pill ? pill.dotRoom : 0)
+        x: Tokens.size.taskbarSpaceXs + Tokens.size.taskbarSpaceXxs + (pill ? pill.dotRoom : 0)
         height: Tokens.size.taskbarStatusHeight
         live: pill !== null && !pill.vertical && pill.visible && presence > 0.001
         attended: pill !== null && pill.attended
+        openRoom: pill !== null ? pill.openRoom : 0
         visible: presence > 0.001
         // A face on its way in also waits until the pill is wide enough.
         opacity: !current || presence > 0.999 || pill === null ? presence
             : presence * Math.max(0, Math.min(1, ((pill.contentWidth / Math.max(1, pill.wantedWidth)) - 0.75) / 0.23))
         enabled: current
         transform: Translate {
-            y: Motion.reduced ? 0 : (1 - presence) * (current ? 1 : -1) * Tokens.size.taskbarStatusHeight / 2
+            y: Motion.reduced ? 0 : (1 - presence) * (current ? 1 : -1) * Tokens.size.taskbarStatusHeight
         }
         Behavior on presence {
             enabled: Tokens.motion.enabled
@@ -906,7 +933,7 @@ Item {
         ActivityRing {
             visible: bubbleGlyph.kind === "media"
             anchors.fill: parent
-            anchors.margins: Tokens.spacing.xxs + 1
+            anchors.margins: Tokens.size.taskbarSpaceXxs + 1
             thickness: 2
             value: Math.max(0, pill.progressOf(bubble.parent.bubbleKey))
             color: pill.mediaAccent
@@ -916,7 +943,7 @@ Item {
             id: bubbleGlyph
             anchors.centerIn: parent
             circular: true
-            width: kind === "media" ? Tokens.size.activityArt - Tokens.spacing.xs - Tokens.spacing.xxs : Tokens.size.activityArt
+            width: kind === "media" ? Tokens.size.taskbarArt - Tokens.size.taskbarSpaceXs - Tokens.size.taskbarSpaceXxs : Tokens.size.taskbarArt
             height: width
             pill: bubble.parent
             key: bubble.parent.bubbleKey
@@ -928,8 +955,8 @@ Item {
             visible: pill.activities.length > 2
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            width: Math.max(height, more.implicitWidth + Tokens.spacing.xs)
-            height: Tokens.spacing.m + Tokens.spacing.xxs
+            width: Math.max(height, more.implicitWidth + Tokens.size.taskbarSpaceXs)
+            height: Tokens.size.taskbarSpaceM + Tokens.size.taskbarSpaceXxs
             radius: height / 2
             color: Tokens.color.accent
             Text {
@@ -939,7 +966,7 @@ Item {
                 textFormat: Text.PlainText
                 color: Tokens.textOn(Tokens.color.accent)
                 font.family: Tokens.font.data
-                font.pixelSize: Tokens.font.small - 2
+                font.pixelSize: Tokens.size.taskbarTextUpright
                 font.weight: Tokens.font.semibold
                 Accessible.ignored: true
             }
@@ -963,7 +990,7 @@ Item {
         visible: presence > 0.001
         opacity: Math.min(1, presence)
         scale: Motion.reduced ? 1 : presence
-        width: Tokens.spacing.s + Tokens.spacing.xxs
+        width: Tokens.size.taskbarSpaceS + Tokens.size.taskbarSpaceXxs
         height: width
         radius: width / 2
         border.width: 1
@@ -972,7 +999,7 @@ Item {
         Accessible.name: label
         HoverHandler {
             id: dotHover
-            margin: Tokens.spacing.xxs
+            margin: Tokens.size.taskbarSpaceXxs
         }
         BarHint {
             target: dot
@@ -985,10 +1012,10 @@ Item {
     // The dots stay at the pill's start whatever it shows: a column before
     // the picture, or upright a row above it.
     Grid {
-        x: pill.vertical ? Math.round((parent.width - width) / 2) : Tokens.spacing.s
-        y: pill.vertical ? Tokens.spacing.xs + Tokens.spacing.xxs : Math.round((parent.height - height) / 2)
+        x: pill.vertical ? Math.round((parent.width - width) / 2) : Tokens.size.taskbarSpaceS
+        y: pill.vertical ? Tokens.size.taskbarSpaceXs + Tokens.size.taskbarSpaceXxs : Math.round((parent.height - height) / 2)
         columns: pill.vertical ? 3 : 1
-        spacing: Tokens.spacing.xxs
+        spacing: Tokens.size.taskbarSpaceXxs
         PrivacyDot {
             used: IslandService.microphoneInUse
             color: ImageTokens.warning

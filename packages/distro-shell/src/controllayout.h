@@ -46,7 +46,7 @@ struct Place {
 inline QStringList allIds()
 {
     return {u"wifi"_s, u"bluetooth"_s, u"airplane"_s, u"donotdisturb"_s, u"darkmode"_s, u"nightlight"_s, u"showdesktop"_s,
-            u"tiling"_s, u"timer"_s, u"keepawake"_s, u"battery"_s, u"powermode"_s, u"brightness"_s, u"sound"_s, u"media"_s};
+            u"tiling"_s, u"timer"_s, u"keepawake"_s, u"keyboard"_s, u"battery"_s, u"powermode"_s, u"brightness"_s, u"sound"_s, u"media"_s};
 }
 
 // The sizes a control can take, the default first. Empty for an unknown id.
@@ -63,6 +63,10 @@ inline QStringList sizes(const QString &id)
     }
     if (id == u"wifi"_s || id == u"bluetooth"_s) {
         return {u"wide"_s, u"full"_s, u"small"_s};
+    }
+    // Alone on its row in the default order, where it takes the whole row.
+    if (id == u"keyboard"_s) {
+        return {u"wide"_s, u"small"_s};
     }
     return {u"small"_s, u"wide"_s};
 }

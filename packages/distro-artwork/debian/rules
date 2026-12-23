@@ -33,13 +33,12 @@ override_dh_auto_build:
 	set -e; for theme in cursors/*; do \
 		python3 tools/cursor-sizes.py $$theme build/cursors/$$(basename $$theme) 40; \
 	done
-	# GRUB theme (ADR-0164): logo, entry boxes, and Geist in GRUB's font
-	# format (docs/beta1-spec.md 13.6). The Geist files are copied in
-	# source/fonts: a package build sees only Debian's packages.
+	# GRUB theme (ADR-0164): logo, entry boxes, and Source Sans 3 in
+	# GRUB's font format (ADR-0981), from Debian's package.
 	rsvg-convert -w 56 -h 56 $(LOGO) -o build/logo-56.png
 	python3 tools/grub-theme.py build/logo-56.png '@DISTRO_COLOR_ACCENT@' build/grub/@DISTRO_ID@
-	grub-mkfont -s 15 -n "Geist Medium 15" -o build/grub/@DISTRO_ID@/geist-medium-15.pf2 source/fonts/Geist-Medium.ttf
-	grub-mkfont -s 12 -n "Geist Regular 12" -o build/grub/@DISTRO_ID@/geist-regular-12.pf2 source/fonts/Geist-Regular.ttf
+	grub-mkfont -s 16 -n "Interface Medium 16" -o build/grub/@DISTRO_ID@/interface-medium-16.pf2 /usr/share/fonts/opentype/sourcesans3/SourceSans3-Medium.otf
+	grub-mkfont -s 13 -n "Interface Regular 13" -o build/grub/@DISTRO_ID@/interface-regular-13.pf2 /usr/share/fonts/opentype/sourcesans3/SourceSans3-Regular.otf
 	# The live medium's BIOS boot menu in the same look (ADR-0182).
 	python3 tools/isolinux-menu.py build/logo-56.png '@DISTRO_COLOR_ACCENT@' build/isolinux
 	# Plymouth splash (ADR-0164): the script theme and its images in four scales.

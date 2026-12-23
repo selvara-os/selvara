@@ -31,7 +31,7 @@ Item {
     readonly property bool controlFocused: action.activeFocus
 
     implicitWidth: parent ? parent.width : 0
-    implicitHeight: content.implicitHeight + Tokens.spacing.s * 2 + Tokens.spacing.xxs
+    implicitHeight: content.implicitHeight + Tokens.size.taskbarSpaceS * 2 + Tokens.size.taskbarSpaceXxs
 
     // Coming up from below as the activity changes; with motion reduced it
     // fades.
@@ -54,11 +54,11 @@ Item {
     Column {
         id: content
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Tokens.spacing.s + (column.pill.dotRoom > 0 ? Tokens.spacing.xxs : 0)
-        spacing: Tokens.spacing.xs
+        y: Tokens.size.taskbarSpaceS + (column.pill.dotRoom > 0 ? Tokens.size.taskbarSpaceXxs : 0)
+        spacing: Tokens.size.taskbarSpaceXs
         opacity: column.arrived
         transform: Translate {
-            y: Motion.reduced ? 0 : (1 - column.arrived) * Tokens.spacing.m
+            y: Motion.reduced ? 0 : (1 - column.arrived) * Tokens.size.taskbarSpaceM
         }
 
         // Room for the privacy dots, which stand at the pill's top.
@@ -87,7 +87,7 @@ Item {
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: column.level
-            width: Tokens.spacing.xs + 2
+            width: Tokens.size.taskbarSpaceXs + 2
             height: Tokens.size.taskbarButton
             radius: width / 2
             color: Qt.alpha(Tokens.color.text, Tokens.dark ? 0.18 : 0.14)
@@ -111,16 +111,16 @@ Item {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: column.figure.length > 0
-            width: Math.min(implicitWidth, column.width - Tokens.spacing.xxs)
+            width: Math.min(implicitWidth, column.width - Tokens.size.taskbarSpaceXxs)
             // A long time is made to fit the bar rather than cut.
             fontSizeMode: Text.HorizontalFit
-            minimumPixelSize: Tokens.font.tag - 2
+            minimumPixelSize: Tokens.size.taskbarTextUpright - 2
             horizontalAlignment: Text.AlignHCenter
             text: column.figure
             textFormat: Text.PlainText
             color: Tokens.color.text
             font.family: Tokens.font.family
-            font.pixelSize: Tokens.font.small
+            font.pixelSize: Tokens.size.taskbarTextUpright
             font.weight: Tokens.font.medium
             font.features: Tokens.font.tabular
             Accessible.ignored: true

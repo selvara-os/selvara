@@ -36,7 +36,7 @@ QQC2.AbstractButton {
 
     background: Rectangle {
         radius: Tokens.radius.panel
-        color: tile.down ? Tokens.color.surface2 : Tokens.color.surface1
+        color: tile.down ? Tokens.color.controlPressed : "transparent"
         border.width: tile.visualFocus ? 2 : 0
         border.color: Tokens.color.focusRing
         Rectangle {
@@ -59,7 +59,7 @@ QQC2.AbstractButton {
         ColumnLayout {
             id: texts
             Layout.fillWidth: true
-            Layout.alignment: Qt.AlignVCenter
+            Layout.alignment: Qt.AlignTop
             spacing: Tokens.spacing.hair
             Text {
                 Layout.fillWidth: true
@@ -95,7 +95,7 @@ QQC2.AbstractButton {
             }
         }
         ActionButton {
-            Layout.alignment: Qt.AlignVCenter
+            Layout.alignment: Qt.AlignTop
             app: tile.app
         }
     }

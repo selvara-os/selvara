@@ -3,7 +3,7 @@
 //
 // The installer's look (ADR-0257): the same colours, radii, spacing and
 // type as the rest of @DISTRO_NAME@ (the design tokens), dark, with the
-// brand green as accent.
+// accent colour of the session.
 pragma Singleton
 import QtQuick
 import io.calamares.core 1.0
@@ -20,9 +20,10 @@ QtObject {
     readonly property color text: Tokens.color.text
     readonly property color textSecondary: Tokens.color.textSecondary
     readonly property color textTertiary: Tokens.color.textTertiary
-    readonly property color accent: Tokens.color.brand
-    readonly property color accentHover: Qt.lighter(Tokens.color.brand, 1.12)
-    readonly property color textOnAccent: Tokens.textOn(Tokens.color.brand)
+    readonly property color selection: Tokens.color.selectionTint
+    readonly property color accent: Tokens.color.accent
+    readonly property color accentHover: Qt.lighter(Tokens.color.accent, 1.12)
+    readonly property color textOnAccent: Tokens.textOn(Tokens.color.accent)
     readonly property color destructive: Tokens.color.destructive
     readonly property color destructiveText: Tokens.color.destructiveText
     // The colours the Disk page tells the parts of a disk apart with.

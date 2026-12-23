@@ -1,68 +1,125 @@
 {
-  "schema": 1,
-  "title": "SelvaraOS Canopy Beta 1",
-  "date": "2026-12-20",
-  "summary": "Canopy Beta 1 is the first public beta: almost finished, but tested less than a final release. Keep a copy of your important files. It makes going back to an earlier state safer, and says plainly what is not in it yet.",
-  "new": [
-    {
-      "icon": "preferences-desktop-theme",
-      "title": "A calm, finished-looking desktop",
-      "text": "A top bar or a taskbar, a dock, a launcher and Search that finds apps, files, settings and quick sums from one field. One look everywhere: the Geist typeface, glass panels, one accent colour of your choice, light and dark."
-    },
-    {
-      "icon": "preferences-desktop-notification",
-      "title": "The Activity Island and your files on the desktop",
-      "text": "The bar shows what is going on: music, timers, downloads, updates, and a dot when the camera, the microphone or screen sharing is in use. Files and folders from your Desktop folder appear on the desktop, with a full right-click menu."
-    },
-    {
-      "icon": "system-software-install",
-      "title": "One store, updates that never surprise you",
-      "text": "Apps from Flathub and Debian in one list, installed and removed without a terminal. System updates install when you choose, with a copy of the system (a Ring) made first; apps update without a restart."
-    },
-    {
-      "icon": "security-high",
-      "title": "Going back never happens by surprise",
-      "text": "Going back to a Ring now always asks first, names the Ring and its date and says what will be lost, with Cancel as the answer Enter gives. A request to go back is only carried out at the next shutdown of the same start, within a day, and a notice with a Cancel button stays on screen while it waits. If a driver change fails, the computer is put back as it was, and a way back is only offered, never started for you."
-    },
-    {
-      "icon": "preferences-system-windows",
-      "title": "Windows programs and your own installers",
-      "text": "Double-click a Windows program and SelvaraOS asks whether to open it. Installing an app from a file now keeps its warning when only the name and version match, keeps a separate backup of the version you had, and tells you if the app could not be opened."
-    },
-    {
-      "icon": "dialog-information",
-      "title": "Not in this beta",
-      "text": "Selvara Music, the new Welcome, the new installer and the second version of window tiling are not in this beta: they come later. The installer and Welcome you get now work, but they are the earlier versions. Touch screens work, but there is no on-screen keyboard yet."
-    }
-  ],
-  "fixed": [
-    {
-      "group": "Rings and drivers",
-      "items": [
-        "A failed graphics driver change no longer leaves a request to go back that waits for a later shutdown",
-        "Uninstalling the Selvara desktop gives the original File dialog entry back"
-      ]
-    }
-  ],
-  "discord": {
-    "how_to_update": [
-      "Settings > Software Update > Restart and Update. A Ring is made first, then the computer restarts once."
-    ],
-    "if_something_breaks": [
-      "A Ring is made automatically before the update. To go back: Rings app > \"Before an update\" > Go Back > Restart and Go Back, or pick the Ring in the boot menu."
-    ],
-    "known_issues": [
-      "Nvidia: on one computer Sleep can leave the screen off with the computer still on; we are investigating it",
-      "A restart can sometimes stay on the \"Restarting\" screen; hold the power button",
-      "A notification whose text has an email address in angle brackets can be cut there, as in other Plasma-based systems",
-      "1366x768 screens at 125%: a new terminal reaches a few pixels under the taskbar"
-    ],
-    "please_test": [
-      "Go back to a Ring from the Rings app: read the question, press Enter (nothing happens), then Cancel",
-      "Settings > System Drivers: look at the Go back question",
-      "Install an app from a file you downloaded and update it",
-      "Put your computer to sleep and wake it"
-    ],
-    "sending_logs": "If an app crashes, a crash window opens with the report: copy it and post it here with your hardware (CPU, GPU, RAM, disk, Wi-Fi chip, dual boot yes/no) and what you were doing. Thanks!"
+ "schema": 1,
+ "title": "SelvaraOS Canopy Beta 2",
+ "date": "2026-12-23",
+ "summary": "Canopy Beta 2 gives SelvaraOS a face of its own: new icons, new colours, a new typeface and a Settings app that is easier to find your way in. It is still a beta: keep a copy of your important files.",
+ "new": [
+  {
+   "icon": "preferences-desktop-theme",
+   "title": "A warmer look",
+   "text": "New colours taken from bark, paper and leaves, a typeface that is easier to read, and far fewer boxes and frames. Light and dark were redrawn together, from the start-up screen to the apps. If you had the standard green, you get the new fir green; any other accent colour stays yours."
+  },
+  {
+   "icon": "applications-graphics",
+   "title": "New icons",
+   "text": "Every SelvaraOS app has a new icon: simple, solid objects that belong together and stay clear when they are small. Folders match them."
+  },
+  {
+   "icon": "preferences-system",
+   "title": "Settings you can find your way in",
+   "text": "Settings opens on a page about your computer, with the things people look for most in plain words. Everything else is in eleven sections you see at a glance, with tabs instead of a long list."
+  },
+  {
+   "icon": "view-split-top-bottom",
+   "title": "A calmer taskbar and Control Center",
+   "text": "Icons, widgets and the clock stand on the taskbar without a bubble around each of them. In the Control Center a tile is the switch itself, and sliders are thin and clear."
+  },
+  {
+   "icon": "system-file-manager",
+   "title": "More to do in Files",
+   "text": "Right-click pictures to convert them, make a smaller copy or set the wallpaper, PDFs to combine them, videos to save the sound. The menu is shorter, with the rest in groups, and Quick Look has arrows to move through a folder."
+  },
+  {
+   "icon": "preferences-desktop-emoticons",
+   "title": "Emoji and clipboard",
+   "text": "Super and the full stop open a new emoji panel, with search in your language. The clipboard shows text, pictures and files apart."
+  },
+  {
+   "icon": "document-import",
+   "title": "Easier to move in",
+   "text": "Coming from another Linux? The first setup finds its disk by itself and brings your files, browser, Wi-Fi networks and apps. Nothing on the other system changes."
+  },
+  {
+   "icon": "utilities-system-monitor",
+   "title": "A clearer Activity Monitor",
+   "text": "Redrawn from the start: what uses your memory and processor comes first, and a new Performance page shows how the computer is doing."
+  },
+  {
+   "icon": "input-keyboard",
+   "title": "A keyboard on the screen",
+   "text": "For touch screens, or when a key is broken: turn it on in the Control Center or in Settings > Accessibility."
+  },
+  {
+   "icon": "system-users",
+   "title": "A livelier login",
+   "text": "The login and lock screens come in more gently, show that your password is being checked, and give way to the desktop. People without a picture get a letter on a plain colour."
+  },
+  {
+   "icon": "audio-volume-high",
+   "title": "Softer sounds",
+   "text": "A new start-up sound, and short ones for USB devices, the charger, screenshots and the Trash. Turn them off in Settings > Desktop > Notifications."
+  },
+  {
+   "icon": "dialog-information",
+   "title": "Still to come",
+   "text": "Selvara Music, the new Welcome, the new installer and the second version of window tiling come later. A few pages of Settings, such as Sound and Keyboard, still have their earlier form."
   }
+ ],
+ "fixed": [
+  {
+   "group": "Settings",
+   "items": [
+    "Mouse and Night Light are pages of their own, in the style of the rest",
+    "Searching lists each page with its section, and the arrow keys move through the list"
+   ]
+  },
+  {
+   "group": "Taskbar",
+   "items": [
+    "Files that Firefox, LibreWolf and Chrome save in Downloads show in the Activity Pill while they arrive",
+    "On small screens with many apps, the icons no longer slide under the clock",
+    "Text in panels stays readable over a white window, however clear you set the glass"
+   ]
+  },
+  {
+   "group": "Typing",
+   "items": [
+    "Ctrl+A and then Backspace with Ctrl still held deletes the text, as it should"
+   ]
+  },
+  {
+   "group": "Rings",
+   "items": [
+    "The notice that the system went back to a Ring says when it happened, shows once, and no longer comes back days later"
+   ]
+  },
+  {
+   "group": "Power",
+   "items": [
+    "The note about the processor's extra speed is calmer and says what it means",
+    "A worn battery warns you at 30%, with a sound, because it can run out suddenly"
+   ]
+  }
+ ],
+ "discord": {
+  "how_to_update": [
+   "Settings > Software Update > Restart and Update. A Ring is made first, then the computer restarts once."
+  ],
+  "if_something_breaks": [
+   "A Ring is made automatically before the update. To go back: Rings app > \"Before an update\" > Go Back > Restart and Go Back, or pick the Ring in the boot menu."
+  ],
+  "known_issues": [
+   "Nvidia: on one computer Sleep can leave the screen off with the computer still on; we are investigating it",
+   "A restart can sometimes stay on the \"Restarting\" screen; hold the power button",
+   "A notification whose text has an email address in angle brackets can be cut there, as in other Plasma-based systems",
+   "1366x768 screens at 125%: a new terminal reaches a few pixels under the taskbar"
+  ],
+  "please_test": [
+   "Look around in light and in dark: anything crooked, cut or hard to read, with a screenshot",
+   "Settings: find something you need without the search",
+   "The on-screen keyboard, above all on a touch screen",
+   "Put your computer to sleep and wake it"
+  ],
+  "sending_logs": "If an app crashes, a crash window opens with the report: copy it and post it here with your hardware (CPU, GPU, RAM, disk, Wi-Fi chip, dual boot yes/no) and what you were doing. Thanks!"
+ }
 }

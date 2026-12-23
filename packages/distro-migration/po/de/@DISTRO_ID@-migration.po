@@ -625,3 +625,11 @@ msgstr "%1 schließen"
 msgctxt "@action:button accessible name, %1 is a folder"
 msgid "Open %1"
 msgstr "%1 öffnen"
+
+msgctxt "@info:shell"
+msgid "Look for other systems at once"
+msgstr "Sofort nach anderen Systemen suchen"
+
+msgctxt "@action:button every file and folder"
+msgid "Choose Everything"
+msgstr "Alles auswählen"

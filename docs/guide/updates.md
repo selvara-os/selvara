@@ -3,7 +3,7 @@ title: The three kinds of updates
 category: system
 keywords: [updates, security update, quick fix, release, restart, update tonight]
 settings_page: kcm_{id}_updates
-related: [rings.md, failed-update.md]
+related: [rings.md, failed-update.md, whats-new-nightly-3.md]
 ---
 
 # The three kinds of updates

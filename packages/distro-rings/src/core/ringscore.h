@@ -124,6 +124,11 @@ public:
     Q_INVOKABLE void setLimit(int limit);
     Q_INVOKABLE void setFreeShare(int percent);
 
+    // Whether a going back made at WENTBACK is still news at NOW: not older
+    // than a day, and no update installed since (an update ring in RINGS,
+    // as rings() gives them, newer than it).
+    static bool goingBackIsNews(const QDateTime &wentBack, const QDateTime &now, const QVariantList &rings);
+
     // The helper, through pkexec, waiting for it: its standard output, or
     // an empty string with ok false. For the command line and the
     // recovery view.

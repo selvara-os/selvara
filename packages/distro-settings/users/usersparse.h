@@ -17,10 +17,9 @@ namespace UsersPlan
 // the full name, else of the login name, upper case; "?" when there is none.
 QString initialOf(const QString &realName, const QString &userName);
 
-// The two ends of the gradient of an initial-letter picture, one of the
-// system accents chosen from the login name, so the same person always gets
-// the same colours.
-QPair<QColor, QColor> colorsFor(const QString &userName);
+// The plain ground of an initial-letter picture, chosen from the login name,
+// so the same person always gets the same colour.
+QColor colorFor(const QString &userName);
 
 // The members of the administrators' group ("sudo" on Debian) in the text of
 // /etc/group.

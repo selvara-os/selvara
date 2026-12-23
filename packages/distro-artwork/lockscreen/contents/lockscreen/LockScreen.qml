@@ -154,7 +154,8 @@ Item {
         }
         function onSucceeded() {
             if (authenticator.hadPrompt) {
-                Qt.quit();
+                entrance.leave();
+                opened.start();
             } else {
                 // Unlocked without a password (for example a fingerprint):
                 // the user still confirms with the Unlock button.
@@ -185,6 +186,14 @@ Item {
             if (authenticator.busy)
                 root.pending = "";
         }
+    }
+
+    // Opens the screen once it has gone away; a timer, so nothing about the
+    // animation can keep the screen locked.
+    Timer {
+        id: opened
+        interval: entrance.leaveTime
+        onTriggered: Qt.quit()
     }
 
     // The Unlock button without a password: the key or click itself opens
@@ -221,6 +230,7 @@ Item {
     Backdrop {
         anchors.fill: parent
         source: config.Background || "file:///usr/share/wallpapers/@DISTRO_ID@-rings/contents/greeter_dark/1920x1080.jpg"
+        scale: entrance.zoom
     }
     Rectangle {
         anchors.fill: parent
@@ -311,6 +321,8 @@ Item {
         capsLockOn: capsLockState.locked
         capsLockText: root.tr("Caps Lock is on", "Bloc Maiusc attivo")
         busy: root.checking || lockout.locked
+        checking: root.checking
+        arrival: entrance.follow
         opacity: entrance.followVisibility
         layer.enabled: entrance.blur > 0.01
         layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: entrance.blur; autoPaddingEnabled: true }

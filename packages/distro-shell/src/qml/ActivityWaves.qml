@@ -15,7 +15,9 @@ Row {
 
     property color color: Tokens.color.accent
     property bool running: false
-    property real barWidth: 2
+    // How much of their size the waves are drawn at.
+    property real unit: 1
+    property real barWidth: Math.max(1.5, 2 * unit)
     property var heights: [7, 13, 9, 12, 6]
 
     spacing: barWidth
@@ -28,7 +30,7 @@ Row {
             required property int index
             anchors.verticalCenter: parent.verticalCenter
             width: waves.barWidth
-            height: modelData
+            height: Math.max(3, Math.round(modelData * waves.unit))
             radius: width / 2
             color: waves.color
             Behavior on color {

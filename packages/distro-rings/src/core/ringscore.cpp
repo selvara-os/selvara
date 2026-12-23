@@ -91,6 +91,21 @@ bool RingsCore::helperAvailable() const
     return QFileInfo(helperPath()).isExecutable() && !QStandardPaths::findExecutable(u"pkexec"_s).isEmpty();
 }
 
+bool RingsCore::goingBackIsNews(const QDateTime &wentBack, const QDateTime &now, const QVariantList &rings)
+{
+    constexpr qint64 daySeconds = 24 * 60 * 60;
+    if (!wentBack.isValid() || wentBack.secsTo(now) > daySeconds) {
+        return false;
+    }
+    for (const QVariant &entry : rings) {
+        const QVariantMap ring = entry.toMap();
+        if (ring.value(u"kind"_s).toString() == u"update"_s && ring.value(u"time"_s).toDateTime() > wentBack) {
+            return false;
+        }
+    }
+    return true;
+}
+
 void RingsCore::watch()
 {
     const QStringList dirs = m_watcher.directories();

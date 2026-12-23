@@ -30,7 +30,7 @@ kcm_plasmasearch=false
 # KDE's Users page, with the stock avatars: replaced by Settings > Users.
 kcm_users=false
 
-# Geist as the interface font and Geist Mono as the fixed-width font
+# Source Sans 3 as the interface font (ADR-0981) and Geist Mono as the fixed-width font
 # (beta1-spec section 6.3, ADR-0330 to 0334), rendered like macOS: grayscale
 # antialiasing (Plasma's default is subpixel RGB), slight hinting (ADR-0180).
 # GTK applications follow through kde-gtk-config.
@@ -43,17 +43,22 @@ ColorScheme=@DISTRO_NAME@Dark
 # the graphics cannot run it (ADR-0139).
 TerminalApplication=/usr/libexec/@DISTRO_ID@/terminal
 TerminalService=kitty.desktop
-font=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-menuFont=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-toolBarFont=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-smallestReadableFont=Geist,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=Source Sans 3,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Source Sans 3,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Source Sans 3,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Source Sans 3,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 fixed=Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 XftAntialias=true
 XftHintStyle=hintslight
 XftSubPixel=none
 
+# Sizes as the rest of the system and other computers write them: MB and GB,
+# not MiB and GiB.
+[Locale]
+BinaryUnitDialect=2
+
 [WM]
-activeFont=Geist,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
+activeFont=Source Sans 3,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
 
 [Icons]
 Theme=WhiteSur-dark

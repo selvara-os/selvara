@@ -1,0 +1,5 @@
+Version=6
+
+# The accents' new shades (ADR-0981), for users who chose one before.
+Id=@DISTRO_ID@-accents-2
+Script=@DISTRO_ID@-accents.py,python3

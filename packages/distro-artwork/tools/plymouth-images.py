@@ -25,9 +25,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-# The status lines in Geist (docs/beta1-spec.md 6.3), from the copy in the
-# package source; the wordmark keeps its own letters.
-TEXT_FONTS = Path(__file__).resolve().parent.parent / "source" / "fonts"
+# The status lines in the interface's typeface (ADR-0981), from Debian's
+# package; the wordmark keeps its own letters.
+TEXT_FONTS = Path("/usr/share/fonts/opentype/sourcesans3")
 
 SCALES = {"1": 1.0, "1.25": 1.25, "1.5": 1.5, "2": 2.0}
 WHITE = (255, 255, 255, 255)
@@ -172,7 +172,7 @@ def main(argv):
         for index in range(SPINNER_FRAMES):
             spinner_frame(scale, index).save(output / f"spinner-{name}-{index}.png")
         for key, (text, size, colour) in TEXTS.items():
-            text_image(text, font(TEXT_FONTS, "Geist-Regular.ttf", round(size * scale)), colour).save(output / f"{key}-{name}.png")
+            text_image(text, font(TEXT_FONTS, "SourceSans3-Regular.otf", round(size * scale)), colour).save(output / f"{key}-{name}.png")
         field(scale).save(output / f"field-{name}.png")
         for key, image in bar_images(scale).items():
             image.save(output / f"{key}-{name}.png")

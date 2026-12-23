@@ -38,6 +38,16 @@ Item {
     // what is left below them lists what is coming.
     readonly property int dayHeight: Math.max(18, Math.min(34, Math.floor((height - Tokens.spacing.m * 2 - 52 - (showAgenda && height >= 300 ? 72 : 0)) / 6) - 2))
     readonly property int agendaRows: Math.max(0, Math.min(5, Math.floor((height - Tokens.spacing.m * 2 - 60 - 6 * (dayHeight + 2)) / 20)))
+    function timeLabel(entry) {
+        return entry.time ? entry.time : i18nc("@info:calendar an event of the whole day", "All Day");
+    }
+    readonly property real timeWidth: Math.ceil(upcoming.slice(0, agendaRows).reduce((widest, entry) => Math.max(widest, timeMetrics.advanceWidth(timeLabel(entry))), 0)) + 1
+    FontMetrics {
+        id: timeMetrics
+        font.family: Tokens.font.data
+        font.pixelSize: Tokens.font.caption
+        font.features: Tokens.font.tabular
+    }
     readonly property bool thisMonth: shown.getFullYear() === today.getFullYear() && shown.getMonth() === today.getMonth()
 
     function setting(name, fallback) {
@@ -68,7 +78,9 @@ Item {
             return i18nc("@info:calendar a day", "Today");
         if (offset === 1)
             return i18nc("@info:calendar a day", "Tomorrow");
-        return day.toLocaleDateString(Qt.locale(), "ddd d MMM");
+        // Within the week the name of the day is enough, and leaves room for
+        // the event's own.
+        return day.toLocaleDateString(Qt.locale(), offset > 1 && offset < 7 ? "ddd" : "ddd d MMM");
     }
 
     Component.onCompleted: refresh()
@@ -231,19 +243,22 @@ Item {
                         font.pixelSize: Tokens.font.footnote
                     }
                     Text {
-                        text: event.modelData.time ? event.modelData.time : i18nc("@info:calendar an event of the whole day", "All Day")
-                        textFormat: Text.PlainText
-                        color: Tokens.color.textSecondary
-                        font.family: Tokens.font.data
-                        font.pixelSize: Tokens.font.caption
-                        font.features: Tokens.font.tabular
-                    }
-                    Text {
                         text: calendar.dayLabel(event.modelData.day)
                         textFormat: Text.PlainText
                         color: Tokens.color.textTertiary
                         font.family: Tokens.font.family
                         font.pixelSize: Tokens.font.caption
+                    }
+                    // The times stand in one column, by their right edges.
+                    Text {
+                        Layout.preferredWidth: calendar.timeWidth
+                        horizontalAlignment: Text.AlignRight
+                        text: calendar.timeLabel(event.modelData)
+                        textFormat: Text.PlainText
+                        color: Tokens.color.textSecondary
+                        font.family: Tokens.font.data
+                        font.pixelSize: Tokens.font.caption
+                        font.features: Tokens.font.tabular
                     }
                 }
             }

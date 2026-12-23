@@ -134,17 +134,17 @@ private Q_SLOTS:
     void theOwnersBudsAreListed()
     {
         const QVariantMap buds{{u"NativePath"_s, u"/org/bluez/hci0/dev_2C_DA_46_9A_92_A0"_s}, {u"Vendor"_s, QString()},
-                               {u"Model"_s, u"Buds3 FE di Anna"_s}, {u"Serial"_s, u"A4:C1:38:00:00:01"_s}, {u"Type"_s, 17u},
+                               {u"Model"_s, u"Buds3 FE di Davide"_s}, {u"Serial"_s, u"2C:DA:46:9A:92:A0"_s}, {u"Type"_s, 17u},
                                {u"PowerSupply"_s, false}, {u"Percentage"_s, 42.0}, {u"IsPresent"_s, true}, {u"State"_s, 0u},
                                {u"IsRechargeable"_s, false}, {u"WarningLevel"_s, 1u}, {u"BatteryLevel"_s, 1u},
                                {u"IconName"_s, u"battery-missing-symbolic"_s}};
         const QVariantMap entry = PowerDevices::describe(base + u"headset_dev_2C_DA_46_9A_92_A0"_s, buds);
         QVERIFY(!entry.isEmpty());
-        QCOMPARE(entry.value(u"name"_s).toString(), u"Buds3 FE di Anna"_s);
+        QCOMPARE(entry.value(u"name"_s).toString(), u"Buds3 FE di Davide"_s);
         QCOMPARE(entry.value(u"kind"_s).toString(), u"headset"_s);
         QCOMPARE(entry.value(u"percent"_s).toInt(), 42);
         QVERIFY(!entry.value(u"coarse"_s).toBool());
-        QCOMPARE(entry.value(u"address"_s).toString(), u"A4:C1:38:00:00:01"_s);
+        QCOMPARE(entry.value(u"address"_s).toString(), u"2C:DA:46:9A:92:A0"_s);
     }
 
     void whatIsNotAPeripheralIsLeftOut()

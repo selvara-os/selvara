@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=On-Screen Keyboard
+Name[it]=Tastiera su schermo
+Comment=Type with the mouse, a finger or a pen
+Comment[it]=Scrivi con il mouse, un dito o una penna
+Keywords=keyboard;virtual;touch;accessibility;
+Keywords[it]=tastiera;virtuale;tocco;accessibilità;
+Exec=/usr/bin/@DISTRO_ID@-keyboard
+Icon=@DISTRO_ID@-keyboard
+Categories=Utility;Accessibility;Qt;KDE;
+StartupNotify=false
+X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input

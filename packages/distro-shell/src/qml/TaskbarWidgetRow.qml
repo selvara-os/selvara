@@ -65,7 +65,7 @@ Grid {
     // may change first when the bar changes edge.
     columns: vertical ? 1 : ids.length + 1
     rows: -1
-    spacing: Tokens.spacing.xs
+    spacing: Tokens.size.taskbarSpaceXs
     horizontalItemAlignment: Grid.AlignHCenter
     verticalItemAlignment: Grid.AlignVCenter
 
@@ -104,15 +104,26 @@ Grid {
             readonly property bool columnPicture: face.widgetId !== "system" || mode !== "full"
 
             visible: mode !== "overflow"
-            height: widgets.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.spacing.s * 2) : Tokens.size.taskbarStatusHeight
+            height: widgets.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.size.taskbarSpaceS * 2) : Tokens.size.taskbarStatusHeight
             width: widgets.vertical ? Tokens.size.taskbarColumnWidth : implicitWidth
+            // A change between the two forms is a movement, so what stands
+            // beside the widgets does not jump.
+            clip: widthMotion.running
+            Behavior on width {
+                enabled: capsule.placed && !widgets.vertical && Tokens.motion.enabled && !Motion.reduced
+                NumberAnimation {
+                    id: widthMotion
+                    duration: Tokens.motion.normal
+                    easing.type: Tokens.motion.easing
+                }
+            }
+            property bool placed: false
             minimumWidth: Tokens.size.taskbarStatusHeight
-            itemPadding: Tokens.spacing.s
+            itemPadding: Tokens.size.taskbarSpaceS
             iconSize: Tokens.size.taskbarStatusIcon
-            textSize: widgets.vertical ? Tokens.font.small : Tokens.font.caption
+            textSize: widgets.vertical ? Tokens.size.taskbarTextUpright : Tokens.size.taskbarText
             backgroundInset: 0
-            backgroundRadius: widgets.vertical ? Tokens.radius.taskbarStatus + Tokens.spacing.xs : height / 2
-            restAlpha: 0.08
+            backgroundRadius: Tokens.radius.taskbarStatus
             hoverAlpha: 0.10
             iconName: widgets.vertical ? "" : face.icon
             text: widgets.vertical ? "" : words
@@ -126,7 +137,7 @@ Grid {
             Component {
                 id: upright
                 Column {
-                    spacing: Tokens.spacing.xxs
+                    spacing: Tokens.size.taskbarSpaceXxs
                     Kirigami.Icon {
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible: capsule.columnPicture
@@ -139,10 +150,10 @@ Grid {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible: text.length > 0
-                        width: Math.min(implicitWidth, Tokens.size.taskbarColumnWidth - Tokens.spacing.xxs * 2)
+                        width: Math.min(implicitWidth, Tokens.size.taskbarColumnWidth - Tokens.size.taskbarSpaceXxs * 2)
                         horizontalAlignment: Text.AlignHCenter
                         fontSizeMode: Text.HorizontalFit
-                        minimumPixelSize: Tokens.font.small - 3
+                        minimumPixelSize: Tokens.size.taskbarTextUpright - 1
                         text: capsule.column
                         textFormat: Text.PlainText
                         color: capsule.contentColor
@@ -166,12 +177,12 @@ Grid {
             function lengthOf(text, wide) {
                 if (widgets.vertical) {
                     const lines = text.length > 0 ? text.split("\n").length : 0;
-                    const picture = lines === 0 || capsule.columnPicture ? capsule.iconSize + Tokens.spacing.xxs : 0;
-                    return Math.max(Tokens.size.taskbarStatusHeight, picture + lines * metrics.height + Tokens.spacing.s * 2);
+                    const picture = lines === 0 || capsule.columnPicture ? capsule.iconSize + Tokens.size.taskbarSpaceXxs : 0;
+                    return Math.max(Tokens.size.taskbarStatusHeight, picture + lines * metrics.height + Tokens.size.taskbarSpaceS * 2);
                 }
                 const words = Math.max(text.length > 0 ? metrics.advanceWidth(text) : 0, wide.length > 0 ? metrics.advanceWidth(wide) : 0);
                 return Math.max(Tokens.size.taskbarStatusHeight,
-                                Math.ceil(capsule.itemPadding * 2 + capsule.iconSize + (words > 0 ? words + Tokens.spacing.xs : 0)));
+                                Math.ceil(capsule.itemPadding * 2 + capsule.iconSize + (words > 0 ? words + Tokens.size.taskbarSpaceXs : 0)));
             }
             readonly property real fullLength: lengthOf(!widgets.vertical ? face.full
                 : face.widgetId === "system" ? face.figures.map(figure => figure.text.replace(" ", "\n")).join("\n") : face.compact.replace(/ /g, "\n"),
@@ -208,6 +219,7 @@ Grid {
             Component.onCompleted: {
                 tell();
                 later.restart();
+                Qt.callLater(() => capsule.placed = true);
             }
             Timer {
                 running: capsule.modelData === "weather" && capsule.onBar

@@ -11,6 +11,7 @@ Item {
 
     // 0 to 1.
     property real share: 0
+    property color fill: Tokens.color.accent
 
     implicitWidth: 120
     implicitHeight: 6
@@ -24,7 +25,7 @@ Item {
         height: parent.height
         width: Math.max(parent.height, parent.width * bar.share)
         radius: height / 2
-        color: Tokens.color.accent
+        color: bar.fill
         Behavior on width {
             enabled: Tokens.motion.enabled
             NumberAnimation {

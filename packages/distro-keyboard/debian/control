@@ -1,0 +1,36 @@
+Source: @DISTRO_ID@-keyboard
+Section: kde
+Priority: optional
+Maintainer: @DISTRO_MAINTAINER@
+Build-Depends: cmake,
+               debhelper-compat (= 13),
+               extra-cmake-modules (>= 6.10),
+               gettext,
+               libkf6config-dev (>= 6.10),
+               libkf6i18n-dev (>= 6.10),
+               liblayershellqtinterface-dev (>= 6.3),
+               libwayland-bin,
+               libwayland-dev,
+               libxkbcommon-dev,
+               linux-libc-dev,
+               pkgconf,
+               plasma-wayland-protocols (>= 1.14),
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev (>= 6.8),
+               xkb-data <!nocheck>
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: @DISTRO_ID@-keyboard
+Architecture: any
+Depends: @DISTRO_ID@-design,
+         kwin-wayland,
+         layer-shell-qt,
+         qml6-module-org-kde-kirigami,
+         qml6-module-qtquick,
+         qml6-module-qtquick-window,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: On-screen keyboard
+ A keyboard on the screen for the mouse, a finger or a pen. It follows the
+ keyboard layout in use and types into the focused application.

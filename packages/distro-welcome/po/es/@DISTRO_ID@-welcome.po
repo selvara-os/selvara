@@ -465,3 +465,55 @@ msgstr "Izquierda"
 msgctxt "@option:radio the taskbar's position"
 msgid "Right"
 msgstr "Derecha"
+
+msgctxt "@title"
+msgid "Bring your things with you"
+msgstr "Trae tus cosas contigo"
+
+msgctxt "@info"
+msgid "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here."
+msgstr "¿Vienes de otro Linux? Si sigue en este ordenador, o en un disco que conectes, puedes traerlo todo aquí."
+
+msgctxt "@info, %1 is the name of a disk, %2 its size"
+msgid "Another Linux disk is on this computer: %1, %2. Your things can come from there."
+msgstr "En este ordenador hay otro disco de Linux: %1, %2. Puedes traer tus cosas de ahí."
+
+msgctxt "@info, %1 is the size of a disk"
+msgid "Another Linux disk of %1 is on this computer. Your things can come from there."
+msgstr "En este ordenador hay otro disco de Linux de %1. Puedes traer tus cosas de ahí."
+
+msgctxt "@info"
+msgid "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first."
+msgstr "El otro sistema solo se lee: allí no se mueve, cambia ni borra nada. Tú eliges qué viene y antes ves un resumen."
+
+msgctxt "@label"
+msgid "Files"
+msgstr "Archivos"
+
+msgctxt "@info"
+msgid "Documents, pictures, music, videos, downloads and any other folder"
+msgstr "Documentos, imágenes, música, vídeos, descargas y cualquier otra carpeta"
+
+msgctxt "@label"
+msgid "Browser"
+msgstr "Navegador"
+
+msgctxt "@info"
+msgid "Bookmarks, and saved passwords and extensions where possible"
+msgstr "Marcadores y, si es posible, contraseñas guardadas y extensiones"
+
+msgctxt "@label"
+msgid "Wi-Fi and apps"
+msgstr "Wi-Fi y aplicaciones"
+
+msgctxt "@info"
+msgid "Your networks with their passwords, and the apps you had"
+msgstr "Tus redes con sus contraseñas y las aplicaciones que tenías"
+
+msgctxt "@action:button"
+msgid "Bring My Things"
+msgstr "Traer mis cosas"
+
+msgctxt "@action:button"
+msgid "Look for Another System"
+msgstr "Buscar otro sistema"

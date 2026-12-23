@@ -25,6 +25,7 @@
 #include <QGuiApplication>
 #include <QLocale>
 #include <QStandardPaths>
+#include <QRegularExpression>
 #include <QUrl>
 #include <QWindow>
 
@@ -42,7 +43,7 @@ constexpr int seriesLength = 60;
 
 QString bytes(double value)
 {
-    return KFormat().formatByteSize(value, 1);
+    return KFormat().formatByteSize(value, value < 1048576 ? 0 : 1, KFormat::JEDECBinaryDialect);
 }
 
 QString rate(double value)
@@ -52,7 +53,8 @@ QString rate(double value)
 
 QString percent(double value, int decimals = 1)
 {
-    return i18nc("@item a percentage", "%1%", QLocale().toString(value, 'f', decimals));
+    // Nothing is 0, not 0.0.
+    return i18nc("@item a percentage", "%1%", QLocale().toString(value, 'f', value < 0.05 ? 0 : decimals));
 }
 
 QString unavailable()
@@ -63,6 +65,14 @@ QString unavailable()
 QString none()
 {
     return u"—"_s;
+}
+
+// "Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz" is "Intel Core i7-10700F".
+QString processorName(QString model)
+{
+    static const QRegularExpression marks(u"\\((R|TM|tm)\\)"_s);
+    static const QRegularExpression tail(u"\\s+(CPU\\s*)?@.*$|\\s+\\d+-Core Processor.*$|\\s+(CPU|Processor)$"_s);
+    return model.remove(marks).remove(tail).simplified();
 }
 
 QString duration(double seconds)
@@ -259,8 +269,9 @@ void Backend::setPage(const QString &page)
     QMetaObject::invokeMethod(m_sampler, [sampler = m_sampler, detailed = page == u"details"_s] {
         sampler->setDetailed(detailed);
     });
-    m_sortKey = page == u"history"_s ? u"time"_s : u"name"_s;
-    m_sortDescending = page == u"history"_s;
+    // The heaviest first where there is something to weigh.
+    m_sortKey = page == u"history"_s ? u"time"_s : page == u"startup"_s || page == u"services"_s ? u"name"_s : u"memory"_s;
+    m_sortDescending = m_sortKey != u"name"_s;
     m_selected.clear();
     m_rows.setRows({});
     if (page == u"services"_s && m_active) {
@@ -452,7 +463,9 @@ QList<QVariantMap> Backend::processRows()
         if (!single) {
             name = i18nc("@item a name and how many processes it has", "%1 (%2)", g.name, g.members.size());
         }
-        QVariantMap map = row(g.key, g.isApp ? u"app"_s : u"group"_s, name, g.icon, usageCells(g.cpu, g.memory, g.disk, m_snapshot->memoryTotal));
+        // The same general icon on fifty rows says nothing.
+        const QString icon = !g.isApp && g.icon == u"application-x-executable"_s ? QString() : g.icon;
+        QVariantMap map = row(g.key, g.isApp ? u"app"_s : u"group"_s, name, icon, usageCells(g.cpu, g.memory, g.disk, m_snapshot->memoryTotal));
         map.insert(u"expandable"_s, !single);
         map.insert(u"expanded"_s, !single && m_expanded.contains(g.key));
         if (single) {
@@ -472,6 +485,9 @@ QList<QVariantMap> Backend::processRows()
     sortRows(background);
     QList<QVariantMap> rows;
     auto add = [&](const QString &key, const QString &title, const QList<QVariantMap> &list) {
+        if (list.isEmpty()) {
+            return;
+        }
         rows.append(section(key, title));
         for (const QVariantMap &map : list) {
             rows.append(map);
@@ -682,7 +698,11 @@ void Backend::buildResources()
     // maximum 0 lets the graph scale itself to what it holds.
     auto resource = [](const QString &key, const QString &title, const QString &summary, const QString &model, const QString &graphTitle,
                        const QVariantList &series, const QVariantList &second, double maximum, const QString &maximumText,
-                       const QVariantList &facts) {
+                       QVariantList facts) {
+        // What this computer does not tell is left out.
+        facts.removeIf([](const QVariant &f) {
+            return f.toMap().value(u"value"_s) == unavailable();
+        });
         return QVariantMap{{u"key"_s, key}, {u"title"_s, title}, {u"summary"_s, summary}, {u"model"_s, model},
                            {u"graphTitle"_s, graphTitle}, {u"series"_s, series}, {u"second"_s, second}, {u"maximum"_s, maximum},
                            {u"maximumText"_s, maximumText}, {u"facts"_s, facts}, {u"cores"_s, QVariantList()}};
@@ -697,15 +717,14 @@ void Backend::buildResources()
         threads += p.threads;
         disk += qMax(0.0, p.disk);
     }
-    QVariantMap cpu = resource(u"cpu"_s, i18nc("@title the processor", "CPU"), percent(s.cpu, 0), s.cpuModel,
+    QVariantMap cpu = resource(u"cpu"_s, i18nc("@title the processor", "CPU"), percent(s.cpu, 0), processorName(s.cpuModel),
                                i18nc("@title:group", "Use over the last readings"), push(u"cpu"_s, s.cpu), {}, 100, percent(100, 0),
-                               {fact(i18nc("@label", "Use"), percent(s.cpu)),
-                                fact(i18nc("@label", "Speed"), s.cpuMhz > 0 ? i18nc("@item processor speed", "%1 GHz", QLocale().toString(s.cpuMhz / 1000, 'f', 2)) : unavailable()),
+                               {fact(i18nc("@label", "Speed"), s.cpuMhz > 0 ? i18nc("@item processor speed", "%1 GHz", QLocale().toString(s.cpuMhz / 1000, 'f', 2)) : unavailable()),
                                 fact(i18nc("@label", "Logical processors"), QString::number(s.cores.size())),
                                 fact(i18nc("@label", "Processes"), QString::number(processes)),
                                 fact(i18nc("@label processor threads", "Threads"), QString::number(threads)),
                                 fact(i18nc("@label", "Running for"), duration(s.uptime)),
-                                fact(i18nc("@label average number of tasks waiting", "Load (1, 5, 15 min)"), s.load)});
+                                fact(i18nc("@label average number of tasks waiting", "Load (1, 5, 15 min)"), QString(s.load).replace(u' ', u"   "_s))});
     QVariantList cores;
     for (double value : s.cores) {
         cores.append(value);
@@ -716,21 +735,25 @@ void Backend::buildResources()
     const double used = double(s.memoryTotal - qMin(s.memoryTotal, s.memoryAvailable));
     const double share = s.memoryTotal ? 100.0 * used / double(s.memoryTotal) : 0;
     list.append(resource(u"memory"_s, i18nc("@title", "Memory"),
-                         i18nc("@item used of total, percentage", "%1 / %2 (%3)", bytes(used), bytes(double(s.memoryTotal)), percent(share, 0)),
-                         bytes(double(s.memoryTotal)), i18nc("@title:group", "Memory in use"), push(u"memory"_s, share), {}, 100,
+                         i18nc("@item used of total", "%1 of %2", bytes(used), bytes(double(s.memoryTotal))),
+                         QString(), i18nc("@title:group", "Memory in use"), push(u"memory"_s, share), {}, 100,
                          bytes(double(s.memoryTotal)),
-                         {fact(i18nc("@label memory", "In use"), bytes(used)),
-                          fact(i18nc("@label memory", "Available"), bytes(double(s.memoryAvailable))),
+                         {fact(i18nc("@label memory", "Available"), bytes(double(s.memoryAvailable))),
                           fact(i18nc("@label memory holding recently used files", "Cached"), bytes(double(s.memoryCached))),
                           fact(i18nc("@label extra memory made by compressing or using disk", "Extra memory in use"),
-                               s.swapTotal ? i18nc("@item used of total", "%1 / %2", bytes(double(s.swapUsed)), bytes(double(s.swapTotal))) : i18nc("@item", "None"))}));
+                               s.swapTotal ? i18nc("@item used of total", "%1 of %2", bytes(double(s.swapUsed)), bytes(double(s.swapTotal))) : i18nc("@item", "None"))}));
 
-    int number = 0;
-    for (const Disk &d : s.disks) {
+    // An empty disc drive is not a disk to watch.
+    QList<Disk> disks;
+    std::copy_if(s.disks.cbegin(), s.disks.cend(), std::back_inserter(disks), [](const Disk &d) {
+        return d.size > 0 && !d.name.startsWith(u"sr"_s);
+    });
+    int number = 1;
+    for (const Disk &d : std::as_const(disks)) {
         const QString key = u"disk:"_s + d.name;
-        list.append(resource(key, i18nc("@title a numbered disk", "Disk %1 (%2)", number++, d.name), percent(d.active, 0),
+        list.append(resource(key, disks.size() == 1 ? i18nc("@title", "Disk") : i18nc("@title a numbered disk", "Disk %1", number++), percent(d.active, 0),
                              d.model.isEmpty() ? d.name : d.model, i18nc("@title:group", "Time busy"), push(key, d.active), {}, 100, percent(100, 0),
-                             {fact(i18nc("@label", "Time busy"), percent(d.active)), fact(i18nc("@label", "Reading"), rate(d.readRate)),
+                             {fact(i18nc("@label", "Reading"), rate(d.readRate)),
                               fact(i18nc("@label", "Writing"), rate(d.writeRate)), fact(i18nc("@label", "Size"), bytes(double(d.size))),
                               fact(i18nc("@label", "Removable"), d.removable ? i18nc("@item", "Yes") : i18nc("@item", "No"))}));
     }
@@ -741,7 +764,7 @@ void Backend::buildResources()
         const QString key = u"net:"_s + i.name;
         received += i.receiveRate;
         sent += i.sendRate;
-        const QString title = i.wireless ? i18nc("@title a network card", "Wi-Fi (%1)", i.name) : i18nc("@title a network card", "Ethernet (%1)", i.name);
+        const QString title = i.wireless ? i18nc("@title a network card", "Wi-Fi") : i18nc("@title a network card", "Ethernet");
         const QVariantList in = push(key + u":in"_s, i.receiveRate);
         const QVariantList out = push(key + u":out"_s, i.sendRate);
         double peak = 1024;
@@ -758,7 +781,7 @@ void Backend::buildResources()
                               fact(i18nc("@label", "Addresses"), i.addresses.isEmpty() ? none() : i.addresses.join(u'\n'))}));
     }
 
-    number = 0;
+    number = 1;
     for (Gpu g : s.gpus) {
         QString model;
         const bool nvidia = g.vendor == u"0x10de"_s;
@@ -782,11 +805,10 @@ void Backend::buildResources()
         if (g.busy >= 0) {
             series = push(key, g.busy);
         }
-        list.append(resource(key, i18nc("@title a numbered graphics card", "GPU %1", number++), g.busy >= 0 ? percent(g.busy, 0) : unavailable(), model,
+        list.append(resource(key, s.gpus.size() == 1 ? i18nc("@title the graphics card", "Graphics") : i18nc("@title a numbered graphics card", "Graphics %1", number++), g.busy >= 0 ? percent(g.busy, 0) : unavailable(), model,
                              g.busy >= 0 ? i18nc("@title:group", "Use over the last readings") : i18nc("@info", "The use of this graphics card cannot be measured on this computer."),
                              series, {}, 100, percent(100, 0),
-                             {fact(i18nc("@label", "Use"), g.busy >= 0 ? percent(g.busy, 0) : unavailable()),
-                              fact(i18nc("@label", "Graphics memory"), g.memoryUsed >= 0 && g.memoryTotal > 0 ? i18nc("@item used of total", "%1 / %2", bytes(g.memoryUsed), bytes(g.memoryTotal)) : unavailable()),
+                             {fact(i18nc("@label", "Graphics memory"), g.memoryUsed >= 0 && g.memoryTotal > 0 ? i18nc("@item used of total", "%1 of %2", bytes(g.memoryUsed), bytes(g.memoryTotal)) : unavailable()),
                               fact(i18nc("@label", "Temperature"), g.temperature >= 0 ? i18nc("@item degrees Celsius", "%1 °C", qRound(g.temperature)) : unavailable())}));
     }
     m_resources = list;

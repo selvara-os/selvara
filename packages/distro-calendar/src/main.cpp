@@ -94,7 +94,7 @@ static void deliverDueReminders(SelvaraCalendar::CalendarStore *store)
                 continue;
             }
             kept.append(key);
-            notifications.call(QStringLiteral("Notify"), QStringLiteral("Selvara Calendar"), uint(0), QStringLiteral(APP_ID),
+            notifications.call(QStringLiteral("Notify"), QStringLiteral("Calendar"), uint(0), QStringLiteral(APP_ID),
                                reminder.value(u"title"_s).toString(), QString(), QStringList(), QVariantMap(), qint32(0));
         }
     }
@@ -117,6 +117,8 @@ int main(int argc, char **argv)
     about.setOrganizationDomain(QByteArrayLiteral("@DISTRO_ID@.org"));
     KAboutData::setApplicationData(about);
     app.setApplicationName(QStringLiteral(APP_ID));
+    // The window says "Calendar" alone, not the full name after it (ADR-0453).
+    QGuiApplication::setApplicationDisplayName(QString());
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID)));
 
     QCommandLineParser parser;

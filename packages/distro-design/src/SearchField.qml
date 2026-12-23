@@ -126,11 +126,8 @@ T.TextField {
     }
 
     background: Rectangle {
-        radius: height / 2
+        radius: Tokens.radius.control
         color: control.activeFocus ? Tokens.color.controlHover : Tokens.color.control
-        border.width: 1
-        border.color: Tokens.color.separator
-
         Behavior on color {
             ColorAnimation { duration: Tokens.motion.fast }
         }
@@ -138,7 +135,7 @@ T.TextField {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: height / 2
+            radius: Tokens.radius.control + 3
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing

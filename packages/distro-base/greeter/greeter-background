@@ -49,7 +49,7 @@ CONF="${THEME}/theme.conf.user"
 # Clock keys and the values each accepts.
 clock_allowed() {
     case "$1=$2" in
-    ClockStyle=thin | ClockStyle=bold | ClockStyle=mono | ClockStyle=outline) ;;
+    ClockStyle=tall | ClockStyle=thin | ClockStyle=bold | ClockStyle=mono | ClockStyle=outline) ;;
     ClockColor=white | ClockColor=accent | ClockColor=wallpaper) ;;
     ClockPosition=centre | ClockPosition=left) ;;
     ClockHour12=auto | ClockHour12=12 | ClockHour12=24) ;;

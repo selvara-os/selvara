@@ -62,7 +62,7 @@ for key in ("Space", "Return", "Enter"):
 expect("Accessible.onPressAction: taskbarStatus.bluetoothRequested(bluetoothItem)" in item, "Bluetooth: no press action")
 expect("activeFocusOnTab: true" in item, "Bluetooth is not reached with Tab")
 expect("gesturePolicy: TapHandler.ReleaseWithinBounds" in item, "Bluetooth: the click is not exclusive (the capsule would open too)")
-expect(item.count("margin: Tokens.spacing.xs") == 2, "Bluetooth: hover and click do not reach past the symbol")
+expect(item.count("margin: Tokens.size.taskbarSpaceXs") == 2, "Bluetooth: hover and click do not reach past the symbol")
 expect("width: Tokens.size.taskbarStatusIcon" in item, "Bluetooth: the item is not the symbol's size")
 expect("BarHint {" in item and "edge: taskbarStatus.edge" in item, "Bluetooth: no tooltip, or it ignores the bar's edge")
 expect("border.color: Tokens.color.focusRing" in item, "Bluetooth: no focus ring")

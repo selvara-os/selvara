@@ -22,6 +22,10 @@ QQC2.ApplicationWindow {
 
     readonly property int pageCount: pager.pages.length
     property int current: 0
+    // A disk connected while the setup is open is found too.
+    onCurrentChanged: if (pager.pages[current].pageId === "transfer-data") {
+        Backend.lookForOtherSystem();
+    }
 
     visibility: Window.FullScreen
     visible: true
@@ -292,6 +296,48 @@ QQC2.ApplicationWindow {
                 }
             }
 
+            // Bringing things from another system, right after the greeting:
+            // the Migration Assistant does the work, straight from its search.
+            Page {
+                id: transferPage
+                pageId: "transfer-data"
+                readonly property var other: Backend.otherSystem
+                Component.onCompleted: Backend.lookForOtherSystem()
+                title: i18nc("@title", "Bring your things with you")
+                subtitle: !other.found ? i18nc("@info", "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here.")
+                        : other.label.length > 0 ? i18nc("@info, %1 is the name of a disk, %2 its size", "Another Linux disk is on this computer: %1, %2. Your things can come from there.", other.label, other.size)
+                        : i18nc("@info, %1 is the size of a disk", "Another Linux disk of %1 is on this computer. Your things can come from there.", other.size)
+
+                ColumnLayout {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: Math.min(parent.width, 620)
+                    spacing: Tokens.spacing.l
+
+                    SettingsGroup {
+                        Layout.fillWidth: true
+                        footer: i18nc("@info", "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first.")
+                        SettingsRow {
+                            text: i18nc("@label", "Files")
+                            description: i18nc("@info", "Documents, pictures, music, videos, downloads and any other folder")
+                        }
+                        SettingsRow {
+                            text: i18nc("@label", "Browser")
+                            description: i18nc("@info", "Bookmarks, and saved passwords and extensions where possible")
+                        }
+                        SettingsRow {
+                            text: i18nc("@label", "Wi-Fi and apps")
+                            description: i18nc("@info", "Your networks with their passwords, and the apps you had")
+                        }
+                    }
+                    QQC2.Button {
+                        Layout.alignment: Qt.AlignHCenter
+                        text: transferPage.other.found ? i18nc("@action:button", "Bring My Things") : i18nc("@action:button", "Look for Another System")
+                        highlighted: transferPage.other.found
+                        onClicked: Backend.openApp("migration")
+                    }
+                }
+            }
+
             // Appearance: light or dark, the accent (ADR-0175) and the icons.
             Page {
                 pageId: "appearance"
@@ -373,7 +419,7 @@ QQC2.ApplicationWindow {
                                                           i18nc("@option:radio accent color", "Yellow"),
                                                           i18nc("@option:radio accent color", "Graphite")]
                             Row {
-                                spacing: Tokens.spacing.s
+                                spacing: Tokens.spacing.m
                                 Accessible.role: Accessible.Grouping
                                 Accessible.name: accentRow.text
                                 Repeater {
@@ -396,17 +442,17 @@ QQC2.ApplicationWindow {
                                         onClicked: Appearance.accentColor = modelData
                                         contentItem: Item {}
                                         background: Rectangle {
-                                            radius: width / 2
+                                            radius: Tokens.radius.row
                                             color: swatch.modelData
-                                            border.width: swatch.selected || swatch.visualFocus ? 2 : 1
-                                            border.color: swatch.selected || swatch.visualFocus ? Tokens.color.text : Tokens.color.border
                                             Rectangle {
-                                                anchors.centerIn: parent
-                                                width: parent.width * 0.32
-                                                height: width
-                                                radius: width / 2
-                                                visible: swatch.selected
-                                                color: Tokens.textOn(swatch.modelData)
+                                                anchors.fill: parent
+                                                anchors.margins: -4
+                                                radius: Tokens.radius.row + 4
+                                                color: "transparent"
+                                                border.width: 2
+                                                border.color: Tokens.color.text
+                                                visible: swatch.selected || swatch.visualFocus
+                                                opacity: swatch.selected ? 1 : 0.6
                                             }
                                         }
                                     }
@@ -827,44 +873,6 @@ QQC2.ApplicationWindow {
                 pageId: "overview"
                 title: i18nc("@title", "Your apps")
                 subtitle: i18nc("@info", "Everything that comes with @DISTRO_NAME@. Click an app to open it.")
-            }
-
-            // Migration remains optional and uses the standalone app and
-            // its existing read-only discovery/import backend.
-            Page {
-                pageId: "transfer-data"
-                title: i18nc("@title", "Transfer Your Data")
-                subtitle: i18nc("@info", "Bring selected files and supported settings from another system before you start using the desktop.")
-
-                ColumnLayout {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: Math.min(parent.width, 620)
-                    spacing: Tokens.spacing.l
-
-                    SettingsGroup {
-                        Layout.fillWidth: true
-                        SettingsRow {
-                            text: i18nc("@label", "Your other system is only read")
-                            description: i18nc("@info", "The Migration Assistant copies the items you choose and leaves the original data in place.")
-                        }
-                        SettingsRow {
-                            text: i18nc("@label", "You stay in control")
-                            description: i18nc("@info", "Review the size and available space, and cancel safely whenever you need to.")
-                        }
-                    }
-                    QQC2.Button {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: i18nc("@action:button", "Open Migration Assistant")
-                        highlighted: true
-                        icon.name: "document-import"
-                        onClicked: Backend.openApp("migration")
-                    }
-                    QQC2.Button {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: i18nc("@action:button", "Set Up as New")
-                        onClicked: window.goTo(window.current + 1)
-                    }
-                }
             }
 
             // Done.

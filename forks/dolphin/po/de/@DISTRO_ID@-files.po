@@ -94,3 +94,8 @@ msgstr "Papierkorb auf dem Schreibtisch zeigen"
 msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
 msgstr "Datenträger und USB-Sticks erscheinen auf der Arbeitsfläche, wenn sie unter Einstellungen > Hintergrundbild aktiviert sind."
 
+msgid "Organize"
+msgstr "Organisieren"
+
+msgid "More"
+msgstr "Mehr"

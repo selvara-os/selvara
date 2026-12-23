@@ -18,6 +18,21 @@ qt_add_qml_module(@DISTRO_ID@-settings
         qml/Main.qml
         qml/NetworkPage.qml
         qml/NetworkSecurityPolicy.js
+        qml/HomePage.qml
+        qml/SectionTabs.qml
+    RESOURCES
+        icons/home.svg
+        icons/network.svg
+        icons/appearance.svg
+        icons/desktop.svg
+        icons/displays.svg
+        icons/keyboard.svg
+        icons/apps.svg
+        icons/privacy.svg
+        icons/updates.svg
+        icons/power.svg
+        icons/system.svg
+        icons/accessibility.svg
 )
 
 target_link_libraries(@DISTRO_ID@-settings PRIVATE

@@ -40,6 +40,8 @@ class ClipboardHistory : public QAbstractListModel
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.@DISTRO_ID@.Clipboard")
     Q_PROPERTY(QString filterText READ filterText WRITE setFilterText NOTIFY filterTextChanged)
+    // One kind of entry (KindRole), or -1 for all.
+    Q_PROPERTY(int filterKind READ filterKind WRITE setFilterKind NOTIFY filterKindChanged)
     // Desktop id of the active application, set by the shell.
     Q_PROPERTY(QString activeApp READ activeApp WRITE setActiveApp NOTIFY activeAppChanged)
     Q_PROPERTY(int count READ rowCount NOTIFY countChanged)
@@ -70,6 +72,8 @@ public:
 
     QString filterText() const;
     void setFilterText(const QString &text);
+    int filterKind() const;
+    void setFilterKind(int kind);
     QString activeApp() const;
     void setActiveApp(const QString &app);
 
@@ -86,6 +90,7 @@ public:
 
 Q_SIGNALS:
     void filterTextChanged();
+    void filterKindChanged();
     void activeAppChanged();
     void countChanged();
 
@@ -98,7 +103,6 @@ private:
         QDateTime used;
         bool pinned = false;
         QSize imageSize;
-        QByteArray thumbnail;
         QString thumbnailUrl;
     };
 
@@ -108,6 +112,8 @@ private:
     void requestPreview(qint64 id, const QString &uri);
     void setThumbnail(qint64 id, const QByteArray &png);
     void load();
+    QList<int> matching() const;
+    void refilter();
     void prune();
     void readSettings();
 
@@ -115,6 +121,7 @@ private:
     QList<Item> m_items;
     QList<int> m_visible;
     QString m_filterText;
+    int m_filterKind = -1;
     QString m_activeApp;
     int m_maxItems = 200;
     int m_maxAgeDays = 30;

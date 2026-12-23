@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Super+. and the launcher run this command: it opens the shell's own emoji
+# panel. In a session without our shell it starts Plasma's window.
+busctl --user --timeout=2 call org.@DISTRO_ID@.Shell /Emoji org.@DISTRO_ID@.Emoji toggle >/dev/null 2>&1 \
+    || exec /usr/bin/plasma-emojier.plasma "$@"

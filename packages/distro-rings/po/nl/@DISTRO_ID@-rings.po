@@ -494,3 +494,13 @@ msgstr "Daarna kun je niet meer terug naar deze ring. Dit kan niet ongedaan word
 msgctxt "@action:button"
 msgid "Delete Ring"
 msgstr "Ring verwijderen"
+
+msgctxt "@info notification how long ago the system went back"
+msgid "This happened less than an hour ago."
+msgstr "Dit gebeurde minder dan een uur geleden."
+
+msgctxt "@info notification how long ago the system went back"
+msgid "This happened %1 hour ago."
+msgid_plural "This happened %1 hours ago."
+msgstr[0] "Dit gebeurde %1 uur geleden."
+msgstr[1] "Dit gebeurde %1 uur geleden."

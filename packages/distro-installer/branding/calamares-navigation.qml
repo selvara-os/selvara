@@ -28,8 +28,10 @@ Rectangle {
     RowLayout {
         id: buttons
         anchors.fill: parent
-        anchors.leftMargin: Style.spacingXXL
-        anchors.rightMargin: Style.spacingXXL
+        // In line with the pages: their own margin and the 12 Calamares
+        // puts around a QML page.
+        anchors.leftMargin: Style.spacingXXL + 12
+        anchors.rightMargin: Style.spacingXXL + 12
         spacing: Style.spacingM
         // Nothing on the last page, which has its own buttons
         // (docs/beta1-spec.md 10.3).

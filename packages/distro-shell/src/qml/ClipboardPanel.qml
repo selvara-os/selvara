@@ -20,6 +20,20 @@ ShellPopup {
     id: clipboard
 
     property bool showPreview: false
+    // While Ctrl is held, the first nine rows show their number.
+    property bool ctrlHeld: false
+
+    // How long ago, in as few letters as possible.
+    function age(used) {
+        const minutes = Math.floor((Date.now() - used.getTime()) / 60000);
+        if (minutes < 1)
+            return i18nc("@info just copied", "Now");
+        if (minutes < 60)
+            return i18nc("@info %1 minutes ago, very short", "%1 min", minutes);
+        if (minutes < 60 * 24)
+            return i18nc("@info %1 hours ago, very short", "%1 h", Math.floor(minutes / 60));
+        return i18ncp("@info %1 days ago, very short", "%1 day", "%1 days", Math.floor(minutes / (60 * 24)));
+    }
 
     function copyAndClose(row) {
         ClipboardHistory.copy(row);
@@ -74,7 +88,7 @@ ShellPopup {
                           maxPanelWidth)
     // As tall as its rows, between a compact empty state and the full list,
     // and never taller than the room the screen leaves under the bar.
-    readonly property int chrome: sized(Tokens.size.fieldHeight + Tokens.spacing.rowCompact) + Tokens.spacing.s * 2 + Tokens.spacing.m * 2
+    readonly property int chrome: sized(Tokens.size.fieldHeight + Tokens.spacing.rowCompact) + kinds.implicitHeight + Tokens.spacing.s * 3 + Tokens.spacing.m * 2
     panelHeight: Math.min(sized(Tokens.size.clipboardHeight), besideHeight,
                           chrome + Math.max(3, list.count) * rowHeight)
     besideBar: true
@@ -83,7 +97,9 @@ ShellPopup {
 
     onOpenedChanged: {
         userMoved = false;
+        ctrlHeld = false;
         if (opened) {
+            ClipboardHistory.filterKind = -1;
             search.text = "";
             list.currentIndex = 0;
             search.forceActiveFocus();
@@ -121,7 +137,13 @@ ShellPopup {
                 }
                 Keys.onReturnPressed: clipboard.copyAndClose(list.currentIndex)
                 Keys.onEnterPressed: clipboard.copyAndClose(list.currentIndex)
+                Keys.onReleased: event => {
+                    if (event.key === Qt.Key_Control)
+                        clipboard.ctrlHeld = false;
+                }
                 Keys.onPressed: event => {
+                    if (event.key === Qt.Key_Control)
+                        clipboard.ctrlHeld = true;
                     const ctrl = event.modifiers & Qt.ControlModifier;
                     if (ctrl && event.key >= Qt.Key_1 && event.key <= Qt.Key_9) {
                         clipboard.copyAndClose(event.key - Qt.Key_1);
@@ -139,13 +161,28 @@ ShellPopup {
                 }
             }
 
+            // What kind of thing was copied.
+            SegmentedControl {
+                id: kinds
+                Layout.leftMargin: Tokens.spacing.m - wordInset
+                accessibleName: i18nc("@info accessible", "What to show")
+                model: [i18nc("@option:radio every copied item", "All"), i18nc("@option:radio copied text", "Text"),
+                        i18nc("@option:radio copied pictures", "Pictures"), i18nc("@option:radio copied files", "Files")]
+                currentIndex: ClipboardHistory.filterKind + 1
+                onActivated: index => {
+                    clipboard.userMoved = false;
+                    ClipboardHistory.filterKind = index - 1;
+                    list.currentIndex = 0;
+                }
+            }
+
             Text {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: list.count === 0
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: i18nc("@info", "Nothing copied yet")
+                text: search.text.length > 0 || ClipboardHistory.filterKind >= 0 ? i18nc("@info no copied item matches", "Nothing found") : i18nc("@info", "Nothing copied yet")
                 textFormat: Text.PlainText
                 color: Tokens.color.textSecondary
                 font.family: Tokens.font.textFamily
@@ -184,6 +221,9 @@ ShellPopup {
                     required property string thumbnail
                     required property string iconName
                     required property string detail
+                    required property date used
+                    // A copied colour (#2F6B4F) shows itself.
+                    readonly property bool isColor: kind === 0 && /^#([0-9a-f]{6}|[0-9a-f]{3})$/i.test(preview)
                     readonly property bool current: ListView.isCurrentItem
                     readonly property color textColor: Tokens.color.text
 
@@ -250,6 +290,16 @@ ShellPopup {
                             y: entrance.offset + row.heal * row.height
                         }
 
+                        Rectangle {
+                            Layout.preferredWidth: Tokens.size.iconSmall
+                            Layout.preferredHeight: Tokens.size.iconSmall
+                            visible: row.isColor
+                            radius: Tokens.radius.row
+                            color: row.isColor ? row.preview : "transparent"
+                            border.width: 1
+                            border.color: Tokens.color.border
+                            Accessible.ignored: true
+                        }
                         // Pictures and files: the thumbnail, or the icon of the type.
                         Image {
                             Layout.preferredWidth: Tokens.size.iconMedium
@@ -306,8 +356,8 @@ ShellPopup {
                             font.pixelSize: Tokens.font.caption
                         }
                         Text {
-                            visible: row.index < 9
-                            text: "Ctrl+" + (row.index + 1)
+                            visible: !rowHover.hovered || clipboard.ctrlHeld
+                            text: clipboard.ctrlHeld && row.index < 9 ? "Ctrl+" + (row.index + 1) : clipboard.age(row.used)
                             textFormat: Text.PlainText
                             color: Tokens.color.textSecondary
                             font.family: Tokens.font.family

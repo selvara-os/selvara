@@ -40,6 +40,7 @@ add_executable(@DISTRO_ID@-shell
     src/clipboardhistory.cpp
     src/clipboardcontent.cpp
     src/clipboardowner.cpp
+    src/emojimodel.cpp
     src/screenshot.cpp
     src/screenrecorder.cpp
     src/spotlightengine.cpp
@@ -119,6 +120,10 @@ add_executable(@DISTRO_ID@-shell
     src/actionregistry.cpp
     src/othersystems.cpp
     src/showdesktop.cpp
+    src/keyboardcontrol.cpp
+    src/systemsounds.cpp
+    src/batteryalert.cpp
+    src/webdownloads.cpp
     src/taskbarplace.cpp
     src/visualizercore.cpp
     src/monitorcapture.cpp
@@ -129,6 +134,8 @@ add_executable(@DISTRO_ID@-shell
 qt_add_resources(@DISTRO_ID@-shell agent_brand PREFIX /agent-brand BASE data/agent-brand
     FILES data/agent-brand/opencode-logo-transparent-light.svg
           data/agent-brand/opencode-logo-transparent-dark.svg)
+qt_add_resources(@DISTRO_ID@-shell power_mode PREFIX /power-mode BASE data/power-mode
+    FILES data/power-mode/saver.svg data/power-mode/balanced.svg data/power-mode/performance.svg)
 
 if(BUILD_ASSISTANT)
     # Spotlight Ask and the optional standalone Assistant share one provider
@@ -225,6 +232,7 @@ qt_add_qml_module(@DISTRO_ID@-shell
         src/qml/Spotlight.qml
         src/qml/SpotlightAnswerCard.qml
         src/qml/ClipboardPanel.qml
+        src/qml/EmojiPanel.qml
         src/qml/ScreenshotBar.qml
         src/qml/ScreenshotPreview.qml
         src/qml/NetworkContent.qml
@@ -381,6 +389,8 @@ target_link_libraries(krunner_@DISTRO_ID@_othersystem PRIVATE Qt6::Core Qt6::DBu
 # KWin grants restricted Wayland interfaces by matching the running
 # executable to this file's Exec (ADR-0109).
 install(FILES data/@DISTRO_ID@-shell.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+# The command of the emoji shortcut opens our panel (diverted in preinst).
+install(PROGRAMS data/plasma-emojier DESTINATION ${KDE_INSTALL_BINDIR})
 
 # Session entry, systemd user unit and the drop-in that keeps plasmashell
 # out of our session.
@@ -480,6 +490,10 @@ if(BUILD_TESTING)
         TEST_NAME clipboardcontenttest
         LINK_LIBRARIES Qt6::Test Qt6::Gui)
     target_include_directories(clipboardcontenttest PRIVATE src)
+    ecm_add_test(autotests/emojimodeltest.cpp src/emojimodel.cpp autotests/emojiclipboard.cpp
+        TEST_NAME emojimodeltest
+        LINK_LIBRARIES Qt6::Test Qt6::Gui KF6::ConfigCore)
+    target_include_directories(emojimodeltest PRIVATE src)
     ecm_add_test(autotests/displayscaletest.cpp src/displayscale.cpp
         TEST_NAME displayscaletest
         LINK_LIBRARIES Qt6::Test KF6::ConfigCore KF6::Screen)
@@ -576,6 +590,18 @@ if(BUILD_TESTING)
         TEST_NAME updatesnotifiertest
         LINK_LIBRARIES Qt6::Test Qt6::Core Qt6::DBus KF6::ConfigCore KF6::I18n KF6::KIOGui)
     target_include_directories(updatesnotifiertest PRIVATE src)
+    ecm_add_test(autotests/systemsoundstest.cpp src/systemsounds.cpp
+        TEST_NAME systemsoundstest
+        LINK_LIBRARIES Qt6::Test Qt6::Core Qt6::DBus KF6::ConfigCore)
+    target_include_directories(systemsoundstest PRIVATE src)
+    ecm_add_test(autotests/batteryalerttest.cpp src/batteryalert.cpp src/systemsounds.cpp
+        TEST_NAME batteryalerttest
+        LINK_LIBRARIES Qt6::Test Qt6::Core Qt6::DBus KF6::ConfigCore KF6::I18n)
+    target_include_directories(batteryalerttest PRIVATE src)
+    ecm_add_test(autotests/webdownloadstest.cpp src/webdownloads.cpp
+        TEST_NAME webdownloadstest
+        LINK_LIBRARIES Qt6::Test Qt6::Core KF6::I18n)
+    target_include_directories(webdownloadstest PRIVATE src)
     ecm_add_test(autotests/notificationlogtest.cpp src/notificationlog.cpp
         TEST_NAME notificationlogtest
         LINK_LIBRARIES Qt6::Test Qt6::Core)

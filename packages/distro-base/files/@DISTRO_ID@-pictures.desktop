@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=image/jpeg;image/png;image/webp;image/bmp;image/tiff;
+Actions=wallpaper;smaller;jpeg;png;webp;
+X-KDE-Submenu=Picture
+X-KDE-Submenu[it]=Immagine
+X-KDE-Submenu[fr]=Image
+X-KDE-Submenu[de]=Bild
+X-KDE-Submenu[es]=Imagen
+X-KDE-Submenu[nl]=Afbeelding
+
+[Desktop Action jpeg]
+Name=Convert to JPEG
+Name[it]=Converti in JPEG
+Name[fr]=Convertir en JPEG
+Name[de]=In JPEG umwandeln
+Name[es]=Convertir a JPEG
+Name[nl]=Omzetten naar JPEG
+Icon=image-jpeg
+Exec=/usr/libexec/@DISTRO_ID@/files-actions jpeg %F
+
+[Desktop Action png]
+Name=Convert to PNG
+Name[it]=Converti in PNG
+Name[fr]=Convertir en PNG
+Name[de]=In PNG umwandeln
+Name[es]=Convertir a PNG
+Name[nl]=Omzetten naar PNG
+Icon=image-png
+Exec=/usr/libexec/@DISTRO_ID@/files-actions png %F
+
+[Desktop Action webp]
+Name=Convert to WebP
+Name[it]=Converti in WebP
+Name[fr]=Convertir en WebP
+Name[de]=In WebP umwandeln
+Name[es]=Convertir a WebP
+Name[nl]=Omzetten naar WebP
+Icon=image-webp
+Exec=/usr/libexec/@DISTRO_ID@/files-actions webp %F
+
+[Desktop Action smaller]
+Name=Make a Smaller Copy
+Name[it]=Crea una copia più piccola
+Name[fr]=Créer une copie réduite
+Name[de]=Kleinere Kopie erstellen
+Name[es]=Crear una copia más pequeña
+Name[nl]=Kleinere kopie maken
+Icon=transform-scale
+Exec=/usr/libexec/@DISTRO_ID@/files-actions smaller %F
+
+[Desktop Action wallpaper]
+Name=Set as Wallpaper
+Name[it]=Imposta come sfondo
+Name[fr]=Définir comme fond d'écran
+Name[de]=Als Hintergrundbild verwenden
+Name[es]=Usar como fondo de pantalla
+Name[nl]=Als achtergrond instellen
+Icon=preferences-desktop-wallpaper
+Exec=/usr/libexec/@DISTRO_ID@/files-actions wallpaper %F

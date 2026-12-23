@@ -35,6 +35,8 @@ class AccessibilityModule : public KQuickConfigModule
     Q_PROPERTY(bool zoom READ zoom WRITE setZoom NOTIFY changed)
     Q_PROPERTY(bool stickyKeys READ stickyKeys WRITE setStickyKeys NOTIFY changed)
     Q_PROPERTY(bool bounceKeys READ bounceKeys WRITE setBounceKeys NOTIFY changed)
+    Q_PROPERTY(bool keyboardInstalled READ keyboardInstalled CONSTANT)
+    Q_PROPERTY(bool keyboardAtLogin READ keyboardAtLogin WRITE setKeyboardAtLogin NOTIFY changed)
     Q_PROPERTY(bool flashScreen READ flashScreen WRITE setFlashScreen NOTIFY changed)
 
 public:
@@ -42,6 +44,7 @@ public:
         : KQuickConfigModule(parent, data)
         , m_access(KSharedConfig::openConfig(u"kaccessrc"_s, KConfig::NoGlobals))
         , m_kwin(KSharedConfig::openConfig(u"kwinrc"_s, KConfig::NoGlobals))
+        , m_own(KSharedConfig::openConfig(u"@DISTRO_ID@rc"_s, KConfig::NoGlobals))
     {
         setButtons(NoAdditionalButton);
     }
@@ -94,6 +97,30 @@ public:
         write(m_access, u"Keyboard"_s, "BounceKeys", on);
     }
 
+    bool keyboardInstalled() const
+    {
+        return !QStandardPaths::findExecutable(u"@DISTRO_ID@-keyboard"_s).isEmpty();
+    }
+
+    // Read by the keyboard's autostart entry (distro-keyboard).
+    bool keyboardAtLogin() const
+    {
+        return m_own->group(u"Keyboard"_s).readEntry("OpenAtLogin", false);
+    }
+    void setKeyboardAtLogin(bool on)
+    {
+        write(m_own, u"Keyboard"_s, "OpenAtLogin", on);
+        if (on) {
+            openKeyboard();
+        }
+    }
+
+    Q_INVOKABLE void openKeyboard()
+    {
+        // A second start shows the one that runs.
+        QProcess::startDetached(u"/usr/bin/@DISTRO_ID@-keyboard"_s, {});
+    }
+
     bool flashScreen() const
     {
         return m_access->group(u"Bell"_s).readEntry("VisibleBell", false);
@@ -117,6 +144,7 @@ private:
 
     KSharedConfig::Ptr m_access;
     KSharedConfig::Ptr m_kwin;
+    KSharedConfig::Ptr m_own;
 };
 
 K_PLUGIN_CLASS_WITH_JSON(AccessibilityModule, "kcm_@DISTRO_ID@_accessibility.json")

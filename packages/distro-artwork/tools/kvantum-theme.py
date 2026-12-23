@@ -42,30 +42,30 @@ def mix(a, b, t):
 
 def palette(dark, accent):
     if dark:
-        p = {"window": "#1C1C1E", "base": "#242426", "alt": "#2C2C2E", "text": "#F2F2F2",
-             "on_accent": "#0B1F18", "shadow": "#000000"}
-        p["secondary"] = mix("#EBEBF5", p["window"], 0.70)
-        p["disabled"] = mix("#EBEBF5", p["window"], 0.30)
-        p["control"] = mix("#FFFFFF", p["base"], 0.08)
-        p["control_hover"] = mix("#FFFFFF", p["base"], 0.13)
-        p["control_pressed"] = mix("#FFFFFF", p["base"], 0.18)
-        p["border"] = mix("#FFFFFF", p["window"], 0.12)
-        p["separator"] = mix("#FFFFFF", p["window"], 0.10)
-        p["thumb"] = mix("#FFFFFF", p["window"], 0.35)
-        p["knob"] = "#F2F2F2"
-        p["indicator_edge"] = mix("#FFFFFF", p["base"], 0.45)
+        p = {"window": "#201E19", "base": "#2A2721", "alt": "#35312A", "text": "#F3EDE0",
+             "on_accent": "#14261D", "shadow": "#000000"}
+        p["secondary"] = mix("#EFE6D3", p["window"], 0.74)
+        p["disabled"] = mix("#EFE6D3", p["window"], 0.30)
+        p["control"] = mix("#FFF0D1", p["base"], 0.09)
+        p["control_hover"] = mix("#FFF0D1", p["base"], 0.14)
+        p["control_pressed"] = mix("#FFF0D1", p["base"], 0.19)
+        p["border"] = mix("#FFF0D1", p["window"], 0.12)
+        p["separator"] = mix("#FFF0D1", p["window"], 0.10)
+        p["thumb"] = mix("#FFF0D1", p["window"], 0.35)
+        p["knob"] = "#F3EDE0"
+        p["indicator_edge"] = mix("#FFF0D1", p["base"], 0.45)
     else:
-        p = {"window": "#F2F2F4", "base": "#FFFFFF", "alt": "#E9E9EC", "text": "#1C1C1E",
-             "on_accent": "#0B1F18", "shadow": "#000000"}
-        p["secondary"] = mix("#3C3C43", p["base"], 0.77)
-        p["disabled"] = mix("#3C3C43", p["base"], 0.30)
-        p["control"] = mix("#000000", p["base"], 0.05)
-        p["control_hover"] = mix("#000000", p["base"], 0.09)
-        p["control_pressed"] = mix("#000000", p["base"], 0.13)
-        p["border"] = mix("#000000", p["window"], 0.14)
-        p["separator"] = mix("#000000", p["window"], 0.10)
-        p["thumb"] = mix("#000000", p["window"], 0.32)
-        p["knob"] = "#FFFFFF"
+        p = {"window": "#F5F1E8", "base": "#FFFDF8", "alt": "#EAE4D6", "text": "#26231C",
+             "on_accent": "#14261D", "shadow": "#000000"}
+        p["secondary"] = mix("#40392B", p["base"], 0.86)
+        p["disabled"] = mix("#40392B", p["base"], 0.30)
+        p["control"] = mix("#382B14", p["base"], 0.07)
+        p["control_hover"] = mix("#382B14", p["base"], 0.11)
+        p["control_pressed"] = mix("#382B14", p["base"], 0.16)
+        p["border"] = mix("#382B14", p["window"], 0.14)
+        p["separator"] = mix("#382B14", p["window"], 0.10)
+        p["thumb"] = mix("#382B14", p["window"], 0.32)
+        p["knob"] = "#FFFDF8"
         p["indicator_edge"] = mix("#000000", p["base"], 0.45)
     p["accent"] = accent
     # Dark text on a light accent, white on a dark one.
@@ -358,7 +358,7 @@ tree_branch_line=false
 layout_spacing=6
 layout_margin=12
 submenu_overlap=0
-dark_titlebar={"true" if p["window"] == "#1C1C1E" else "false"}
+dark_titlebar={"true" if p["window"] == "#201E19" else "false"}
 
 [GeneralColors]
 window.color={p["window"]}
@@ -645,14 +645,15 @@ interior.element=menuitem
 indicator.element=menuitem
 text.normal.color={p["text"]}
 text.focus.color={p["on_accent"]}
-text.margin.top=3
-text.margin.bottom=3
+text.margin.top=1
+text.margin.bottom=1
 text.margin.left=10
 text.margin.right=10
-frame.top=5
-frame.bottom=5
+frame.top=4
+frame.bottom=4
 frame.left=5
 frame.right=5
+min_height=0
 
 [MenuBar]
 inherits=PanelButtonCommand

@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 
 // One row of a SettingsGroup: the label and an optional description on
 // the left, the control on the right, a separator above every row but the
@@ -13,6 +14,8 @@ Item {
 
     property string text
     property string description
+    // A picture before the name, for a list of applications.
+    property string iconName
     // The face of the row's name: Geist, or Geist Mono where a page keeps
     // it (About, ADR-0372).
     property string family: Tokens.font.family
@@ -49,6 +52,14 @@ Item {
         anchors.rightMargin: Tokens.spacing.l
         spacing: Tokens.spacing.l
 
+        Kirigami.Icon {
+            visible: row.iconName.length > 0
+            source: row.iconName
+            Layout.rightMargin: -Tokens.spacing.xs
+            Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+            Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+            Accessible.ignored: true
+        }
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Tokens.spacing.hair

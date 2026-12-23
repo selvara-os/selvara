@@ -15,6 +15,7 @@ helpers/graphics-driver usr/share/@DISTRO_ID@/installer/
 helpers/kernel-fallback usr/share/@DISTRO_ID@/installer/
 helpers/wifi-install usr/share/@DISTRO_ID@/installer/
 helpers/graphics-network usr/share/@DISTRO_ID@/installer/
+helpers/install-updates usr/share/@DISTRO_ID@/installer/
 helpers/install-apps usr/share/@DISTRO_ID@/installer/
 helpers/user-extras usr/share/@DISTRO_ID@/installer/
 helpers/swapfile usr/share/@DISTRO_ID@/installer/

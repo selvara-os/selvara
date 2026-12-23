@@ -47,13 +47,13 @@ from pathlib import Path
 # The accents of Tokens.qml, in its order; "" is the default accent.
 ACCENTS = (
     ("", None),
-    ("blue", "#2777D1"),
-    ("purple", "#8B5CD6"),
-    ("pink", "#D9558F"),
-    ("red", "#D5413C"),
-    ("orange", "#E07B2E"),
-    ("yellow", "#D4A72C"),
-    ("graphite", "#8A9099"),
+    ("blue", "#6C97C9"),
+    ("purple", "#9A83C4"),
+    ("pink", "#C77B9B"),
+    ("red", "#D2604A"),
+    ("orange", "#DE8A47"),
+    ("yellow", "#E0B04A"),
+    ("graphite", "#9A8F7C"),
 )
 
 CONTRAST = 4.6
@@ -67,17 +67,17 @@ FLATPAK_ARCHES = ("x86_64", "aarch64")
 VARIANTS = {
     "": {
         "adwaita": "resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css",
-        "grounds": ("#FFFFFF", "#F6F5F4", "#F2F2F4", "#E9E9EC", "#D4D4D4"),
+        "grounds": ("#FFFFFF", "#FAF6ED", "#F5F1E8", "#EAE4D6", "#D8D0BF"),
         "towards": -1,
         "on_accent": "#FFFFFF",
-        "secondary": "#5F5F66",
+        "secondary": "#5C5442",
     },
     "-dark": {
         "adwaita": "resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css",
-        "grounds": ("#1C1C1E", "#242426", "#2C2C2E", "#2D2D2D", "#353535", "#515151"),
+        "grounds": ("#201E19", "#2A2721", "#35312A", "#36322B", "#3F3A32", "#5C5649"),
         "towards": 1,
-        "on_accent": "#1C1C1E",
-        "secondary": "#A1A1A8",
+        "on_accent": "#201E19",
+        "secondary": "#B8AE9B",
     },
 }
 

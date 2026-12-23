@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-system;",
+    "KPlugin": {
+        "Description": "The time, the date and the time zone of this computer",
+        "Description[it]": "L'ora, la data e il fuso orario di questo computer",
+        "Icon": "preferences-system-time",
+        "Name": "Date & Time",
+        "Name[it]": "Data e ora"
+    },
+    "X-KDE-Keywords": "date,time,clock,time zone,timezone,region,city,internet time,set the clock",
+    "X-KDE-Keywords[it]": "data,ora,orologio,fuso orario,regione,città,ora da internet,regola l'orologio",
+    "X-KDE-System-Settings-Parent-Category": "system-administration",
+    "X-KDE-Weight": 60
+}

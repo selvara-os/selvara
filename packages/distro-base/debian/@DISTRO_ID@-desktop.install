@@ -63,3 +63,6 @@ audio/@DISTRO_ID@-audio-keys.sh etc/xdg/plasma-workspace/env/
 audio/xdg/kded5rc usr/share/@DISTRO_ID@/audio/xdg/
 kwin/files-front/metadata.json usr/share/kwin/scripts/@DISTRO_ID@_files_front/
 kwin/files-front/contents usr/share/kwin/scripts/@DISTRO_ID@_files_front/
+files/files-actions usr/libexec/@DISTRO_ID@/
+files/@DISTRO_ID@-*.desktop usr/share/kio/servicemenus/
+xdg/kservicemenurc etc/xdg/

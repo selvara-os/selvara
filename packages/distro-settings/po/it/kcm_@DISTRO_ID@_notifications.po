@@ -84,3 +84,31 @@ msgstr "Posizione degli avvisi, suoni dei singoli eventi"
 msgctxt "@action:button"
 msgid "More Options"
 msgstr "Altre opzioni"
+
+msgctxt "@label"
+msgid "Other applications"
+msgstr "Altre applicazioni"
+
+msgctxt "@label"
+msgid "Notifications on the lock screen"
+msgstr "Notifiche sulla schermata di blocco"
+
+msgctxt "@action:button"
+msgid "Open Lock Screen"
+msgstr "Apri Schermata di blocco"
+
+msgctxt "@label the window that opens when an application crashes"
+msgid "Crash Reports"
+msgstr "Segnalazioni di errori"
+
+msgctxt "@title:group"
+msgid "Sounds"
+msgstr "Suoni"
+
+msgctxt "@option:check"
+msgid "When you log in"
+msgstr "Quando accedi"
+
+msgctxt "@option:check"
+msgid "Devices, charger, screenshots and the Trash"
+msgstr "Dispositivi, caricatore, schermate e Cestino"

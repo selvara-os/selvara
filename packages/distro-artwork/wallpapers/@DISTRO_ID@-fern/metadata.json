@@ -7,6 +7,7 @@
         ],
         "Category": "selvara",
         "Id": "@DISTRO_ID@-fern",
-        "Name": "Fern"
+        "Name": "Fern",
+        "Name[it]": "Felce"
     }
 }

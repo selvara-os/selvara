@@ -12,27 +12,27 @@
     <entry name="Background" type="String">
       <default></default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: thin, bold, mono or outline. -->
+    <!-- The clock, from Settings > Lock Screen: tall, thin, bold, mono or outline. -->
     <entry name="ClockStyle" type="String">
       <default>tall</default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: white, accent or wallpaper. -->
+    <!-- The clock, from Settings > Lock Screen: white, accent or wallpaper. -->
     <entry name="ClockColor" type="String">
       <default>white</default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: centre or left. -->
+    <!-- The clock, from Settings > Lock Screen: centre or left. -->
     <entry name="ClockPosition" type="String">
       <default>centre</default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: auto, 12 or 24. -->
+    <!-- The clock, from Settings > Lock Screen: auto, 12 or 24. -->
     <entry name="ClockHour12" type="String">
       <default>auto</default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: true or false. -->
+    <!-- The clock, from Settings > Lock Screen: true or false. -->
     <entry name="ClockSeconds" type="String">
       <default>false</default>
     </entry>
-    <!-- The clock, from Settings > Personalisation: true or false. -->
+    <!-- The clock, from Settings > Lock Screen: true or false. -->
     <entry name="ClockDateBelow" type="String">
       <default>false</default>
     </entry>

@@ -8,12 +8,12 @@
         "Description[it]": "Clic, scorrimento e incolla",
         "Description[nl]": "Klikken, scrollen en plakken",
         "Icon": "preferences-desktop",
-        "Name": "General",
-        "Name[de]": "Allgemein",
-        "Name[es]": "General",
-        "Name[fr]": "Général",
-        "Name[it]": "Generale",
-        "Name[nl]": "Algemeen"
+        "Name": "Windows & Clicks",
+        "Name[de]": "Fenster und Klicks",
+        "Name[es]": "Ventanas y clics",
+        "Name[fr]": "Fenêtres et clics",
+        "Name[it]": "Finestre e clic",
+        "Name[nl]": "Vensters en klikken"
     },
     "X-KDE-Keywords": "click,double click,single click,scroll,scroll bar,smooth scrolling,middle click,paste,selection",
     "X-KDE-Keywords[it]": "clic,doppio clic,clic singolo,scorrimento,barra di scorrimento,scorrimento fluido,clic centrale,incolla,selezione",

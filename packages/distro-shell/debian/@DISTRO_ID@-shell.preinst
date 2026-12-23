@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# plasma-desktop owns /usr/bin/plasma-emojier, the command behind Super+.;
+# divert it so that it opens our emoji panel.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package @DISTRO_ID@-shell --add --rename \
+        --divert /usr/bin/plasma-emojier.plasma /usr/bin/plasma-emojier
+fi
+
+#DEBHELPER#
+
+exit 0

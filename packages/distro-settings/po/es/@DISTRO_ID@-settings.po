@@ -313,3 +313,15 @@ msgstr "Red abierta con cifrado"
 msgctxt "@info:status"
 msgid "No networks found."
 msgstr "No se encontraron redes."
+
+msgctxt "@title settings page"
+msgid "Control Center"
+msgstr "Centro de control"
+
+msgctxt "@title settings page"
+msgid "Notification Details"
+msgstr "Detalles de las notificaciones"
+
+msgctxt "@title:group settings section"
+msgid "Apps & search"
+msgstr "Aplicaciones y búsqueda"

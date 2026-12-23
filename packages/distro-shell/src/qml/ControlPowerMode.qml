@@ -104,8 +104,8 @@ ColumnLayout {
 
             Rectangle {
                 anchors.fill: parent
-                radius: height / 2
-                color: Tokens.color.control
+                radius: Tokens.radius.control
+                color: "transparent"
                 border.width: choice.activeFocus ? 2 : 0
                 border.color: Tokens.color.focusRing
             }
@@ -113,10 +113,12 @@ ColumnLayout {
             SlidingHighlight {
                 target: choice.chosenSegment && choice.chosenSegment.chosen ? choice.chosenSegment : null
                 targetOffset: pill.x
-                transform: Translate {
-                    y: pill.y
-                }
-                radius: height / 2
+                // A line under the symbol in use, as in every other choice.
+                x: target ? target.x + targetOffset + Tokens.spacing.m : 0
+                width: target ? target.width - Tokens.spacing.m * 2 : 0
+                y: choice.height - height - 1
+                height: 2
+                radius: 1
                 color: Tokens.color.accent
             }
 
@@ -162,7 +164,7 @@ ColumnLayout {
                         ToolTip.text: entry ? entry.name + ": " + entry.effect : ""
 
                         background: Rectangle {
-                            radius: height / 2
+                            radius: Tokens.radius.row
                             color: !segment.chosen && segment.hovered ? Tokens.color.controlHover : "transparent"
                             Behavior on color {
                                 ColorAnimation {
@@ -181,7 +183,7 @@ ColumnLayout {
                                 width: 18
                                 height: 18
                                 mode: segment.modelData
-                                color: segment.chosen ? Tokens.color.textOnAccent : Tokens.color.text
+                                color: segment.chosen || segment.hovered ? Tokens.color.text : Tokens.color.textSecondary
                                 scale: give.value * (segment.hovered && !segment.chosen ? 1.12 : 1)
                                 Behavior on scale {
                                     NumberAnimation { duration: Tokens.motion.fast; easing.type: Easing.OutBack }
@@ -222,8 +224,14 @@ ColumnLayout {
             : PowerProfile.profile === "performance" ? PowerProfile.performanceNote
             : ""
         property string shownText: ""
+        // Only a change that did not work is a warning; the rest is
+        // information.
+        property bool shownWarning: false
         readonly property bool showing: note.length > 0
-        onNoteChanged: if (note.length > 0) shownText = note
+        onNoteChanged: if (note.length > 0) {
+            shownText = note;
+            shownWarning = PowerProfile.failed;
+        }
 
         Layout.fillWidth: true
         Layout.leftMargin: Tokens.spacing.xs
@@ -251,7 +259,7 @@ ColumnLayout {
             textFormat: Text.PlainText
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
-            color: Tokens.color.warning
+            color: noteBox.shownWarning ? Tokens.color.warning : Tokens.color.textSecondary
             font.family: Tokens.font.textFamily
             font.pixelSize: Tokens.font.caption
             Accessible.role: Accessible.StaticText

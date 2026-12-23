@@ -74,6 +74,26 @@ Item {
         restoreMode: Binding.RestoreNone
     }
 
+    // The music's face has one width at rest, whatever the track. While it
+    // is attended its buttons take the waves' place and the pill opens for
+    // them into the empty room beside the applications; what that room does
+    // not hold comes from the words, so nothing beside the pill moves.
+    property real openRoom: 0
+    readonly property real mediaGrowth: Math.max(0, transport.implicitWidth - waves.implicitWidth)
+    readonly property real mediaOpened: Math.min(mediaGrowth, Math.max(0, openRoom))
+    readonly property real opened: media && controls ? mediaOpened : 0
+    readonly property real mediaWordsWidth: Tokens.taskbarPx(120)
+    readonly property real mediaWidth: Tokens.size.taskbarArt + Tokens.size.taskbarSpaceS * 2 + mediaWordsWidth + waves.implicitWidth
+    property real opening: controls ? 1 : 0
+    Behavior on opening {
+        enabled: Tokens.motion.enabled
+        NumberAnimation {
+            duration: Motion.reduced ? 0 : Tokens.motion.normal
+            easing.type: Tokens.motion.easing
+        }
+    }
+    readonly property real squeeze: opening * (mediaGrowth - mediaOpened)
+
     function arrive() {
         picture.arrive();
     }
@@ -84,11 +104,13 @@ Item {
     Row {
         id: row
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Tokens.spacing.s
+        spacing: Tokens.size.taskbarSpaceS
 
         ActivityGlyph {
             id: picture
             anchors.verticalCenter: parent.verticalCenter
+            width: Tokens.size.taskbarArt
+            height: width
             pill: face.pill
             key: face.key
             live: face.live && face.current
@@ -99,7 +121,7 @@ Item {
             visible: face.level && face.progress >= 0
             anchors.verticalCenter: parent.verticalCenter
             width: Tokens.size.taskbarButton * 2 + Tokens.spacing.l
-            height: Tokens.spacing.xs + 2
+            height: Tokens.size.taskbarSpaceXs + 2
             radius: height / 2
             color: Qt.alpha(Tokens.color.text, Tokens.dark ? 0.18 : 0.14)
             Rectangle {
@@ -119,7 +141,7 @@ Item {
         }
 
         // The words, then the music's waves; while the music is attended its
-        // buttons take the waves' place and the pill widens for them.
+        // buttons take the waves' place and the pill opens for them.
         Item {
             id: middle
             visible: !face.level || face.progress < 0
@@ -129,14 +151,13 @@ Item {
 
             Row {
                 id: said
-                spacing: Tokens.spacing.s
+                spacing: Tokens.size.taskbarSpaceS
 
                 Column {
                     id: words
                     anchors.verticalCenter: parent.verticalCenter
-                    // The music keeps one width whatever the track.
-                    width: face.media ? Tokens.size.taskbarButton * 3
-                        : Math.min(face.kind === "call" ? 176 : 140, Math.ceil(Math.max(titleText.implicitWidth, subtitleText.visible ? subtitleText.implicitWidth : 0)))
+                    width: face.media ? face.mediaWordsWidth - face.squeeze
+                        : Math.min(Tokens.taskbarPx(face.kind === "call" ? 176 : 140), Math.ceil(Math.max(titleText.implicitWidth, subtitleText.visible ? subtitleText.implicitWidth : 0)))
                     ActivityLine {
                         id: titleText
                         width: parent.width
@@ -144,24 +165,24 @@ Item {
                         text: face.title
                         animate: face.live && face.current
                         font.family: Tokens.font.family
-                        font.pixelSize: Tokens.font.caption
+                        font.pixelSize: Tokens.size.taskbarText
                         font.weight: Tokens.font.medium
                     }
                     ActivityLine {
                         id: subtitleText
-                        visible: face.subtitle.length > 0
+                        visible: face.subtitle.length > 0 && Tokens.size.taskbarTwoLines
                         width: parent.width
                         text: face.subtitle
                         animate: face.live && face.current
                         color: Tokens.color.textSecondary
                         font.family: Tokens.font.family
-                        font.pixelSize: Tokens.font.small
+                        font.pixelSize: Tokens.size.taskbarTextSmall
                         font.features: Tokens.font.tabular
                     }
                     // The place in the track: a line under the words, moved
                     // by its scale alone.
                     Item {
-                        visible: face.media && face.progress >= 0
+                        visible: face.media && face.progress >= 0 && Tokens.size.taskbarTwoLines
                         width: parent.width
                         height: 3
                         Rectangle {
@@ -187,11 +208,12 @@ Item {
                 Item {
                     visible: face.media
                     anchors.verticalCenter: parent.verticalCenter
-                    width: face.controls ? transport.implicitWidth : waves.implicitWidth
-                    height: Tokens.size.taskbarStatusHeight - Tokens.spacing.xs * 2
+                    width: waves.implicitWidth + face.opened + face.squeeze
+                    height: Tokens.size.taskbarStatusHeight - Tokens.size.taskbarSpaceXs * 2
 
                     ActivityWaves {
                         id: waves
+                        unit: Tokens.taskbarScale
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: face.controls ? 0 : 1
                         visible: opacity > 0.01
@@ -207,7 +229,7 @@ Item {
                     Row {
                         id: transport
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: Tokens.spacing.xxs
+                        spacing: Tokens.size.taskbarSpaceXxs
                         visible: opacity > 0.01
                         enabled: face.controls
                         opacity: face.controls ? 1 : 0
@@ -218,7 +240,7 @@ Item {
                             }
                         }
                         transform: Translate {
-                            y: Motion.reduced ? 0 : (1 - transport.opacity) * Tokens.spacing.s
+                            y: Motion.reduced ? 0 : (1 - transport.opacity) * Tokens.size.taskbarSpaceS
                         }
                 PillButton {
                     id: previousButton
@@ -249,7 +271,7 @@ Item {
         Row {
             visible: face.kind === "bluetooth" && face.figure.length > 0
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Tokens.spacing.xs
+            spacing: Tokens.size.taskbarSpaceXs
             BatteryGlyph {
                 anchors.verticalCenter: parent.verticalCenter
                 percent: Math.max(0, face.pill ? face.pill.deviceLevel : 0)
@@ -263,7 +285,7 @@ Item {
                 textFormat: Text.PlainText
                 color: Tokens.color.textSecondary
                 font.family: Tokens.font.data
-                font.pixelSize: Tokens.font.small
+                font.pixelSize: Tokens.size.taskbarTextSmall
                 font.features: Tokens.font.tabular
             }
         }
@@ -276,7 +298,7 @@ Item {
             widest: face.widest
             animate: face.live && face.current && !face.level
             // A time is the large figure of the pill.
-            pixelSize: ["timer", "focus", "stopwatch", "call", "recording"].indexOf(face.kind) >= 0 ? Tokens.font.headline : Tokens.font.caption
+            pixelSize: ["timer", "focus", "stopwatch", "call", "recording"].indexOf(face.kind) >= 0 ? Tokens.size.taskbarTextFigure : Tokens.size.taskbarText
         }
 
         // The main action, in the pill itself.

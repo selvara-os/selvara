@@ -230,7 +230,8 @@ Item {
 
         Meter {
             Layout.fillWidth: true
-            visible: root.showTemperature
+            // Not every computer has a sensor: no row without a reading.
+            visible: root.showTemperature && SystemStats.temperature >= 0
             label: i18nc("@info a measure of the computer", "Temperature")
             reading: root.temperatureText(SystemStats.temperature)
             share: SystemStats.temperature < 0 ? 0 : root.share(SystemStats.temperature)

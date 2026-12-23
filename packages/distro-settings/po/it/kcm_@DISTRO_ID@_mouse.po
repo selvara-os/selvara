@@ -1,0 +1,142 @@
+# Italian translation of the mouse settings page.
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_mouse\n"
+"PO-Revision-Date: 2026-12-23 16:30+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "No mouse is connected."
+msgstr "Nessun mouse collegato."
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "Its settings appear here when you connect one."
+msgstr "Le sue impostazioni compaiono qui quando ne colleghi uno."
+
+#: mouse/ui/main.qml
+msgctxt "@label"
+msgid "Settings for"
+msgstr "Impostazioni per"
+
+#: mouse/ui/main.qml
+msgctxt "@title:group"
+msgid "Pointer"
+msgstr "Puntatore"
+
+#: mouse/ui/main.qml
+msgctxt "@label:slider"
+msgid "Pointer speed"
+msgstr "Velocità del puntatore"
+
+#: mouse/ui/main.qml
+msgctxt "@option:check"
+msgid "Pointer acceleration"
+msgstr "Accelerazione del puntatore"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "The pointer travels farther when you move the mouse quickly."
+msgstr "Il puntatore va più lontano quando muovi il mouse velocemente."
+
+#: mouse/ui/main.qml
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Scorrimento"
+
+#: mouse/ui/main.qml
+msgctxt "@option:check"
+msgid "Natural scrolling"
+msgstr "Scorrimento naturale"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "The content moves the same way as the wheel under your finger."
+msgstr "Il contenuto si muove nello stesso verso della rotellina sotto il dito."
+
+#: mouse/ui/main.qml
+msgctxt "@label:slider"
+msgid "Scrolling speed"
+msgstr "Velocità di scorrimento"
+
+#: mouse/ui/main.qml
+msgctxt "@title:group"
+msgid "Buttons"
+msgstr "Pulsanti"
+
+#: mouse/ui/main.qml
+msgctxt "@option:check"
+msgid "Left-handed"
+msgstr "Per mancini"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "Swaps the left and right buttons."
+msgstr "Scambia il pulsante sinistro e quello destro."
+
+#: mouse/ui/main.qml
+msgctxt "@option:check"
+msgid "Middle click with both buttons"
+msgstr "Clic centrale con due pulsanti"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "Press the left and right buttons together to click the middle one."
+msgstr "Premi insieme il pulsante sinistro e il destro per fare un clic centrale."
+
+#: mouse/ui/main.qml
+msgctxt "@title:group"
+msgid "Double-click"
+msgstr "Doppio clic"
+
+#: mouse/ui/main.qml
+msgctxt "@info"
+msgid "Applications use a new time the next time you open them."
+msgstr "Le applicazioni usano il nuovo tempo alla prossima apertura."
+
+#: mouse/ui/main.qml
+msgctxt "@label"
+msgid "Time between the two clicks"
+msgstr "Tempo tra i due clic"
+
+#: mouse/ui/main.qml
+msgctxt "@option:radio double-click time"
+msgid "Long"
+msgstr "Lungo"
+
+#: mouse/ui/main.qml
+msgctxt "@option:radio double-click time"
+msgid "Normal"
+msgstr "Normale"
+
+#: mouse/ui/main.qml
+msgctxt "@option:radio double-click time"
+msgid "Short"
+msgstr "Breve"
+
+#: mouse/ui/main.qml
+msgctxt "@label"
+msgid "Pointer size and look"
+msgstr "Dimensione e aspetto del puntatore"
+
+#: mouse/ui/main.qml
+msgctxt "@action:button"
+msgid "Open Pointer Style"
+msgstr "Apri Stile puntatore"
+
+#: mouse/ui/main.qml
+msgctxt "@label"
+msgid "Original mouse settings"
+msgstr "Impostazioni originali del mouse"
+
+#: mouse/ui/main.qml
+msgctxt "@action:button"
+msgid "Restore Defaults"
+msgstr "Ripristina"

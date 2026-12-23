@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+# Give /usr/bin/plasma-emojier back to plasma-desktop.
+case "$1" in
+    remove|abort-install|disappear)
+        dpkg-divert --package @DISTRO_ID@-shell --remove --rename \
+            --divert /usr/bin/plasma-emojier.plasma /usr/bin/plasma-emojier
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

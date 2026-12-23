@@ -5,16 +5,14 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-
 import org.@DISTRO_ID@.design
 
 import WelcomePrivate
 
 // "What's new": shown once at the first login after an update that changes
 // the version, and from Settings > Software Update at any time. Full screen,
-// a Glass panel with the version, a "New" section of feature cards and a
-// short "Fixed" list. The panel scrolls when the notes are long; Continue
+// one column on the plain background: the version, what is new as names with
+// their explanation beside them, and a short "Fixed" list. The column scrolls when the notes are long; Continue
 // and Esc close it.
 QQC2.ApplicationWindow {
     id: window
@@ -30,20 +28,6 @@ QQC2.ApplicationWindow {
     Accessible.role: Accessible.Window
     Accessible.name: News.title
 
-    // What the glass blurs: the accent over the plain background.
-    Item {
-        id: scene
-        anchors.fill: parent
-
-        Rectangle {
-            anchors.fill: parent
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Qt.tint(Tokens.color.background, Qt.alpha(Tokens.color.accent, 0.35)) }
-                GradientStop { position: 1.0; color: Tokens.color.background }
-            }
-        }
-    }
-
     Shortcut {
         sequences: [StandardKey.Cancel]
         onActivated: window.close()
@@ -52,7 +36,7 @@ QQC2.ApplicationWindow {
     Item {
         id: stage
         anchors.fill: parent
-        // The panel comes in with a small rise and a fade; at Minimal at once.
+        // The column comes in with a small rise and a fade; at Minimal at once.
         opacity: Tokens.motion.enabled ? 0 : 1
         scale: Tokens.motion.enabled ? 0.97 : 1
         Component.onCompleted: {
@@ -66,17 +50,15 @@ QQC2.ApplicationWindow {
             NumberAnimation { duration: Tokens.motion.slow; easing.type: Tokens.motion.easing }
         }
 
-        Glass {
+        Item {
             id: panel
             anchors.centerIn: parent
-            width: Math.min(parent.width - 2 * Tokens.spacing.xxl, 880)
-            height: Math.min(parent.height - 2 * Tokens.spacing.xxl, 720)
-            backdrop: scene
+            width: Math.min(parent.width - 2 * Tokens.spacing.xxl, 820)
+            height: Math.min(parent.height - 2 * Tokens.spacing.xxl, 860)
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: Tokens.spacing.xxl
-                spacing: Tokens.spacing.l
+                spacing: Tokens.spacing.xl
 
                 // Version title and date.
                 ColumnLayout {
@@ -144,70 +126,54 @@ QQC2.ApplicationWindow {
                             Accessible.role: Accessible.Heading
                             Accessible.name: text
                         }
-                        GridLayout {
+                        ColumnLayout {
                             Layout.fillWidth: true
-                            columns: panel.width > 700 ? 2 : 1
-                            columnSpacing: Tokens.spacing.m
-                            rowSpacing: Tokens.spacing.m
+                            spacing: Tokens.spacing.m
 
                             Repeater {
                                 model: News.cards
-                                delegate: Rectangle {
-                                    id: card
+                                delegate: ColumnLayout {
+                                    id: entry
                                     required property var modelData
                                     required property int index
                                     Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
-                                    // The two cards of a row are as tall as the taller one and
-                                    // start at the same line (the grid centred the shorter one,
-                                    // which left the right column staggered).
-                                    Layout.fillHeight: true
-                                    Layout.alignment: Qt.AlignTop
-                                    implicitHeight: row.implicitHeight + 2 * Tokens.spacing.m
-                                    radius: Tokens.radius.l
-                                    color: Tokens.color.control
-                                    border.width: 1
-                                    border.color: Tokens.color.border
+                                    spacing: Tokens.spacing.m
 
                                     Accessible.role: Accessible.StaticText
                                     Accessible.name: modelData.title
                                     Accessible.description: modelData.text
 
-                                    RowLayout {
-                                        id: row
-                                        anchors.fill: parent
-                                        anchors.margins: Tokens.spacing.m
-                                        spacing: Tokens.spacing.m
+                                    Rectangle {
+                                        Layout.fillWidth: true
+                                        visible: entry.index > 0
+                                        implicitHeight: 1
+                                        color: Tokens.color.separator
+                                    }
+                                    GridLayout {
+                                        Layout.fillWidth: true
+                                        columns: panel.width > 600 ? 2 : 1
+                                        columnSpacing: Tokens.spacing.xl
+                                        rowSpacing: Tokens.spacing.xxs
 
-                                        Kirigami.Icon {
+                                        QQC2.Label {
                                             Layout.alignment: Qt.AlignTop
-                                            implicitWidth: 40
-                                            implicitHeight: 40
-                                            source: card.modelData.icon
-                                            fallback: "applications-other"
+                                            Layout.preferredWidth: panel.width > 600 ? 220 : -1
+                                            Layout.fillWidth: panel.width <= 600
+                                            text: entry.modelData.title
+                                            wrapMode: Text.WordWrap
+                                            color: Tokens.color.text
+                                            font.family: Tokens.font.family
+                                            font.pixelSize: Tokens.font.body
+                                            font.weight: Tokens.font.semibold
                                         }
-                                        ColumnLayout {
+                                        QQC2.Label {
                                             Layout.fillWidth: true
                                             Layout.alignment: Qt.AlignTop
-                                            spacing: Tokens.spacing.xxs
-
-                                            QQC2.Label {
-                                                Layout.fillWidth: true
-                                                text: card.modelData.title
-                                                wrapMode: Text.WordWrap
-                                                color: Tokens.color.text
-                                                font.family: Tokens.font.family
-                                                font.pixelSize: Tokens.font.body
-                                                font.weight: Tokens.font.semibold
-                                            }
-                                            QQC2.Label {
-                                                Layout.fillWidth: true
-                                                text: card.modelData.text
-                                                wrapMode: Text.WordWrap
-                                                color: Tokens.color.textSecondary
-                                                font.family: Tokens.font.family
-                                                font.pixelSize: Tokens.font.body
-                                            }
+                                            text: entry.modelData.text
+                                            wrapMode: Text.WordWrap
+                                            color: Tokens.color.textSecondary
+                                            font.family: Tokens.font.family
+                                            font.pixelSize: Tokens.font.body
                                         }
                                     }
                                 }
@@ -227,43 +193,39 @@ QQC2.ApplicationWindow {
                         }
                         Repeater {
                             model: News.fixed
-                            delegate: ColumnLayout {
+                            delegate: GridLayout {
                                 id: fixedGroup
                                 required property var modelData
                                 Layout.fillWidth: true
-                                spacing: Tokens.spacing.xs
+                                columns: panel.width > 600 ? 2 : 1
+                                columnSpacing: Tokens.spacing.xl
+                                rowSpacing: Tokens.spacing.xs
 
                                 QQC2.Label {
-                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignTop
+                                    Layout.preferredWidth: panel.width > 600 ? 220 : -1
+                                    Layout.fillWidth: panel.width <= 600
                                     text: fixedGroup.modelData.group
-                                    color: Tokens.color.textSecondary
+                                    wrapMode: Text.WordWrap
+                                    color: Tokens.color.text
                                     font.family: Tokens.font.family
-                                    font.pixelSize: Tokens.font.caption
+                                    font.pixelSize: Tokens.font.body
                                     font.weight: Tokens.font.semibold
                                     Accessible.role: Accessible.Heading
                                     Accessible.name: text
                                 }
-                                Repeater {
-                                    model: fixedGroup.modelData.items
-                                    delegate: RowLayout {
-                                        id: fixedItem
-                                        required property string modelData
-                                        Layout.fillWidth: true
-                                        spacing: Tokens.spacing.s
-
-                                        Rectangle {
-                                            Layout.alignment: Qt.AlignTop
-                                            Layout.topMargin: 7
-                                            implicitWidth: 5
-                                            implicitHeight: 5
-                                            radius: 3
-                                            color: Tokens.color.accent
-                                        }
-                                        QQC2.Label {
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignTop
+                                    spacing: Tokens.spacing.xs
+                                    Repeater {
+                                        model: fixedGroup.modelData.items
+                                        delegate: QQC2.Label {
+                                            required property string modelData
                                             Layout.fillWidth: true
-                                            text: fixedItem.modelData
+                                            text: modelData
                                             wrapMode: Text.WordWrap
-                                            color: Tokens.color.text
+                                            color: Tokens.color.textSecondary
                                             font.family: Tokens.font.family
                                             font.pixelSize: Tokens.font.body
                                             Accessible.role: Accessible.ListItem

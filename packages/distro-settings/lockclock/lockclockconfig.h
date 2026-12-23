@@ -26,7 +26,7 @@ class QProcess;
 class LockClockConfig : public QObject
 {
     Q_OBJECT
-    // thin, bold, mono or outline.
+    // tall (the default), thin, bold, mono or outline.
     Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY changed)
     // white, accent or wallpaper.
     Q_PROPERTY(QString color READ color WRITE setColor NOTIFY changed)

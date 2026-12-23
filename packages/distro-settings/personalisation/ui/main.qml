@@ -15,20 +15,8 @@ KCMUtils.SimpleKCM {
 
     SettingsColumn {
         SettingsGroup {
-            title: i18ndc(root.domain, "@title:group", "Taskbar")
-            footer: i18ndc(root.domain, "@info", "Position, size, hiding, the status area and the launcher are in the Taskbar page. Color, window buttons, glass and motion are in Appearance.")
-            SettingsRow {
-                text: i18ndc(root.domain, "@label", "Taskbar")
-                QQC2.Button {
-                    text: i18ndc(root.domain, "@action:button", "Open Taskbar Settings")
-                    onClicked: kcm.openPage("kcm_@DISTRO_ID@_taskbar")
-                }
-            }
-        }
-
-        SettingsGroup {
             id: tilesGroup
-            title: i18ndc(root.domain, "@title:group", "Control Center")
+            title: i18ndc(root.domain, "@title:group", "Controls")
             footer: i18ndc(root.domain, "@info", "Drag a control to move it. With the keyboard, choose a control and press Alt with the Up or Down arrow, or use the arrow buttons. To resize controls, choose Edit Controls in the Control Center.")
 
             // The shown tiles in order, each with a handle to drag it, arrow
@@ -49,6 +37,12 @@ KCMUtils.SimpleKCM {
                         height: tiles.rowHeight
                         z: dragHandler.active ? 2 : 1
                         activeFocusOnTab: true
+                        // The arrows come with the pointer or the keyboard:
+                        // sixteen rows of them at once were only noise.
+                        readonly property bool pointed: rowHover.hovered || activeFocus || upButton.activeFocus || downButton.activeFocus
+                        HoverHandler {
+                            id: rowHover
+                        }
                         Accessible.role: Accessible.ListItem
                         Accessible.name: tileRow.modelData.name
                         Accessible.description: i18ndc(root.domain, "@info accessible description", "Position %1 of %2", tileRow.index + 1, kcm.shownTiles.length)
@@ -97,7 +91,7 @@ KCMUtils.SimpleKCM {
                                     source: "handle-sort"
                                     Layout.preferredWidth: Kirigami.Units.iconSizes.small
                                     Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                                    opacity: 0.6
+                                    opacity: tileRow.pointed ? 0.8 : 0.35
                                 }
                                 Kirigami.Icon {
                                     source: tileRow.modelData.icon
@@ -111,12 +105,16 @@ KCMUtils.SimpleKCM {
                                     elide: Text.ElideRight
                                 }
                                 QQC2.ToolButton {
+                                    id: upButton
+                                    opacity: tileRow.pointed ? 1 : 0
                                     icon.name: "go-up"
                                     enabled: tileRow.index > 0
                                     onClicked: kcm.moveTile(tileRow.index, tileRow.index - 1)
                                     Accessible.name: i18ndc(root.domain, "@action:button accessible name", "Move %1 up", tileRow.modelData.name)
                                 }
                                 QQC2.ToolButton {
+                                    id: downButton
+                                    opacity: tileRow.pointed ? 1 : 0
                                     icon.name: "go-down"
                                     enabled: tileRow.index < kcm.shownTiles.length - 1
                                     onClicked: kcm.moveTile(tileRow.index, tileRow.index + 1)
@@ -175,11 +173,6 @@ KCMUtils.SimpleKCM {
                     onClicked: kcm.resetTiles()
                 }
             }
-        }
-
-        LockClockSettings {
-            config: kcm.lockClock
-            domain: root.domain
         }
     }
 }

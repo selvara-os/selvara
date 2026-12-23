@@ -78,8 +78,6 @@ Item {
                             height: 24
                             radius: Tokens.radius.row
                             color: visible ? Qt.alpha(parent.dayEvents[0].calendarColor, Tokens.dark ? 0.3 : 0.22) : "transparent"
-                            border.color: visible ? parent.dayEvents[0].calendarColor : "transparent"
-                            border.width: visible ? 2 : 0
                             Text {
                                 anchors.fill: parent
                                 anchors.leftMargin: Tokens.spacing.xs
@@ -119,7 +117,6 @@ Item {
                             height: 52
                             text: index === 0 ? "" : index.toString().padStart(2, "0")
                             color: Tokens.color.textTertiary
-                            font.family: Tokens.font.mono
                             font.pixelSize: Tokens.font.small
                             verticalAlignment: Text.AlignTop
                         }
@@ -135,7 +132,7 @@ Item {
                         Layout.preferredWidth: 1
                         Layout.minimumWidth: 0
                         Layout.fillHeight: true
-                        Rectangle { anchors.fill: parent; color: "transparent"; border.width: 1; border.color: Tokens.color.separator; radius: Tokens.radius.tile }
+                        Rectangle { width: 1; height: parent.height; color: Tokens.color.separator }
                         DropArea {
                             anchors.fill: parent
                             onDropped: function(drop) {
@@ -175,8 +172,6 @@ Item {
                                 height: Math.max(22, (event.endMs - event.startMs) / 3600000 * 52)
                                 radius: Tokens.radius.row
                                 color: Qt.alpha(event.calendarColor, Tokens.dark ? 0.3 : 0.22)
-                                border.color: event.calendarColor
-                                border.width: 2
                                 Accessible.role: Accessible.Button
                                 Accessible.name: event.title + ", " + event.startTime
                                 activeFocusOnTab: true
@@ -188,7 +183,7 @@ Item {
                                     anchors.fill: parent
                                     anchors.margins: Tokens.spacing.xs
                                     Label { Layout.fillWidth: true; text: event.title; color: Tokens.color.text; elide: Text.ElideRight; font.pixelSize: Tokens.font.small }
-                                    Label { visible: modelData.lanes === 1; text: event.startTime; color: Tokens.color.textSecondary; font.family: Tokens.font.mono; font.pixelSize: Tokens.font.small }
+                                    Label { visible: modelData.lanes === 1; text: event.startTime; color: Tokens.color.textSecondary; font.pixelSize: Tokens.font.small }
                                 }
                                 TapHandler { onTapped: root.editRequested(event.uid) }
                                 DragHandler { id: eventDrag; target: null; acceptedButtons: Qt.LeftButton }

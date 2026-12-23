@@ -132,7 +132,7 @@ void FileShelf::copyFinished(QProcess *process, const QString &source)
     // way any program posts one.
     QDBusMessage message = QDBusMessage::createMethodCall(u"org.freedesktop.Notifications"_s, u"/org/freedesktop/Notifications"_s,
                                                           u"org.freedesktop.Notifications"_s, u"Notify"_s);
-    message << QString() << uint(0) << u"dialog-warning"_s << i18nc("@title notification %1 a file name", "%1 wasn't kept", name) << problem
+    message << i18nc("@title the sender of a notification", "Temporary") << uint(0) << u"dialog-warning"_s << i18nc("@title notification %1 a file name", "%1 wasn't kept", name) << problem
             << QStringList() << QVariantMap() << 8000;
     QDBusConnection::sessionBus().asyncCall(message);
     process->deleteLater();

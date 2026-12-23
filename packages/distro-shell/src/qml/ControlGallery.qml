@@ -60,7 +60,7 @@ Column {
                 objectName: "add-" + modelData.id
                 width: content.implicitWidth + Tokens.spacing.m * 2
                 height: Math.round(Tokens.size.tileHeight * 0.7)
-                radius: height / 2
+                radius: Tokens.radius.control
                 color: area.containsMouse ? Tokens.color.controlHover : Tokens.color.control
                 activeFocusOnTab: true
                 border.width: activeFocus ? 2 : 0

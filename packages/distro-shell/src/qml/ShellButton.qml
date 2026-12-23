@@ -22,6 +22,8 @@ QQC2.AbstractButton {
     // What a symbol alone is called.
     property string label: text
     property int textSize: Tokens.font.caption
+    // The words and the symbol; another colour on a filled card.
+    property color ink: primary ? Tokens.color.textOnAccent : Tokens.color.text
 
     implicitHeight: Tokens.spacing.xxl
     implicitWidth: row.implicitWidth + Tokens.spacing.m * 2
@@ -39,7 +41,7 @@ QQC2.AbstractButton {
     }
 
     background: Rectangle {
-        radius: height / 2
+        radius: Tokens.radius.control
         scale: give.value
         color: button.primary ? (button.down ? Qt.darker(Tokens.color.accent, 1.12) : button.hovered ? Qt.lighter(Tokens.color.accent, 1.08) : Tokens.color.accent)
             : button.chosen ? Tokens.color.selectionTint
@@ -50,7 +52,7 @@ QQC2.AbstractButton {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: height / 2
+            radius: Tokens.radius.control + 3
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing
@@ -81,7 +83,7 @@ QQC2.AbstractButton {
                 text: button.text
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                color: button.primary ? Tokens.color.textOnAccent : Tokens.color.text
+                color: button.ink
                 font.family: Tokens.font.family
                 font.pixelSize: button.textSize
                 font.weight: Tokens.font.medium

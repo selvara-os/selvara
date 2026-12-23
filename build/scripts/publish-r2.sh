@@ -196,7 +196,7 @@ upload() {
     status="$(request --upload-file "${file}" \
         --header "Content-Type: $(content_type "${key}")" \
         --header "Cache-Control: $(cache_control "${key}")" \
-        --header "Content-MD5: $(xxd -r -p <<< "${md5}" | base64)" \
+        --header "Content-MD5: $(openssl dgst -md5 -binary "${file}" | base64)" \
         --header "x-amz-content-sha256: $(sha256sum < "${file}" | cut -d' ' -f1)" \
         "${url}")"
     [[ "${status}" == 200 ]] || { sed 's/^/    /' "${WORK}/body" >&2; die "PUT ${key}: HTTP ${status}"; }

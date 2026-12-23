@@ -7,6 +7,7 @@
 #include "terminalchoice.h"
 
 #include <KConfigGroup>
+#include <KFormat>
 #include <KIO/CommandLauncherJob>
 #include <KLocalizedString>
 #include <KPluginMetaData>
@@ -259,8 +260,51 @@ void WelcomeBackend::openApp(const QString &id)
     };
     const auto it = commands.constFind(id);
     if (it != commands.constEnd()) {
-        QProcess::startDetached(*it, {});
+        // From the setup the Migration Assistant starts looking at once.
+        QProcess::startDetached(*it, id == u"migration"_s ? QStringList{u"--look"_s} : QStringList());
     }
+}
+
+QVariantMap WelcomeBackend::otherSystem() const
+{
+    return m_otherSystem;
+}
+
+void WelcomeBackend::lookForOtherSystem()
+{
+    auto *process = new QProcess(this);
+    connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
+    connect(process, &QProcess::finished, this, [this, process] {
+        process->deleteLater();
+        const QJsonArray disks = QJsonDocument::fromJson(process->readAllStandardOutput()).object().value(u"blockdevices"_s).toArray();
+        // What the Migration Assistant can read, not in use by this system,
+        // and larger than a USB stick with an installer.
+        static const QStringList readable = {u"ext4"_s, u"ext3"_s, u"btrfs"_s, u"xfs"_s, u"f2fs"_s};
+        constexpr double smallest = 8e9;
+        double largest = 0;
+        QVariantMap other{{u"found"_s, false}, {u"label"_s, QString()}, {u"size"_s, QString()}};
+        for (const QJsonValue &value : disks) {
+            const QJsonObject disk = value.toObject();
+            const double size = disk.value(u"size"_s).toDouble();
+            bool used = false;
+            const QJsonArray points = disk.value(u"mountpoints"_s).toArray();
+            for (const QJsonValue &point : points) {
+                used = used || !point.toString().isEmpty();
+            }
+            if (used || size < smallest || size <= largest || !readable.contains(disk.value(u"fstype"_s).toString())) {
+                continue;
+            }
+            largest = size;
+            other = {{u"found"_s, true},
+                     {u"label"_s, disk.value(u"label"_s).toString()},
+                     {u"size"_s, KFormat().formatByteSize(size, 0, KFormat::MetricBinaryDialect)}};
+        }
+        if (other != m_otherSystem) {
+            m_otherSystem = other;
+            Q_EMIT otherSystemChanged();
+        }
+    });
+    process->start(u"lsblk"_s, {u"--json"_s, u"--bytes"_s, u"--list"_s, u"--output"_s, u"FSTYPE,LABEL,SIZE,MOUNTPOINTS"_s});
 }
 
 QString WelcomeBackend::taskbarPosition() const

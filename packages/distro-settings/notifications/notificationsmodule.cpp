@@ -5,6 +5,7 @@
 #include <KConfigWatcher>
 #include <KPluginFactory>
 #include <KQuickConfigModule>
+#include <KLocalizedString>
 #include <KService>
 #include <KSharedConfig>
 
@@ -20,8 +21,8 @@ using namespace Qt::StringLiterals;
 // libnotificationmanager (the page uses its Settings type), which the shell
 // reads for its popups and its history; this module keeps what that library
 // has no place for in @DISTRO_ID@rc: the hours of the schedule
-// ([DoNotDisturbSchedule], read by the shell) and the applications that
-// stay off the lock screen ([Notifications] HiddenOnLockScreen).
+// ([DoNotDisturbSchedule], read by the shell). What shows on the lock screen
+// is on the Lock Screen page.
 class NotificationsModule : public KQuickConfigModule
 {
     Q_OBJECT
@@ -31,7 +32,9 @@ class NotificationsModule : public KQuickConfigModule
     Q_PROPERTY(int scheduleTo READ scheduleTo WRITE setScheduleTo NOTIFY changed)
     // 1 Monday to 7 Sunday.
     Q_PROPERTY(QList<int> scheduleDays READ scheduleDays NOTIFY changed)
-    Q_PROPERTY(QStringList hiddenOnLockScreen READ hiddenOnLockScreen NOTIFY changed)
+    // The sound at login, and the short ones of the shell.
+    Q_PROPERTY(bool startupSound READ startupSound WRITE setStartupSound NOTIFY changed)
+    Q_PROPERTY(bool eventSounds READ eventSounds WRITE setEventSounds NOTIFY changed)
 
 public:
     NotificationsModule(QObject *parent, const KPluginMetaData &data)
@@ -41,10 +44,27 @@ public:
     {
         setButtons(NoAdditionalButton);
         connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
-            if (group.name() == u"DoNotDisturbSchedule"_s || group.name() == u"Notifications"_s) {
+            if (group.name() == u"DoNotDisturbSchedule"_s || group.name() == u"Sounds"_s) {
                 Q_EMIT changed();
             }
         });
+    }
+
+    bool startupSound() const
+    {
+        return m_config->group(u"Sounds"_s).readEntry("StartupSound", true);
+    }
+    void setStartupSound(bool on)
+    {
+        writeSound("StartupSound", on);
+    }
+    bool eventSounds() const
+    {
+        return m_config->group(u"Sounds"_s).readEntry("Events", true);
+    }
+    void setEventSounds(bool on)
+    {
+        writeSound("Events", on);
     }
 
     bool scheduleEnabled() const
@@ -95,31 +115,20 @@ public:
         write("Days", days);
     }
 
-    QStringList hiddenOnLockScreen() const
-    {
-        return m_config->group(u"Notifications"_s).readEntry("HiddenOnLockScreen", QStringList());
-    }
-    Q_INVOKABLE void setShownOnLockScreen(const QString &desktopEntry, bool shown)
-    {
-        QStringList hidden = hiddenOnLockScreen();
-        if (hidden.contains(desktopEntry) == !shown) {
-            return;
-        }
-        if (shown) {
-            hidden.removeAll(desktopEntry);
-        } else {
-            hidden.append(desktopEntry);
-        }
-        KConfigGroup group = m_config->group(u"Notifications"_s);
-        group.writeEntry("HiddenOnLockScreen", hidden, KConfig::Notify);
-        m_config->sync();
-        Q_EMIT changed();
-    }
-
     // The name and the icon of an application that notified, by its desktop
     // entry; the entry itself when it is not installed (any more).
     Q_INVOKABLE QVariantMap appInfo(const QString &desktopEntry) const
     {
+        // The crash window, by what it is; and the clipboard service of the
+        // Plasma session, which never notifies here.
+        if (desktopEntry == u"org.kde.drkonqi"_s) {
+            return {{u"name"_s, i18ndc("kcm_@DISTRO_ID@_notifications", "@label the window that opens when an application crashes", "Crash Reports")},
+                    {u"icon"_s, u"tools-report-bug"_s},
+                    {u"installed"_s, true}};
+        }
+        if (desktopEntry == u"org.kde.klipper"_s) {
+            return {};
+        }
         KService::Ptr service = KService::serviceByDesktopName(desktopEntry);
         if (!service) {
             service = KService::serviceByStorageId(desktopEntry);
@@ -130,11 +139,11 @@ public:
         return {{u"name"_s, service->name()}, {u"icon"_s, service->icon().isEmpty() ? u"application-x-executable"_s : service->icon()}, {u"installed"_s, true}};
     }
 
-    // The page of the KDE module with the finer choices (sounds of single
-    // events, popup position).
-    Q_INVOKABLE void openDetails() const
+    // Another page of Settings: the lock screen, or the KDE module with the
+    // finer choices (sounds of single events, popup position).
+    Q_INVOKABLE void openPage(const QString &id) const
     {
-        QProcess::startDetached(u"@DISTRO_ID@-settings"_s, {u"kcm_notifications"_s});
+        QProcess::startDetached(u"@DISTRO_ID@-settings"_s, {id});
     }
 
 Q_SIGNALS:
@@ -157,6 +166,13 @@ private:
     {
         minutes = std::clamp(minutes, 0, 24 * 60 - 1);
         return QTime(minutes / 60, minutes % 60).toString(u"HH:mm"_s);
+    }
+    void writeSound(const char *key, bool on)
+    {
+        KConfigGroup group = m_config->group(u"Sounds"_s);
+        group.writeEntry(key, on, KConfig::Notify);
+        m_config->sync();
+        Q_EMIT changed();
     }
     template<typename T>
     void write(const char *key, const T &value)

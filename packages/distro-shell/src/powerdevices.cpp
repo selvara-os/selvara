@@ -382,7 +382,7 @@ void PowerDevices::notify(const QString &name, int percent, const QString &kind)
     // any program posts one.
     QDBusMessage message = QDBusMessage::createMethodCall(u"org.freedesktop.Notifications"_s, u"/org/freedesktop/Notifications"_s,
                                                           u"org.freedesktop.Notifications"_s, u"Notify"_s);
-    message << QString() << uint(0) << iconFor(kind) << i18nc("@title notification, %1 the name of a device", "%1 needs charging", name)
+    message << i18nc("@title the sender of a notification", "Battery") << uint(0) << iconFor(kind) << i18nc("@title notification, %1 the name of a device", "%1 needs charging", name)
             << i18nc("@info notification, %1 the name of a device, %2 its charge in percent", "%1 has %2% left. Charge it soon.", name, percent)
             << QStringList() << QVariantMap() << 10000;
     m_session.asyncCall(message);

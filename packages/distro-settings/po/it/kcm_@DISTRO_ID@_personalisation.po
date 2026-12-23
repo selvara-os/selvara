@@ -419,3 +419,11 @@ msgstr "Apri le impostazioni della barra"
 msgctxt "@item Control Center tile"
 msgid "Power Mode"
 msgstr "Modalità energetica"
+
+msgctxt "@title:group"
+msgid "Controls"
+msgstr "Controlli"
+
+msgctxt "@item Control Center tile"
+msgid "Keyboard"
+msgstr "Tastiera"

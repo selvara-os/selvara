@@ -1,0 +1,103 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs in the new system during installation: with a connection it installs
+# the updates published since the installation medium was made, from the
+# signed package sources of the system, so the first login is on the newest
+# version. Everything is downloaded before anything changes. The kernel and
+# the boot loader stay as the medium brings them, because the installation
+# has just set them up; Software Update offers theirs later. Without a
+# connection, or when a download fails, the version of the medium stays. The
+# outcome is in /var/log/@DISTRO_ID@-install-updates.log. Never fails the
+# installation.
+set -u
+
+log=/var/log/@DISTRO_ID@-install-updates.log
+sources=/etc/apt/sources.list.d
+resolver=/run/@DISTRO_ID@-installer/resolv.conf
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
+
+note() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "${log}"
+}
+
+# The new system's /run is empty: when its resolver file points there, the
+# installation medium's name servers (graphics-network) are used for this
+# step only, as in graphics-driver.
+borrowed=""
+enabled=""
+held=""
+# shellcheck disable=SC2317
+finish() {
+    # shellcheck disable=SC2086
+    [ -n "${held}" ] && apt-mark unhold ${held} >> "${log}" 2>&1
+    # Off again as in the image: sources-media -u turns them on at the end.
+    for file in ${enabled}; do
+        grep -q '^Enabled:' "${file}" || sed -i '1a Enabled: no' "${file}"
+    done
+    [ -n "${borrowed}" ] && rm -f "${borrowed}"
+    exit 0
+}
+trap finish EXIT
+
+if [ ! -s /etc/resolv.conf ] && [ -s "${resolver}" ]; then
+    target="$(readlink -m /etc/resolv.conf)"
+    case "${target}" in
+        /run/*) mkdir -p "${target%/*}" && cp "${resolver}" "${target}" && borrowed="${target}" ;;
+    esac
+fi
+
+# The address is written in at build time (branding.env).
+url="@DISTRO_REPO_URL@"
+case "${url}" in
+    https://*) ;;
+    *) note "no public package source: nothing to look for"; exit 0 ;;
+esac
+if ! curl -fsS --max-time 20 -o /dev/null "${url%/}/dists/@DISTRO_REPO_SUITE@/InRelease" 2>> "${log}"; then
+    note "no connection: the version of the installation medium stays"
+    exit 0
+fi
+
+for file in "${sources}/@DISTRO_ID@.sources" "${sources}/@DISTRO_ID@-nightly.sources"; do
+    if [ -f "${file}" ] && grep -q '^Enabled: no$' "${file}"; then
+        sed -i '/^Enabled: no$/d' "${file}"
+        enabled="${enabled} ${file}"
+    fi
+done
+if ! timeout 300 apt-get -o Acquire::Retries=3 update >> "${log}" 2>&1; then
+    note "the lists of updates could not be read: the version of the medium stays"
+    exit 0
+fi
+
+# Those already held by the system keep their hold.
+already=" $(apt-mark showhold | tr '\n' ' ') "
+# shellcheck disable=SC2016
+for package in $(dpkg-query -W -f='${db:Status-Status} ${Package}\n' \
+    | sed -n 's/^installed //p' \
+    | grep -E '^(linux-(image|headers|kbuild)|grub|shim|calamares|live-|@DISTRO_ID@-installer$)' | sort -u); do
+    case "${already}" in *" ${package} "*) continue ;; esac
+    held="${held} ${package}"
+done
+# shellcheck disable=SC2086
+if [ -n "${held}" ] && ! apt-mark hold ${held} >> "${log}" 2>&1; then
+    note "the kernel could not be kept as it is: nothing changed"
+    exit 0
+fi
+
+upgrade() {
+    apt-get -y -o Acquire::Retries=3 -o Dpkg::Options::=--force-confdef \
+        -o Dpkg::Options::=--force-confold --with-new-pkgs "$@" upgrade >> "${log}" 2>&1
+}
+if ! timeout 1800 apt-get -y -o Acquire::Retries=3 --with-new-pkgs --download-only upgrade >> "${log}" 2>&1; then
+    note "the updates could not be downloaded: the version of the medium stays"
+    exit 0
+fi
+if upgrade --no-download; then
+    note "the newest updates are installed"
+else
+    note "an update could not be installed: finishing what was started"
+    dpkg --configure -a --force-confdef --force-confold >> "${log}" 2>&1
+    apt-get -y --no-download -f install >> "${log}" 2>&1
+fi
+apt-get clean
+exit 0

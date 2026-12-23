@@ -67,6 +67,48 @@ Window {
     // The bar the panel was opened from; the main screen's otherwise.
     property var barWindow: null
     readonly property var taskbar: barWindow ?? TaskbarPlace.primary
+    // A bar that hides by itself stays up while a panel beside it is open;
+    // closing, only while the pointer is still on the bar, so the bar
+    // leaves with the panel and does not leave and come back under the
+    // pointer.
+    readonly property bool holdsBar: besideBar && (opened || (visible && pointerOnBar))
+    property var heldBar: null
+    onHoldsBarChanged: {
+        if (heldBar)
+            heldBar.openPanels -= 1;
+        heldBar = holdsBar && taskbar ? taskbar : null;
+        if (heldBar)
+            heldBar.openPanels += 1;
+    }
+    // Where the pointer is while the panel is open: on the panel, or, through
+    // the click catcher, on the bar.
+    readonly property bool pointerOnPanel: panelHover.hovered
+    readonly property bool pointerOnBar: {
+        if (!restHover.hovered)
+            return false;
+        const at = restHover.point.position;
+        const reach = barPlace.depth + barPlace.gap;
+        return barEdge === "bottom" ? at.y >= dismissArea.height - reach : barEdge === "top" ? at.y + dismissInset <= reach
+            : barEdge === "left" ? at.x <= reach : at.x >= dismissArea.width - reach;
+    }
+    // Set by a panel that goes with its bar: with a bar that hides by
+    // itself, it closes a moment after the pointer has left both.
+    property bool leavesWithBar: false
+    readonly property bool pointerNear: pointerOnPanel || pointerOnBar
+    property bool pointerCame: false
+    onPointerNearChanged: {
+        if (pointerNear) {
+            pointerCame = true;
+            leaveTimer.stop();
+        } else if (leavesWithBar && opened && pointerCame) {
+            leaveTimer.restart();
+        }
+    }
+    Timer {
+        id: leaveTimer
+        interval: 400
+        onTriggered: if (popup.opened && !popup.pointerNear && !popup.draggingOut && popup.taskbar && popup.taskbar.autoHide) popup.close()
+    }
     // The most a bar takes of its edge: floating, with its gap.
     readonly property real barSpace: Tokens.size.taskbarHeight + Tokens.size.taskbarEdgeGap
     readonly property string barEdge: taskbar ? taskbar.edge : "bottom"
@@ -327,8 +369,10 @@ Window {
         // (ADR-0226).
         dismissArea.visible = !coversScreen && !x11;
         visible = true;
-        if (!opened)
+        if (!opened) {
             openings += 1;
+            pointerCame = false;
+        }
         opened = true;
         keepExtent();
     }
@@ -409,12 +453,21 @@ Window {
             // Escape does the same for the keyboard and screen readers.
             Accessible.ignored: true
         }
+        HoverHandler {
+            id: restHover
+            enabled: popup.besideBar
+        }
     }
 
     FocusScope {
         anchors.fill: parent
         focus: true
         Keys.onEscapePressed: popup.close()
+
+        HoverHandler {
+            id: panelHover
+            enabled: popup.besideBar
+        }
 
         // Outside the panel: close.
         MouseArea {

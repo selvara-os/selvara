@@ -55,7 +55,11 @@ Q_SIGNALS:
     // The kind of document changed, which decides the line numbers.
     void kindChanged();
 
+protected:
+    void changeEvent(QEvent *event) override;
+
 private:
+    void applyTheme();
     void scheduleSave();
     void updatePreview();
     void ensureDraftFile();

@@ -31,7 +31,7 @@ Rectangle {
     signal detailsRequested()
 
     implicitHeight: Tokens.size.tileHeight
-    radius: height / 2
+    radius: Tokens.radius.tile
     color: Tokens.color.control
 
     Accessible.role: Accessible.StaticText

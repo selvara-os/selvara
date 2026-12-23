@@ -213,8 +213,11 @@ PageLayout {
         function onSizeChanged() { page.updateSummary(); }
         function onEncryptChanged() { page.updateSummary(); }
         function onDiskChanged() { page.updateSummary(); }
+        // The way already chosen counts too, without a click on it.
+        function onReadyChanged() { page.updateSummary(); }
     }
-    onVisibleChanged: if (visible) updateSummary()
+    // Also on the way out: the summary page reads it right after.
+    onVisibleChanged: updateSummary()
 
     // A disk drawn as one rounded bar, each part as wide as its share
     // (tiny parts stay visible).

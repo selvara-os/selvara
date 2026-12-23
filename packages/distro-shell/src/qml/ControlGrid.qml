@@ -59,7 +59,7 @@ Item {
 
     // Every control has its place item for good, so a reorder slides it.
     readonly property var controlIds: ["wifi", "bluetooth", "airplane", "donotdisturb", "darkmode", "nightlight", "showdesktop",
-        "tiling", "timer", "keepawake", "battery", "powermode", "brightness", "sound", "media"]
+        "tiling", "timer", "keepawake", "keyboard", "battery", "powermode", "brightness", "sound", "media"]
 
     function slotOf(id) {
         return slots.itemAt(controlIds.indexOf(id));

@@ -10,6 +10,7 @@
 #include <KTextEditor/View>
 
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -39,6 +40,7 @@ DocumentTab::DocumentTab(QWidget *parent)
     // explicit menu, KTextEditor's contextMenu() is empty, so right-click
     // appears to do nothing even though the view action collection exists.
     m_view->setContextMenu(m_view->defaultContextMenu());
+    applyTheme();
     m_view->setConfigValue(QStringLiteral("dynamic-word-wrap"), true);
     m_view->setConfigValue(QStringLiteral("scrollbar-minimap"), false);
     // The strip at the left edge (marks and folding) is empty in a notes
@@ -151,6 +153,25 @@ void DocumentTab::updateStatus()
     m_position->setText(i18nc("@info:status where the cursor is", "Line %1, Column %2", cursor.line() + 1, cursor.column() + 1));
     m_overwrite->setVisible(m_view->viewMode() == KTextEditor::View::NormalModeOverwrite);
     m_kind->setText(isCode() || isMarkdown() ? m_document->highlightingMode() : i18nc("@info:status kind of document", "Plain text"));
+}
+
+// The editing area on our colours, light or dark. Said by name: left to
+// itself KTextEditor chose its own dark theme, blue beside our warm window.
+void DocumentTab::applyTheme()
+{
+    const bool dark = palette().color(QPalette::Base).lightness() < 128;
+    const QString theme = dark ? QStringLiteral("@DISTRO_NAME@ Dark") : QStringLiteral("@DISTRO_NAME@ Light");
+    if (m_view->configValue(QStringLiteral("theme")).toString() != theme) {
+        m_view->setConfigValue(QStringLiteral("theme"), theme);
+    }
+}
+
+void DocumentTab::changeEvent(QEvent *event)
+{
+    QWidget::changeEvent(event);
+    if (m_view && event->type() == QEvent::PaletteChange) {
+        applyTheme();
+    }
 }
 
 KTextEditor::Document *DocumentTab::document() const

@@ -83,7 +83,7 @@ Kirigami.Dialog {
                     textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     color: Tokens.color.textSecondary
-                    font.family: Tokens.font.mono
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.caption
                     Accessible.ignored: true
                 }

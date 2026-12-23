@@ -180,7 +180,14 @@ def check_renders(gen, render, plugin, data, decoration, out, failures):
         section = themes["Dark" if variant == "dark" else "Light"]
         lit_colour = colour(section[{"close": "Close", "minimize": "Minimize", "maximize": "Maximize"}[symbol]])
         rest_colour = colour(section["Text"])
-        closer_to_lit = distance(strongest, lit_colour) < distance(strongest, rest_colour)
+        # A small dot is laid over the title bar with soft edges, so its
+        # colour lies on the way from the ground to the full colour: the way
+        # is compared, not the distance, which favours the lighter one.
+        def way(target):
+            vector = [a - b for a, b in zip(target[:3], ground[:3])]
+            length = sum(v * v for v in vector) ** 0.5 or 1
+            return [v / length for v in vector]
+        closer_to_lit = distance(way(strongest), way(lit_colour)) < distance(way(strongest), way(rest_colour))
         if state == "lit" and not closer_to_lit:
             failures.append(f"{label}: lit, but the dots are {strongest}, not the colour {lit_colour}")
         if state == "rest" and closer_to_lit:

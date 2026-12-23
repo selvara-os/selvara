@@ -64,7 +64,7 @@ Item {
         GridLayout {
             Layout.fillWidth: true
             columns: 7
-            columnSpacing: Tokens.spacing.xs
+            columnSpacing: 0
             uniformCellWidths: true
             Repeater {
                 model: root.weekdayLabels
@@ -85,8 +85,8 @@ Item {
             Layout.fillHeight: true
             columns: 7
             uniformCellWidths: true
-            rowSpacing: Tokens.spacing.xs
-            columnSpacing: Tokens.spacing.xs
+            rowSpacing: 0
+            columnSpacing: 0
             Repeater {
                 model: root.days
                 delegate: Rectangle {
@@ -96,11 +96,30 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumHeight: 72
-                    radius: Tokens.radius.tile
-                    color: modelData.toDateString() === new Date().toDateString() ? Tokens.color.selectionTint : Tokens.color.surface1
-                    border.width: 1
-                    border.color: Tokens.color.separator
+                    readonly property bool today: modelData.toDateString() === new Date().toDateString()
+                    color: "transparent"
                     clip: true
+                    // One line over each week, one before each day but the first.
+                    Rectangle {
+                        width: parent.width
+                        height: 1
+                        color: Tokens.color.separator
+                    }
+                    Rectangle {
+                        visible: cell.index % 7 > 0
+                        width: 1
+                        height: parent.height
+                        color: Tokens.color.separator
+                    }
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        visible: cell.activeFocus
+                        color: "transparent"
+                        radius: Tokens.radius.control
+                        border.width: 2
+                        border.color: Tokens.color.focusRing
+                    }
                     Accessible.role: Accessible.Button
                     Accessible.name: modelData.toLocaleDateString(Qt.locale(), "dddd, d MMMM")
                     activeFocusOnTab: true
@@ -115,10 +134,21 @@ Item {
                         anchors.margins: Tokens.spacing.s
                         spacing: Tokens.spacing.xs
                         Label {
+                            Layout.preferredHeight: 22
+                            leftPadding: cell.today ? Tokens.spacing.s : 0
+                            rightPadding: leftPadding
+                            verticalAlignment: Text.AlignVCenter
                             text: modelData.getDate()
-                            color: modelData.getMonth() === root.shownDate.getMonth() ? Tokens.color.text : Tokens.color.textTertiary
-                            font.family: Tokens.font.mono
-                            font.pixelSize: Tokens.font.small
+                            color: cell.today ? Tokens.color.textOnAccent
+                                : modelData.getMonth() === root.shownDate.getMonth() ? Tokens.color.text : Tokens.color.textTertiary
+                            font.pixelSize: Tokens.font.label
+                            font.weight: cell.today ? Tokens.font.semibold : Tokens.font.regular
+                            // Today: its number on the accent.
+                            background: Rectangle {
+                                visible: cell.today
+                                radius: Tokens.radius.control
+                                color: Tokens.color.accent
+                            }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -132,8 +162,8 @@ Item {
                                     height: 20
                                     radius: Tokens.radius.row
                                     color: Qt.alpha(modelData.calendarColor, Tokens.dark ? 0.28 : 0.22)
-                                    border.width: 2
-                                    border.color: modelData.calendarColor
+                                    border.width: activeFocus ? 2 : 0
+                                    border.color: Tokens.color.focusRing
                                     Accessible.role: Accessible.Button
                                     Accessible.name: modelData.title + ", " + modelData.startTime
                                     activeFocusOnTab: true
@@ -173,6 +203,7 @@ Item {
                                 font.pixelSize: Tokens.font.small
                             }
                         }
+                        Item { Layout.fillHeight: true }
                     }
                     DropArea {
                         anchors.fill: parent

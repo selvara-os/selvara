@@ -13,8 +13,7 @@ Item {
     // The picture's URL; empty for the initial letter.
     property string source
     property string initial: "?"
-    property color colorA: Tokens.color.accent
-    property color colorB: Tokens.color.accent
+    property color ground: Tokens.color.accent
 
     implicitWidth: 88
     implicitHeight: 88
@@ -24,16 +23,12 @@ Item {
         anchors.fill: parent
         radius: width / 2
         visible: picture.status !== Image.Ready
-        gradient: Gradient {
-            orientation: Gradient.Vertical
-            GradientStop { position: 0; color: avatar.colorA }
-            GradientStop { position: 1; color: avatar.colorB }
-        }
+        color: avatar.ground
         Text {
             anchors.centerIn: parent
             text: avatar.initial
             textFormat: Text.PlainText
-            color: "#FFFFFF"
+            color: "#F6EFE2"
             font.family: Tokens.font.family
             font.pixelSize: avatar.height * 0.46
             font.weight: Tokens.font.semibold

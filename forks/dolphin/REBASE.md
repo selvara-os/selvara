@@ -82,3 +82,11 @@ context menu, Quick Look and the main window.
    `make lint-strings`.
 8. Check the window, About, the settings dialog and the sidebar with
    `tests/gpu/grab-windows.cpp` in both themes.
+
+## Menu and selection (distro-0034-grouped-menu.patch, distro-0035-picture-frame.patch)
+
+`distro-0034` moves the rarer entries of the right-click menu into Organize and
+More; it touches only `src/dolphincontextmenu.cpp`. `distro-0035` draws the
+ground of a selected picture around the picture itself, in
+`src/kitemviews/kstandarditemlistwidget.cpp`. After a rebase, open the menu on a
+file, on several files and on an empty place, and select a wide picture.

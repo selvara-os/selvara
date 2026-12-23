@@ -96,3 +96,19 @@ msgstr "Filtro ripetizioni"
 msgctxt "@info"
 msgid "Ignore a key pressed again within half a second."
 msgstr "Ignora un tasto premuto di nuovo entro mezzo secondo."
+
+msgctxt "@option:check"
+msgid "Open the on-screen keyboard at login"
+msgstr "Apri la tastiera su schermo all’accesso"
+
+msgctxt "@info"
+msgid "Type with the mouse, a finger or a pen."
+msgstr "Scrivi con il mouse, un dito o una penna."
+
+msgctxt "@option:check"
+msgid "On-screen keyboard"
+msgstr "Tastiera su schermo"
+
+msgctxt "@action:button"
+msgid "Open the keyboard"
+msgstr "Apri la tastiera"

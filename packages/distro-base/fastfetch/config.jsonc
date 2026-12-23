@@ -17,7 +17,7 @@
   },
   "display": {
     "separator": "  ",
-    "color": { "keys": "38;2;47;174;133", "title": "38;2;143;214;180" },
+    "color": { "keys": "32", "title": "1;32" },
     // One decimal: "999.9 GiB / 999.9 GiB (99%)" stays inside the box.
     "size": { "ndigits": 1 }
   },

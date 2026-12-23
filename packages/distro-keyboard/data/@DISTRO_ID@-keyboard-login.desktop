@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=On-Screen Keyboard
+Name[it]=Tastiera su schermo
+Exec=/usr/bin/@DISTRO_ID@-keyboard --login
+Icon=@DISTRO_ID@-keyboard
+NoDisplay=true
+OnlyShowIn=KDE;

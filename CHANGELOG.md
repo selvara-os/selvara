@@ -1,6 +1,21 @@
 # Changelog
 
-## SelvaraOS Canopy Beta 1 (0.1.0~beta1), unreleased
+## SelvaraOS Canopy Beta 2 (0.1.0~beta2), 23 December 2026
+
+- A look of its own: new icons, a warm palette with a forest green, Source
+  Sans 3 as the interface typeface, a quieter Settings app.
+- Files: the menu of the right click in short groups, more actions, a larger
+  Quick Look.
+- An on-screen keyboard, an emoji panel (Super and the full stop), a clipboard
+  that shows text, pictures and files apart.
+- The first setup offers to bring files, browser data, networks and apps from
+  another Linux on the computer.
+- The installer copies the system faster, asks for a password and always names
+  the disk in the summary.
+- A new Activity Monitor, short start-up sounds, a warning for a worn battery,
+  downloads of browsers in the Activity Pill.
+
+## SelvaraOS Canopy Beta 1 (0.1.0~beta1), 22 December 2026
 
 The first public release; it replaces the planned development betas
 (docs/beta1-spec.md). Release notes in English and Italian are prepared with

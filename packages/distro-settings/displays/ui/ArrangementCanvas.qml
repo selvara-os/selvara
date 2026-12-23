@@ -123,7 +123,7 @@ Item {
                         maximumLineCount: 1
                         visible: face.height > 52
                         color: Tokens.color.textSecondary
-                        font.family: Tokens.font.mono
+                        font.family: Tokens.font.family
                         font.pixelSize: Tokens.font.caption
                         Accessible.ignored: true
                     }

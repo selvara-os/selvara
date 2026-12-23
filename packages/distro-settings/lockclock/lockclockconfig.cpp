@@ -13,7 +13,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString defaultStyle = u"mono"_s;
+const QString defaultStyle = u"tall"_s;
 const QString helperPath = u"/usr/libexec/@DISTRO_ID@/greeter-background"_s;
 
 struct Choice {
@@ -25,7 +25,7 @@ struct Choice {
 const QList<Choice> &choices()
 {
     static const QList<Choice> list{
-        {u"Style"_s, defaultStyle, {u"thin"_s, u"bold"_s, u"mono"_s, u"outline"_s}},
+        {u"Style"_s, defaultStyle, {u"tall"_s, u"thin"_s, u"bold"_s, u"mono"_s, u"outline"_s}},
         {u"Color"_s, u"white"_s, {u"white"_s, u"accent"_s, u"wallpaper"_s}},
         {u"Position"_s, u"centre"_s, {u"centre"_s, u"left"_s}},
         {u"Hour12"_s, u"auto"_s, {u"auto"_s, u"12"_s, u"24"_s}},

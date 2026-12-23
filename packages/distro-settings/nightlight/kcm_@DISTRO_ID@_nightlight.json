@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Warmer colors in the evening",
+        "Description[it]": "Colori più caldi la sera",
+        "Icon": "night-light",
+        "Name": "Night Light",
+        "Name[it]": "Luce notturna"
+    },
+    "X-KDE-Keywords": "night light,night color,warm,warmth,blue light,evening,sunset,sunrise,schedule,eyes,temperature",
+    "X-KDE-Keywords[it]": "luce notturna,colore notturno,caldo,calore,luce blu,sera,tramonto,alba,orario,occhi,temperatura",
+    "X-KDE-System-Settings-Parent-Category": "display",
+    "X-KDE-Weight": 40
+}

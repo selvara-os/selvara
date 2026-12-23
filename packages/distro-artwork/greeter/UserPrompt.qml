@@ -36,6 +36,12 @@ Column {
     property string capsLockText
     // While the system checks a password the field takes no input.
     property bool busy: false
+    // A password was sent and the answer has not come: rings leave the
+    // picture, like those of a tree.
+    property bool checking: false
+    // How far the prompt has come in, 0 to 1 and a little over (a spring):
+    // the picture grows into its place with it.
+    property real arrival: 1
     // The keyboard layouts, each with shortName, longName and optionally
     // displayName (SDDM's and KWin's layout lists both have them), the
     // index of the active one, and the accessible name of the layout
@@ -81,6 +87,39 @@ Column {
         anchors.horizontalCenter: parent.horizontalCenter
         width: 96
         height: 96
+        scale: Tokens.motion.enabled ? 0.8 + 0.2 * prompt.arrival : 1
+
+        Repeater {
+            model: Tokens.motion.enabled ? 2 : 0
+            delegate: Rectangle {
+                id: ring
+                required property int index
+                property real spread: 0
+                anchors.centerIn: parent
+                width: 96 + spread * 72
+                height: width
+                radius: width / 2
+                color: "transparent"
+                border.width: 1.5
+                border.color: prompt.accent
+                opacity: spread > 0 ? 0.8 * (1 - spread) : 0
+                // A ring always finishes its way, also after a quick answer.
+                SequentialAnimation {
+                    id: spreading
+                    running: false
+                    PauseAnimation { duration: ring.index * 260 }
+                    NumberAnimation { target: ring; property: "spread"; from: 0; to: 1; duration: 900; easing.type: Easing.OutCubic }
+                    onFinished: if (prompt.checking) start()
+                }
+                Connections {
+                    target: prompt
+                    function onCheckingChanged() {
+                        if (prompt.checking && !spreading.running)
+                            spreading.start();
+                    }
+                }
+            }
+        }
         Image {
             id: picture
             anchors.fill: parent
@@ -262,10 +301,12 @@ Column {
         }
         SequentialAnimation {
             id: shake
-            loops: 2
-            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }
-            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 10; duration: 50 }
-            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }
+            // Wide first, then smaller until it rests, as a head says no.
+            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: -12; duration: 60; easing.type: Easing.OutQuad }
+            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 10; duration: 85; easing.type: Easing.InOutQuad }
+            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: -6; duration: 80; easing.type: Easing.InOutQuad }
+            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 3; duration: 75; easing.type: Easing.InOutQuad }
+            NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 0; duration: 90; easing.type: Easing.OutQuad }
         }
     }
     Item {
@@ -309,6 +350,11 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         text: prompt.message
+        opacity: prompt.message.length > 0 ? 1 : 0
+        Behavior on opacity {
+            enabled: Tokens.motion.enabled
+            NumberAnimation { duration: Tokens.motion.normal; easing.type: Tokens.motion.easing }
+        }
         color: ImageTokens.warning
         font.family: ImageTokens.font.textFamily
         font.pixelSize: ImageTokens.font.caption

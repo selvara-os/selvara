@@ -7,6 +7,7 @@
         ],
         "Id": "@DISTRO_ID@-vetro",
         "License": "CC-BY-SA-4.0",
-        "Name": "Vetro"
+        "Name": "Glass",
+        "Name[it]": "Vetro"
     }
 }

@@ -7,6 +7,7 @@
         ],
         "Id": "@DISTRO_ID@-nebbia",
         "License": "CC-BY-SA-4.0",
-        "Name": "Nebbia"
+        "Name": "Fog",
+        "Name[it]": "Nebbia"
     }
 }

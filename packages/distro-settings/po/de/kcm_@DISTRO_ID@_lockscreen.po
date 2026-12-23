@@ -1,0 +1,114 @@
+# German translation of kcm_@DISTRO_ID@_lockscreen.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_lockscreen\n"
+"PO-Revision-Date: 2026-12-22 20:45+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Ihre Fotos"
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Landschaften"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Wälder"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Falten"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Bänder"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Ihre Fotos"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Bögen"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Farn"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Hügel"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Blätter"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Kiesel"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Ringe"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Rosette"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Falte Graphit"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Falte Blau"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Falte Grün"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Falte Orange"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Falte Violett"
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Bild"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Bild für Anmeldung und Sperrbildschirm"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Mein Hintergrundbild"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Groß"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "Links"

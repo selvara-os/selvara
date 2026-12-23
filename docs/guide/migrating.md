@@ -1,54 +1,39 @@
 ---
-title: Moving from Windows, macOS or Linux
+title: Moving from another Linux
 category: migration
-keywords: [migration, switch, windows, macos, linux, documents, bookmarks, wallpaper, import]
+keywords: [migration, switch, linux, mint, ubuntu, fedora, documents, bookmarks, passwords, wi-fi, import]
 settings_page: "{id}-migration"
 related: [install-app-file.md, store.md, backups.md]
 ---
 
-# Moving from Windows, macOS or Linux
+# Moving from another Linux
 
-Your documents, pictures, bookmarks and wallpaper can come with you. Migration Assistant copies them; nothing on the old computer is changed or deleted.
-
-{{screenshot: migration-start}}
+Your files, browser data, Wi-Fi networks and apps can come with you. Migration Assistant copies them from another Linux system on this computer, or on a disk you connect. The other system is only read: nothing there is changed or deleted.
 
 ## Before you start
 
-1. Copy what you want to bring onto an external disk, or keep the old computer on the same network.
-2. Make sure the disk is connected, or the old computer is reachable, before you open the app.
-3. Have the name and password of the old account at hand, if it asks for them.
+1. If the other system is on this computer, install SelvaraOS next to it and not over it. Erasing the whole disk also erases the files you want to bring.
+2. If it was on another computer, connect its disk, for example with a USB adapter.
+3. If that disk is locked with a password, unlock it first in Disk Utility.
 
-## Bring your files over
+## Bring your things over
 
-1. Open Migration Assistant from the grid of all apps; the Welcome app offers it too, on first start.
-2. Choose where you come from: Windows, macOS or another Linux.
-3. Choose where the files are: the disk you connected, or the other computer on the network.
-4. Read the list and tick what you want: Documents, Pictures, Music, Videos, Downloads, Desktop, your browser bookmarks, the wallpaper and basic settings.
-5. Check the summary at the bottom: it says how many items are chosen and how much space they take. It must match what you ticked.
-6. Press Import and watch the bar: it shows each folder as it arrives, and any file it could not copy is named at the end.
+1. The first setup asks right after the greeting, and says so when it finds another Linux disk. Press Bring My Things. Later you can open Migration Assistant from the grid of all apps.
+2. Type your password if you are asked for it. It is needed to read another disk.
+3. With more than one system or account, choose the one you want.
+4. Tick the files and folders to bring, or press Choose Everything. Under them are your browser, your Wi-Fi networks and your apps.
+5. Press Continue and read the summary, then press Start.
 
-## After the import
+## Where everything goes
 
-1. Open Files and look in your folders: everything is where you expect it.
-2. Open your browser and check the bookmarks.
-3. Install the apps you used, from the Store where possible; the old versions from Windows or macOS do not run here.
-4. Read [Install an app from a file](install-app-file.md) for the programs you downloaded yourself.
+1. Files go into a folder called "Imported from" and the name of the other system, inside your Documents, Pictures, Downloads and so on. Nothing you already have is replaced.
+2. Bookmarks come into the browser of this computer. Saved passwords and extensions come where the browser allows it, and passwords only after you confirm.
+3. Apps are downloaded again from the internet, in their version for this system.
 
-## What comes and what stays
+## Coming from Windows or macOS
 
-1. Documents, pictures, music, videos and the other files come as they are.
-2. Bookmarks, the wallpaper and a few basic settings come too, because they are simple to read.
-3. Programs do not come: a Windows or macOS program does not run here, and you install the version for Selvara instead.
-4. Nothing is deleted from the old disk or the old computer, and nothing on this computer is overwritten without asking.
+Migration Assistant does not read Windows or macOS disks yet. Copy your files onto a USB disk, connect it here and drag them into your folders in Files. For bookmarks, use the export and import of your browser.
 
 ## If something goes wrong
 
-If the import stops, or a folder you ticked did not arrive, see [When something goes wrong](troubleshooting.md).
-
-```steps
-# Machine-readable steps for the walkthrough harness, not shown in the app.
-# Names stay in English: the harness looks them up in the Italian translations.
-open {id}-migration
-wait 6
-screenshot migration-start
-```
+If the copy stops, or a folder you ticked did not arrive, see [When something goes wrong](troubleshooting.md).

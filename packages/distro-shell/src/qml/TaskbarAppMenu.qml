@@ -141,7 +141,7 @@ ShellPopup {
             }
             Rectangle {
                 anchors.fill: parent
-                radius: height / 2
+                radius: Tokens.radius.control
                 scale: pillGive.value
                 Behavior on color {
                     enabled: Tokens.motion.enabled
@@ -191,7 +191,7 @@ ShellPopup {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: menu.px(38)
-            radius: height / 2
+            radius: Tokens.radius.control
             color: Tokens.color.control
             border.width: search.activeFocus ? 2 : 1
             border.color: search.activeFocus ? Tokens.color.focusRing : Tokens.color.separator
@@ -469,35 +469,32 @@ ShellPopup {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - x * 2
                         spacing: Tokens.spacing.m
-                        // A small page in the colour of the file's kind, its
-                        // extension at the bottom, as in the design.
-                        Rectangle {
+                        // A photo shows itself, any other file the icon it
+                        // has in Files.
+                        Item {
                             id: page
-                            readonly property var tones: Tokens.color.docTiles[Tokens.docKind(rec.modelData.suffix)]
+                            readonly property bool isPhoto: ["PNG", "JPG", "JPEG", "WEBP"].includes(rec.modelData.suffix)
                             anchors.verticalCenter: parent.verticalCenter
-                            width: menu.px(Tokens.size.iconMedium)
-                            height: menu.px(34)
-                            radius: menu.px(Tokens.radius.s)
-                            gradient: Gradient {
-                                orientation: Gradient.Vertical
-                                GradientStop { position: 0; color: page.tones[0] }
-                                GradientStop { position: 1; color: page.tones[1] }
-                            }
+                            width: menu.px(34)
+                            height: width
                             Accessible.ignored: true
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.bottom: parent.bottom
-                                anchors.bottomMargin: menu.px(Tokens.spacing.xs)
-                                text: rec.modelData.suffix || ""
-                                textFormat: Text.PlainText
-                                color: ImageTokens.text
-                                font.family: Tokens.font.data
-                                font.pixelSize: Tokens.font.docTile
+                            Image {
+                                id: preview
+                                anchors.fill: parent
+                                source: page.isPhoto ? "image://rounded/" + Tokens.radius.s + "/" + Math.round(page.width) + "/" + encodeURIComponent(rec.modelData.path) : ""
+                                sourceSize: Qt.size(128, 128)
+                                asynchronous: true
+                            }
+                            Kirigami.Icon {
+                                anchors.fill: parent
+                                visible: preview.status !== Image.Ready
+                                source: rec.modelData.iconName
+                                fallback: "text-x-generic"
                             }
                         }
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: parent.width - menu.px(Tokens.size.iconMedium) - parent.spacing
+                            width: parent.width - page.width - parent.spacing
                             spacing: Tokens.spacing.xxs
                             Text {
                                 id: recentName

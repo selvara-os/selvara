@@ -90,6 +90,9 @@ public:
     bool present() const;
     int percent() const;
     bool charging() const;
+    // What the battery holds now against what it held when new, in percent;
+    // 0 when the system does not know.
+    int health() const;
     QString iconName() const;
     QString description() const;
 

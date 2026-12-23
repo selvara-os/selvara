@@ -1,0 +1,344 @@
+# Italian translation of kcm_@DISTRO_ID@_lockscreen.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_lockscreen\n"
+"PO-Revision-Date: 2026-12-22 20:45+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:group"
+msgid "Clock"
+msgstr "Orologio"
+
+msgctxt "@option:radio clock style"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@item:inlistbox the screen locks by itself"
+msgid "Never"
+msgstr "Mai"
+
+msgctxt "@item:inlistbox the screen locks by itself"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] "Dopo %1 minuto"
+msgstr[1] "Dopo %1 minuti"
+
+msgctxt "@item:inlistbox when the password is asked for"
+msgid "Immediately"
+msgstr "Subito"
+
+msgctxt "@item:inlistbox when the password is asked for"
+msgid "After %1 second"
+msgid_plural "After %1 seconds"
+msgstr[0] "Dopo %1 secondo"
+msgstr[1] "Dopo %1 secondi"
+
+msgctxt "@item:inlistbox when the password is asked for"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] "Dopo %1 minuto"
+msgstr[1] "Dopo %1 minuti"
+
+msgctxt "@info accessible name"
+msgid "Preview of the lock screen"
+msgstr "Anteprima della schermata di blocco"
+
+msgctxt "@title:group"
+msgid "Background"
+msgstr "Sfondo"
+
+msgctxt "@info"
+msgid "The login screen and the lock screen always look the same."
+msgstr "La schermata di accesso e quella di blocco hanno sempre lo stesso aspetto."
+
+msgctxt "@title:group"
+msgid "Locking"
+msgstr "Blocco"
+
+msgctxt "@info"
+msgid "This computer is used without a password, so the lock screen does not ask for one. You can change this in Users."
+msgstr "Questo computer si usa senza password, quindi la schermata di blocco non la chiede. Puoi cambiarlo in Utenti."
+
+msgctxt "@label"
+msgid "Lock the screen when the computer is not used"
+msgstr "Blocca lo schermo quando il computer non viene usato"
+
+msgctxt "@option:check"
+msgid "Lock the screen after sleep"
+msgstr "Blocca lo schermo dopo la sospensione"
+
+msgctxt "@label"
+msgid "Ask for the password"
+msgstr "Chiedi la password"
+
+msgctxt "@info"
+msgid "How long after the screen locks by itself you can still come back without typing it."
+msgstr "Per quanto tempo, dopo che lo schermo si blocca da solo, puoi rientrare senza scriverla."
+
+msgctxt "@label"
+msgid "Lock the screen now with"
+msgstr "Blocca subito lo schermo con"
+
+msgctxt "@label"
+msgid "Your password"
+msgstr "La tua password"
+
+msgctxt "@action:button"
+msgid "Open Users"
+msgstr "Apri Utenti"
+
+msgctxt "@title:group"
+msgid "Notifications on the lock screen"
+msgstr "Notifiche sulla schermata di blocco"
+
+msgctxt "@info"
+msgid "Applications appear here after their first notification."
+msgstr "Le applicazioni compaiono qui dopo la loro prima notifica."
+
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Ripristina"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Le tue foto"
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Paesaggi"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Foreste"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Pieghe"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Nastri"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Le tue foto"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Archi"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Felce"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Colline"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Foglie"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Ciottoli"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Anelli"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Rosetta"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Piega grafite"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Piega blu"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Piega verde"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Piega arancione"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Piega viola"
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Immagine"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Immagine di accesso e blocco schermo"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Lo sfondo della mia scrivania"
+
+msgctxt "@item:inlistbox how often the wallpaper changes"
+msgid "Never"
+msgstr "Mai"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Grandi"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@title:group"
+msgid "Color"
+msgstr "Colore"
+
+msgctxt "@option:radio window buttons"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@option:radio dock place"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@item:inrange dock size"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@item:inrange the most magnification"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "@info"
+msgid "The login screen and the lock screen always show the same clock."
+msgstr "La schermata di accesso e quella di blocco mostrano sempre lo stesso orologio."
+
+msgctxt "@label"
+msgid "Style"
+msgstr "Stile"
+
+msgctxt "@option:radio clock style"
+msgid "Thin"
+msgstr "Sottile"
+
+msgctxt "@option:radio clock style"
+msgid "Bold"
+msgstr "Marcato"
+
+msgctxt "@option:radio clock style"
+msgid "Mono"
+msgstr "Monospazio"
+
+msgctxt "@option:radio clock style"
+msgid "Outline"
+msgstr "Contorno"
+
+msgctxt "@label"
+msgid "Clock style"
+msgstr "Stile dell'orologio"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Colore"
+
+msgctxt "@option:radio clock color"
+msgid "White"
+msgstr "Bianco"
+
+msgctxt "@option:radio clock color"
+msgid "Accent"
+msgstr "Evidenziazione"
+
+msgctxt "@option:radio clock color"
+msgid "From the picture"
+msgstr "Dall'immagine"
+
+msgctxt "@label"
+msgid "Clock color"
+msgstr "Colore dell'orologio"
+
+msgctxt "@label"
+msgid "Position"
+msgstr "Posizione"
+
+msgctxt "@option:radio clock position"
+msgid "Centered"
+msgstr "Al centro"
+
+msgctxt "@option:radio clock position"
+msgid "Left"
+msgstr "A sinistra"
+
+msgctxt "@label"
+msgid "Clock position"
+msgstr "Posizione dell'orologio"
+
+msgctxt "@label"
+msgid "Hours"
+msgstr "Ore"
+
+msgctxt "@option:radio clock hours"
+msgid "Automatic"
+msgstr "Automatiche"
+
+msgctxt "@option:radio clock hours"
+msgid "12-hour"
+msgstr "12 ore"
+
+msgctxt "@option:radio clock hours"
+msgid "24-hour"
+msgstr "24 ore"
+
+msgctxt "@label"
+msgid "Clock hours"
+msgstr "Ore dell'orologio"
+
+msgctxt "@option:check"
+msgid "Show seconds"
+msgstr "Mostra i secondi"
+
+msgctxt "@option:check"
+msgid "Show the date below the time"
+msgstr "Mostra la data sotto l'ora"
+
+msgctxt "@info"
+msgid "No application has sent a notification yet."
+msgstr "Nessuna applicazione ha ancora inviato una notifica."
+
+msgctxt "@option:check accessible name %1 is an application"
+msgid "Show notifications from %1 on the lock screen"
+msgstr "Mostra le notifiche di %1 nella schermata di blocco"
+
+msgctxt "@info key name"
+msgid "Control"
+msgstr "Control"
+
+msgctxt "@info key name"
+msgid "Super"
+msgstr "Super"
+
+msgctxt "@label the window that opens when an application crashes"
+msgid "Crash Reports"
+msgstr "Segnalazioni di errori"

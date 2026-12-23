@@ -55,7 +55,8 @@ QWidget *NoticeViewStep::widget()
     m_title->setObjectName(QStringLiteral("noticeTitle"));
     m_title->setWordWrap(true);
     QFont titleFont = m_title->font();
-    titleFont.setPointSizeF(titleFont.pointSizeF() * 1.6);
+    // As the title and the text of the QML pages (Style.title, Style.body).
+    titleFont.setPixelSize(26);
     titleFont.setWeight(QFont::DemiBold);
     m_title->setFont(titleFont);
     layout->addWidget(m_title);
@@ -65,7 +66,7 @@ QWidget *NoticeViewStep::widget()
     m_text->setWordWrap(true);
     m_text->setTextFormat(Qt::PlainText);
     QFont textFont = m_text->font();
-    textFont.setPointSizeF(textFont.pointSizeF() * 1.15);
+    textFont.setPixelSize(15);
     m_text->setFont(textFont);
     layout->addWidget(m_text);
 
@@ -126,10 +127,11 @@ void NoticeViewStep::applyWindowTitle()
     }
 }
 
-// The same margins as the installer's QML pages (32 px, Style.spacingXXL).
+// The same margins as the installer's QML pages: 32 px of their own
+// (Style.spacingXXL) and the 12 Calamares puts around a QML page.
 QSize NoticeViewStep::widgetMargins(Qt::Orientations)
 {
-    return QSize(32, 32);
+    return QSize(44, 44);
 }
 
 bool NoticeViewStep::isNextEnabled() const

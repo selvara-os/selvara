@@ -101,7 +101,7 @@ FocusScope {
                     verticalAlignment: Text.AlignVCenter
                     color: segment.chosen ? Tokens.color.textOnAccent : Tokens.color.text
                     opacity: segment.offered ? 1 : 0.4
-                    font.family: Tokens.font.mono
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.body
                     font.weight: segment.chosen ? Tokens.font.medium : Tokens.font.regular
                 }

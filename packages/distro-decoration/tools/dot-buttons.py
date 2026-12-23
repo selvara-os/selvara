@@ -87,18 +87,18 @@ MOTION = {
 # warning, success), checked by tests/decoration/check-dot-buttons.py.
 THEMES = {
     "Dark": {
-        "Header": "44,44,46,196", "HeaderInactive": "37,37,40,208",
-        "Outline": "255,255,255,30", "OutlineInactive": "255,255,255,20",
+        "Header": "42,39,33,226", "HeaderInactive": "36,33,28,232",
+        "Outline": "255,240,209,14", "OutlineInactive": "255,240,209,9",
         "Shadow": "0,0,0,150", "ShadowInactive": "0,0,0,90",
-        "Text": "245,245,247", "TextInactive": "152,152,157",
-        "Close": "#F26D72", "Minimize": "#FFD60A", "Maximize": "#30D158",
+        "Text": "243,237,224", "TextInactive": "160,151,133",
+        "Close": "#F0836A", "Minimize": "#EFBB4E", "Maximize": "#7CC48F",
     },
     "Light": {
-        "Header": "240,240,242,196", "HeaderInactive": "246,246,248,208",
-        "Outline": "0,0,0,38", "OutlineInactive": "0,0,0,24",
+        "Header": "240,234,222,226", "HeaderInactive": "245,241,232,232",
+        "Outline": "56,43,20,34", "OutlineInactive": "56,43,20,22",
         "Shadow": "0,0,0,90", "ShadowInactive": "0,0,0,50",
-        "Text": "29,29,31", "TextInactive": "110,110,115",
-        "Close": "#C22B30", "Minimize": "#9A6700", "Maximize": "#1E8E3E",
+        "Text": "38,35,28", "TextInactive": "112,104,86",
+        "Close": "#B03A26", "Minimize": "#8F6212", "Maximize": "#2B7A4B",
     },
 }
 

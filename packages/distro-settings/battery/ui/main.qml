@@ -66,6 +66,8 @@ KCMUtils.SimpleKCM {
     SettingsColumn {
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.leftMargin: Tokens.spacing.l
+            Layout.rightMargin: Tokens.spacing.l
             visible: !kcm.hasBattery
             wrapMode: Text.WordWrap
             text: i18ndc(root.domain, "@info", "This computer has no battery. These settings apply when it runs on a battery.")
@@ -107,7 +109,7 @@ KCMUtils.SimpleKCM {
                         text: root.health.percent + "%"
                         textFormat: Text.PlainText
                         color: Tokens.color.text
-                        font.family: Tokens.font.mono
+                        font.family: Tokens.font.family
                         font.pixelSize: Tokens.font.largeTitle
                         font.weight: Tokens.font.medium
                         Accessible.ignored: true
@@ -139,6 +141,8 @@ KCMUtils.SimpleKCM {
                 EnergyBar {
                     Layout.fillWidth: true
                     share: root.health.percent / 100
+                    // A worn battery is not good news in green.
+                    fill: root.health.rating === "weak" ? Tokens.color.warning : Tokens.color.accent
                     Accessible.ignored: true
                 }
                 Text {

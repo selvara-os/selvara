@@ -1,0 +1,162 @@
+# Italian translation of the nightlight settings page.
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_nightlight\n"
+"PO-Revision-Date: 2026-12-23 16:30+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: nightlight/ui/main.qml
+msgctxt "@option:check"
+msgid "Night Light"
+msgstr "Luce notturna"
+
+#: nightlight/ui/main.qml
+msgctxt "@info"
+msgid "Warmer colors are easier on the eyes in the evening."
+msgstr "La sera i colori caldi affaticano meno gli occhi."
+
+#: nightlight/ui/main.qml
+msgctxt "@info"
+msgid "Not available on this computer."
+msgstr "Non disponibile su questo computer."
+
+#: nightlight/ui/main.qml
+msgctxt "@label:slider"
+msgid "Warmth"
+msgstr "Calore"
+
+#: nightlight/ui/main.qml
+msgctxt "@info"
+msgid "The screen shows it while you drag."
+msgstr "Lo schermo lo mostra mentre trascini."
+
+#: nightlight/ui/main.qml
+msgctxt "@title:group"
+msgid "When"
+msgstr "Quando"
+
+#: nightlight/ui/main.qml
+msgctxt "@info"
+msgid "Sunset and sunrise are worked out on this computer. Nothing is looked up on the internet."
+msgstr "Tramonto e alba sono calcolati su questo computer. Nulla viene cercato su internet."
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Schedule"
+msgstr "Orario"
+
+#: nightlight/ui/main.qml
+msgctxt "@option:radio night light schedule"
+msgid "Sunset to sunrise"
+msgstr "Dal tramonto all'alba"
+
+#: nightlight/ui/main.qml
+msgctxt "@option:radio night light schedule"
+msgid "Own hours"
+msgstr "Orari scelti"
+
+#: nightlight/ui/main.qml
+msgctxt "@option:radio night light schedule"
+msgid "Always"
+msgstr "Sempre"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Place"
+msgstr "Luogo"
+
+#: nightlight/ui/main.qml
+msgctxt "@item:inlistbox %1 is a city"
+msgid "Time zone city (%1)"
+msgstr "Città del fuso orario (%1)"
+
+#: nightlight/ui/main.qml
+msgctxt "@item:inlistbox"
+msgid "Another place"
+msgstr "Un altro luogo"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Latitude and longitude"
+msgstr "Latitudine e longitudine"
+
+#: nightlight/ui/main.qml
+msgctxt "@info"
+msgid "North and east are positive."
+msgstr "Nord ed est sono positivi."
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Latitude"
+msgstr "Latitudine"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Longitude"
+msgstr "Longitudine"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Warm from"
+msgstr "Colori caldi dalle"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Warm from, hour"
+msgstr "Colori caldi dalle, ora"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Warm from, minutes"
+msgstr "Colori caldi dalle, minuti"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Until"
+msgstr "Fino alle"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Until, hour"
+msgstr "Fino alle, ora"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Until, minutes"
+msgstr "Fino alle, minuti"
+
+#: nightlight/ui/main.qml
+msgctxt "@label"
+msgid "Original Night Light settings"
+msgstr "Impostazioni originali della luce notturna"
+
+#: nightlight/ui/main.qml
+msgctxt "@action:button"
+msgid "Restore Defaults"
+msgstr "Ripristina"
+
+#: nightlight/nightlightmodule.cpp
+msgctxt "@info"
+msgid "Latitude goes from -90 to 90 and longitude from -180 to 180."
+msgstr "La latitudine va da -90 a 90 e la longitudine da -180 a 180."
+
+#: nightlight/nightlightmodule.cpp
+msgctxt "@info"
+msgid "Leave more than %1 minutes between the two times."
+msgstr "Lascia più di %1 minuti tra i due orari."
+
+#: nightlight/nightlightmodule.cpp
+msgctxt "@info"
+msgid "The screen gets warmer at %1."
+msgstr "Lo schermo diventa più caldo alle %1."
+
+#: nightlight/nightlightmodule.cpp
+msgctxt "@info"
+msgid "The usual colors come back at %1."
+msgstr "I colori normali tornano alle %1."

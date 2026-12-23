@@ -374,6 +374,7 @@ Item {
         GridLayout {
             Layout.fillWidth: true
             columns: 4
+            uniformCellWidths: true
             rowSpacing: Tokens.spacing.xs
             columnSpacing: Tokens.spacing.xs
 
@@ -401,7 +402,7 @@ Item {
 
                     background: Rectangle {
                         scale: give.value
-                        radius: height / 2
+                        radius: Tokens.radius.control
                         color: key.main ? Tokens.color.accent
                              : key.hovered || key.down ? Tokens.color.controlHover
                              : key.sum ? Tokens.color.selectionTint

@@ -7,6 +7,7 @@
         ],
         "Category": "selvara",
         "Id": "@DISTRO_ID@-arcs",
-        "Name": "Arcs"
+        "Name": "Arcs",
+        "Name[it]": "Archi"
     }
 }

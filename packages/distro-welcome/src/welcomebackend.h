@@ -66,6 +66,9 @@ class WelcomeBackend : public QObject
     Q_PROPERTY(QVariantMap featureValues READ featureValues NOTIFY changed)
     // The charge limit of the battery page (ADR-0484).
     Q_PROPERTY(QObject *batteryCare READ batteryCare CONSTANT)
+    // Another Linux disk on this computer, for the page that offers to bring
+    // things from it: found, label, size. Only the list of disks is read.
+    Q_PROPERTY(QVariantMap otherSystem READ otherSystem NOTIFY otherSystemChanged)
 
 public:
     WelcomeBackend(std::shared_ptr<QQmlEngine> engine, QObject *parent = nullptr);
@@ -119,11 +122,15 @@ public:
     // Opens one of the apps of the overview page by its id; any other id
     // is refused.
     Q_INVOKABLE void openApp(const QString &id);
+    QVariantMap otherSystem() const;
+    // Looks at the list of disks again, for one connected in the meantime.
+    Q_INVOKABLE void lookForOtherSystem();
     // The user chose full effects over the automatic reduction: it is not
     // applied again.
     Q_INVOKABLE void keepFullEffects();
 
 Q_SIGNALS:
+    void otherSystemChanged();
     void changed();
 
 private:
@@ -150,4 +157,5 @@ private:
     QVariantList m_features;
     QHash<QString, FeatureSetting> m_featureSettings;
     BatteryCare *m_batteryCare;
+    QVariantMap m_otherSystem{{QStringLiteral("found"), false}, {QStringLiteral("label"), QString()}, {QStringLiteral("size"), QString()}};
 };

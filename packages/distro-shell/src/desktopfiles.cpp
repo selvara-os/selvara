@@ -5,6 +5,8 @@
 
 #include "desktopfiles.h"
 
+#include "systemsounds.h"
+
 #include <KIO/ApplicationLauncherJob>
 #include <KIO/CopyJob>
 #include <KIO/DeleteJob>
@@ -525,9 +527,12 @@ void DesktopFiles::emptyTrash()
     connect(job, &KJob::result, this, [this](KJob *job) {
         if (job->error()) {
             reportFailure(i18nc("@title:window of a notification", "The Trash was not emptied"), whatWentWrong(job));
-        } else if (m_undo.kind == Undo::Trash) {
-            // What could be taken back out is gone.
-            forget();
+        } else {
+            SystemSounds::play(u"trash-empty"_s);
+            if (m_undo.kind == Undo::Trash) {
+                // What could be taken back out is gone.
+                forget();
+            }
         }
         Q_EMIT changed();
     });

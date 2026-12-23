@@ -115,7 +115,7 @@ Item {
     Row {
         id: content
         anchors.centerIn: parent
-        spacing: Tokens.spacing.xs
+        spacing: Tokens.size.taskbarSpaceXs
         scale: give.value
 
         Loader {

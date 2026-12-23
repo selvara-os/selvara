@@ -104,6 +104,9 @@ Rectangle {
 
     Connections {
         target: sddm
+        function onLoginSucceeded() {
+            entrance.leave();
+        }
         function onLoginFailed() {
             root.checking = false;
             lockout.failed();
@@ -122,6 +125,7 @@ Rectangle {
     Backdrop {
         anchors.fill: parent
         source: config.background
+        scale: entrance.zoom
     }
     Rectangle {
         anchors.fill: parent
@@ -196,10 +200,12 @@ Rectangle {
             capsLockOn: keyboard.capsLock
             capsLockText: root.tr("Caps Lock is on", "Bloc Maiusc attivo")
             busy: root.checking || lockout.locked
-            opacity: entrance.visibility
+            checking: root.checking
+            arrival: entrance.follow
+            opacity: entrance.followVisibility
             layer.enabled: entrance.blur > 0.01
             layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: entrance.blur; autoPaddingEnabled: true }
-            transform: Translate { y: entrance.offset(480) }
+            transform: Translate { y: entrance.followOffset(72) }
             placeholderText: root.tr("Enter Password", "Inserisci la password")
             fieldName: root.tr("Password", "Password")
             showPasswordText: root.tr("Show password", "Mostra password")
@@ -222,10 +228,10 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 40
         spacing: 12
-        opacity: entrance.visibility
+        opacity: entrance.followVisibility
         layer.enabled: entrance.blur > 0.01
         layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: entrance.blur; autoPaddingEnabled: true }
-        transform: Translate { x: entrance.offset(-400) }
+        transform: Translate { y: entrance.followOffset(40) }
 
         CircleButton {
             id: keyboardButton
@@ -261,10 +267,10 @@ Rectangle {
         anchors.rightMargin: 40
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 32
-        opacity: entrance.visibility
+        opacity: entrance.followVisibility
         layer.enabled: entrance.blur > 0.01
         layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: entrance.blur; autoPaddingEnabled: true }
-        transform: Translate { x: entrance.offset(400) }
+        transform: Translate { y: entrance.followOffset(40) }
         sleepText: root.tr("Sleep", "Sospendi")
         restartText: root.tr("Restart", "Riavvia")
         powerOffText: root.tr("Shut Down", "Spegni")

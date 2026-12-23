@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Davide
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Cross-verification by the widgets agent of the Quick Look /
+# Cross-verification by the widgets agent (OpenGhost 3) of the Quick Look /
 # Displays / Island branch (Nightly 3, 22 Nov, second round): the Island's
 # expanded view, Quick Look out of Files, the icon size of Files, the drive
 # bar of the Files sidebar, and the Displays page — each opened with real

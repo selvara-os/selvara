@@ -43,7 +43,7 @@ Item {
         return Math.max(1, fit);
     }
     // On the narrowest card the name and the percentage come first.
-    readonly property bool roomy: root.width >= 200
+    readonly property bool roomy: root.width >= 190
 
     function reread() {
         root.drives = DesktopWidgets.disks();

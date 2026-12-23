@@ -28,17 +28,12 @@ QString initialOf(const QString &realName, const QString &userName)
     return u"?"_s;
 }
 
-QPair<QColor, QColor> colorsFor(const QString &userName)
+QColor colorFor(const QString &userName)
 {
-    // The accents of the design tokens, each with a lighter and a darker end.
-    static const QList<QPair<QColor, QColor>> palette = {
-        {QColor(u"#46D3A2"_s), QColor(u"#1F7F60"_s)},
-        {QColor(u"#58A6F0"_s), QColor(u"#1C5BA8"_s)},
-        {QColor(u"#AE8DF0"_s), QColor(u"#5E3AA8"_s)},
-        {QColor(u"#F083B0"_s), QColor(u"#B03A6C"_s)},
-        {QColor(u"#EE746F"_s), QColor(u"#A52E2A"_s)},
-        {QColor(u"#F7A35E"_s), QColor(u"#B85A16"_s)},
-        {QColor(u"#EFCB6A"_s), QColor(u"#A87E12"_s)},
+    // Deep enough for a cream letter to read well on each (4.5:1).
+    static const QList<QColor> palette = {
+        QColor(u"#3F7F63"_s), QColor(u"#4F6F96"_s), QColor(u"#7A6399"_s), QColor(u"#9E5872"_s),
+        QColor(u"#B04F38"_s), QColor(u"#A0602C"_s), QColor(u"#6F7338"_s),
     };
     quint32 hash = 5381;
     for (const QChar c : userName) {

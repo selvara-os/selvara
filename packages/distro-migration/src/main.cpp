@@ -30,6 +30,8 @@ int main(int argc, char *argv[])
 
     QCommandLineParser parser;
     about.setupCommandLine(&parser);
+    const QCommandLineOption look(QStringLiteral("look"), i18nc("@info:shell", "Look for other systems at once"));
+    parser.addOption(look);
     parser.process(app);
     about.processCommandLine(&parser);
 
@@ -37,6 +39,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     engine.rootContext()->setContextProperty(QStringLiteral("backend"), &backend);
+    engine.rootContext()->setContextProperty(QStringLiteral("lookAtOnce"), parser.isSet(look));
     engine.loadFromModule("Migration", "Main");
     if (engine.rootObjects().isEmpty()) {
         return 1;

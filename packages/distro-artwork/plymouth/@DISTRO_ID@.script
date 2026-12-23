@@ -89,8 +89,8 @@ line.sprite = Sprite();
 note.sprite = Sprite();
 line.sprite.SetOpacity(0);
 note.sprite.SetOpacity(0);
-update_font = "Geist " + Math.Int(15 * scale) + "px";
-note_font = "Geist " + Math.Int(13 * scale) + "px";
+update_font = "Source Sans 3 " + Math.Int(16 * scale) + "px";
+note_font = "Source Sans 3 " + Math.Int(14 * scale) + "px";
 message_prefix = "@DISTRO_ID@-update:";
 # English until the helper's texts arrive.
 update_text["start"] = "Installing update.";
@@ -341,7 +341,7 @@ Plymouth.SetDisplayNormalFunction(display_normal_callback);
 # one line of the shutdown screen that says the system is going back to a
 # ring (ADR-0949), written by "rings announce" before the going back.
 restore_prefix = "@DISTRO_ID@-restore:";
-restore_font = "Geist " + Math.Int(15 * scale) + "px";
+restore_font = "Source Sans 3 " + Math.Int(16 * scale) + "px";
 restore_sprite = Sprite();
 restore_sprite.SetOpacity(0);
 fun show_restore(text) {

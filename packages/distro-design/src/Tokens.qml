@@ -40,18 +40,18 @@ QtObject {
     readonly property QtObject color: QtObject {
         // Opaque grounds, from the lowest to the most raised: the content
         // of windows, cards and list groups, raised controls and hover.
-        readonly property color background: tokens.dark ? "#1C1C1E" : "#F2F2F4"
-        readonly property color surface1: tokens.dark ? "#242426" : "#FFFFFF"
-        readonly property color surface2: tokens.dark ? "#2C2C2E" : "#E9E9EC"
+        readonly property color background: tokens.dark ? "#201E19" : "#F5F1E8"
+        readonly property color surface1: tokens.dark ? "#2A2721" : "#FFFDF8"
+        readonly property color surface2: tokens.dark ? "#35312A" : "#EAE4D6"
 
         // Text. Never pure white on dark. The secondary text is as faint
         // as it can be while keeping 4.5:1 (WCAG AA) on every ground,
-        // including a row under the pointer or pressed: 70% in the dark
-        // theme, 77% in the light one (tests/lint/contrast.py). The
+        // including a row under the pointer or pressed: 74% in the dark
+        // theme, 86% in the light one (tests/lint/contrast.py). The
         // tertiary one is for what is disabled.
-        readonly property color text: tokens.dark ? "#F2F2F2" : "#1C1C1E"
-        readonly property color textSecondary: tokens.dark ? Qt.alpha("#EBEBF5", 0.70) : Qt.alpha("#3C3C43", 0.77)
-        readonly property color textTertiary: tokens.dark ? Qt.alpha("#EBEBF5", 0.30) : Qt.alpha("#3C3C43", 0.30)
+        readonly property color text: tokens.dark ? "#F3EDE0" : "#26231C"
+        readonly property color textSecondary: tokens.dark ? Qt.alpha("#EFE6D3", 0.74) : Qt.alpha("#40392B", 0.86)
+        readonly property color textTertiary: tokens.dark ? Qt.alpha("#EFE6D3", 0.30) : Qt.alpha("#4A4436", 0.30)
 
         // The system accent, chosen in Settings > Appearance (ADR-0175).
         // It appears only where it carries meaning: the logo, a switch
@@ -63,33 +63,33 @@ QtObject {
         // Dark, solid text on the accent; white only on an accent too dark
         // for it (4.5:1 either way).
         readonly property color textOnAccent: tokens.textOn(accent)
-        // The selected item of a list or a sidebar: a tint of the accent
-        // under the normal text, not a bar of full colour.
-        readonly property color selectionTint: Qt.alpha(accent, tokens.dark ? 0.22 : 0.20)
+        // The selected item of a list or a sidebar: a warm neutral ground
+        // under the normal text.
+        readonly property color selectionTint: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.14) : Qt.rgba(0.22, 0.17, 0.08, 0.11)
         // The focus ring; darker on the light grounds, where the accent
         // itself has under 3:1.
         readonly property color focusRing: tokens.dark ? accent : Qt.darker(accent, 1.38)
 
         // Destructive actions: the fill of a button (white text has 4.7:1
         // on it) and the colour of destructive text on the theme's grounds.
-        readonly property color destructive: "#D7373C"
-        readonly property color destructiveText: tokens.dark ? "#F26D72" : "#C22B30"
+        readonly property color destructive: "#C4442F"
+        readonly property color destructiveText: tokens.dark ? "#F0836A" : "#B03A26"
         readonly property color textOnDestructive: "#FFFFFF"
         // Count badges: round, red, white bold numerals.
         readonly property color badge: destructive
         readonly property color textOnBadge: "#FFFFFF"
-        readonly property color success: tokens.dark ? "#30D158" : "#1E8E3E"
-        readonly property color warning: tokens.dark ? "#FFD60A" : "#9A6700"
+        readonly property color success: tokens.dark ? "#7CC48F" : "#2B7A4B"
+        readonly property color warning: tokens.dark ? "#EFBB4E" : "#8F6212"
 
         // Lines between things: 8% of the text's side of the theme.
-        readonly property color separator: tokens.dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.08)
-        readonly property color border: tokens.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.10)
+        readonly property color separator: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.10) : Qt.rgba(0.22, 0.17, 0.08, 0.11)
+        readonly property color border: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.07) : Qt.rgba(0.22, 0.17, 0.08, 0.10)
 
         // Controls drawn on glass or on a ground (tiles, fields, rows), by
         // state.
-        readonly property color control: tokens.dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.05)
-        readonly property color controlHover: tokens.dark ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(0, 0, 0, 0.09)
-        readonly property color controlPressed: tokens.dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(0, 0, 0, 0.13)
+        readonly property color control: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.09) : Qt.rgba(0.22, 0.17, 0.08, 0.07)
+        readonly property color controlHover: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.14) : Qt.rgba(0.22, 0.17, 0.08, 0.11)
+        readonly property color controlPressed: tokens.dark ? Qt.rgba(1, 0.94, 0.82, 0.19) : Qt.rgba(0.22, 0.17, 0.08, 0.16)
 
         // Glass (section 6.6): the fill over the blur and the 1 px light
         // edge at the top of every glass panel.
@@ -116,7 +116,7 @@ QtObject {
         // The taskbar layout (docs/design/taskbar-layout): the wide dot
         // under the focused application, the waves of the music playing
         // and the progress of a live activity; a running timer's amber.
-        readonly property color taskbarFocus: tokens.dark ? "#6FDC8C" : "#2F9A58"
+        readonly property color taskbarFocus: tokens.dark ? "#8CCBA3" : "#2F7F58"
         readonly property color activityTimer: tokens.dark ? "#F2C46A" : "#9A6A10"
         readonly property color activityTimerGround: Qt.rgba(242 / 255, 184 / 255, 76 / 255, 0.22)
         // The App menu's recent files: a small page in the colour of its
@@ -144,17 +144,17 @@ QtObject {
 
     // The accents offered in Settings > Appearance (ADR-0175), the default
     // first; the page names them in the same order.
-    readonly property var accents: ["@DISTRO_COLOR_ACCENT@", "#2777D1", "#8B5CD6", "#D9558F", "#D5413C", "#E07B2E", "#D4A72C", "#8A9099"]
+    readonly property var accents: ["@DISTRO_COLOR_ACCENT@", "#6C97C9", "#9A83C4", "#C77B9B", "#D2604A", "#DE8A47", "#E0B04A", "#9A8F7C"]
 
     // Pictures of windows in both themes side by side (Welcome's choices),
     // whatever the current theme.
     readonly property QtObject preview: QtObject {
-        readonly property color windowDark: "#242426"
+        readonly property color windowDark: "#2A2721"
         readonly property color windowLight: "#FFFFFF"
         readonly property color borderDark: "#3A3A3C"
         readonly property color borderLight: "#D1D1D6"
-        readonly property color contentDark: "#1C1C1E"
-        readonly property color contentLight: "#F2F2F4"
+        readonly property color contentDark: "#201E19"
+        readonly property color contentLight: "#F5F1E8"
         readonly property color close: "#FF5F57"
         readonly property color minimize: "#FEBC2E"
         readonly property color zoom: "#28C840"
@@ -185,26 +185,28 @@ QtObject {
 
     readonly property QtObject radius: QtObject {
         // By what the thing is.
-        readonly property int window: 12
-        readonly property int panel: 12
+        readonly property int window: 10
+        readonly property int panel: 14
         readonly property int menu: 10
         readonly property int row: 6
         // Tiles and cards inside a panel: inside its corner, never rounder.
-        readonly property int tile: 8
-        readonly property int dock: 22
+        readonly property int tile: 10
+        readonly property int dock: 16
         // The floating top bar (ADR-0496).
-        readonly property int topBar: 12
+        readonly property int topBar: 10
         // The taskbar layout: the floating bar, its buttons and status
         // items, the App menu and the popovers of live activities.
-        readonly property int taskbar: 20
-        readonly property int taskbarButton: 12
-        readonly property int taskbarStatus: 10
-        readonly property int appMenu: 22
-        readonly property int activityPopover: 20
+        readonly property int taskbar: 14
+        readonly property int taskbarButton: 10
+        readonly property int taskbarStatus: 8
+        readonly property int appMenu: 16
+        readonly property int activityPopover: 16
         readonly property int activityArt: 7
         readonly property int activityArtLarge: 12
-        // Buttons, switches, segmented controls and search fields.
-        readonly property int pill: 9999
+        // Buttons and fields: a cut corner, not a pill (ADR-0981). Only what
+        // is round by nature (a switch, a knob, a dot) is round.
+        readonly property int control: 8
+        readonly property int pill: control
         // By size, for everything else.
         readonly property int xs: 4
         readonly property int s: 6
@@ -246,27 +248,21 @@ QtObject {
         readonly property int smallOffset: 1
     }
 
-    // Typography (section 6.4, ADR-0372). Geist for the interface: titles,
-    // headers, menus, labels, buttons and descriptions. Geist Mono only for
-    // `data`: the whole top bar (clock, date, application name and menus),
-    // the time and date of the login and lock screens, the numbers of the
-    // Control Center and the Activity Island (timers, progress,
-    // percentages), battery and volume percentages, and technical values
-    // (CPU, memory, temperature, network, About, sizes, versions, speeds,
-    // addresses). The name of the focused application in the Dock, the
-    // Settings sidebar and the titles and labels of the Island are Geist
-    // (Nightly 2.2). Titles 600, labels and buttons 500,
-    // body 400; nothing heavier than 600 but the numerals of a badge.
+    // Typography (ADR-0981). Source Sans 3 for everything on the screen,
+    // numbers included: its figures have one width, so a clock or a
+    // percentage does not jitter and needs no typewriter face. Geist Mono is
+    // only for code: the terminal and the Text Editor. Titles 600, labels
+    // 500, body 400; nothing heavier but the numerals of a badge.
     readonly property QtObject font: QtObject {
         // The face of the interface.
-        readonly property string family: "Geist"
+        readonly property string family: "Source Sans 3"
         // The face of running text.
-        readonly property string textFamily: "Geist"
+        readonly property string textFamily: "Source Sans 3"
         // Large text: titles.
-        readonly property string displayFamily: "Geist"
-        // The places listed above.
-        readonly property string data: "Geist Mono"
-        readonly property string clockFamily: "Geist Mono"
+        readonly property string displayFamily: "Source Sans 3"
+        // Numbers and technical values.
+        readonly property string data: "Source Sans 3"
+        readonly property string clockFamily: "Source Sans 3"
         // Figures of the same width, for numbers that change while they
         // show (font.features), so they do not jitter.
         readonly property var tabular: ({ "tnum": 1 })
@@ -274,21 +270,21 @@ QtObject {
         readonly property string mono: "Geist Mono"
 
         // A tag beside a title ("Default").
-        readonly property int tag: 10
+        readonly property int tag: 11
         // The extension on a recent file's page in the App menu.
         readonly property int docTile: 9
         // The smallest text: the dock's activity total (ADR-0497).
-        readonly property int small: 11
-        readonly property int caption: 12
-        readonly property int label: 13
-        readonly property int footnote: 13
-        readonly property int body: 14
-        readonly property int headline: 15
-        readonly property int title: 20
-        readonly property int largeTitle: 28
+        readonly property int small: 12
+        readonly property int caption: 13
+        readonly property int label: 15
+        readonly property int footnote: 14
+        readonly property int body: 15
+        readonly property int headline: 17
+        readonly property int title: 24
+        readonly property int largeTitle: 32
         // The time left of a timer in the taskbar's popover.
         readonly property int activityTime: 40
-        readonly property int topBar: 13
+        readonly property int topBar: 14
         readonly property int clock: 72
         readonly property int display: 72
 
@@ -388,14 +384,30 @@ QtObject {
         // the top and the bottom, and the width of its status items.
         readonly property real taskbarEndInset: 0.05
         readonly property int taskbarColumnWidth: tokens.taskbarPx(44)
-        readonly property int taskbarPadding: 10
+        readonly property int taskbarPadding: tokens.taskbarPx(10)
         readonly property int taskbarButton: tokens.taskbarPx(40)
         readonly property int taskbarIcon: tokens.taskbarPx(32)
         readonly property int taskbarCell: tokens.taskbarPx(44)
-        readonly property int taskbarStatusHeight: tokens.taskbarPx(32)
-        readonly property int taskbarStatusMinWidth: tokens.taskbarPx(32)
+        readonly property int taskbarStatusHeight: Math.max(22, tokens.taskbarPx(32))
+        readonly property int taskbarStatusMinWidth: Math.max(22, tokens.taskbarPx(32))
         readonly property int taskbarStatusPadding: tokens.taskbarPx(6)
-        readonly property int taskbarStatusIcon: tokens.taskbarPx(16)
+        readonly property int taskbarStatusIcon: Math.max(13, tokens.taskbarPx(16))
+        // The words, the pictures and the spaces of the status items grow
+        // and shrink with the bar as their capsules do. The words stop at
+        // the smallest size that can be read; upright, where a line has the
+        // column's width only, a little below it.
+        readonly property int taskbarText: Math.max(11, tokens.taskbarPx(12))
+        readonly property int taskbarTextSmall: Math.max(10, tokens.taskbarPx(11))
+        readonly property int taskbarTextUpright: Math.max(9, tokens.taskbarPx(11))
+        readonly property int taskbarTextFigure: Math.max(12, tokens.taskbarPx(tokens.font.headline))
+        readonly property int taskbarArt: tokens.taskbarPx(26)
+        readonly property int taskbarSpaceXxs: Math.max(1, tokens.taskbarPx(2))
+        readonly property int taskbarSpaceXs: tokens.taskbarPx(4)
+        readonly property int taskbarSpaceS: tokens.taskbarPx(8)
+        readonly property int taskbarSpaceM: tokens.taskbarPx(12)
+        // Two lines of words fit in a status item; below this height the
+        // pill says the first one only.
+        readonly property bool taskbarTwoLines: taskbarStatusHeight >= 30
         readonly property int taskbarLogo: tokens.taskbarPx(24)
         readonly property int taskbarSeparator: tokens.taskbarPx(24)
         // The dot under a running application: a clear gap below the icon,
@@ -462,8 +474,8 @@ QtObject {
 
     // Selvara Glass (ADR-0134, section 6.6): a neutral fill over a blurred
     // backdrop, a fine grain so it never looks like plastic, a light edge
-    // all around. The fill is #28282A at 46% in the dark theme and #F6F6F8
-    // at 56% in the light one with the tint setting in the middle; the
+    // all around. The fill is #2B2821 at 72% in the dark theme and #FAF6ED
+    // at 78% in the light one with the tint setting in the middle; the
     // setting moves it between clearer and more tinted. It never goes
     // below the opacity that keeps body text at 4.5:1 over the backdrop's
     // luminance (WCAG AA). Glass is the opaque surface colour only where
@@ -471,34 +483,38 @@ QtObject {
     // it (Reduce transparency); never because of the animation level.
     // The light of a pane that is dark in both themes.
     readonly property QtObject glassOnDark: QtObject {
-        readonly property real rimTop: 0.55
-        readonly property real rimSide: 0.24
-        readonly property real rimBottom: 0.14
-        readonly property real glow: 0.14
-        readonly property real sheen: 0.06
-        readonly property real shade: 0.10
-        readonly property real veil: 0.07
+        readonly property real rimTop: 0.09
+        readonly property real rimSide: 0.05
+        readonly property real rimBottom: 0.03
+        readonly property real glow: 0.02
+        readonly property real sheen: 0.02
+        readonly property real shade: 0.04
+        readonly property real veil: 0.0
     }
 
     readonly property QtObject glass: QtObject {
         // Blur needs a graphics card: on OpenGL drawn by the processor the
         // glass is opaque (CLAUDE.md 5.10, ADR-0370).
         readonly property bool blur: !Appearance.reduceTransparency && Appearance.blurAvailable && Appearance.hardwareGraphics
-        readonly property color surface: tokens.dark ? "#28282A" : "#F6F6F8"
-        readonly property real base: blur ? (tokens.dark ? 0.46 : 0.56) + (Appearance.glassTint - 0.5) * 0.6 : 1
+        readonly property color surface: tokens.dark ? "#2B2821" : "#FAF6ED"
+        readonly property real base: blur ? (tokens.dark ? 0.72 : 0.78) + (Appearance.glassTint - 0.5) * 0.6 : 1
         readonly property real contrastFloor: tokens.contrastFloor(surface, tokens.dark, Appearance.backdropLuminance)
-        readonly property color fill: Qt.alpha(surface, opacity(1))
+        // Panels open over other windows, whose colours nobody knows: over a
+        // white page dark glass turned grey and its text could not be read.
+        // At this density all text keeps 4.5:1 on any backdrop.
+        readonly property real panelFloor: tokens.dark ? 0.83 : 0.76
+        readonly property color fill: Qt.alpha(surface, Math.max(panelFloor, opacity(1)))
         // The grain: monochrome noise, still, this strong.
         readonly property real grain: 0.03
         // The light of the glass (shaders/glass.frag): the rim where the
         // edge faces up, sideways and down; the glow of its thickness
         // inside the edge; the sheen from the top; the shade at the
         // bottom; and how much richer the colours behind it are.
-        readonly property real rimTop: tokens.dark ? tokens.glassOnDark.rimTop : 0.95
-        readonly property real rimSide: tokens.dark ? tokens.glassOnDark.rimSide : 0.60
-        readonly property real rimBottom: tokens.dark ? tokens.glassOnDark.rimBottom : 0.40
-        readonly property real glow: tokens.dark ? tokens.glassOnDark.glow : 0.30
-        readonly property real sheen: tokens.dark ? tokens.glassOnDark.sheen : 0.22
+        readonly property real rimTop: tokens.dark ? tokens.glassOnDark.rimTop : 0.40
+        readonly property real rimSide: tokens.dark ? tokens.glassOnDark.rimSide : 0.25
+        readonly property real rimBottom: tokens.dark ? tokens.glassOnDark.rimBottom : 0.18
+        readonly property real glow: tokens.dark ? tokens.glassOnDark.glow : 0.06
+        readonly property real sheen: tokens.dark ? tokens.glassOnDark.sheen : 0.06
         readonly property real shade: tokens.dark ? tokens.glassOnDark.shade : 0.03
         // An even light over the whole surface: on a dark backdrop the
         // glass still reads as a pane, lighter than what is behind.
@@ -532,7 +548,7 @@ QtObject {
     // The text on a fill: dark and solid where that reaches 4.5:1, as on
     // the default accent, white otherwise.
     function textOn(background) {
-        return contrast("#0B1F18", background) >= 4.5 ? "#0B1F18" : "#FFFFFF";
+        return contrast("#14261D", background) >= 4.5 ? "#14261D" : "#FFFFFF";
     }
 
     // WCAG contrast ratio of two colours.

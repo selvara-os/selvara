@@ -35,6 +35,10 @@ target_link_libraries(@DISTRO_ID@-text-editor PRIVATE
 
 install(TARGETS @DISTRO_ID@-text-editor ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(FILES data/@DISTRO_ID@-text-editor.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+# The editing area on our colours: KTextEditor takes the theme whose
+# background is the one of the palette.
+install(FILES data/themes/@DISTRO_ID@-dark.theme data/themes/@DISTRO_ID@-light.theme
+    DESTINATION ${KDE_INSTALL_DATADIR}/org.kde.syntax-highlighting/themes)
 ki18n_install(po)
 
 if(BUILD_TESTING)

@@ -168,6 +168,26 @@ QtObject {
                 shell.appMenu.close();
         }
     }
+    // One panel at a time: whichever way one of these opens (a click, a key,
+    // a gesture), the others close, so they never stand over one another.
+    readonly property var mainPanels: [appMenu, launcher, spotlight, actionsMenu, controlCenter, notificationHistory]
+    function closeOtherPanels(opening) {
+        for (const panel of mainPanels.concat([powerMenu, clipboardPanel.surface, emojiPanel.surface])) {
+            if (panel && panel !== opening && panel.opened)
+                panel.close();
+        }
+    }
+    property Instantiator onePanel: Instantiator {
+        model: shell.mainPanels
+        delegate: Connections {
+            required property var modelData
+            target: modelData
+            function onOpenedChanged() {
+                if (modelData.opened)
+                    shell.closeOtherPanels(modelData);
+            }
+        }
+    }
     // Search and the Actions menu ask for the same confirmation.
     property Connections otherSystemRequests: Connections {
         target: OtherSystems
@@ -225,6 +245,16 @@ QtObject {
 
     property DeferredSurface clipboardPanel: DeferredSurface {
         factory: ClipboardPanel {}
+    }
+    property DeferredSurface emojiPanel: DeferredSurface {
+        factory: EmojiPanel {}
+    }
+    // Super+. runs the system's emoji command, which asks for ours.
+    property Connections emojiRequests: Connections {
+        target: EmojiModel
+        function onToggleRequested() {
+            shell.emojiPanel.get()?.toggle();
+        }
     }
 
     // The lock screen shows the desktop's picture (ADR-0148).

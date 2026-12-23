@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     KLocalizedString::setApplicationDomain(TRANSLATION_DOMAIN);
-    app.setFont(QFont(QStringLiteral("Geist")));
+    app.setFont(QFont(QStringLiteral("Source Sans 3")));
 
     KAboutData about(QStringLiteral(APP_ID),
                      i18nc("@title the app's full name", "Selvara Calculator"),

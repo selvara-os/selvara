@@ -222,7 +222,8 @@ ColumnLayout {
                 delegate: AppTile {
                     required property var modelData
                     required property int index
-                    width: appGrid.cellSize
+                    // In the columns of the grid below.
+                    width: gridView.cellWidth
                     height: appGrid.cellSize
                     iconSize: appGrid.iconSize
                     order: index

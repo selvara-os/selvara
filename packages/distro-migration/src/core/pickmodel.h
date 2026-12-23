@@ -99,6 +99,8 @@ public:
     Q_INVOKABLE void toggleExpanded(int row);
     Q_INVOKABLE void setExpanded(int row, bool expanded);
     Q_INVOKABLE void clearSelection();
+    // Every folder of the account, whole.
+    Q_INVOKABLE void selectAll();
     // Reads the free space of the destination again and recomputes whether the choice fits.
     Q_INVOKABLE void refreshFree();
     using FreeSpaceProvider = std::function<qint64(const QString &)>;

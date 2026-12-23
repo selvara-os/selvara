@@ -27,11 +27,28 @@ Grid {
     id: taskbarStatus
 
     property QtObject dockWindow: null
+    // The applications need the date's room (a small screen, many of them).
+    property bool crowded: false
+    readonly property bool showDate: Settings.topBarShowDate && (vertical || !crowded)
     readonly property bool vertical: dockWindow !== null && dockWindow.vertical === true
     readonly property string edge: dockWindow && dockWindow.edge !== undefined ? dockWindow.edge : "bottom"
     readonly property Item pill: activityPill
     // The room the widgets may take along the bar, and what they take now.
     property real widgetRoom: 0
+    // The empty room beside the applications, which the pill may open into.
+    property real openRoom: 0
+    // What stands here besides the widgets, with the pill at the room it asks
+    // for and not at its width of the moment.
+    readonly property real othersLength: {
+        let length = activityPill.shown ? activityPill.reservedLength + spacing : 0;
+        for (let i = 0; i < children.length; ++i) {
+            const item = children[i];
+            if (item === activityPill || item === widgetRow || !item.visible || item.width <= 0 || item.height <= 0)
+                continue;
+            length += (vertical ? item.height : item.width) + spacing;
+        }
+        return length;
+    }
     readonly property real widgetLength: !widgetRow.visible ? 0 : (vertical ? widgetRow.height : widgetRow.width) + spacing
     property bool watched: true
 
@@ -46,7 +63,7 @@ Grid {
 
     columns: vertical ? 1 : -1
     rows: vertical ? -1 : 1
-    spacing: Tokens.spacing.xxs
+    spacing: Tokens.size.taskbarSpaceXxs
     horizontalItemAlignment: Grid.AlignHCenter
     verticalItemAlignment: Grid.AlignVCenter
 
@@ -56,12 +73,12 @@ Grid {
     // The taskbar's status items: 36 px high, 7 px inside, 17 px symbols,
     // Geist Mono 12 for figures.
     component StatusItem: StatusButton {
-        height: taskbarStatus.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.spacing.s * 2) : Tokens.size.taskbarStatusHeight
+        height: taskbarStatus.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.size.taskbarSpaceS * 2) : Tokens.size.taskbarStatusHeight
         width: taskbarStatus.vertical ? Tokens.size.taskbarColumnWidth : implicitWidth
         minimumWidth: Tokens.size.taskbarStatusMinWidth
         itemPadding: Tokens.size.taskbarStatusPadding
         iconSize: Tokens.size.taskbarStatusIcon
-        textSize: taskbarStatus.vertical ? Tokens.font.small : Tokens.font.caption
+        textSize: taskbarStatus.vertical ? Tokens.size.taskbarTextUpright : Tokens.size.taskbarText
         backgroundInset: 0
         backgroundRadius: Tokens.radius.taskbarStatus
         hoverAlpha: 0.10
@@ -92,12 +109,13 @@ Grid {
     TaskbarActivity {
         id: activityPill
         vertical: taskbarStatus.vertical
+        openRoom: taskbarStatus.openRoom
         onOpenRequested: taskbarStatus.activityRequested(this)
     }
     // The pill stands 6 px from the next item.
     Item {
-        width: !taskbarStatus.vertical && activityPill.shown ? Tokens.spacing.xs : taskbarStatus.vertical ? 1 : 0
-        height: taskbarStatus.vertical && activityPill.shown ? Tokens.spacing.xs : 1
+        width: !taskbarStatus.vertical && activityPill.shown ? Tokens.size.taskbarSpaceXs : taskbarStatus.vertical ? 1 : 0
+        height: taskbarStatus.vertical && activityPill.shown ? Tokens.size.taskbarSpaceXs : 1
     }
 
     // The background applications (ADR-0355, ADR-0918): one chevron opens
@@ -115,8 +133,8 @@ Grid {
             visible: Tray.attention > 0
             anchors.top: parent.top
             anchors.right: parent.right
-            anchors.margins: Tokens.spacing.xs
-            width: Tokens.spacing.s
+            anchors.margins: Tokens.size.taskbarSpaceXs
+            width: Tokens.size.taskbarSpaceS
             height: width
             radius: width / 2
             color: Tokens.color.accent
@@ -139,7 +157,7 @@ Grid {
         model: Tray
         delegate: TrayButton {
             visible: pinned || wantsAttention
-            height: taskbarStatus.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.spacing.s * 2) : Tokens.size.taskbarStatusHeight
+            height: taskbarStatus.vertical ? Math.max(Tokens.size.taskbarStatusHeight, contentHeight + Tokens.size.taskbarSpaceS * 2) : Tokens.size.taskbarStatusHeight
             width: taskbarStatus.vertical ? Tokens.size.taskbarColumnWidth : implicitWidth
             minimumWidth: Tokens.size.taskbarStatusMinWidth
             itemPadding: Tokens.size.taskbarStatusPadding
@@ -166,7 +184,8 @@ Grid {
         room: taskbarStatus.widgetRoom
         // The pill keeps clear of the applications: the widgets are short
         // before it stands next to them.
-        comfort: activityPill.shown ? Tokens.size.taskbarCell * 4 : 0
+        // Enough for the pill to open beside the applications.
+        comfort: !activityPill.shown ? 0 : taskbarStatus.vertical ? Tokens.size.taskbarCell * 4 : activityPill.mediaGrowth + Tokens.size.taskbarSpaceS
         watched: taskbarStatus.watched
         onWidgetRequested: (source, widgetId) => taskbarStatus.widgetRequested(source, widgetId)
         onOverflowRequested: (source, widgetIds) => taskbarStatus.widgetOverflowRequested(source, widgetIds)
@@ -185,9 +204,8 @@ Grid {
     // it. Volume and brightness stay in the Control Center.
     StatusItem {
         id: capsule
-        restAlpha: 0.08
-        backgroundRadius: Math.min(width, height) / 2
-        itemPadding: Tokens.spacing.s
+        backgroundRadius: Tokens.radius.taskbarStatus
+        itemPadding: Tokens.size.taskbarSpaceS
         accessibleName: i18nc("@action:button", "Control Center")
         accessibleDescription: [NetworkStatus.description,
                                 AudioControl.available ? (AudioControl.muted ? i18nc("@info:status", "Muted") : i18nc("@info:status volume", "Volume %1%", AudioControl.volume)) : "",
@@ -199,7 +217,7 @@ Grid {
             Grid {
                 columns: taskbarStatus.vertical ? 1 : -1
                 rows: taskbarStatus.vertical ? -1 : 1
-                spacing: Tokens.spacing.s
+                spacing: Tokens.size.taskbarSpaceS
                 horizontalItemAlignment: Grid.AlignHCenter
                 verticalItemAlignment: Grid.AlignVCenter
                 Kirigami.Icon {
@@ -236,18 +254,18 @@ Grid {
                     Keys.onEnterPressed: taskbarStatus.bluetoothRequested(bluetoothItem)
                     HoverHandler {
                         id: bluetoothHover
-                        margin: Tokens.spacing.xs
+                        margin: Tokens.size.taskbarSpaceXs
                     }
                     TapHandler {
                         // An exclusive grab: the capsule under it does not
                         // get the same click.
                         gesturePolicy: TapHandler.ReleaseWithinBounds
-                        margin: Tokens.spacing.xs
+                        margin: Tokens.size.taskbarSpaceXs
                         onTapped: taskbarStatus.bluetoothRequested(bluetoothItem)
                     }
                     Rectangle {
                         anchors.centerIn: parent
-                        width: parent.width + Tokens.spacing.xs * 2
+                        width: parent.width + Tokens.size.taskbarSpaceXs * 2
                         height: width
                         radius: width / 2
                         color: bluetoothHover.hovered ? Qt.alpha(capsule.contentColor, 0.14) : "transparent"
@@ -286,11 +304,12 @@ Grid {
                 Grid {
                     visible: BatteryStatus.present
                     columns: taskbarStatus.vertical ? 1 : 2
-                    spacing: Tokens.spacing.xs
+                    spacing: Tokens.size.taskbarSpaceXs
                     horizontalItemAlignment: Grid.AlignHCenter
                     verticalItemAlignment: Grid.AlignVCenter
                     BatteryGlyph {
                         percent: BatteryStatus.percent
+                        bodyHeight: Tokens.taskbarScale * Tokens.size.topBarIcon * 0.6
                         charging: BatteryStatus.charging
                         pluggedIn: BatteryStatus.pluggedIn
                         color: capsule.contentColor
@@ -431,7 +450,7 @@ Grid {
         // Upright: the weekday, the day and month, and the time with its
         // seconds or its half of the day on a line of their own.
         readonly property string columnText: {
-            const lines = Settings.topBarShowDate ? [now.toLocaleDateString(Qt.locale(), "ddd"), now.toLocaleDateString(Qt.locale(), "d MMM")] : [];
+            const lines = taskbarStatus.showDate ? [now.toLocaleDateString(Qt.locale(), "ddd"), now.toLocaleDateString(Qt.locale(), "d MMM")] : [];
             const parts = timeText.split(/\s+/);
             const time = parts[0].split(":");
             lines.push(time.slice(0, 2).join(":"));
@@ -462,16 +481,15 @@ Grid {
 
     // The two pills stand a little apart.
     Item {
-        width: taskbarStatus.vertical ? 1 : Tokens.spacing.xxs
-        height: taskbarStatus.vertical ? Tokens.spacing.xxs : 1
+        width: taskbarStatus.vertical ? 1 : Tokens.size.taskbarSpaceXxs
+        height: taskbarStatus.vertical ? Tokens.size.taskbarSpaceXxs : 1
     }
 
     // A pill as high as the status capsule and with its glass.
     StatusItem {
         id: clockButton
-        restAlpha: 0.08
-        backgroundRadius: taskbarStatus.vertical ? Tokens.radius.taskbarStatus + Tokens.spacing.xs : height / 2
-        itemPadding: taskbarStatus.vertical ? Tokens.spacing.xxs : Tokens.spacing.m
+        backgroundRadius: Tokens.radius.taskbarStatus
+        itemPadding: taskbarStatus.vertical ? Tokens.size.taskbarSpaceXxs : Tokens.size.taskbarSpaceM
         accessibleName: i18nc("@info:whatsthis the clock of the taskbar: %1 the date, %2 the time", "%1, %2", clock.spokenDate, clock.timeText)
         accessibleDescription: i18nc("@info:whatsthis", "Opens the notification history")
         leading: Component {
@@ -481,7 +499,7 @@ Grid {
                 horizontalAlignment: Text.AlignHCenter
                 // Two spaces between the date and the time.
                 text: taskbarStatus.vertical ? clock.columnText
-                    : Settings.topBarShowDate ? clock.dateText + "  " + clock.timeText : clock.timeText
+                    : taskbarStatus.showDate ? clock.dateText + "  " + clock.timeText : clock.timeText
                 textFormat: Text.PlainText
                 color: clockButton.contentColor
                 font.family: Tokens.font.family
@@ -491,7 +509,7 @@ Grid {
                 Text {
                     id: widestClock
                     visible: false
-                    text: Settings.topBarShowDate ? clock.dateText + "  " + clock.widestTime : clock.widestTime
+                    text: taskbarStatus.showDate ? clock.dateText + "  " + clock.widestTime : clock.widestTime
                     textFormat: Text.PlainText
                     font: pillText.font
                 }

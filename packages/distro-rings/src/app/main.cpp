@@ -103,6 +103,15 @@ QString whenText(const QDateTime &time)
     return QLocale().toString(time, QLocale::ShortFormat);
 }
 
+QString agoText(const QDateTime &time)
+{
+    const int hours = static_cast<int>(qMax<qint64>(0, time.secsTo(QDateTime::currentDateTime())) / 3600);
+    if (hours < 1) {
+        return i18nc("@info notification how long ago the system went back", "This happened less than an hour ago.");
+    }
+    return i18ncp("@info notification how long ago the system went back", "This happened %1 hour ago.", "This happened %1 hours ago.", hours);
+}
+
 // A notification through the session's server. TIMEOUT 0: it stays until
 // it is closed. Returns its id, or 0.
 uint postNotification(const QString &title, const QString &body, const QStringList &actions, uint replaces, int timeout, bool critical)
@@ -194,13 +203,17 @@ int commandNotice(QCoreApplication &app)
                                       i18nc("@info notification %1 is a date and time",
                                             "A request to go back to %1 was not carried out, so nothing was changed. Open Rings if you still want to go back.", ringTime),
                                       {u"default"_s, i18nc("@action:button", "Open Rings"), u"open"_s, i18nc("@action:button", "Open Rings")}, 0, 0, true);
-            } else if (!core.resultRing().isEmpty()) {
+            } else if (!core.resultRing().isEmpty() && RingsCore::goingBackIsNews(core.resultTime(), QDateTime::currentDateTime(), core.rings())) {
                 const QVariantMap wayBack = core.ring(core.resultWayBack());
+                // News, not a question: it leaves the screen by itself and
+                // stays in the history. Undo is never the first button.
                 id = postNotification(i18nc("@title notification %1 is a date and time", "The system went back to %1", ringTime),
-                                      i18nc("@info notification %1 is a date and time",
-                                            "How it was before is kept as the ring of %1. Changed your mind? You can undo this.",
-                                            wayBack.isEmpty() ? QString() : whenText(wayBack.value(u"time"_s).toDateTime())),
-                                      {u"default"_s, i18nc("@action:button", "Open Rings"), u"undo"_s, i18nc("@action:button", "Undo…")}, 0, 0, true);
+                                      agoText(core.resultTime()) + u' '
+                                          + i18nc("@info notification %1 is a date and time",
+                                                  "How it was before is kept as the ring of %1. Changed your mind? You can undo this.",
+                                                  wayBack.isEmpty() ? QString() : whenText(wayBack.value(u"time"_s).toDateTime())),
+                                      {u"default"_s, i18nc("@action:button", "Open Rings"), u"open"_s, i18nc("@action:button", "Open Rings"),
+                                       u"undo"_s, i18nc("@action:button", "Undo…")}, 0, -1, false);
             }
             if (id != 0) {
                 watch(id);

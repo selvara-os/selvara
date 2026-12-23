@@ -49,7 +49,7 @@ msgstr "Programmi Windows e installatori tuoi"
 msgid "Double-click a Windows program and SelvaraOS asks whether to open it. Installing an app from a file now keeps its warning when only the name and version match, keeps a separate backup of the version you had, and tells you if the app could not be opened."
 msgstr "Fai doppio clic su un programma Windows e SelvaraOS chiede se aprirlo. Installare un'app da un file ora mantiene l'avviso quando coincidono solo nome e versione, conserva una copia a parte della versione che avevi e ti dice se l'app non si è potuta aprire."
 
-msgid "Not in this beta"
+msgid "Still to come"
 msgstr "Cosa non c'è in questa beta"
 
 msgid "Selvara Music, the new Welcome, the new installer and the second version of window tiling are not in this beta: they come later. The installer and Welcome you get now work, but they are the earlier versions. Touch screens work, but there is no on-screen keyboard yet."
@@ -76,3 +76,170 @@ msgstr "Installa un'app da un file che hai scaricato e aggiornala"
 msgid "Put your computer to sleep and wake it"
 msgstr "Metti il computer in stop e riattivalo"
 
+msgid "Settings, tidied up"
+msgstr "Impostazioni, in ordine"
+
+msgid "A taskbar that fits at every size"
+msgstr "Una barra che sta bene a ogni grandezza"
+
+msgid "Everything about the lock screen is on one page, with a live preview: picture, clock, when it locks and which apps show notifications there. Date & Time is a page of its own instead of a separate window, and the sidebar has fewer, clearer sections."
+msgstr "Tutto quello che riguarda la schermata di blocco è in una sola pagina, con un'anteprima dal vivo: immagine, orologio, quando si blocca e quali app mostrano lì le notifiche. Data e ora è una pagina vera invece di una finestra separata, e la barra laterale ha meno sezioni, più chiare."
+
+msgid "Text, icons and spaces on the right side of the taskbar now grow and shrink together with it, and the widgets stay where they are when you point at the activity pill."
+msgstr "Testi, icone e spazi sul lato destro della barra delle applicazioni ora crescono e si riducono insieme a lei, e i widget restano al loro posto quando passi sulla pillola delle attività."
+
+msgid "Taskbar and activity pill"
+msgstr "Barra delle applicazioni e pillola delle attività"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "With automatic hiding on, changing the taskbar's size no longer keeps it from coming back"
+msgstr "Con la scomparsa automatica attiva, cambiare la grandezza della barra non le impedisce più di tornare"
+
+msgid "The panel of the activity pill now closes together with the taskbar instead of staying on the screen"
+msgstr "Il pannello della pillola delle attività ora si chiude insieme alla barra invece di restare sullo schermo"
+
+msgid "The processor and memory widget keeps its figures while the activity pill shows"
+msgstr "Il widget di processore e memoria continua a mostrare i suoi valori quando c'è la pillola delle attività"
+
+msgid "The App menu, the launcher and Search no longer open over one another: opening one closes the others"
+msgstr "Il menu App, il launcher e la ricerca non si aprono più uno sopra l'altro: aprirne uno chiude gli altri"
+
+msgid "The Control Center no longer shakes while the lengths of the timer open and close"
+msgstr "Il Centro di Controllo non trema più quando si aprono e si chiudono le durate del timer"
+
+msgid "The widgets no longer jump when the activity pill changes"
+msgstr "I widget non saltano più quando cambia la pillola delle attività"
+
+msgid "The clock of the lock screen shows its real style, and you can go back to the original one"
+msgstr "L'orologio della schermata di blocco mostra il suo vero stile, e puoi tornare a quello originale"
+
+msgid "The hours of Do Not Disturb no longer show a date"
+msgstr "Gli orari di Non disturbare non mostrano più una data"
+
+msgid "On slow computers, an empty bubble no longer appears at the left of the screen when the pointer leaves an app in the taskbar"
+msgstr "Sui computer lenti non compare più una bolla vuota a sinistra dello schermo quando il puntatore lascia un'app della barra"
+
+msgid "The icons of the power modes in the Control Center are drawn in a way that works on every graphics card"
+msgstr "Le icone delle modalità energetiche nel Centro di controllo sono disegnate in un modo che funziona con ogni scheda grafica"
+
+msgid "Right-click any app in the App menu, in Search or in the launcher to pin it to the taskbar, for example one you removed by mistake"
+msgstr "Fai clic destro su un'app nel menu delle app, nella ricerca o nel launcher per fissarla alla barra, per esempio una che hai tolto per sbaglio"
+
+msgid "Performance mode no longer says that a cold computer is too hot"
+msgstr "La modalità Prestazioni non dice più che un computer freddo è troppo caldo"
+
+msgid "SelvaraOS Canopy Beta 2"
+msgstr "SelvaraOS Canopy Beta 2"
+
+msgid "Canopy Beta 2 gives SelvaraOS a face of its own: new icons, new colours, a new typeface and a Settings app that is easier to find your way in. It is still a beta: keep a copy of your important files."
+msgstr "Canopy Beta 2 dà a SelvaraOS un volto tutto suo: icone nuove, colori nuovi, un carattere nuovo e Impostazioni in cui è più facile orientarsi. È ancora una beta: conserva una copia dei tuoi file importanti."
+
+msgid "A warmer look"
+msgstr "Un aspetto più caldo"
+
+msgid "New colours taken from bark, paper and leaves, a typeface that is easier to read, and far fewer boxes and frames. Light and dark were redrawn together, from the start-up screen to the apps. If you had the standard green, you get the new fir green; any other accent colour stays yours."
+msgstr "Colori nuovi presi da corteccia, carta e foglie, un carattere più facile da leggere e molti meno riquadri e cornici. Chiaro e scuro sono stati ridisegnati insieme, dalla schermata di avvio alle app. Se avevi il verde standard ora hai il nuovo verde abete; qualsiasi altro colore di accento resta il tuo."
+
+msgid "New icons"
+msgstr "Icone nuove"
+
+msgid "Every SelvaraOS app has a new icon: simple, solid objects that belong together and stay clear when they are small. Folders match them."
+msgstr "Ogni app di SelvaraOS ha un'icona nuova: oggetti semplici e pieni, che stanno bene insieme e restano chiari anche piccoli. Le cartelle si abbinano."
+
+msgid "Settings you can find your way in"
+msgstr "Impostazioni in cui ci si orienta"
+
+msgid "Settings opens on a page about your computer, with the things people look for most in plain words. Everything else is in eleven sections you see at a glance, with tabs instead of a long list."
+msgstr "Impostazioni si apre su una pagina dedicata al tuo computer, con le cose che si cercano più spesso in parole semplici. Tutto il resto è in undici sezioni che vedi a colpo d'occhio, con le schede al posto di una lunga lista."
+
+msgid "A calmer taskbar and Control Center"
+msgstr "Barra e Centro di controllo più calmi"
+
+msgid "Icons, widgets and the clock stand on the taskbar without a bubble around each of them. In the Control Center a tile is the switch itself, and sliders are thin and clear."
+msgstr "Icone, widget e orologio stanno sulla barra senza una bolla attorno a ciascuno. Nel Centro di controllo un riquadro è già l'interruttore, e i cursori sono sottili e chiari."
+
+msgid "A keyboard on the screen"
+msgstr "Una tastiera sullo schermo"
+
+msgid "For touch screens, or when a key is broken: turn it on in the Control Center or in Settings > Accessibility."
+msgstr "Per gli schermi touch, o quando un tasto è rotto: si attiva dal Centro di controllo o da Impostazioni > Accessibilità."
+
+msgid "Selvara Music, the new Welcome, the new installer and the second version of window tiling come later. A few pages of Settings, such as Sound and Keyboard, still have their earlier form."
+msgstr "Selvara Music, il nuovo Benvenuto, il nuovo installer e la seconda versione dell'affiancamento delle finestre arrivano più avanti. Alcune pagine delle Impostazioni, come Suono e Tastiera, hanno ancora la forma di prima."
+
+msgid "Mouse and Night Light are pages of their own, in the style of the rest"
+msgstr "Mouse e Luce notturna sono pagine a sé, nello stile delle altre"
+
+msgid "Searching lists each page with its section, and the arrow keys move through the list"
+msgstr "La ricerca elenca ogni pagina con la sua sezione, e le frecce scorrono l'elenco"
+
+msgid "Taskbar"
+msgstr "Barra delle applicazioni"
+
+msgid "On small screens with many apps, the icons no longer slide under the clock"
+msgstr "Sugli schermi piccoli con molte app, le icone non finiscono più sotto l'orologio"
+
+msgid "Rings"
+msgstr "Rings"
+
+msgid "The notice that the system went back to a Ring says when it happened, shows once, and no longer comes back days later"
+msgstr "L'avviso che il sistema è tornato a un Ring dice quando è successo, compare una volta e non torna più giorni dopo"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "The note about the processor's extra speed is calmer and says what it means"
+msgstr "La nota sulla velocità extra del processore è più calma e dice cosa significa"
+
+msgid "A livelier login"
+msgstr "Un accesso più vivo"
+
+msgid "The login and lock screens come in more gently, show that your password is being checked, and give way to the desktop. People without a picture get a letter on a plain colour."
+msgstr "Le schermate di accesso e di blocco entrano con più calma, mostrano che la password viene controllata e lasciano il posto alla scrivania. Chi non ha una foto riceve una lettera su un colore pieno."
+
+msgid "Softer sounds"
+msgstr "Suoni più morbidi"
+
+msgid "A new start-up sound, and short ones for USB devices, the charger, screenshots and the Trash. Turn them off in Settings > Desktop > Notifications."
+msgstr "Un nuovo suono di accensione, e suoni brevi per dispositivi USB, caricatore, schermate e Cestino. Si disattivano in Impostazioni > Scrivania > Notifiche."
+
+msgid "A worn battery warns you at 30%, with a sound, because it can run out suddenly"
+msgstr "Una batteria usurata ti avvisa al 30%, con un suono, perché può scaricarsi all'improvviso"
+
+msgid "Files that Firefox, LibreWolf and Chrome save in Downloads show in the Activity Pill while they arrive"
+msgstr "I file che Firefox, LibreWolf e Chrome salvano in Scaricati compaiono nella pillola delle attività mentre arrivano"
+
+msgid "Text in panels stays readable over a white window, however clear you set the glass"
+msgstr "Il testo nei pannelli resta leggibile sopra una finestra bianca, per quanto trasparente sia il vetro"
+
+msgid "More to do in Files"
+msgstr "Più cose da fare in File"
+
+msgid "Right-click pictures to convert them, make a smaller copy or set the wallpaper, PDFs to combine them, videos to save the sound. The menu is shorter, with the rest in groups, and Quick Look has arrows to move through a folder."
+msgstr "Clic destro sulle immagini per convertirle, farne una copia più piccola o usarle come sfondo, sui PDF per unirli, sui video per salvarne l'audio. Il menu è più corto, con il resto in gruppi, e Quick Look ha le frecce per scorrere una cartella."
+
+msgid "A clearer Activity Monitor"
+msgstr "Un Monitoraggio Attività più chiaro"
+
+msgid "Redrawn from the start: what uses your memory and processor comes first, and a new Performance page shows how the computer is doing."
+msgstr "Ridisegnato da zero: prima viene ciò che usa memoria e processore, e una nuova pagina Prestazioni mostra come sta il computer."
+
+msgid "Typing"
+msgstr "Scrittura"
+
+msgid "Ctrl+A and then Backspace with Ctrl still held deletes the text, as it should"
+msgstr "Ctrl+A e poi Cancella con Ctrl ancora premuto cancella il testo, come deve"
+
+msgid "Easier to move in"
+msgstr "Trasferirsi è più facile"
+
+msgid "Coming from another Linux? The first setup finds its disk by itself and brings your files, browser, Wi-Fi networks and apps. Nothing on the other system changes."
+msgstr "Arrivi da un altro Linux? La prima configurazione trova da sola il suo disco e porta file, browser, reti Wi-Fi e app. Sull'altro sistema non cambia nulla."
+
+msgid "Emoji and clipboard"
+msgstr "Emoji e appunti"
+
+msgid "Super and the full stop open a new emoji panel, with search in your language. The clipboard shows text, pictures and files apart."
+msgstr "Super e il punto aprono un nuovo pannello emoji, con la ricerca in italiano. Gli appunti mostrano testo, immagini e file separati."

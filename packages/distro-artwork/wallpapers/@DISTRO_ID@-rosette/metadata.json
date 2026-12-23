@@ -7,6 +7,7 @@
         ],
         "Category": "selvara",
         "Id": "@DISTRO_ID@-rosette",
-        "Name": "Rosette"
+        "Name": "Rosette",
+        "Name[it]": "Rosetta"
     }
 }

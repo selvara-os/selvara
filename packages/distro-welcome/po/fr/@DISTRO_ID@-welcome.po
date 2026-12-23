@@ -465,3 +465,55 @@ msgstr "À gauche"
 msgctxt "@option:radio the taskbar's position"
 msgid "Right"
 msgstr "À droite"
+
+msgctxt "@title"
+msgid "Bring your things with you"
+msgstr "Apportez vos affaires"
+
+msgctxt "@info"
+msgid "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here."
+msgstr "Vous venez d'un autre Linux ? S'il est encore sur cet ordinateur, ou sur un disque que vous branchez, tout peut venir ici."
+
+msgctxt "@info, %1 is the name of a disk, %2 its size"
+msgid "Another Linux disk is on this computer: %1, %2. Your things can come from there."
+msgstr "Un autre disque Linux se trouve sur cet ordinateur : %1, %2. Vos affaires peuvent en venir."
+
+msgctxt "@info, %1 is the size of a disk"
+msgid "Another Linux disk of %1 is on this computer. Your things can come from there."
+msgstr "Un autre disque Linux de %1 se trouve sur cet ordinateur. Vos affaires peuvent en venir."
+
+msgctxt "@info"
+msgid "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first."
+msgstr "L'autre système est seulement lu : rien n'y est déplacé, modifié ou supprimé. Vous choisissez ce qui vient et voyez d'abord un résumé."
+
+msgctxt "@label"
+msgid "Files"
+msgstr "Fichiers"
+
+msgctxt "@info"
+msgid "Documents, pictures, music, videos, downloads and any other folder"
+msgstr "Documents, images, musique, vidéos, téléchargements et tout autre dossier"
+
+msgctxt "@label"
+msgid "Browser"
+msgstr "Navigateur"
+
+msgctxt "@info"
+msgid "Bookmarks, and saved passwords and extensions where possible"
+msgstr "Marque-pages et, si possible, mots de passe et extensions"
+
+msgctxt "@label"
+msgid "Wi-Fi and apps"
+msgstr "Wi-Fi et applis"
+
+msgctxt "@info"
+msgid "Your networks with their passwords, and the apps you had"
+msgstr "Vos réseaux avec leurs mots de passe et les applis que vous aviez"
+
+msgctxt "@action:button"
+msgid "Bring My Things"
+msgstr "Apporter mes affaires"
+
+msgctxt "@action:button"
+msgid "Look for Another System"
+msgstr "Chercher un autre système"

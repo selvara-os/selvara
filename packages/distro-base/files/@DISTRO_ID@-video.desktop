@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;
+Actions=audio;
+
+[Desktop Action audio]
+Name=Save the Sound as MP3
+Name[it]=Salva l'audio come MP3
+Name[fr]=Enregistrer le son en MP3
+Name[de]=Ton als MP3 speichern
+Name[es]=Guardar el sonido como MP3
+Name[nl]=Geluid opslaan als mp3
+Icon=audio-x-generic
+Exec=/usr/libexec/@DISTRO_ID@/files-actions audio %F

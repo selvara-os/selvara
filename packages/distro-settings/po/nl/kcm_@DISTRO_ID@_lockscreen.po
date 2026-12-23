@@ -1,0 +1,114 @@
+# Dutch translation of kcm_@DISTRO_ID@_lockscreen.
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kcm_@DISTRO_ID@_lockscreen\n"
+"PO-Revision-Date: 2026-12-22 20:45+0100\n"
+"Last-Translator: @DISTRO_MAINTAINER@\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@label"
+msgid "Your photos"
+msgstr "Je foto's"
+
+msgctxt "@title:group wallpaper folder"
+msgid "@DISTRO_NAME@"
+msgstr "@DISTRO_NAME@"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Landscapes"
+msgstr "Landschappen"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Forests"
+msgstr "Bossen"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Folds"
+msgstr "Vouwen"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Ribbons"
+msgstr "Linten"
+
+msgctxt "@title:group wallpaper folder"
+msgid "Your photos"
+msgstr "Je foto's"
+
+msgctxt "@item wallpaper name"
+msgid "Arcs"
+msgstr "Bogen"
+
+msgctxt "@item wallpaper name"
+msgid "Fern"
+msgstr "Varen"
+
+msgctxt "@item wallpaper name"
+msgid "Hills"
+msgstr "Heuvels"
+
+msgctxt "@item wallpaper name"
+msgid "Leaves"
+msgstr "Bladeren"
+
+msgctxt "@item wallpaper name"
+msgid "Pebbles"
+msgstr "Kiezels"
+
+msgctxt "@item wallpaper name"
+msgid "Rings"
+msgstr "Ringen"
+
+msgctxt "@item wallpaper name"
+msgid "Rosette"
+msgstr "Roset"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Graphite"
+msgstr "Vouw grafiet"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Blue"
+msgstr "Vouw blauw"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Green"
+msgstr "Vouw groen"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Orange"
+msgstr "Vouw oranje"
+
+msgctxt "@item wallpaper name"
+msgid "Fold Purple"
+msgstr "Vouw paars"
+
+msgctxt "@label"
+msgid "Picture"
+msgstr "Afbeelding"
+
+msgctxt "@label accessible name"
+msgid "Login and lock screen picture"
+msgstr "Afbeelding voor inloggen en vergrendelscherm"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "Rings"
+msgstr "Rings"
+
+msgctxt "@item:inlistbox login screen picture"
+msgid "My desktop wallpaper"
+msgstr "Mijn bureaubladachtergrond"
+
+msgctxt "@option:radio desktop icon size"
+msgid "Large"
+msgstr "Groot"
+
+msgctxt "@option:radio align the desktop icons"
+msgid "Left"
+msgstr "Links"

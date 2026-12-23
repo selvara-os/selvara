@@ -7,7 +7,7 @@ import QtQuick
 import org.@DISTRO_ID@.design
 
 // The date and the time of the login and lock screens (docs/beta1-spec.md
-// 10.5, Nightly 2.2). The choices come from Settings > Personalisation and
+// 10.5, Nightly 2.2). The choices come from Settings > Lock Screen and
 // are the same strings on both screens (theme.conf.user for the login
 // screen, kscreenlockerrc for the lock screen):
 //   style     tall (large light digits, the default), thin (large and
@@ -62,7 +62,7 @@ Item {
 
     readonly property int digitSize: tall ? Math.round(Math.max(112, Math.min(260, room * 0.18))) : style === "bold" ? 104 : style === "mono" ? ImageTokens.font.clock : 128
     readonly property int digitWeight: tall ? Font.Light : style === "thin" ? Font.Thin : style === "bold" ? Font.Black : style === "outline" ? Font.Bold : ImageTokens.font.light
-    readonly property string digitFamily: style === "mono" ? ImageTokens.font.clockFamily : ImageTokens.font.displayFamily
+    readonly property string digitFamily: style === "mono" ? ImageTokens.font.mono : ImageTokens.font.displayFamily
 
     implicitHeight: body.implicitHeight
     implicitWidth: body.implicitWidth
@@ -88,7 +88,10 @@ Item {
         minutes = pad(now.getMinutes());
         secs = pad(now.getSeconds());
         dateText = now.toLocaleDateString(locale, "dddd d MMMM");
+        Qt.callLater(() => clock.started = true);
     }
+    // The time is there: from now on a new minute comes in softly.
+    property bool started: false
 
     Timer {
         interval: 1000
@@ -154,6 +157,7 @@ Item {
 
     // One piece of the time in the chosen style.
     component Digits: Text {
+        id: digits
         color: clock.style === "outline" ? Qt.alpha(clock.tint, 0.10) : clock.tint
         style: clock.style === "outline" ? Text.Outline : Text.Normal
         styleColor: clock.tint
@@ -161,6 +165,14 @@ Item {
         font.pixelSize: clock.digitSize
         font.weight: clock.digitWeight
         font.features: ({ "tnum": 1 })
+        Behavior on text {
+            enabled: clock.started && !clock.showSeconds && Tokens.motion.enabled
+            SequentialAnimation {
+                NumberAnimation { target: digits; property: "opacity"; to: 0.15; duration: 220; easing.type: Easing.InQuad }
+                PropertyAction { }
+                NumberAnimation { target: digits; property: "opacity"; to: 1; duration: 420; easing.type: Easing.OutQuad }
+            }
+        }
     }
 
     Column {
@@ -197,7 +209,9 @@ Item {
             visible: clock.stacked
             spacing: -clock.digitSize * 0.16
             x: clock.flushLeft ? 0 : (body.width - width) / 2
+            // A one-figure hour stays over the middle of the minutes.
             Digits {
+                anchors.horizontalCenter: clock.flushLeft ? undefined : parent.horizontalCenter
                 text: clock.hours
             }
             Digits {

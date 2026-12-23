@@ -47,7 +47,6 @@ qt_add_qml_module(@DISTRO_ID@-monitor
     VERSION 1.0
     QML_FILES
         src/qml/Main.qml
-        src/qml/NavItem.qml
         src/qml/DataTable.qml
         src/qml/PerformancePage.qml
         src/qml/Graph.qml

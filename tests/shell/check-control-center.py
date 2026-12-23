@@ -9,8 +9,8 @@ Usage: check-control-center.py [SHELL_SRC]
   uses has an Italian translation in po/it.
 - The Network tile without a Wi-Fi adapter does not offer "Show Wi-Fi
   networks"; it describes the network panel it opens.
-- The slider keeps its symbol above the knob, and the knob resting over the
-  symbol takes the press (distro-design, PanelSlider).
+- The slider's symbol stands before its line, out of the knob's reach
+  (distro-design, PanelSlider).
 - The controls are arranged inside the panel: "Edit Controls" does not open
   Settings, there is a way back to the defaults, nothing animates for ever,
   the shell and Settings share one layout model, and the editor's strings
@@ -53,8 +53,9 @@ expect(
 
 # 3. The symbol is drawn over the knob in both sliders.
 panel_slider = (qml.parents[2] / "distro-design" / "src" / "PanelSlider.qml").read_text(encoding="utf-8")
-expect(re.search(r"Kirigami\.Icon \{\s*z: 2", panel_slider) is not None, "PanelSlider.qml: symbol is not raised above the knob")
-expect("control.fillWidth >= control.thickness * 2" in panel_slider, "PanelSlider.qml: the symbol takes the press under the knob")
+# The symbol stands before the line (ADR-0981): the knob never reaches it.
+expect("leftPadding: iconName.length > 0 ? thickness" in panel_slider, "PanelSlider.qml: the line does not leave the symbol its room")
+expect("x: control.leftPadding + control.visualPosition" in panel_slider, "PanelSlider.qml: the knob does not start after the symbol")
 
 # 4. Arranging inside the panel.
 expect("kcm_@DISTRO_ID@_personalisation" not in control_center, "Edit Controls still opens Settings")

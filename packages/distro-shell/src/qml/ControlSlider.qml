@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.kirigami as Kirigami
 import org.@DISTRO_ID@.design
 
 // A labelled slider of the control center (0 to 100): the name above a
@@ -35,7 +36,6 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.leftMargin: Tokens.spacing.xs + control.titleInset
-        Layout.rightMargin: Tokens.spacing.xs
         Layout.topMargin: Tokens.spacing.xs
 
         Text {
@@ -53,13 +53,35 @@ ColumnLayout {
             Layout.topMargin: -Tokens.spacing.xxs
             Layout.bottomMargin: -Tokens.spacing.xxs
             text: control.detailsLabel
-            icon.name: "go-next-symbolic"
+            leftPadding: Tokens.spacing.xs
+            rightPadding: Tokens.spacing.xxs
+            implicitWidth: detailsRow.implicitWidth + leftPadding + rightPadding
+            background: Rectangle {
+                radius: Tokens.radius.row
+                color: parent.down ? Tokens.color.controlPressed : parent.hovered ? Tokens.color.controlHover : "transparent"
+                border.width: parent.visualFocus ? 2 : 0
+                border.color: Tokens.color.focusRing
+            }
             // The arrow after the name.
-            LayoutMirroring.enabled: true
-            LayoutMirroring.childrenInherit: true
-            display: QQC2.AbstractButton.TextBesideIcon
-            font.family: Tokens.font.family
-            font.pixelSize: Tokens.font.caption
+            contentItem: RowLayout {
+                id: detailsRow
+                spacing: Tokens.spacing.xxs
+                Text {
+                    text: control.detailsLabel
+                    textFormat: Text.PlainText
+                    color: Tokens.color.text
+                    font.family: Tokens.font.family
+                    font.pixelSize: Tokens.font.caption
+                    font.weight: Tokens.font.medium
+                }
+                Kirigami.Icon {
+                    Layout.preferredWidth: Tokens.size.iconSmall - Tokens.spacing.xs
+                    Layout.preferredHeight: Tokens.size.iconSmall - Tokens.spacing.xs
+                    source: "go-next-symbolic"
+                    isMask: true
+                    color: Tokens.color.textSecondary
+                }
+            }
             Accessible.name: control.detailsLabel
             onClicked: control.detailsRequested()
         }

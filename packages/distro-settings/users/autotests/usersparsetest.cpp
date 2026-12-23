@@ -28,10 +28,9 @@ private Q_SLOTS:
 
     void colors()
     {
-        const auto a = UsersPlan::colorsFor(u"anna"_s);
-        QCOMPARE(UsersPlan::colorsFor(u"anna"_s), a);
-        QVERIFY(a.first.isValid() && a.second.isValid());
-        QVERIFY(a.first.lightness() > a.second.lightness());
+        const auto a = UsersPlan::colorFor(u"anna"_s);
+        QCOMPARE(UsersPlan::colorFor(u"anna"_s), a);
+        QVERIFY(a.isValid());
     }
 
     void admins()

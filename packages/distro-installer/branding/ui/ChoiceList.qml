@@ -46,10 +46,15 @@ Rectangle {
         Accessible.name: card.accessibleName
         QQC2.ScrollBar.vertical: QQC2.ScrollBar { policy: QQC2.ScrollBar.AsNeeded }
 
-        highlight: Rectangle {
+        // The quiet selection of Settings' own lists, not a filled bar.
+        highlight: Item {
             width: list.width - 12
-            radius: Style.radiusS + 2
-            color: Style.accent
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: list.currentItem && list.currentItem.separatorAbove ? 13 : 0
+                radius: Style.radiusS + 2
+                color: Style.selection
+            }
         }
         delegate: QQC2.ItemDelegate {
             id: row
@@ -64,6 +69,7 @@ Rectangle {
             height: Math.max(36, rowText.implicitHeight + 16) + (separatorAbove ? 13 : 0)
             topInset: separatorAbove ? 13 : 0
             topPadding: separatorAbove ? 13 : 0
+            bottomPadding: 0
             background: Rectangle {
                 radius: Style.radiusS + 2
                 color: row.hovered && !row.ListView.isCurrentItem ? Style.surfaceHover : "transparent"
@@ -84,7 +90,8 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(implicitWidth, row.availableWidth - 6 - (noteText.visible ? noteText.implicitWidth + 8 : 0))
                     text: row.model[card.textRole] !== undefined ? row.model[card.textRole] : row.model.display
-                    color: row.ListView.isCurrentItem ? Style.textOnAccent : Style.text
+                    color: Style.text
+                    font.weight: row.ListView.isCurrentItem ? Font.DemiBold : Font.Normal
                     font.family: Style.font
                     font.pixelSize: Style.body
                     wrapMode: Text.WordWrap
@@ -96,7 +103,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: row.note.length > 0
                     text: row.note
-                    color: row.ListView.isCurrentItem ? Style.textOnAccent : Style.textSecondary
+                    color: Style.textSecondary
                     font.family: Style.font
                     font.pixelSize: Style.body - 1
                 }

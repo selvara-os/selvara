@@ -1,0 +1,147 @@
+Description: A short right-click menu, with groups
+ The menu of a file had more than twenty entries in one column and did not
+ fit a small screen. The everyday ones stay in sight (open, cut, copy,
+ paste, rename, trash, properties); the others go into Organize and More.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-23
+---
+--- a/src/dolphincontextmenu.cpp
++++ b/src/dolphincontextmenu.cpp
+@@ -260,6 +260,7 @@
+             addSeparator();
+         } else if (m_fileInfo.mostLocalUrl().isLocalFile()) {
+             QAction *add = addAction(QIcon::fromTheme(QStringLiteral("document-open-recent-symbolic")), i18nd("@DISTRO_ID@-files", "Add a Copy to Temporary"));
++            m_distroOrganize << add;
+             connect(add, &QAction::triggered, temporary, [temporary, urls] {
+                 temporary->addCopies(urls);
+             });
+@@ -319,7 +320,18 @@
+         m_copyToMenu.setUrls(m_selectedItems.urlList());
+         m_copyToMenu.setReadOnly(!selectedItemsProps.supportsWriting());
+         m_copyToMenu.setAutoErrorHandlingEnabled(true);
++        const QList<QAction *> before = actions();
+         m_copyToMenu.addActionsTo(this);
++        const QList<QAction *> after = actions();
++        // Copy To first, then Move To, without icons of their own.
++        QString icon = QStringLiteral("edit-copy");
++        for (QAction *action : after) {
++            if (!before.contains(action) && !action->isSeparator()) {
++                action->setIcon(QIcon::fromTheme(icon));
++                icon = QStringLiteral("edit-cut");
++                m_distroOrganize << action;
++            }
++        }
+     }
+ 
+     if (m_mainWindow->isSplitViewEnabledInCurrentTab()) {
+@@ -336,6 +348,88 @@
+     addSeparator();
+     QAction *propertiesAction = m_mainWindow->actionCollection()->action(QStringLiteral("properties"));
+     addAction(propertiesAction);
++
++    distroGroupItemActions();
++}
++
++void DolphinContextMenu::distroGroupItemActions()
++{
++    // The everyday actions stay in sight; the others go into Organize and
++    // More, so that the menu fits a small screen.
++    const KActionCollection *collection = m_mainWindow->actionCollection();
++    const auto named = [collection](const QStringList &names) {
++        QList<QAction *> found;
++        for (const QString &name : names) {
++            if (QAction *action = collection->action(name)) {
++                found << action;
++            }
++        }
++        return found;
++    };
++    const QList<QAction *> edit = named({KStandardAction::name(KStandardAction::Cut),
++                                         KStandardAction::name(KStandardAction::Copy),
++                                         KStandardAction::name(KStandardAction::Paste),
++                                         KStandardAction::name(KStandardAction::RenameFile)});
++    const QList<QAction *> organize = named({QStringLiteral("duplicate"), QStringLiteral("compress_to_zip"), QStringLiteral("add_to_places")});
++    const QList<QAction *> more = named({QStringLiteral("open_in_new_window"),
++                                         QStringLiteral("open_in_split_view"),
++                                         QStringLiteral("copy_to_inactive_split_view"),
++                                         QStringLiteral("move_to_inactive_split_view"),
++                                         QStringLiteral("copy_location"),
++                                         QStringLiteral("open_terminal_here")});
++    const QList<QAction *> last = named({KStandardAction::name(KStandardAction::MoveToTrash),
++                                         KStandardAction::name(KStandardAction::DeleteFile),
++                                         QStringLiteral("properties")});
++
++    QList<QAction *> openPart;
++    QList<QAction *> editPart;
++    QList<QAction *> organizePart;
++    QList<QAction *> otherPart;
++    QList<QAction *> morePart;
++    QList<QAction *> lastPart;
++    // What comes before Cut opens the file; what the plug-ins add comes after.
++    bool opening = true;
++    const QList<QAction *> all = actions();
++    for (QAction *action : all) {
++        // Taken out, never deleted: most belong to the window.
++        removeAction(action);
++        if (action->isSeparator()) {
++            action->deleteLater();
++        } else if (edit.contains(action) || action->icon().name() == QLatin1String("edit-paste")) {
++            opening = false;
++            editPart << action;
++        } else if (organize.contains(action) || m_distroOrganize.contains(action)
++                   || (!action->menu() && action->icon().name() == QLatin1String("folder-new"))) {
++            organizePart << action;
++        } else if (more.contains(action)) {
++            morePart << action;
++        } else if (last.contains(action) || action == m_removeAction) {
++            lastPart << action;
++        } else if (opening) {
++            openPart << action;
++        } else {
++            otherPart << action;
++        }
++    }
++
++    const auto addGroup = [this](const QString &icon, const QString &title, const QList<QAction *> &group) {
++        // One action alone needs no menu of its own.
++        if (group.size() == 1) {
++            addAction(group.first());
++        } else if (!group.isEmpty()) {
++            QMenu *menu = addMenu(QIcon::fromTheme(icon), title);
++            menu->addActions(group);
++        }
++    };
++    addActions(openPart);
++    addSeparator();
++    addActions(editPart);
++    addSeparator();
++    addGroup(QStringLiteral("folder-symbolic"), i18nd("@DISTRO_ID@-files", "Organize"), organizePart);
++    addActions(otherPart);
++    addGroup(QStringLiteral("view-more-symbolic"), i18nd("@DISTRO_ID@-files", "More"), morePart);
++    addSeparator();
++    addActions(lastPart);
+ }
+ 
+ void DolphinContextMenu::addViewportContextMenu()
+--- a/src/dolphincontextmenu.h
++++ b/src/dolphincontextmenu.h
+@@ -69,6 +69,9 @@
+     void addTrashContextMenu();
+     void addTrashItemContextMenu();
+     void addItemContextMenu();
++
++    /** Puts the less common actions of the item menu into submenus. */
++    void distroGroupItemActions();
+     void addViewportContextMenu();
+ 
+     void insertDefaultItemActions(const KFileItemListProperties &);
+@@ -131,6 +134,8 @@
+ 
+     DolphinRemoveAction *m_removeAction; // Action that represents either 'Move To Trash' or 'Delete'
+     KFileItemActions *m_fileItemActions;
++    // Actions that belong in the Organize submenu.
++    QList<QAction *> m_distroOrganize;
+ };
+ 
+ #endif

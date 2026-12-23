@@ -313,3 +313,15 @@ msgstr "Open netwerk met versleuteling"
 msgctxt "@info:status"
 msgid "No networks found."
 msgstr "Geen netwerken gevonden."
+
+msgctxt "@title settings page"
+msgid "Control Center"
+msgstr "Bedieningspaneel"
+
+msgctxt "@title settings page"
+msgid "Notification Details"
+msgstr "Meldingsdetails"
+
+msgctxt "@title:group settings section"
+msgid "Apps & search"
+msgstr "Apps en zoeken"

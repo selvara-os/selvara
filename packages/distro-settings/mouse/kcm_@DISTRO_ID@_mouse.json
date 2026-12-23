@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-hardware;",
+    "KPlugin": {
+        "Description": "Pointer speed, scrolling, buttons and double-click",
+        "Description[it]": "Velocità del puntatore, scorrimento, pulsanti e doppio clic",
+        "Icon": "input-mouse",
+        "Name": "Mouse",
+        "Name[it]": "Mouse"
+    },
+    "X-KDE-Keywords": "mouse,pointer,speed,sensitivity,acceleration,natural scrolling,scroll,wheel,left handed,buttons,middle click,double click",
+    "X-KDE-Keywords[it]": "mouse,puntatore,velocità,sensibilità,accelerazione,scorrimento naturale,scorrimento,rotellina,mancini,pulsanti,clic centrale,doppio clic",
+    "X-KDE-System-Settings-Parent-Category": "input-devices",
+    "X-KDE-Weight": 30
+}

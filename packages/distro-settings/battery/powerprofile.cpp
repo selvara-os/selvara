@@ -291,8 +291,11 @@ QString PowerProfile::noteFor(const QString &reason)
     if (reason == u"lap-detected"_s) {
         return i18nc("@info:status why Performance is held back", "Performance is limited because the computer seems to be on your lap.");
     }
+    // "high-operating-temperature" says nothing about heat: the daemon gives
+    // it whenever the processor's turbo is off, also on a cold computer whose
+    // firmware or maker turned it off.
     if (reason == u"high-operating-temperature"_s) {
-        return i18nc("@info:status why Performance is held back", "Performance is limited because the computer is too hot.");
+        return i18nc("@info:status why Performance is held back", "The processor's extra speed is off right now.");
     }
     return i18nc("@info:status why Performance is held back", "Performance is limited by the computer right now.");
 }

@@ -6,11 +6,11 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // A choice of one among a few (Light or Dark, Full / Reduced / Minimal,
-// Left or Right), as one rounded track with a segment per choice
-// (ADR-0304). The chosen segment is filled with the accent and its text
-// is the text on the accent, in the light and the dark theme alike, so it
-// never reads as the flatter one. Left and Right move the choice;
-// every segment is a radio button for screen readers.
+// Left or Right), as plain words side by side (ADR-0981, in place of the
+// filled track of ADR-0304). The chosen one is in the full text colour,
+// heavier, with a line in the accent under it that slides to a new choice;
+// the others are fainter. Left and Right move the choice; every segment is
+// a radio button for screen readers.
 //
 //     SegmentedControl {
 //         model: [i18n("Light"), i18n("Dark")]
@@ -30,7 +30,9 @@ FocusScope {
     // to the setting the choice writes).
     signal activated(int index)
 
-    implicitWidth: segments.implicitWidth + 4
+    // The last word ends where the control does, in line with what is above
+    // and under it; its hit area goes on a little further.
+    implicitWidth: segments.implicitWidth - wordInset
     implicitHeight: 30
     activeFocusOnTab: true
 
@@ -40,31 +42,35 @@ FocusScope {
     Keys.onLeftPressed: if (currentIndex > 0) activated(currentIndex - 1)
     Keys.onRightPressed: if (currentIndex < model.length - 1) activated(currentIndex + 1)
 
-    // The track.
+    // Only the keyboard's focus draws anything around the choice.
     Rectangle {
         anchors.fill: parent
-        radius: height / 2
-        color: Tokens.color.control
+        radius: Tokens.radius.control
+        color: "transparent"
         border.width: control.activeFocus ? 2 : 0
         border.color: Tokens.color.focusRing
     }
 
     property Item chosenSegment: null
+    readonly property int wordInset: Tokens.spacing.m
 
-    // One fill for the choice, which slides between the segments.
+    // The line under the choice, which slides between the segments.
     SlidingHighlight {
         target: control.chosenSegment && control.chosenSegment.chosen ? control.chosenSegment : null
         targetOffset: segments.x
-        transform: Translate {
-            y: segments.y
-        }
-        radius: height / 2
+        // As wide as the word, not as its hit area.
+        x: target ? target.x + targetOffset + control.wordInset : 0
+        width: target ? target.width - control.wordInset * 2 : 0
+        y: control.height - height - 3
+        height: 2
+        radius: 1
         color: Tokens.color.accent
     }
 
     Row {
         id: segments
-        anchors.centerIn: parent
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 0
 
         Repeater {
@@ -78,7 +84,8 @@ FocusScope {
                 onChosenChanged: if (chosen) control.chosenSegment = segment
                 Component.onCompleted: if (chosen) control.chosenSegment = segment
 
-                width: Math.max(64, label.implicitWidth + 24)
+                // Room for the heavier word too, so nothing moves on a choice.
+                width: Math.ceil(heavy.advanceWidth) + control.wordInset * 2
                 height: control.height - 4
                 text: modelData
                 hoverEnabled: true
@@ -93,13 +100,20 @@ FocusScope {
                 onClicked: control.activated(index)
 
                 background: Rectangle {
-                    radius: height / 2
+                    radius: Tokens.radius.row
                     color: !segment.chosen && segment.hovered ? Tokens.color.controlHover : "transparent"
                     Behavior on color {
                         ColorAnimation {
                             duration: Tokens.motion.fast
                         }
                     }
+                }
+                TextMetrics {
+                    id: heavy
+                    text: segment.text
+                    font.family: Tokens.font.family
+                    font.pixelSize: Tokens.font.body
+                    font.weight: Tokens.font.semibold
                 }
                 Give {
                     id: give
@@ -117,10 +131,10 @@ FocusScope {
                     textFormat: Text.PlainText
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    color: segment.chosen ? Tokens.color.textOnAccent : Tokens.color.text
+                    color: segment.chosen || segment.hovered ? Tokens.color.text : Tokens.color.textSecondary
                     font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.body
-                    font.weight: segment.chosen ? Tokens.font.medium : Tokens.font.regular
+                    font.weight: segment.chosen ? Tokens.font.semibold : Tokens.font.regular
                 }
             }
         }

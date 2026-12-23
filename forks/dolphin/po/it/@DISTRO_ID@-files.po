@@ -235,3 +235,9 @@ msgid "Things here go to the Trash after %1 day."
 msgid_plural "Things here go to the Trash after %1 days."
 msgstr[0] "Le cose qui vanno nel Cestino dopo %1 giorno."
 msgstr[1] "Le cose qui vanno nel Cestino dopo %1 giorni."
+
+msgid "Organize"
+msgstr "Organizza"
+
+msgid "More"
+msgstr "Altro"

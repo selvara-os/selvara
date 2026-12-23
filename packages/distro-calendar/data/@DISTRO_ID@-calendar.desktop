@@ -1,8 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Selvara Calendar
+Name=Calendar
+Name[it]=Calendario
 GenericName=Calendar
+GenericName[it]=Calendario
 Comment=Organize local events and reminders
+Comment[it]=Organizza eventi e promemoria sul computer
 Exec=@DISTRO_ID@-calendar %U
 Icon=@DISTRO_ID@-calendar
 Terminal=false

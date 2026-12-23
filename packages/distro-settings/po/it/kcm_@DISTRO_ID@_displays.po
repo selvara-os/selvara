@@ -62,8 +62,8 @@ msgid "Warmth"
 msgstr "Calore"
 
 msgctxt "@title:group"
-msgid "Older apps"
-msgstr "App meno recenti"
+msgid "Compatibility"
+msgstr "Compatibilità"
 
 msgctxt "@info"
 msgid "Apps written for an older kind of window run at the size the system gives them, or bring their own. The choice applies to apps started from now on."

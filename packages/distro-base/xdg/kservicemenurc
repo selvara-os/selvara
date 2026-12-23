@@ -1,0 +1,9 @@
+# Installed by @DISTRO_ID@-desktop. Entries of Files' right-click menu that do
+# nothing here: Activities do not exist in @DISTRO_NAME@ (ADR-0154), and
+# Plasma's wallpaper entry talks to a shell that does not run; ours is
+# in @DISTRO_ID@-pictures.desktop. Compress to Zip is in the menu already, so the
+# second Compress entry is off (Settings > Context Menu in Files brings it back).
+[Show]
+kactivitymanagerd_fileitem_linking_plugin=false
+wallpaperfileitemaction=false
+compressfileitemaction=false

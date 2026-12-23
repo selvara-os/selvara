@@ -23,7 +23,7 @@ QtObject {
     readonly property color textShadowOnLight: Qt.rgba(1, 1, 1, 0.4)
     // Text over a light picture (the transparent top bar picks it when it
     // reads better there).
-    readonly property color textOnLight: "#1C1C1E"
+    readonly property color textOnLight: "#201E19"
 
     // Controls over a picture: fills by state, outlines.
     readonly property color fill: Qt.rgba(1, 1, 1, 0.16)
@@ -40,7 +40,7 @@ QtObject {
     // wallpaper, the login backdrop before its picture, the installer.
     readonly property color black: "#000000"
     readonly property color backdrop: "#0E1112"
-    readonly property color surface: "#1C1C1E"
+    readonly property color surface: "#201E19"
 
     // The system accent (ADR-0175): the user's on the lock screen, the
     // default one on the login screen, which runs before any user setting.
@@ -50,7 +50,7 @@ QtObject {
     readonly property color textOnAccent: {
         const linear = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
         const luminance = c => 0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b);
-        const dark = Qt.color("#0B1F18");
+        const dark = Qt.color("#14261D");
         return (luminance(accent) + 0.05) / (luminance(dark) + 0.05) >= 4.5 ? dark : "#FFFFFF";
     }
     readonly property color success: "#30D158"
@@ -69,10 +69,12 @@ QtObject {
     // for the time and the date of the login and lock screens
     // (docs/beta1-spec.md 6.4, 10.5, ADR-0372).
     readonly property QtObject font: QtObject {
-        readonly property string family: "Geist"
-        readonly property string textFamily: "Geist"
-        readonly property string displayFamily: "Geist"
-        readonly property string clockFamily: "Geist Mono"
+        readonly property string family: "Source Sans 3"
+        readonly property string textFamily: "Source Sans 3"
+        readonly property string displayFamily: "Source Sans 3"
+        readonly property string clockFamily: "Source Sans 3"
+        // Only the "mono" clock of the lock screen.
+        readonly property string mono: "Geist Mono"
         readonly property var tabular: ({ "tnum": 1 })
         readonly property int caption: 14
         readonly property int body: 15

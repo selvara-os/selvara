@@ -51,8 +51,8 @@ KCMUtils.ScrollViewKCM {
         }
 
         Repeater {
-            model: [["Bruma", "Dejan Zakic"], ["Sentiero di luce", "John Towner"], ["Valle", "Marita Kavelashvili"],
-                    ["Torrente", "Pine Watt"], ["Radura", "Rafi Ahamed"], ["Orizzonte", "Roberto Shumski"]]
+            model: [["Mist", "Dejan Zakic"], ["Path of Light", "John Towner"], ["Valley", "Marita Kavelashvili"],
+                    ["Stream", "Pine Watt"], ["Clearing", "Rafi Ahamed"], ["Horizon", "Roberto Shumski"]]
             QQC2.Label {
                 required property var modelData
                 Layout.fillWidth: true

@@ -228,6 +228,11 @@ int BatteryStatus::percent() const
     return m_battery ? m_battery->chargePercent() : 0;
 }
 
+int BatteryStatus::health() const
+{
+    return m_battery ? m_battery->capacity() : 0;
+}
+
 bool BatteryStatus::charging() const
 {
     return m_battery && m_battery->chargeState() == Solid::Battery::Charging;

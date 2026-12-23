@@ -23,7 +23,6 @@ ColumnLayout {
 
     Text {
         Layout.fillWidth: true
-        Layout.leftMargin: Tokens.spacing.m
         text: i18nc("@title:group", "Files")
         color: Tokens.color.text
         font.family: Tokens.font.family
@@ -258,6 +257,11 @@ ColumnLayout {
             font.pixelSize: Tokens.font.body
             Accessible.role: Accessible.StaticText
             Accessible.name: text
+        }
+        QQC2.Button {
+            text: i18nc("@action:button every file and folder", "Choose Everything")
+            visible: picker.model.selectedCount === 0 && list.count > 0
+            onClicked: picker.model.selectAll()
         }
         QQC2.Button {
             text: i18nc("@action:button", "Clear")

@@ -84,42 +84,7 @@ KCMUtils.SimpleKCM {
         }
 
         SettingsGroup {
-            title: i18ndc(root.domain, "@title:group", "Night Light")
-            footer: i18ndc(root.domain, "@info", "Warms the colours of the screen in the evening. What time it starts is on the Night Light page.")
-            SettingsRow {
-                text: i18ndc(root.domain, "@option:check", "Night Light")
-                description: kcm.nightLightAvailable
-                    ? i18ndc(root.domain, "@info", "Warmer colours are easier on the eyes at night.")
-                    : i18ndc(root.domain, "@info", "Not available on this computer.")
-                QQC2.Switch {
-                    enabled: kcm.nightLightAvailable
-                    checked: kcm.nightLightOn
-                    onToggled: kcm.nightLightOn = checked
-                    Accessible.name: i18ndc(root.domain, "@option:check", "Night Light")
-                }
-            }
-            SettingsRow {
-                visible: kcm.nightLightAvailable
-                text: i18ndc(root.domain, "@label:slider", "Warmth")
-                description: kcm.nightLightTemperature
-                PanelSlider {
-                    id: warmth
-                    from: 0
-                    to: 100
-                    stepSize: 5
-                    value: kcm.nightLightWarmth
-                    implicitWidth: 220
-                    enabled: kcm.nightLightOn
-                    iconName: "night-light-symbolic"
-                    Accessible.name: i18ndc(root.domain, "@label:slider", "Warmth")
-                    Accessible.description: kcm.nightLightTemperature
-                    onMoved: kcm.nightLightWarmth = Math.round(value)
-                }
-            }
-        }
-
-        SettingsGroup {
-            title: i18ndc(root.domain, "@title:group", "Older apps")
+            title: i18ndc(root.domain, "@title:group", "Compatibility")
             footer: i18ndc(root.domain, "@info", "Apps written for an older kind of window run at the size the system gives them, or bring their own. The choice applies to apps started from now on.")
             SettingsRow {
                 text: i18ndc(root.domain, "@label", "Older apps (X11)")
@@ -168,7 +133,7 @@ KCMUtils.SimpleKCM {
                     text: kcm.countdownSeconds
                     textFormat: Text.PlainText
                     color: Tokens.color.text
-                    font.family: Tokens.font.mono
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.largeTitle
                     font.weight: Tokens.font.medium
                     Accessible.ignored: true

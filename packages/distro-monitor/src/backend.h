@@ -140,8 +140,8 @@ private:
     QVariantMap m_totals;
     QString m_page = QStringLiteral("processes");
     QString m_search;
-    QString m_sortKey = QStringLiteral("name");
-    bool m_sortDescending = false;
+    QString m_sortKey = QStringLiteral("memory");
+    bool m_sortDescending = true;
     QString m_selected;
     QSet<QString> m_expanded;
     int m_interval = 2000;

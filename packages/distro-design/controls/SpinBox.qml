@@ -94,13 +94,13 @@ T.SpinBox {
     background: Rectangle {
         implicitWidth: 96
         implicitHeight: 30
-        radius: height / 2
+        radius: Tokens.radius.control
         opacity: control.enabled ? 1 : 0.4
         color: control.hovered ? Tokens.color.controlHover : Tokens.color.control
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: height / 2
+            radius: Tokens.radius.control + 3
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing

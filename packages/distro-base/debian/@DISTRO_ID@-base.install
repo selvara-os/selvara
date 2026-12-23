@@ -3,6 +3,8 @@ xdg/PlasmaUserFeedback etc/xdg/
 xdg/drkonqirc etc/xdg/
 xdg/kdeglobals etc/xdg/
 xdg/baloofilerc etc/xdg/
+appearance/@DISTRO_ID@-appearance.upd usr/share/kconf_update/
+appearance/@DISTRO_ID@-accents.py usr/share/kconf_update/
 baloo/@DISTRO_ID@-baloo.upd usr/share/kconf_update/
 baloo/@DISTRO_ID@-baloo-excludes.sh usr/share/kconf_update/
 firefox/policies.json etc/firefox/policies/

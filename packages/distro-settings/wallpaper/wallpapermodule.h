@@ -34,12 +34,6 @@ class WallpaperModule : public KQuickConfigModule
     Q_PROPERTY(QString canopyMode READ canopyMode WRITE setCanopyMode NOTIFY canopyChanged)
     Q_PROPERTY(int canopyStartHour READ canopyStartHour WRITE setCanopyStartHour NOTIFY canopyChanged)
     Q_PROPERTY(int canopyEndHour READ canopyEndHour WRITE setCanopyEndHour NOTIFY canopyChanged)
-    // The picture of the login and lock screens (@DISTRO_ID@rc [Wallpaper]
-    // LoginBackground): "" for Rings, "desktop" for the desktop's own
-    // picture, or the path of a shipped wallpaper. loginChoices lists
-    // {name, value} for the choice; the shell applies the pick (ADR-0611).
-    Q_PROPERTY(QString loginBackground READ loginBackground WRITE setLoginBackground NOTIFY loginBackgroundChanged)
-    Q_PROPERTY(QVariantList loginChoices READ loginChoices NOTIFY sectionsChanged)
     // A wallpaper that changes by itself ([Wallpaper] Rotation: "off",
     // "hourly" or "daily"), from the wallpapers @DISTRO_NAME@ ships
     // ("collection") or the pictures of a folder ("folder"): the shell goes
@@ -92,9 +86,6 @@ public:
     void setRotationSource(const QString &source);
     QString rotationFolder() const;
     void setRotationFolder(const QString &folder);
-    QString loginBackground() const;
-    void setLoginBackground(const QString &value);
-    QVariantList loginChoices() const;
     bool showIcons() const;
     void setShowIcons(bool show);
     bool showTrash() const;
@@ -123,7 +114,6 @@ Q_SIGNALS:
     void matchThemeChanged();
     void darkVariantChanged();
     void fillModeChanged();
-    void loginBackgroundChanged();
 
 private:
     QStringList userImages() const;

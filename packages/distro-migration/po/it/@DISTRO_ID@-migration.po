@@ -644,3 +644,11 @@ msgstr "Chiudi %1"
 msgctxt "@action:button accessible name, %1 is a folder"
 msgid "Open %1"
 msgstr "Apri %1"
+
+msgctxt "@info:shell"
+msgid "Look for other systems at once"
+msgstr "Cerca subito altri sistemi"
+
+msgctxt "@action:button every file and folder"
+msgid "Choose Everything"
+msgstr "Scegli tutto"

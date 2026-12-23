@@ -3,7 +3,7 @@ title: I tre tipi di aggiornamento
 category: system
 keywords: [aggiornamenti, aggiornamento di sicurezza, correzione rapida, versione, riavvio, stanotte]
 settings_page: kcm_{id}_updates
-related: [rings.md, failed-update.md]
+related: [rings.md, failed-update.md, whats-new-nightly-3.md]
 ---
 
 # I tre tipi di aggiornamento

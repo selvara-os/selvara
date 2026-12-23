@@ -22,15 +22,38 @@ Item {
         reduced: Spring.Fade
     }
     readonly property bool slides: Appearance.animationLevel === Appearance.Full
+    // How far the screen has gone away after the right password, 0 to 1:
+    // everything fades and drifts back the way it came while the picture
+    // moves a little closer, and the desktop takes over.
+    property real away: 0
+    Behavior on away {
+        enabled: Appearance.animationLevel !== Appearance.Minimal
+        NumberAnimation { duration: entrance.leaveTime; easing.type: Easing.InOutCubic }
+    }
+    readonly property int leaveTime: Appearance.animationLevel === Appearance.Minimal ? 0 : 240
+    function leave() {
+        away = 1;
+        comeBack.restart();
+    }
+    // Still here after a while: the session did not start, so the field
+    // must be there again.
+    property Timer comeBack: Timer {
+        interval: 10000
+        onTriggered: entrance.away = 0
+    }
+    // The size of the picture: it settles while the screen comes in. Never
+    // under 1, which would show its edges.
+    readonly property real zoom: slides ? 1 + 0.06 * Math.max(0, 1 - progress) + 0.04 * away : 1
+
     // The opacity of what comes in.
-    readonly property real visibility: slides ? 1 : Math.min(1, progress)
+    readonly property real visibility: (slides ? 1 : Math.min(1, progress)) * (1 - away)
     // How out of focus what comes in still is, 0 to 1; each item applies
     // it as a blur layer.
     readonly property real blur: slides && GraphicsInfo.api !== GraphicsInfo.Software ? Math.max(0, Math.min(1, 1 - progress)) : 0
 
     // How far from its place an item is now, for a start `distance` away.
     function offset(distance) {
-        return slides ? (1 - progress) * distance : 0;
+        return slides ? (1 - progress + away * 0.4) * distance : 0;
     }
 
     // What comes a moment after the clock: the user, the field, the buttons.
@@ -40,9 +63,9 @@ Item {
         preset: Motion.glide
         reduced: Spring.Fade
     }
-    readonly property real followVisibility: slides ? Math.max(0, Math.min(1, follow)) : Math.min(1, follow)
+    readonly property real followVisibility: Math.max(0, Math.min(1, follow)) * (1 - away)
     function followOffset(distance) {
-        return slides ? (1 - follow) * distance : 0;
+        return slides ? (1 - follow + away * 0.4) * distance : 0;
     }
 
     // From black (0) to the picture (1). It reaches 1 by itself even if the

@@ -1802,3 +1802,145 @@ msgstr "Afficher la file d'attente"
 msgctxt "@action global shortcut, %1 is a number from 1 to 9"
 msgid "Open or show application %1 of the taskbar"
 msgstr "Ouvrir ou afficher l'application %1 de la barre des tâches"
+
+msgctxt "@action:button short name of Airplane Mode on a small card, one word"
+msgid "Airplane"
+msgstr "Avion"
+
+msgctxt "@action:button short name of Do Not Disturb on a small card, one word"
+msgid "Silent"
+msgstr "Silence"
+
+msgctxt "@action:button short name of Dark Mode on a small card, one word"
+msgid "Dark"
+msgstr "Sombre"
+
+msgctxt "@action:button short name of Show Desktop on a small card, one word"
+msgid "Desktop"
+msgstr "Bureau"
+
+msgctxt "@action:button short name of Tiled Windows on a small card, one word"
+msgid "Tiling"
+msgstr "Mosaïque"
+
+msgctxt "@action:button short name of Keep Awake on a small card, one word"
+msgid "Awake"
+msgstr "Éveillé"
+
+msgctxt "@action:button short name of Night Light on a small card, at most eleven letters"
+msgid "Night Light"
+msgstr "Nuit"
+
+msgctxt "@info just copied"
+msgid "Now"
+msgstr "À l'instant"
+
+msgctxt "@info %1 minutes ago, very short"
+msgid "%1 min"
+msgstr "%1 min"
+
+msgctxt "@info %1 hours ago, very short"
+msgid "%1 h"
+msgstr "%1 h"
+
+msgctxt "@info accessible"
+msgid "What to show"
+msgstr "Quoi afficher"
+
+msgctxt "@option:radio every copied item"
+msgid "All"
+msgstr "Tout"
+
+msgctxt "@option:radio copied text"
+msgid "Text"
+msgstr "Texte"
+
+msgctxt "@option:radio copied pictures"
+msgid "Pictures"
+msgstr "Images"
+
+msgctxt "@option:radio copied files"
+msgid "Files"
+msgstr "Fichiers"
+
+msgctxt "@info no copied item matches"
+msgid "Nothing found"
+msgstr "Aucun résultat"
+
+msgctxt "@info %1 days ago, very short"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 jour"
+msgstr[1] "%1 jours"
+
+msgctxt "@title:window"
+msgid "Emoji"
+msgstr "Emoji"
+
+msgctxt "@info:placeholder"
+msgid "Search emoji"
+msgstr "Rechercher un emoji"
+
+msgctxt "@info accessible"
+msgid "Categories"
+msgstr "Catégories"
+
+msgctxt "@info accessible"
+msgid "Emoji"
+msgstr "Emoji"
+
+msgctxt "@title:tab emoji used last"
+msgid "Recent"
+msgstr "Récents"
+
+msgctxt "@title:tab emoji"
+msgid "Smileys"
+msgstr "Visages"
+
+msgctxt "@title:tab emoji"
+msgid "People"
+msgstr "Personnes"
+
+msgctxt "@title:tab emoji"
+msgid "Animals and nature"
+msgstr "Animaux et nature"
+
+msgctxt "@title:tab emoji"
+msgid "Food and drink"
+msgstr "Nourriture et boissons"
+
+msgctxt "@title:tab emoji"
+msgid "Travel and places"
+msgstr "Voyages et lieux"
+
+msgctxt "@title:tab emoji"
+msgid "Activities"
+msgstr "Activités"
+
+msgctxt "@title:tab emoji"
+msgid "Objects"
+msgstr "Objets"
+
+msgctxt "@title:tab emoji"
+msgid "Symbols"
+msgstr "Symboles"
+
+msgctxt "@title:tab emoji"
+msgid "Flags"
+msgstr "Drapeaux"
+
+msgctxt "@info no emoji matches"
+msgid "Nothing found"
+msgstr "Aucun résultat"
+
+msgctxt "@info"
+msgid "The emoji you use will be here"
+msgstr "Les emojis que vous utilisez seront ici"
+
+msgctxt "@info"
+msgid "Click to copy, then paste with Ctrl+V"
+msgstr "Cliquez pour copier, puis collez avec Ctrl+V"
+
+msgctxt "@option:radio accessible, %1 is a number from 1 to 6"
+msgid "Skin tone %1"
+msgstr "Couleur de peau %1"

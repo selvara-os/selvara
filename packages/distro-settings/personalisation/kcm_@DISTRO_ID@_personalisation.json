@@ -1,14 +1,14 @@
 {
     "Categories": "Qt;KDE;X-KDE-settings-workspace;",
     "KPlugin": {
-        "Description": "Taskbar, Control Center and the clock of the lock screen",
-        "Description[it]": "Barra delle applicazioni, Centro di controllo e orologio della schermata di blocco",
+        "Description": "The controls of the Control Center and their order",
+        "Description[it]": "I controlli del Centro di controllo e il loro ordine",
         "Icon": "preferences-desktop-theme",
-        "Name": "Personalisation",
-        "Name[it]": "Personalizzazione"
+        "Name": "Control Center",
+        "Name[it]": "Centro di controllo"
     },
-    "X-KDE-Keywords": "personalisation,personalization,taskbar,control center,tiles,lock screen,clock",
-    "X-KDE-Keywords[it]": "personalizzazione,barra delle applicazioni,centro di controllo,riquadri,schermata di blocco,orologio",
+    "X-KDE-Keywords": "control center,controls,tiles,personalisation,personalization,quick settings",
+    "X-KDE-Keywords[it]": "centro di controllo,controlli,riquadri,personalizzazione,impostazioni rapide",
     "X-KDE-System-Settings-Parent-Category": "workspace",
     "X-KDE-Weight": 1
 }

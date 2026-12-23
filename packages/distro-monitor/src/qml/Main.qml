@@ -24,15 +24,14 @@ QQC2.ApplicationWindow {
     title: i18nc("@title:window", "Activity Monitor")
     color: Tokens.color.background
 
-    readonly property bool compact: width < 900
     readonly property var pages: [
-        { id: "processes", title: i18nc("@title page", "Processes"), symbol: "view-list-details-symbolic" },
-        { id: "performance", title: i18nc("@title page", "Performance"), symbol: "office-chart-line-symbolic" },
-        { id: "history", title: i18nc("@title page", "App History"), symbol: "document-open-recent-symbolic" },
-        { id: "startup", title: i18nc("@title page", "Startup Apps"), symbol: "system-run-symbolic" },
-        { id: "users", title: i18nc("@title page", "Users"), symbol: "system-users-symbolic" },
-        { id: "details", title: i18nc("@title page", "Details"), symbol: "view-list-text-symbolic" },
-        { id: "services", title: i18nc("@title page", "Services"), symbol: "preferences-system-symbolic" }
+        { id: "processes", title: i18nc("@title page", "Processes") },
+        { id: "performance", title: i18nc("@title page", "Performance") },
+        { id: "history", title: i18nc("@title page", "App History") },
+        { id: "startup", title: i18nc("@title page", "Startup Apps") },
+        { id: "users", title: i18nc("@title page", "Users") },
+        { id: "details", title: i18nc("@title page", "Details") },
+        { id: "services", title: i18nc("@title page", "Services") }
     ]
     readonly property var page: pages.find(p => p.id === backend.page) || pages[0]
     readonly property var selection: backend.selection
@@ -42,8 +41,7 @@ QQC2.ApplicationWindow {
         return [
             { key: "cpu", title: i18nc("@title:column the processor", "CPU"), width: 92, numeric: true, total: true },
             { key: "memory", title: i18nc("@title:column", "Memory"), width: 112, numeric: true, total: true },
-            { key: "disk", title: i18nc("@title:column", "Disk"), width: 112, numeric: true, total: true },
-            { key: "network", title: i18nc("@title:column", "Network"), width: 112, numeric: true, total: true }
+            { key: "disk", title: i18nc("@title:column", "Disk"), width: 112, numeric: true, total: true }
         ];
     }
 
@@ -58,7 +56,7 @@ QQC2.ApplicationWindow {
                 { key: "memory", title: i18nc("@title:column", "Memory"), width: 100, numeric: true },
                 { key: "threads", title: i18nc("@title:column processor threads", "Threads"), width: 82, numeric: true },
                 { key: "priority", title: i18nc("@title:column", "Priority"), width: 82 },
-                { key: "command", title: i18nc("@title:column", "Started as"), width: 360 }
+                { key: "command", title: i18nc("@title:column", "Started as"), width: 0 }
             ];
         case "services":
             return [
@@ -78,7 +76,6 @@ QQC2.ApplicationWindow {
                 { key: "read", title: i18nc("@title:column", "Disk read"), width: 108, numeric: true },
                 { key: "written", title: i18nc("@title:column", "Disk written"), width: 112, numeric: true },
                 { key: "peak", title: i18nc("@title:column", "Most memory"), width: 118, numeric: true },
-                { key: "network", title: i18nc("@title:column", "Network"), width: 90, numeric: true },
                 { key: "status", title: i18nc("@title:column", "Status"), width: 80 }
             ];
         default:
@@ -90,9 +87,9 @@ QQC2.ApplicationWindow {
         switch (backend.page) {
         case "processes":
         case "users":
-            return i18nc("@info", "— means not available: network use of each program cannot be measured here, and disk use only of your own programs.");
+            return i18nc("@info", "Disk use is shown for your own programs only.");
         case "history":
-            return i18nc("@info", "Counted since each app was opened, for the apps seen while this window was open. Nothing is recorded while it is closed. Network use is not available.");
+            return i18nc("@info", "Counted since each app was opened, for the apps seen while this window was open. Nothing is recorded while it is closed.");
         case "startup":
             return i18nc("@info", "These apps open by themselves when you sign in. Changes apply from the next time you sign in.");
         case "services":
@@ -206,173 +203,151 @@ QQC2.ApplicationWindow {
     Repeater {
         model: window.pages.length
         Item {
+            id: numbered
             required property int index
-            Shortcut { sequence: "Ctrl+" + (parent.index + 1); onActivated: backend.page = window.pages[parent.index].id }
+            Shortcut { sequence: "Ctrl+" + (numbered.index + 1); onActivated: backend.page = window.pages[numbered.index].id }
         }
     }
 
-    RowLayout {
+    ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
-        ColumnLayout {
-            Layout.preferredWidth: window.compact ? 52 : 210
-            Layout.maximumWidth: Layout.preferredWidth
-            Layout.fillHeight: true
-            Layout.margins: Tokens.spacing.s
-            spacing: Tokens.spacing.xs
-            Accessible.role: Accessible.PageTabList
-            Accessible.name: i18nc("@info accessible", "Pages")
-            Repeater {
-                model: window.pages
-                NavItem {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    compact: window.compact
-                    text: modelData.title
-                    symbol: modelData.symbol
-                    checked: backend.page === modelData.id
-                    onClicked: backend.page = modelData.id
-                    QQC2.ToolTip.visible: window.compact && hovered
-                    QQC2.ToolTip.text: modelData.title
-                }
+        // The pages, as words along the top.
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: Tokens.spacing.l
+            Layout.rightMargin: Tokens.spacing.l
+            Layout.topMargin: Tokens.spacing.s
+            spacing: Tokens.spacing.s
+
+            SegmentedControl {
+                // The first word starts where the table does.
+                Layout.leftMargin: Tokens.spacing.m - wordInset
+                accessibleName: i18nc("@info accessible", "Pages")
+                model: window.pages.map(p => p.title)
+                currentIndex: window.pages.indexOf(window.page)
+                onActivated: index => backend.page = window.pages[index].id
             }
-            Item { Layout.fillHeight: true }
+            Item { Layout.fillWidth: true }
+            Controls.Button {
+                id: more
+                flat: true
+                icon.name: "view-more-symbolic"
+                display: QQC2.AbstractButton.IconOnly
+                Accessible.name: i18nc("@action:button accessible", "More options")
+                onClicked: options.popup(more, 0, more.height)
+            }
         }
 
         Rectangle {
-            Layout.fillHeight: true
-            Layout.preferredWidth: 1
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
             color: Tokens.color.separator
         }
 
-        ColumnLayout {
+        RowLayout {
+            visible: backend.page !== "performance"
+            Layout.fillWidth: true
+            Layout.leftMargin: Tokens.spacing.l + Tokens.spacing.m
+            Layout.rightMargin: Tokens.spacing.l + Tokens.spacing.m
+            Layout.topMargin: Tokens.spacing.m
+            Layout.bottomMargin: Tokens.spacing.xs
+            spacing: Tokens.spacing.s
+
+            SearchField {
+                id: search
+                Layout.fillWidth: true
+                Layout.maximumWidth: 280
+                placeholderText: ["processes", "details", "users"].includes(backend.page)
+                    ? i18nc("@info:placeholder", "Type a name or PID") : i18nc("@info:placeholder", "Type a name")
+                Accessible.name: i18nc("@info accessible", "Search")
+                onTextChanged: backend.search = text
+                Keys.onEscapePressed: text = ""
+                Keys.onDownPressed: table.forceActiveFocus(Qt.TabFocusReason)
+            }
+            Item { Layout.fillWidth: true }
+            Controls.Button {
+                visible: ["processes", "details", "users", "history"].includes(backend.page)
+                enabled: window.canEnd
+                text: i18nc("@action:button", "End Task")
+                onClicked: window.requestEnd(false)
+            }
+            Controls.Button {
+                visible: backend.page === "startup"
+                enabled: window.selection.key !== undefined
+                text: window.selection.enabled === false ? i18nc("@action:button", "Turn On") : i18nc("@action:button", "Turn Off")
+                onClicked: backend.toggleStartup()
+            }
+            Controls.Button {
+                visible: backend.page === "services"
+                enabled: window.selection.key !== undefined
+                text: window.selection.running ? i18nc("@action:button", "Stop") : i18nc("@action:button", "Start")
+                onClicked: window.selection.running ? window.stopService() : window.controlService("StartUnit", "", "")
+            }
+            Controls.Button {
+                visible: backend.page === "services"
+                enabled: window.selection.running === true
+                text: i18nc("@action:button", "Restart")
+                onClicked: window.restartService()
+            }
+        }
+
+        DataTable {
+            id: table
+            visible: backend.page !== "performance"
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 0
+            Layout.leftMargin: Tokens.spacing.l
+            Layout.rightMargin: Tokens.spacing.xs
+            arrowSlot: ["processes", "users"].includes(backend.page)
+            iconSlot: ["processes", "users", "history", "startup"].includes(backend.page)
+            focus: true
+            columns: window.columns
+            emptyText: backend.page === "history" ? i18nc("@info", "No apps have been seen yet.")
+                : backend.page === "startup" ? i18nc("@info", "No apps open at sign-in.")
+                : i18nc("@info", "Reading…")
+            onEndRequested: window.requestEnd(false)
+            onMenuRequested: rowMenu.popup()
+        }
 
-            RowLayout {
+        PerformancePage {
+            visible: backend.page === "performance"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+        }
+
+        RowLayout {
+            visible: window.note !== ""
+            Layout.fillWidth: true
+            Layout.leftMargin: Tokens.spacing.l + Tokens.spacing.m
+            Layout.rightMargin: Tokens.spacing.l + Tokens.spacing.m
+            Layout.topMargin: Tokens.spacing.s
+            Layout.bottomMargin: Tokens.spacing.m
+            spacing: Tokens.spacing.m
+            Text {
                 Layout.fillWidth: true
-                Layout.margins: Tokens.spacing.m
-                spacing: Tokens.spacing.s
-
-                Text {
-                    visible: window.width >= 1000 || backend.page === "performance"
-                    Layout.fillWidth: backend.page === "performance"
-                    Layout.rightMargin: Tokens.spacing.s
-                    text: window.page.title
-                    color: Tokens.color.text
-                    font.family: Tokens.font.family
-                    font.pixelSize: Tokens.font.title
-                    font.weight: Tokens.font.semibold
-                    Accessible.role: Accessible.Heading
-                }
-                SearchField {
-                    id: search
-                    visible: backend.page !== "performance"
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 140
-                    placeholderText: ["processes", "details", "users"].includes(backend.page)
-                        ? i18nc("@info:placeholder", "Type a name or PID") : i18nc("@info:placeholder", "Type a name")
-                    Accessible.name: i18nc("@info accessible", "Search")
-                    onTextChanged: backend.search = text
-                    Keys.onEscapePressed: text = ""
-                    Keys.onDownPressed: table.forceActiveFocus(Qt.TabFocusReason)
-                }
-                Controls.Button {
-                    text: i18nc("@action:button", "Run New Task")
-                    icon.name: "list-add-symbolic"
-                    display: window.compact ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
-                    Accessible.name: text
-                    onClicked: window.newTask()
-                }
-                Controls.Button {
-                    visible: ["processes", "details", "users", "history"].includes(backend.page)
-                    enabled: window.canEnd
-                    text: i18nc("@action:button", "End Task")
-                    icon.name: "process-stop-symbolic"
-                    Accessible.name: text
-                    onClicked: window.requestEnd(false)
-                }
-                Controls.Button {
-                    visible: ["processes", "details"].includes(backend.page) && !window.compact
-                    enabled: window.canEnd
-                    text: window.selection.lowered ? i18nc("@action:button", "Normal Priority") : i18nc("@action:button", "Lower Priority")
-                    onClicked: backend.togglePriority()
-                }
-                Controls.Button {
-                    visible: backend.page === "startup"
-                    enabled: window.selection.key !== undefined
-                    text: window.selection.enabled === false ? i18nc("@action:button", "Turn On") : i18nc("@action:button", "Turn Off")
-                    onClicked: backend.toggleStartup()
-                }
-                Controls.Button {
-                    visible: backend.page === "services"
-                    enabled: window.selection.key !== undefined
-                    text: window.selection.running ? i18nc("@action:button", "Stop") : i18nc("@action:button", "Start")
-                    onClicked: window.selection.running ? window.stopService() : window.controlService("StartUnit", "", "")
-                }
-                Controls.Button {
-                    visible: backend.page === "services"
-                    enabled: window.selection.running === true
-                    text: i18nc("@action:button", "Restart")
-                    onClicked: window.restartService()
-                }
-                Controls.Button {
-                    id: more
-                    flat: true
-                    text: "…"
-                    Accessible.name: i18nc("@action:button accessible", "More options")
-                    onClicked: options.popup(more, 0, more.height)
-                }
+                text: window.note
+                wrapMode: Text.Wrap
+                color: Tokens.color.textSecondary
+                font.family: Tokens.font.family
+                font.pixelSize: Tokens.font.caption
             }
-
-            DataTable {
-                id: table
-                visible: backend.page !== "performance"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.leftMargin: Tokens.spacing.s
-                focus: true
-                columns: window.columns
-                emptyText: backend.page === "history" ? i18nc("@info", "No apps have been seen yet.")
-                    : backend.page === "startup" ? i18nc("@info", "No apps open at sign-in.")
-                    : i18nc("@info", "Reading…")
-                onEndRequested: window.requestEnd(false)
-                onMenuRequested: rowMenu.popup()
-            }
-
-            PerformancePage {
-                visible: backend.page === "performance"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
-
-            RowLayout {
-                visible: window.note !== ""
-                Layout.fillWidth: true
-                Layout.margins: Tokens.spacing.m
-                spacing: Tokens.spacing.m
-                Text {
-                    Layout.fillWidth: true
-                    text: window.note
-                    wrapMode: Text.Wrap
-                    color: Tokens.color.textSecondary
-                    font.family: Tokens.font.family
-                    font.pixelSize: Tokens.font.caption
-                }
-                Controls.Button {
-                    visible: backend.page === "startup"
-                    text: i18nc("@action:button", "Login Items Settings")
-                    onClicked: backend.openStartupSettings()
-                }
+            Controls.Button {
+                visible: backend.page === "startup"
+                text: i18nc("@action:button", "Login Items Settings")
+                onClicked: backend.openStartupSettings()
             }
         }
     }
 
     QQC2.Menu {
         id: options
-        title: i18nc("@title:menu", "Update Speed")
+        QQC2.MenuItem {
+            text: i18nc("@action:button", "Run New Task")
+            onTriggered: window.newTask()
+        }
+        QQC2.MenuSeparator {}
         Repeater {
             model: [
                 { ms: 1000, label: i18nc("@option:radio", "Update every second") },

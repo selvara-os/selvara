@@ -30,10 +30,10 @@ Window {
     readonly property bool compact: width < 820
     readonly property bool darkTheme: Tokens.dark
     readonly property QtObject assistantPalette: QtObject {
-        readonly property color background: root.darkTheme ? "#1C1C1E" : "#F2F2F4"
-        readonly property color surface1: root.darkTheme ? "#242426" : "#FFFFFF"
-        readonly property color surface2: root.darkTheme ? "#2C2C2E" : "#E9E9EC"
-        readonly property color text: root.darkTheme ? "#F2F2F2" : "#1C1C1E"
+        readonly property color background: root.darkTheme ? "#201E19" : "#F5F1E8"
+        readonly property color surface1: root.darkTheme ? "#242426" : "#FFFDF8"
+        readonly property color surface2: root.darkTheme ? "#35312A" : "#EAE4D6"
+        readonly property color text: root.darkTheme ? "#F3EDE0" : "#201E19"
         readonly property color textSecondary: root.darkTheme ? Qt.alpha("#EBEBF5", 0.70) : Qt.alpha("#3C3C43", 0.77)
         readonly property color textTertiary: root.darkTheme ? Qt.alpha("#EBEBF5", 0.30) : Qt.alpha("#3C3C43", 0.30)
         readonly property color accent: Appearance.accentColor
@@ -41,7 +41,7 @@ Window {
         readonly property color destructiveText: root.darkTheme ? "#F26D72" : "#C22B30"
         readonly property color selectionTint: Qt.alpha(accent, root.darkTheme ? 0.22 : 0.20)
         readonly property color focusRing: root.darkTheme ? accent : Qt.darker(accent, 1.38)
-        readonly property color textOnAccent: root.darkTheme ? "#1C1C1E" : "#FFFFFF"
+        readonly property color textOnAccent: root.darkTheme ? "#201E19" : "#FFFDF8"
         readonly property color separator: root.darkTheme ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.08)
         readonly property color border: root.darkTheme ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.10)
     }

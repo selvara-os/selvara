@@ -24,7 +24,7 @@ Item {
     property bool showFocus: true
     signal activated()
 
-    implicitWidth: Tokens.size.taskbarStatusHeight - Tokens.spacing.xs * 2
+    implicitWidth: Tokens.size.taskbarStatusHeight - Tokens.size.taskbarSpaceXs * 2
     implicitHeight: implicitWidth
     activeFocusOnTab: visible
     Accessible.role: Accessible.Button

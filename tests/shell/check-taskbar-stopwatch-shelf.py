@@ -32,6 +32,7 @@ singleton BluetoothBatteries 1.0 BluetoothBatteries.qml
 singleton UpdatesStatus 1.0 UpdatesStatus.qml
 singleton MediaPlayer 1.0 MediaPlayer.qml
 singleton KeepAwake 1.0 KeepAwake.qml
+singleton WebDownloads 1.0 WebDownloads.qml
 singleton IslandTimer 1.0 IslandTimer.qml
 singleton Stopwatch 1.0 Stopwatch.qml
 singleton Agents 1.0 Agents.qml
@@ -123,6 +124,10 @@ STUBS = {
     function refreshPosition() {}
     function selectSource(service) {}
     function raise() { return true; }
+}
+""",
+    "ShellPrivate/WebDownloads.qml": SINGLETON + """QtObject {
+    property var downloads: []
 }
 """,
     "ShellPrivate/KeepAwake.qml": SINGLETON + """QtObject {

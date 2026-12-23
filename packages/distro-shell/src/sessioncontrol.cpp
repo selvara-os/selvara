@@ -276,6 +276,7 @@ QVariantList SessionControl::recentDocuments(int limit) const
         result.append(QVariantMap{
             {u"name"_s, entry.url.fileName()},
             {u"url"_s, entry.url},
+            {u"path"_s, file},
             {u"iconName"_s, mimes.mimeTypeForFile(file).iconName()},
             {u"modified"_s, entry.modified.toLocalTime()},
             {u"suffix"_s, QFileInfo(file).suffix().toUpper().left(4)},

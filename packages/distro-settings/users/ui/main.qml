@@ -51,8 +51,7 @@ KCMUtils.SimpleKCM {
                     contentItem: Avatar {
                         source: kcm.pictureUrl
                         initial: kcm.initial
-                        colorA: kcm.colorA
-                        colorB: kcm.colorB
+                        ground: kcm.initialColor
                     }
                     background: Rectangle {
                         radius: width / 2

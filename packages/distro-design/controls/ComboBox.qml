@@ -16,7 +16,7 @@ T.ComboBox {
     id: control
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding, implicitIndicatorHeight + topPadding + bottomPadding)
+    implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)
     leftPadding: Tokens.spacing.m
     rightPadding: Tokens.spacing.s + Tokens.size.iconSmall + Tokens.spacing.xs
     topPadding: Tokens.spacing.xs
@@ -110,7 +110,7 @@ T.ComboBox {
         // TextInput.
         implicitWidth: Math.max(96, control.widestText + control.leftPadding + control.rightPadding)
         implicitHeight: 30
-        radius: height / 2
+        radius: Tokens.radius.control
         opacity: control.enabled ? 1 : 0.4
         Behavior on color {
             enabled: Tokens.motion.enabled
@@ -120,7 +120,7 @@ T.ComboBox {
         Rectangle {
             anchors.fill: parent
             anchors.margins: -3
-            radius: height / 2
+            radius: Tokens.radius.control + 3
             color: "transparent"
             border.width: 2
             border.color: Tokens.color.focusRing

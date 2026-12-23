@@ -52,7 +52,7 @@ index 0000000..85723e9
 +
 +inline QColor veil(const QPalette &palette, qreal darkAlpha, qreal lightAlpha)
 +{
-+    QColor color = dark(palette) ? QColor(Qt::white) : QColor(Qt::black);
++    QColor color = dark(palette) ? QColor(0xf3, 0xed, 0xe0) : QColor(0x26, 0x23, 0x1c);
 +    color.setAlphaF(dark(palette) ? darkAlpha : lightAlpha);
 +    return color;
 +}
@@ -506,7 +506,7 @@ index 0000000..389235c
 +    const auto close = [&] {
 +        if (!group.isEmpty()) {
 +            const QRectF capsule(group.left(), group.center().y() - 16, group.width(), 34);
-+            fillRounded(painter, capsule, 17, DistroColors::control(palette), line);
++            fillRounded(painter, capsule, 8.0, DistroColors::control(palette), line);
 +        }
 +        group = QRect();
 +    };
@@ -533,7 +533,7 @@ index 0000000..389235c
 +                const QRect field(navigator->mapTo(toolBar, QPoint(0, 0)), navigator->size());
 +                const int height = qMin(field.height(), 34);
 +                const QRectF capsule(field.left(), field.top() + (field.height() - height) / 2.0, field.width(), height);
-+                fillRounded(painter, capsule, height / 2.0, DistroColors::control(palette), line);
++                fillRounded(painter, capsule, 8.0, DistroColors::control(palette), line);
 +            }
 +        }
 +    }
@@ -578,11 +578,11 @@ index 0000000..389235c
 +    if (element == CE_TabBarTabShape && widget && widget->inherits("DolphinTabBar")) {
 +        const QRectF rect = QRectF(option->rect).adjusted(3, 3, -3, -3);
 +        if (option->state & State_Selected) {
-+            fillRounded(painter, rect, rect.height() / 2, DistroColors::pressed(option->palette));
++            fillRounded(painter, rect, 8.0, DistroColors::pressed(option->palette));
 +        } else {
 +            fillRounded(painter,
 +                        rect,
-+                        rect.height() / 2,
++                        8.0,
 +                        option->state & State_MouseOver ? DistroColors::hover(option->palette) : DistroColors::veil(option->palette, 0.03, 0.02));
 +        }
 +        return;
@@ -603,14 +603,14 @@ index 0000000..389235c
 +    const QRectF rect = QRectF(button->rect).adjusted(1, 0, -1, 0);
 +    const QRectF fill(rect.left(), rect.center().y() - qMin(rect.height(), 30.0) / 2, rect.width(), qMin(rect.height(), 30.0));
 +    if (down) {
-+        fillRounded(painter, fill, fill.height() / 2, DistroColors::pressed(button->palette));
++        fillRounded(painter, fill, 8.0, DistroColors::pressed(button->palette));
 +    } else if (hover > 0) {
 +        QColor color = DistroColors::hover(button->palette);
 +        color.setAlphaF(color.alphaF() * hover);
-+        fillRounded(painter, fill, fill.height() / 2, color);
++        fillRounded(painter, fill, 8.0, color);
 +    }
 +    if (button->state & State_HasFocus && button->state & State_KeyboardFocusChange) {
-+        fillRounded(painter, fill, fill.height() / 2, Qt::transparent, DistroColors::accent(1.0));
++        fillRounded(painter, fill, 8.0, Qt::transparent, DistroColors::accent(1.0));
 +    }
 +    QStyleOptionToolButton label = *button;
 +    label.state &= ~(State_MouseOver | State_Sunken | State_On);

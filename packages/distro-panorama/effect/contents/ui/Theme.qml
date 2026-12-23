@@ -15,8 +15,8 @@ QtObject {
     readonly property bool dark: PanoramaSettings.dark
     readonly property color accent: PanoramaSettings.accent
 
-    readonly property color text: dark ? "#F2F2F2" : "#1C1C1E"
-    readonly property color textSecondary: dark ? Qt.alpha("#EBEBF5", 0.70) : Qt.alpha("#3C3C43", 0.77)
+    readonly property color text: dark ? "#F3EDE0" : "#26231C"
+    readonly property color textSecondary: dark ? Qt.alpha("#EFE6D3", 0.74) : Qt.alpha("#40392B", 0.77)
     readonly property color control: dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.05)
     readonly property color controlHover: dark ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(0, 0, 0, 0.09)
     readonly property color controlPressed: dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(0, 0, 0, 0.12)
@@ -24,9 +24,9 @@ QtObject {
     readonly property color focusRing: dark ? accent : Qt.darker(accent, 1.38)
     readonly property color shadow: Qt.rgba(0, 0, 0, dark ? 0.30 : 0.18)
     // The glass surface, and the opaque ground where there is no blur.
-    readonly property color glassSurface: dark ? "#28282A" : "#F6F6F8"
+    readonly property color glassSurface: dark ? "#2B2821" : "#FAF6ED"
     readonly property real glassOpacity: dark ? 0.46 : 0.56
-    readonly property color background: dark ? "#1C1C1E" : "#F2F2F4"
+    readonly property color background: dark ? "#201E19" : "#F5F1E8"
     // The veil over the blurred wallpaper, so the windows stand out.
     readonly property color veil: dark ? Qt.rgba(0, 0, 0, 0.28) : Qt.rgba(1, 1, 1, 0.16)
 

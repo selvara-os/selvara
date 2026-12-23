@@ -213,7 +213,10 @@ void EditorWindow::paintEvent(QPaintEvent *event)
     Q_UNUSED(event)
     QPainter painter(this);
     QColor color = palette().color(QPalette::Window);
-    color.setAlphaF(glassWanted() ? 0.80 : 1.0);
+    // A light window over a dark wallpaper turns grey sooner than a dark one
+    // turns pale: it lets less through.
+    const double glass = color.lightness() < 128 ? 0.80 : 0.94;
+    color.setAlphaF(glassWanted() ? glass : 1.0);
     painter.setCompositionMode(QPainter::CompositionMode_Source);
     painter.fillRect(rect(), color);
 }

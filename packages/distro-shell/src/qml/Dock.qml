@@ -67,9 +67,21 @@ Window {
     // the applications would not fit between the logo and the status items;
     // under the smallest normal size the icons get smaller still.
     readonly property int minimizedCount: minimizedTiles ? minimizedModel.count : 0
-    readonly property int cellSize: Math.max(Tokens.size.iconSmall + Tokens.spacing.m,
+    readonly property int smallestCell: Tokens.size.iconSmall + Tokens.spacing.m
+    // The icons would be small even so: the date gives its room. From the
+    // screen and the count alone, not from the status items' length, which
+    // the answer changes.
+    readonly property bool crowded: !vertical && (appsModel.count + recentShown.length + minimizedCount) * (smallestCell + Tokens.spacing.xs)
+        > screenAlong - floatingInset * 2 - appsStart - Tokens.taskbarPx(330)
+    readonly property int cellSize: Math.max(smallestCell,
         Math.min(Tokens.size.taskbarCell, Math.floor(appsRoom / Math.max(1, appsModel.count + recentShown.length + minimizedCount))))
-    readonly property int iconSize: cellSize - (Tokens.size.taskbarCell - Tokens.size.taskbarIcon)
+    // With many applications on a small screen the space between the icons
+    // gives way first: the icons lose less than their cells do.
+    readonly property int iconSize: {
+        const gap = Tokens.size.taskbarCell - Tokens.size.taskbarIcon;
+        const lost = Math.max(0, Tokens.size.taskbarCell - cellSize);
+        return cellSize - Math.max(Math.min(gap, Tokens.spacing.xs), Math.round(gap - lost * 0.55));
+    }
     readonly property int barPadding: Math.round((thickness - Tokens.size.taskbarCell) / 2)
 
     // The bar (docs/design/taskbar-layout) floats 12 px off its edge, in from
@@ -149,7 +161,7 @@ Window {
     // floating they are the design's, attached none.
     readonly property real barInset: snapPx(floatingInset * (1 - attachClamped))
     readonly property real barGap: snapPx(Tokens.size.taskbarEdgeGap * (1 - attachClamped))
-    readonly property real barRadius: Tokens.radius.taskbar * (1 - attachClamped)
+    readonly property real barRadius: Tokens.taskbarPx(Tokens.radius.taskbar) * (1 - attachClamped)
     // The same once the motion has settled, for the places published to
     // KWin.
     readonly property real restInset: attached ? 0 : floatingInset
@@ -181,14 +193,20 @@ Window {
     // icon gives way. Set after the layout settles, since they are part of
     // the status items' length.
     property real widgetRoom: 0
-    readonly property var widgetRoomInputs: [screenAlong, floatingInset, appsStart, statusLength, status.widgetLength,
-        appsModel.count, recentShown.length, minimizedCount]
+    property real openRoom: 0
+    readonly property var widgetRoomInputs: [screenAlong, floatingInset, appsStart, status.othersLength, status.widgetLength,
+        appsModel.count, recentShown.length, minimizedCount, Settings.dockTaskbarCentered]
     onWidgetRoomInputsChanged: Qt.callLater(fitWidgets)
     function fitWidgets() {
         const icons = (appsModel.count + recentShown.length + minimizedCount) * Tokens.size.taskbarCell
             + (recentShown.length > 0 ? separatorWidth : 0) + (minimizedCount > 0 ? separatorWidth : 0);
-        const others = statusLength - status.widgetLength;
-        widgetRoom = Math.max(0, screenAlong - floatingInset * 2 - appsStart - others - statusGap - Tokens.size.taskbarPadding - icons - status.spacing);
+        widgetRoom = Math.max(0, screenAlong - floatingInset * 2 - appsStart - status.othersLength - statusGap - Tokens.size.taskbarPadding - icons - status.spacing);
+        // What stays empty between the applications and the status items at
+        // rest: the pill opens into it and moves neither.
+        let free = widgetRoom + status.spacing - status.widgetLength;
+        if (Settings.dockTaskbarCentered)
+            free = Math.min(free, free - ((screenAlong - icons) / 2 - floatingInset - appsStart));
+        openRoom = Math.max(0, free - Tokens.spacing.s);
     }
     // The glass: denser attached, opaque with Reduce transparency or
     // without blur (Tokens.glass).
@@ -708,7 +726,10 @@ Window {
     readonly property bool autoHide: Settings.dockAutoHide
     property bool edgeRevealed: false
     readonly property bool pointerInside: edgeHover.hovered || hoverZone.hovered || gapHover.hovered || previewsHover.hovered || previewBridge.hovered
-    readonly property bool held: menuOpen || previews.visible
+    // The panels open beside this bar (ShellPopup.heldBar): it stays up
+    // with them, so none is left floating without it.
+    property int openPanels: 0
+    readonly property bool held: menuOpen || previews.visible || openPanels > 0
     readonly property bool revealed: !fullScreenFront && (!autoHide || edgeRevealed || held)
     onPointerInsideChanged: {
         if (pointerInside) {
@@ -722,10 +743,14 @@ Window {
         }
     }
     onHeldChanged: {
-        if (!held && !pointerInside) {
+        if (held) {
+            // Once let go, the bar leaves by the timer like any other time.
+            edgeRevealed = autoHide;
+        } else if (!pointerInside) {
             hideTimer.restart();
         }
     }
+    onAutoHideChanged: if (!autoHide) edgeRevealed = false
 
     // 0 in place, 1 out of the screen; critically damped, so it never
     // passes either end.
@@ -1068,8 +1093,9 @@ Window {
         interval: dock.motion.hideDelay
         onTriggered: {
             if (!dock.pointerInside) {
-                dock.edgeRevealed = false;
                 dock.previewTask = null;
+                if (!dock.held)
+                    dock.edgeRevealed = false;
             }
         }
     }
@@ -1100,6 +1126,14 @@ Window {
         y: dock.edge === "bottom" ? dock.height - height : 0
         width: dock.vertical ? 4 : dock.width
         height: dock.vertical ? dock.height : 4
+
+        // The surface changes its depth with the bar's size: hidden, the
+        // strip is all that takes the pointer, so its region moves with it.
+        // Later, once its place and its size both have their new values.
+        onXChanged: Qt.callLater(dock.updateInputRegion)
+        onYChanged: Qt.callLater(dock.updateInputRegion)
+        onWidthChanged: Qt.callLater(dock.updateInputRegion)
+        onHeightChanged: Qt.callLater(dock.updateInputRegion)
 
         HoverHandler {
             id: edgeHover
@@ -1415,7 +1449,9 @@ Window {
             y: dock.vertical ? parent.height - height - Tokens.size.taskbarPadding : Math.round((parent.height - height) / 2)
             dockWindow: dock
             watched: dock.revealed
+            crowded: dock.crowded
             widgetRoom: dock.widgetRoom
+            openRoom: dock.openRoom
             onTrayRequested: source => dock.trayRequested(source)
             onWidgetRequested: (source, widgetId) => dock.widgetRequested(source, widgetId)
             onWidgetOverflowRequested: (source, widgetIds) => dock.widgetOverflowRequested(source, widgetIds)
@@ -1512,8 +1548,15 @@ Window {
         host: dock
 
         readonly property Item target: dock.labelledItem ?? (dock.vertical && status.pill.sideText.length > 0 && !status.pill.popoverOpen ? status.pill : null)
-        // The icon in the surface, also lifted or magnified.
-        readonly property rect icon: target ? target.mapToItem(dock.contentItem, target.iconBox) : Qt.rect(0, 0, 0, 0)
+        // The icon in the surface, also lifted or magnified. A name that fades
+        // away keeps its place and its words: without them it was an empty
+        // bubble at the end of the bar, seen on slow computers.
+        property rect lastIcon: Qt.rect(0, 0, 0, 0)
+        property string lastName: ""
+        readonly property rect icon: target ? target.mapToItem(dock.contentItem, target.iconBox) : lastIcon
+        readonly property string name: target ? target.appName : lastName
+        onIconChanged: if (target) lastIcon = icon
+        onNameChanged: if (target) lastName = name
 
         pillWidth: Math.min(labelText.implicitWidth, dock.vertical ? dock.overlaySpace - Tokens.spacing.xxl : dock.width - Tokens.spacing.xxl) + Tokens.spacing.m * 2
         pillHeight: labelText.implicitHeight + Tokens.spacing.xs * 2
@@ -1533,7 +1576,7 @@ Window {
             width: label.pillWidth - Tokens.spacing.m * 2
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
-            text: label.target ? label.target.appName : ""
+            text: label.name
             textFormat: Text.PlainText
             color: Tokens.color.text
             font.family: Tokens.font.family
@@ -1550,7 +1593,19 @@ Window {
         host: dock
 
         readonly property Item target: dock.levelItem
-        readonly property rect icon: target ? target.mapToItem(dock.contentItem, target.iconBox) : Qt.rect(0, 0, 0, 0)
+        // Kept while it fades away, as the name above.
+        property rect lastIcon: Qt.rect(0, 0, 0, 0)
+        property string lastName: ""
+        property int lastPercent: 0
+        property bool lastMuted: false
+        readonly property rect icon: target ? target.mapToItem(dock.contentItem, target.iconBox) : lastIcon
+        readonly property string name: target ? target.appName : lastName
+        readonly property int percent: target && AppAudio.levelRevision >= 0 ? AppAudio.volume(target.soundId) : lastPercent
+        readonly property bool muted: target && AppAudio.levelRevision >= 0 ? AppAudio.muted(target.soundId) : lastMuted
+        onIconChanged: if (target) lastIcon = icon
+        onNameChanged: if (target) lastName = name
+        onPercentChanged: if (target) lastPercent = percent
+        onMutedChanged: if (target) lastMuted = muted
 
         pillWidth: levelContent.implicitWidth + Tokens.spacing.m * 2
         pillHeight: levelContent.implicitHeight + Tokens.spacing.s * 2
@@ -1566,9 +1621,9 @@ Window {
         WhisperLevel {
             id: levelContent
             anchors.centerIn: parent
-            appName: levelPill.target ? levelPill.target.appName : ""
-            percent: levelPill.target && AppAudio.levelRevision >= 0 ? AppAudio.volume(levelPill.target.soundId) : 0
-            muted: levelPill.target && AppAudio.levelRevision >= 0 ? AppAudio.muted(levelPill.target.soundId) : false
+            appName: levelPill.name
+            percent: levelPill.percent
+            muted: levelPill.muted
         }
     }
 

@@ -571,6 +571,10 @@ void CoreTest::pickModelTree()
     QCOMPARE(model.selectedCount(), 3);
     model.setQuery(QString());
     QCOMPARE(model.data(model.index(0), PickModel::CheckRole).toInt(), int(Qt::PartiallyChecked));
+    model.selectAll();
+    for (int row = 0; row < model.rowCount(); ++row) {
+        QCOMPARE(model.data(model.index(row), PickModel::CheckRole).toInt(), int(Qt::Checked));
+    }
     model.clearSelection();
     QCOMPARE(model.selectedCount(), 0);
 }

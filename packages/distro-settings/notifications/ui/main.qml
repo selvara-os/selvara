@@ -21,7 +21,7 @@ KCMUtils.SimpleKCM {
     }
 
     function timeText(minutes) {
-        return Qt.locale().toString(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60), Locale.ShortFormat);
+        return new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60).toLocaleTimeString(Qt.locale(), Locale.ShortFormat);
     }
 
     // "allowed", "silent" or "blocked".
@@ -128,63 +128,81 @@ KCMUtils.SimpleKCM {
 
             Repeater {
                 id: appList
+                // By name, without what has no name of its own; the senders
+                // without one share the last row.
                 model: settings.knownApplications
+                    .map(entry => entry === "@other"
+                        ? { entry: entry, icon: "application-x-executable", name: i18ndc(root.domain, "@label", "Other applications") }
+                        : Object.assign({ entry: entry }, kcm.appInfo(entry)))
+                    .filter(app => app.name !== undefined)
+                    .sort((a, b) => (a.entry === "@other") - (b.entry === "@other") || a.name.localeCompare(b.name))
                 delegate: SettingsRow {
                     id: appRow
-                    required property string modelData
-                    readonly property var info: kcm.appInfo(modelData)
+                    required property var modelData
                     // Read again when the library says something changed.
-                    property string current: root.stateOf(modelData)
-                    text: info.name
+                    property string current: root.stateOf(modelData.entry)
+                    text: modelData.name
+                    iconName: modelData.icon
 
                     Connections {
                         target: settings
                         function onSettingsChanged() {
-                            appRow.current = root.stateOf(appRow.modelData);
+                            appRow.current = root.stateOf(appRow.modelData.entry);
                         }
                     }
 
-                    RowLayout {
-                        spacing: Tokens.spacing.m
-                        Kirigami.Icon {
-                            source: appRow.info.icon
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-                            Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+                    QQC2.ComboBox {
+                        id: stateBox
+                        objectName: "state-" + appRow.modelData.entry
+                        implicitContentWidthPolicy: QQC2.ComboBox.WidestTextWhenCompleted
+                        readonly property var states: ["allowed", "silent", "blocked"]
+                        model: [i18ndc(root.domain, "@item:inlistbox notifications of an application", "Allowed"),
+                                i18ndc(root.domain, "@item:inlistbox notifications of an application", "Silent"),
+                                i18ndc(root.domain, "@item:inlistbox notifications of an application", "Blocked")]
+                        currentIndex: Math.max(0, states.indexOf(appRow.current))
+                        onActivated: index => {
+                            root.setState(appRow.modelData.entry, states[index]);
+                            appRow.current = states[index];
                         }
-                        QQC2.ComboBox {
-                            id: stateBox
-                            objectName: "state-" + appRow.modelData
-                            implicitContentWidthPolicy: QQC2.ComboBox.WidestTextWhenCompleted
-                            readonly property var states: ["allowed", "silent", "blocked"]
-                            model: [i18ndc(root.domain, "@item:inlistbox notifications of an application", "Allowed"),
-                                    i18ndc(root.domain, "@item:inlistbox notifications of an application", "Silent"),
-                                    i18ndc(root.domain, "@item:inlistbox notifications of an application", "Blocked")]
-                            currentIndex: Math.max(0, states.indexOf(appRow.current))
-                            onActivated: index => {
-                                root.setState(appRow.modelData, states[index]);
-                                appRow.current = states[index];
-                            }
-                            Accessible.name: i18ndc(root.domain, "@label accessible name %1 is an application", "Notifications from %1", appRow.info.name)
-                        }
-                        QQC2.CheckBox {
-                            objectName: "lock-" + appRow.modelData
-                            enabled: appRow.current !== "blocked"
-                            text: i18ndc(root.domain, "@option:check", "Show on the lock screen")
-                            checked: kcm.hiddenOnLockScreen.indexOf(appRow.modelData) < 0
-                            onToggled: kcm.setShownOnLockScreen(appRow.modelData, checked)
-                            Accessible.name: i18ndc(root.domain, "@option:check accessible name %1 is an application", "Show notifications from %1 on the lock screen", appRow.info.name)
-                        }
+                        Accessible.name: i18ndc(root.domain, "@label accessible name %1 is an application", "Notifications from %1", appRow.text)
                     }
                 }
             }
         }
 
         SettingsGroup {
+            title: i18ndc(root.domain, "@title:group", "Sounds")
+            SettingsRow {
+                text: i18ndc(root.domain, "@option:check", "When you log in")
+                QQC2.Switch {
+                    checked: kcm.startupSound
+                    onToggled: kcm.startupSound = checked
+                    Accessible.name: i18ndc(root.domain, "@option:check", "When you log in")
+                }
+            }
+            SettingsRow {
+                text: i18ndc(root.domain, "@option:check", "Devices, charger, screenshots and the Trash")
+                QQC2.Switch {
+                    checked: kcm.eventSounds
+                    onToggled: kcm.eventSounds = checked
+                    Accessible.name: i18ndc(root.domain, "@option:check", "Devices, charger, screenshots and the Trash")
+                }
+            }
+        }
+
+        SettingsGroup {
+            SettingsRow {
+                text: i18ndc(root.domain, "@label", "Notifications on the lock screen")
+                QQC2.Button {
+                    text: i18ndc(root.domain, "@action:button", "Open Lock Screen")
+                    onClicked: kcm.openPage("kcm_@DISTRO_ID@_lockscreen")
+                }
+            }
             SettingsRow {
                 text: i18ndc(root.domain, "@label", "Banner position, sounds of single events")
                 QQC2.Button {
                     text: i18ndc(root.domain, "@action:button", "More Options")
-                    onClicked: kcm.openDetails()
+                    onClicked: kcm.openPage("kcm_notifications")
                 }
             }
         }

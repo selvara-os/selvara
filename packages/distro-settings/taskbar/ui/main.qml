@@ -58,8 +58,10 @@ KCMUtils.SimpleKCM {
             title: i18ndc(root.domain, "@title:group", "Position on screen")
             Row {
                 id: positions
-                Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: Tokens.spacing.m
+                Layout.fillWidth: true
+                Layout.leftMargin: Tokens.spacing.l
+                Layout.rightMargin: Tokens.spacing.l
+                Layout.topMargin: Tokens.spacing.s
                 Layout.bottomMargin: Tokens.spacing.m
                 spacing: Tokens.spacing.m
                 Accessible.role: Accessible.Grouping
@@ -73,7 +75,7 @@ KCMUtils.SimpleKCM {
                     ]
                     delegate: PositionCard {
                         required property var modelData
-                        width: Math.min(150, (root.width - Tokens.spacing.xxl * 3) / 4)
+                        width: Math.floor((positions.width - Tokens.spacing.m * 3) / 4)
                         edge: modelData.id
                         name: modelData.name
                         snapped: kcm.snapToEdges
@@ -115,7 +117,7 @@ KCMUtils.SimpleKCM {
             SettingsRow {
                 text: i18ndc(root.domain, "@label", "Icons")
                 SegmentedControl {
-                    model: [i18ndc(root.domain, "@item:inlistbox taskbar icons", "Centre"), i18ndc(root.domain, "@item:inlistbox taskbar icons", "Start")]
+                    model: [i18ndc(root.domain, "@item:inlistbox taskbar icons", "Center"), i18ndc(root.domain, "@item:inlistbox taskbar icons", "Start")]
                     currentIndex: kcm.iconsCentered ? 0 : 1
                     accessibleName: i18ndc(root.domain, "@label", "Icons")
                     onActivated: index => kcm.iconsCentered = index === 0
@@ -333,7 +335,7 @@ KCMUtils.SimpleKCM {
                                         text: i18ndc(root.domain, "@info the choice that is set at first", "Default")
                                         textFormat: Text.PlainText
                                         color: Tokens.color.text
-                                        font.family: Tokens.font.data
+                                        font.family: Tokens.font.family
                                         font.pixelSize: Tokens.font.tag
                                     }
                                 }

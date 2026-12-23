@@ -6,8 +6,8 @@ import QtQuick.Shapes
 import org.@DISTRO_ID@.design
 
 // The last readings of one value: a filled line, optionally a second line.
-// The newest reading is at the right.
-Rectangle {
+// The newest reading is at the right. It stands on a line, with no box.
+Item {
     id: graph
 
     property var series: []
@@ -32,17 +32,12 @@ Rectangle {
         return result.length > 0 ? result : [Qt.point(0, height)];
     }
 
-    color: Tokens.color.surface1
-    radius: Tokens.radius.tile
-    border.width: 1
-    border.color: Tokens.color.border
-    clip: true
-
+    // Full, half and nothing.
     Repeater {
         model: graph.grid ? 3 : 0
         Rectangle {
             required property int index
-            y: Math.round(graph.height * (index + 1) / 4)
+            y: Math.round((graph.height - 1) * index / 2)
             width: graph.width
             height: 1
             color: Tokens.color.separator
@@ -54,18 +49,20 @@ Rectangle {
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
             strokeColor: "transparent"
-            fillColor: Qt.alpha(Tokens.color.accent, 0.18)
+            fillColor: Qt.alpha(Tokens.color.accent, graph.grid ? 0.16 : 0)
             PathPolyline { path: graph.points(graph.series, true) }
         }
         ShapePath {
-            strokeColor: Tokens.color.accent
-            strokeWidth: 1.5
+            strokeColor: graph.series.length > 1 ? Tokens.color.accent : "transparent"
+            strokeWidth: graph.grid ? 2 : 1.5
+            joinStyle: ShapePath.RoundJoin
             fillColor: "transparent"
             PathPolyline { path: graph.points(graph.series, false) }
         }
         ShapePath {
-            strokeColor: graph.second.length > 0 ? Tokens.color.text : "transparent"
-            strokeWidth: 1
+            strokeColor: graph.second.length > 1 ? Tokens.color.textSecondary : "transparent"
+            strokeWidth: 1.5
+            joinStyle: ShapePath.RoundJoin
             fillColor: "transparent"
             PathPolyline { path: graph.points(graph.second, false) }
         }

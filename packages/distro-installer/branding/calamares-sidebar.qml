@@ -57,11 +57,13 @@ Rectangle {
         spacing: 2
 
         Image {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.bottomMargin: Style.spacingXL
+            // The mark has a little room around it: its rings line up with
+            // the words below.
+            Layout.leftMargin: Style.spacingXL - 6
+            Layout.bottomMargin: Style.spacingL
             source: "file:/" + Branding.imagePath(Branding.ProductLogo)
-            sourceSize.width: 72
-            sourceSize.height: 72
+            sourceSize.width: 48
+            sourceSize.height: 48
             fillMode: Image.PreserveAspectFit
             Accessible.ignored: true
         }
@@ -83,31 +85,21 @@ Rectangle {
                 Rectangle {
                     anchors.fill: parent
                     radius: Style.radiusM
-                    color: Style.accent
+                    color: Style.selection
                     opacity: sidebar.current(step.index) ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: Style.normal; easing.type: Style.easing } }
                 }
-                Rectangle {
-                    id: dot
-                    anchors.left: parent.left
-                    anchors.leftMargin: 14
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: sidebar.current(step.index) ? Style.textOnAccent
-                         : sidebar.done(step.index) ? Style.accent : Style.textSecondary
-                }
                 Text {
                     id: stepText
-                    anchors.left: dot.right
-                    anchors.leftMargin: 12
+                    anchors.left: parent.left
+                    anchors.leftMargin: Style.spacingM
                     anchors.right: parent.right
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: sidebar.label(sidebar.keyAt(step.index)) + qsTr("")
-                    color: sidebar.current(step.index) ? Style.textOnAccent
-                         : sidebar.done(step.index) ? Style.text : Style.textSecondary
+                    // What is done and where you are in full, what comes
+                    // after fainter.
+                    color: sidebar.current(step.index) || sidebar.done(step.index) ? Style.text : Style.textSecondary
                     font.family: Style.font
                     font.pixelSize: Style.body
                     font.weight: sidebar.current(step.index) ? Font.DemiBold : Font.Normal

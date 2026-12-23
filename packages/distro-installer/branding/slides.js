@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // The slides shown while the system is installed, in their order. Each has
-// the picture slides/<id>.jpg, taken from the real system by
-// tools/slides/ (never a mock-up). French, German, Spanish and Dutch are
+// the picture slides/<id>.jpg, taken from the real system (never a
+// mock-up). French, German, Spanish and Dutch are
 // machine-translated and marked for review. A slide claims only what the
 // pictured release does. The list is strict JSON: tests/slides.py reads it.
 .pragma library
@@ -124,25 +124,6 @@ var slides = [
         }
     },
     {
-        "id": "preview",
-        "title": {
-            "en": "Preview",
-            "it": "Anteprima",
-            "fr": "Aperçu",
-            "de": "Vorschau",
-            "es": "Vista previa",
-            "nl": "Voorvertoning"
-        },
-        "line": {
-            "en": "Read PDFs and look at pictures, with room to mark them up.",
-            "it": "Leggi i PDF e guarda le immagini, con gli strumenti per annotarli.",
-            "fr": "Lisez des PDF et regardez des images, avec de quoi les annoter.",
-            "de": "PDFs lesen und Bilder ansehen, mit Werkzeugen zum Markieren.",
-            "es": "Lee archivos PDF y mira imágenes, con herramientas para anotarlos.",
-            "nl": "Lees pdf's en bekijk afbeeldingen, met gereedschap om te markeren."
-        }
-    },
-    {
         "id": "text-editor",
         "title": {
             "en": "Text Editor",
@@ -200,25 +181,6 @@ var slides = [
         }
     },
     {
-        "id": "gestures",
-        "title": {
-            "en": "Gestures",
-            "it": "Gesti",
-            "fr": "Gestes",
-            "de": "Gesten",
-            "es": "Gestos",
-            "nl": "Gebaren"
-        },
-        "line": {
-            "en": "Swipe with three or four fingers on the touchpad to switch desktops or see every window.",
-            "it": "Scorri con tre o quattro dita sul touchpad per cambiare scrivania o vedere tutte le finestre.",
-            "fr": "Glissez trois ou quatre doigts sur le pavé tactile pour changer de bureau ou voir toutes les fenêtres.",
-            "de": "Wische mit drei oder vier Fingern über das Touchpad, um Desktops zu wechseln oder alle Fenster zu sehen.",
-            "es": "Desliza tres o cuatro dedos en el panel táctil para cambiar de escritorio o ver todas las ventanas.",
-            "nl": "Veeg met drie of vier vingers over het touchpad om van bureaublad te wisselen of alle vensters te zien."
-        }
-    },
-    {
         "id": "privacy",
         "title": {
             "en": "Private by design",
@@ -254,25 +216,6 @@ var slides = [
             "de": "Sieh, was ansteht, und bestimme den Zeitpunkt. Nichts startet ohne dich neu.",
             "es": "Mira qué hay pendiente y elige cuándo instalarlo. Nada se reinicia sin ti.",
             "nl": "Zie wat klaarstaat en kies wanneer. Niets herstart zonder jou."
-        }
-    },
-    {
-        "id": "welcome",
-        "title": {
-            "en": "Made yours in a minute",
-            "it": "Tuo in un minuto",
-            "fr": "À vous en une minute",
-            "de": "In einer Minute deins",
-            "es": "Tuyo en un minuto",
-            "nl": "In een minuut van jou"
-        },
-        "line": {
-            "en": "After the restart, Welcome helps you set things up. You can skip it.",
-            "it": "Dopo il riavvio, Benvenuto ti aiuta a configurare tutto. Puoi saltarlo.",
-            "fr": "Après le redémarrage, Bienvenue vous aide à tout régler. Vous pouvez passer.",
-            "de": "Nach dem Neustart hilft Willkommen beim Einrichten. Du kannst es überspringen.",
-            "es": "Tras reiniciar, Bienvenida te ayuda a configurarlo todo. Puedes saltarlo.",
-            "nl": "Na de herstart helpt Welkom je op weg. Je kunt het overslaan."
         }
     }
 ]

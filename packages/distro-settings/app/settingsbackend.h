@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QObject>
 #include <QPointer>
+#include <QUrl>
 #include <QVariantList>
 #include <QWidget>
 
@@ -25,11 +26,11 @@ class QQmlEngine;
 class SettingsBackend : public QObject
 {
     Q_OBJECT
-    // [{ title, pages: [{ id, name, icon, keywords, widgets }] }], only the
+    // [{ id, title, pages: [{ id, name, tab, icon, keywords, widgets }] }], only the
     // pages installed on this system; pages for missing hardware are hidden.
     Q_PROPERTY(QVariantList sections READ sections NOTIFY sectionsChanged)
     // The page to open first: the one asked for on the command line, or
-    // General.
+    // the home page.
     Q_PROPERTY(QString startPage READ startPage NOTIFY startPageChanged)
 
 public:
@@ -37,6 +38,13 @@ public:
 
     QVariantList sections() const;
     QString startPage() const;
+    // What the first page shows of this computer.
+    Q_INVOKABLE QString computerName() const;
+    // The processor and the memory, in one line.
+    Q_INVOKABLE QString computerFacts() const;
+    // { share: 0 to 1 used, text: "120 GB free of 500 GB" }
+    Q_INVOKABLE QVariantMap systemDrive() const;
+    Q_INVOKABLE QUrl wallpaper(bool dark) const;
     // Asks the window to show a page (a second launch with a page id).
     void requestPage(const QString &id);
     // The window of the last KDE page opened on its own (one that is not in

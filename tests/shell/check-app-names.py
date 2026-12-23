@@ -23,7 +23,7 @@ names = configparser.RawConfigParser(strict=False)
 names.optionxform = str
 names.read(names_path, encoding="utf-8")
 icons_source = icons_path.read_text(encoding="utf-8")
-drawn = set(re.findall(r'^    "([^"]+)": \(', icons_source, re.M))
+drawn = set(re.findall(r'^    "([^"]+)": \w+,$', icons_source, re.M))
 
 failures = []
 

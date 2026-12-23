@@ -435,7 +435,7 @@ ShellPopup {
                 text: i18nc("@action:button", "Date and Time Settings")
                 onActivated: {
                     popover.close();
-                    SessionControl.openSettings("kcm_clock");
+                    SessionControl.openSettings("kcm_@DISTRO_ID@_datetime");
                 }
             }
         }

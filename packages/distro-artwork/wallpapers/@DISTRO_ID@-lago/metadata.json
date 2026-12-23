@@ -7,6 +7,7 @@
         ],
         "Category": "landscapes",
         "Id": "@DISTRO_ID@-lago",
-        "Name": "Lago"
+        "Name": "Lake",
+        "Name[it]": "Lago"
     }
 }

@@ -19,7 +19,7 @@ ColumnLayout {
 
     Text {
         Layout.fillWidth: true
-        Layout.leftMargin: Tokens.spacing.m
+        Layout.leftMargin: Tokens.spacing.l
         visible: group.title.length > 0
         text: group.title
         textFormat: Text.PlainText
@@ -35,8 +35,9 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: card.implicitHeight
-        radius: Tokens.radius.panel
-        color: Tokens.color.surface1
+        // No card behind the rows: the title, the lines between them and
+        // the space around make the group (ADR-0981).
+        color: "transparent"
 
         ColumnLayout {
             id: card
@@ -48,8 +49,8 @@ ColumnLayout {
 
     Text {
         Layout.fillWidth: true
-        Layout.leftMargin: Tokens.spacing.m
-        Layout.rightMargin: Tokens.spacing.m
+        Layout.leftMargin: Tokens.spacing.l
+        Layout.rightMargin: Tokens.spacing.l
         visible: group.footer.length > 0
         text: group.footer
         textFormat: Text.PlainText

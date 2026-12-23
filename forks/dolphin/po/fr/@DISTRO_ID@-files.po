@@ -94,3 +94,8 @@ msgstr "Afficher la corbeille sur le bureau"
 msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
 msgstr "Les disques et les clés USB apparaissent sur le bureau lorsqu'ils sont activés dans Paramètres > Fond d'écran."
 
+msgid "Organize"
+msgstr "Organiser"
+
+msgid "More"
+msgstr "Plus"

@@ -241,6 +241,7 @@ ShellPopup {
     panelRadius: Tokens.radius.activityPopover
     panelWidth: Math.min(px(Tokens.size.activityPopoverWidth), screenWidth - Tokens.size.panelGap * 2)
     besideBar: true
+    leavesWithBar: true
     panelHeight: Math.min(column.implicitHeight + padding * 2, besideHeight)
     Spring on panelHeight {
         preset: Motion.morph
@@ -684,13 +685,17 @@ ShellPopup {
             id: transferCard
             readonly property QtObject job: popover.pill ? popover.pill.jobFor(key) : null
             readonly property var details: job ? job.jobDetails : null
+            // A browser does not say how large its download will be.
+            readonly property bool measured: job !== null && job.percent >= 0
             RowLayout {
                 Layout.fillWidth: true
                 BigTime {
-                    text: transferCard.job ? i18nc("@info:status percentage", "%1%", transferCard.job.percent) : ""
+                    text: !transferCard.job ? "" : transferCard.measured ? i18nc("@info:status percentage", "%1%", transferCard.job.percent)
+                        : Qt.locale().formattedDataSize(transferCard.job.processedBytes, 1)
                 }
             }
             Progress {
+                visible: transferCard.measured
                 fill: Tokens.color.accent
                 value: transferCard.job ? transferCard.job.percent / 100 : 0
                 Accessible.role: Accessible.ProgressBar
@@ -962,8 +967,9 @@ ShellPopup {
                 value: KeepAwake.total > 0 ? KeepAwake.remaining / KeepAwake.total : 0
             }
             Detail {
-                text: KeepAwake.timed ? i18nc("@info %1 a time of day", "Ends at %1", KeepAwake.endText)
-                    : i18nc("@info", "The computer does not go to sleep on its own.")
+                // With an end, the line under the name says when.
+                visible: !KeepAwake.timed
+                text: i18nc("@info", "The computer does not go to sleep on its own.")
             }
             Detail {
                 visible: !KeepAwake.keepScreenOn
@@ -972,6 +978,7 @@ ShellPopup {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Tokens.spacing.s
+                uniformCellSizes: true
                 ActionButton {
                     visible: KeepAwake.timed
                     text: i18nc("@action:button make Keep Awake last longer", "+30 min")

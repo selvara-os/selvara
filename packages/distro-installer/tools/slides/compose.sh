@@ -20,7 +20,7 @@ trap 'rm -rf "${TMP}"' EXIT
 
 # Every picture has its corners rounded into the installer's background.
 save() {
-    magick -size 1280x720 "xc:#1C1C1E" \( "$1" -alpha set \( -size 1280x720 xc:none -fill white -draw "roundrectangle 0,0 1279,719 22,22" \) \
+    magick -size 1280x720 "xc:#201E19" \( "$1" -alpha set \( -size 1280x720 xc:none -fill white -draw "roundrectangle 0,0 1279,719 22,22" \) \
         -compose DstIn -composite \) -compose over -composite \
         -strip -interlace none -sampling-factor 4:2:0 -quality 86 "${OUT}/$2.jpg"
 }
@@ -34,7 +34,7 @@ magick "${wallpaper[-1]}" -resize 1280x720^ -gravity center -extent 1280x720 -bl
 card() {
     # What a window leaves transparent is the compositor's: filled with the
     # dark window colour.
-    magick "$1" -background '#1c1c1e' -alpha remove -alpha off -resize "$2x" "${TMP}/card.png"
+    magick "$1" -background '#201E19' -alpha remove -alpha off -resize "$2x" "${TMP}/card.png"
     local size
     size="$(magick identify -format '%wx%h' "${TMP}/card.png")"
     magick -size "${size}" xc:none -fill white -draw "roundrectangle 0,0 $((${size%x*} - 1)),$((${size#*x} - 1)) 14,14" "${TMP}/mask.png"

@@ -29,7 +29,6 @@
 #include <QFont>
 #include <QGuiApplication>
 #include <QImage>
-#include <QLinearGradient>
 #include <QPainter>
 #include <QPixmapCache>
 #include <QQuickWindow>
@@ -51,6 +50,7 @@
 #include "agentactivity.h"
 #include "appsmodel.h"
 #include "clipboardhistory.h"
+#include "emojimodel.h"
 #include "appaudio.h"
 #include "appmixer.h"
 #include "powerdevices.h"
@@ -65,8 +65,10 @@
 #include "timezonewatcher.h"
 #include "keepawake.h"
 #include "showdesktop.h"
+#include "keyboardcontrol.h"
 #include "localonlynetwork.h"
 #include "mediaplayer.h"
+#include "shellapplication.h"
 #include "shellsettings.h"
 #include <malloc.h>
 #include <memory>
@@ -115,6 +117,9 @@
 #include "unresponsivewindows.h"
 #include "perfprobe.h"
 #include "spotlightfilter.h"
+#include "batteryalert.h"
+#include "webdownloads.h"
+#include "systemsounds.h"
 #include "systemstats.h"
 #include "systemstatus.h"
 #include "unitybadges.h"
@@ -152,18 +157,13 @@ void noteDesktopStarted()
 
 // The picture of a user without one: the first letter of their name on one of
 // the system's colours, the same as Settings > Users draws (its
-// UsersPlan::initialOf and colorsFor; keep them alike). Never one of KDE's
+// UsersPlan::initialOf and colorFor; keep them alike). Never one of KDE's
 // stock avatars.
 QImage initialAvatar(const QString &realName, const QString &userName)
 {
-    static const QList<QPair<QColor, QColor>> palette = {
-        {QColor(u"#46D3A2"_s), QColor(u"#1F7F60"_s)},
-        {QColor(u"#58A6F0"_s), QColor(u"#1C5BA8"_s)},
-        {QColor(u"#AE8DF0"_s), QColor(u"#5E3AA8"_s)},
-        {QColor(u"#F083B0"_s), QColor(u"#B03A6C"_s)},
-        {QColor(u"#EE746F"_s), QColor(u"#A52E2A"_s)},
-        {QColor(u"#F7A35E"_s), QColor(u"#B85A16"_s)},
-        {QColor(u"#EFCB6A"_s), QColor(u"#A87E12"_s)},
+    static const QList<QColor> palette = {
+        QColor(u"#3F7F63"_s), QColor(u"#4F6F96"_s), QColor(u"#7A6399"_s), QColor(u"#9E5872"_s),
+        QColor(u"#B04F38"_s), QColor(u"#A0602C"_s), QColor(u"#6F7338"_s),
     };
     quint32 hash = 5381;
     for (const QChar c : userName) {
@@ -179,34 +179,55 @@ QImage initialAvatar(const QString &realName, const QString &userName)
             break;
         }
     }
-    const auto colors = palette.at(hash % palette.size());
     QImage image(512, 512, QImage::Format_ARGB32);
-    QLinearGradient gradient(0, 0, 512, 512);
-    gradient.setColorAt(0, colors.first);
-    gradient.setColorAt(1, colors.second);
     QPainter painter(&image);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setRenderHint(QPainter::TextAntialiasing);
-    painter.fillRect(image.rect(), gradient);
-    QFont font(u"Geist"_s);
+    painter.fillRect(image.rect(), palette.at(hash % palette.size()));
+    QFont font(u"Source Sans 3"_s);
     font.setPixelSize(266);
     font.setWeight(QFont::DemiBold);
     painter.setFont(font);
-    painter.setPen(Qt::white);
+    painter.setPen(QColor(0xF6, 0xEF, 0xE2));
     painter.drawText(image.rect(), Qt::AlignCenter, letter);
     painter.end();
     return image;
 }
 
+// Whether a picture is the initial-letter one earlier versions made, on a
+// gradient: 512 by 512, with two opposite corners in one of these pairs.
+bool isGradientInitial(const QString &path)
+{
+    static const QList<QPair<QColor, QColor>> pairs = {
+        {QColor(u"#46D3A2"_s), QColor(u"#1F7F60"_s)},
+        {QColor(u"#58A6F0"_s), QColor(u"#1C5BA8"_s)},
+        {QColor(u"#AE8DF0"_s), QColor(u"#5E3AA8"_s)},
+        {QColor(u"#F083B0"_s), QColor(u"#B03A6C"_s)},
+        {QColor(u"#EE746F"_s), QColor(u"#A52E2A"_s)},
+        {QColor(u"#F7A35E"_s), QColor(u"#B85A16"_s)},
+        {QColor(u"#EFCB6A"_s), QColor(u"#A87E12"_s)},
+    };
+    const QImage image(path);
+    if (image.size() != QSize(512, 512)) {
+        return false;
+    }
+    const auto near = [](const QColor &a, const QColor &b) {
+        return qAbs(a.red() - b.red()) < 4 && qAbs(a.green() - b.green()) < 4 && qAbs(a.blue() - b.blue()) < 4;
+    };
+    return std::any_of(pairs.cbegin(), pairs.cend(), [&](const auto &pair) {
+        return near(image.pixelColor(0, 0), pair.first) && near(image.pixelColor(511, 511), pair.second);
+    });
+}
+
 // A user without an avatar gets an initial-letter one: ~/.face and
 // ~/.face.icon for KDE components, and the AccountsService icon for the login
 // screen, which cannot read the home directory. An avatar the user already has
-// is never touched.
+// is never touched, except the letter an earlier version drew.
 void ensureDefaultAvatar()
 {
     const QString face = QDir::homePath() + u"/.face"_s;
     const QString faceIcon = QDir::homePath() + u"/.face.icon"_s;
-    if (QFileInfo::exists(face) || QFileInfo(faceIcon).exists() || QFileInfo(faceIcon).isSymLink()) {
+    if (!isGradientInitial(face) && (QFileInfo::exists(face) || QFileInfo(faceIcon).exists() || QFileInfo(faceIcon).isSymLink())) {
         return;
     }
     const QString userName = QString::fromLocal8Bit(qgetenv("USER"));
@@ -306,7 +327,7 @@ int main(int argc, char **argv)
     qunsetenv("QT_WAYLAND_RECONNECT");
     // A QApplication, not a QGuiApplication: the tray's menus are the
     // applications' menus as QMenu (ADR-0166).
-    QApplication app(argc, argv);
+    ShellApplication app(argc, argv);
     if (!reconnect.isNull()) {
         qputenv("QT_WAYLAND_RECONNECT", reconnect);
     }
@@ -346,7 +367,7 @@ int main(int argc, char **argv)
         QImage canvas(64, 64, QImage::Format_ARGB32_Premultiplied);
         QPainter painter(&canvas);
         const QString sample = u"AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 0123456789:.,%/-\u00e0\u00e8\u00e9\u00ec\u00f2\u00f9"_s;
-        for (const QString &family : {u"Geist"_s, u"Geist Mono"_s}) {
+        for (const QString &family : {u"Source Sans 3"_s, u"Geist Mono"_s}) {
             for (const QFont::Weight weight : {QFont::Normal, QFont::Medium, QFont::DemiBold}) {
                 QFont font(family);
                 font.setWeight(weight);
@@ -423,6 +444,10 @@ int main(int argc, char **argv)
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "KeepAwake", &keepAwake);
     ShowDesktop showDesktop;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "ShowDesktop", &showDesktop);
+    // The short sounds: devices, the charger.
+    SystemSounds systemSounds;
+    KeyboardControl keyboardControl;
+    qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "KeyboardControl", &keyboardControl);
     IslandTimer islandTimer;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "IslandTimer", &islandTimer);
     // The stopwatch and the files kept, shared by the Island and the taskbar.
@@ -463,6 +488,13 @@ int main(int argc, char **argv)
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "Unresponsive", &unresponsiveWindows);
     IslandService islandService;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "IslandService", &islandService);
+    BatteryAlert batteryAlert;
+    WebDownloads webDownloads(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+    qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "WebDownloads", &webDownloads);
+    const auto warnBattery = [&batteryStatus, &batteryAlert, &islandService] {
+        batteryAlert.update(batteryStatus.percent(), batteryStatus.present() && !batteryStatus.pluggedIn(), batteryStatus.health(), islandService.lowBatteryLevel());
+    };
+    QObject::connect(&batteryStatus, &BatteryStatus::changed, &batteryAlert, warnBattery);
     // Status icons of applications (ADR-0355).
     TrayHost trayHost;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "Tray", &trayHost);
@@ -501,6 +533,9 @@ int main(int argc, char **argv)
     SpotlightEngine spotlightEngine;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "SpotlightEngine", &spotlightEngine);
     Screenshot screenshot;
+    QObject::connect(&screenshot, &Screenshot::captured, &systemSounds, [] {
+        SystemSounds::play(u"screen-capture"_s);
+    });
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "Screenshot", &screenshot);
     // The Record side of the capture bar.
     ScreenRecorder screenRecorder(islandService.captureWatcher(), [&islandService] {
@@ -530,6 +565,9 @@ int main(int argc, char **argv)
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "DockShortcuts", &dockShortcuts);
     ClipboardHistory clipboardHistory;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "ClipboardHistory", &clipboardHistory);
+    EmojiModel emojiModel;
+    QDBusConnection::sessionBus().registerObject(u"/Emoji"_s, &emojiModel, QDBusConnection::ExportScriptableInvokables);
+    qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "EmojiModel", &emojiModel);
     AppsModel appsModel;
     qmlRegisterSingletonInstance("ShellPrivate", 1, 0, "AppsModel", &appsModel);
     LaunchpadModel launchpadModel(&appsModel);

@@ -149,7 +149,7 @@ FocusScope {
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             y: Tokens.spacing.xs
-            visible: frame.width >= 200
+            visible: frame.width >= 190
             width: 32
             height: 4
             radius: 2
@@ -223,19 +223,20 @@ FocusScope {
         property int toColumns: 0
         property int toRows: 0
         readonly property real cell: frame.parent && frame.parent.cell ? frame.parent.cell : 40
+        readonly property real gap: frame.parent && frame.parent.gap ? frame.parent.gap : 0
 
         function follow(point) {
             toColumns = Math.max(frame.minColumns, Math.min(frame.maxColumns, startColumns + Math.round((point.x - startPoint.x) / cell)));
             toRows = Math.max(frame.minRows, Math.min(frame.maxRows, startRows + Math.round((point.y - startPoint.y) / cell)));
             // The card follows the pointer at once; the size is saved when
             // it is let go.
-            frame.width = toColumns * cell;
-            frame.height = toRows * cell;
+            frame.width = toColumns * cell - gap;
+            frame.height = toRows * cell - gap;
         }
         // Let go: the layer decides whether that size fits.
         function finish(keep) {
-            frame.width = Qt.binding(() => Math.max(frame.minColumns, frame.cellsWide) * corner.cell);
-            frame.height = Qt.binding(() => Math.max(frame.minRows, frame.cellsHigh) * corner.cell);
+            frame.width = Qt.binding(() => Math.max(frame.minColumns, frame.cellsWide) * corner.cell - corner.gap);
+            frame.height = Qt.binding(() => Math.max(frame.minRows, frame.cellsHigh) * corner.cell - corner.gap);
             if (keep)
                 frame.resizeRequested(toColumns, toRows);
         }

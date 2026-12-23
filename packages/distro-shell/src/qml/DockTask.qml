@@ -267,8 +267,8 @@ Item {
         menuCloseRequested();
     }
 
-    // Open, or New Window for a running application; Add to Desktop; the
-    // options (keep in the bar, open at login, show in Files); the sound
+    // Open, or New Window for a running application; keep in the bar; Add to
+    // Desktop; the options (open at login, show in Files); the sound
     // rows when the application has sound (Whisper); Quit for a running one
     // (docs/beta1-spec.md 2.1, ADR-0438).
     function openMenu() {
@@ -292,6 +292,11 @@ Item {
             },
             { kind: "separator" },
             {
+                text: pinnedNow ? i18nc("@action:inmenu", "Unpin from taskbar") : i18nc("@action:inmenu", "Pin to taskbar"),
+                enabled: launcherUrl.length > 0,
+                run: () => pinnedNow ? tasksModel.requestRemoveLauncher(model.LauncherUrlWithoutIcon) : tasksModel.requestAddLauncher(model.LauncherUrlWithoutIcon),
+            },
+            {
                 text: i18nc("@action:inmenu puts a link to an application or file on the desktop", "Add to Desktop"),
                 visible: shortcutId.length > 0,
                 run: () => DesktopShortcuts.addApplication(shortcutId),
@@ -299,11 +304,6 @@ Item {
             {
                 text: i18nc("@action:inmenu submenu of a dock icon", "Options"),
                 children: [
-                    {
-                        text: pinnedNow ? i18nc("@action:inmenu", "Unpin from taskbar") : i18nc("@action:inmenu", "Pin to taskbar"),
-                        enabled: launcherUrl.length > 0,
-                        run: () => pinnedNow ? tasksModel.requestRemoveLauncher(model.LauncherUrlWithoutIcon) : tasksModel.requestAddLauncher(model.LauncherUrlWithoutIcon),
-                    },
                     {
                         text: i18nc("@action:inmenu", "Open at Login"),
                         checkable: true,
@@ -629,8 +629,10 @@ Item {
     Rectangle {
         visible: (task.hovered || task.model.IsActive === true) && !task.dragging
         anchors.centerIn: parent
-        width: task.vertical ? Tokens.size.taskbarButtonHeight : Tokens.size.taskbarButton
-        height: task.vertical ? Tokens.size.taskbarButton : Tokens.size.taskbarButtonHeight
+        // Never onto the icon next to it, when the cells are narrow.
+        readonly property int along: Math.min(Tokens.size.taskbarButton, task.cellSize)
+        width: task.vertical ? Tokens.size.taskbarButtonHeight : along
+        height: task.vertical ? along : Tokens.size.taskbarButtonHeight
         radius: Tokens.radius.taskbarButton
         color: Qt.alpha(Tokens.color.text, task.model.IsActive === true ? (Tokens.dark ? 0.12 : 0.08) : (Tokens.dark ? 0.10 : 0.07))
     }

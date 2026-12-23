@@ -70,7 +70,7 @@ index 389235c..638c739 100644
 +        painter->setCompositionMode(QPainter::CompositionMode_Source);
 +        painter->fillRect(option->rect, Qt::transparent);
 +        painter->restore();
-+        fillRounded(painter, option->rect, 12, QColor(dark ? 0x2c : 0xfb, dark ? 0x2c : 0xfb, dark ? 0x2e : 0xfd), DistroColors::veil(option->palette, 0.14, 0.14));
++        fillRounded(painter, option->rect, 10, QColor(dark ? 0x2a : 0xff, dark ? 0x27 : 0xfd, dark ? 0x21 : 0xf8), DistroColors::veil(option->palette, 0.14, 0.14));
 +        return;
 +    }
 +    if (element == PE_FrameMenu && qobject_cast<const QMenu *>(widget)) {
@@ -116,7 +116,7 @@ index 389235c..638c739 100644
 +        fillRounded(painter, filled, 2, DistroColors::accent(1.0));
 +        const qreal size = qMin<qreal>(14, slider->rect.height());
 +        const QRectF knob(handle.center().x() - size / 2, track.center().y() - size / 2, size, size);
-+        fillRounded(painter, knob, size / 2, QColor(0xf5, 0xf5, 0xf7), QColor(0, 0, 0, 60));
++        fillRounded(painter, knob, size / 2, QColor(0xf3, 0xed, 0xe0), QColor(0, 0, 0, 60));
 +        return;
 +    }
      const auto *button = qstyleoption_cast<const QStyleOptionToolButton *>(option);
@@ -130,10 +130,10 @@ index 389235c..638c739 100644
      const QRectF rect = QRectF(button->rect).adjusted(1, 0, -1, 0);
      const QRectF fill(rect.left(), rect.center().y() - qMin(rect.height(), 30.0) / 2, rect.width(), qMin(rect.height(), 30.0));
 +    if (widget->property("distroPill").toBool()) {
-+        fillRounded(painter, fill, fill.height() / 2, DistroColors::control(button->palette));
++        fillRounded(painter, fill, 8.0, DistroColors::control(button->palette));
 +    }
      if (down) {
-         fillRounded(painter, fill, fill.height() / 2, DistroColors::pressed(button->palette));
+         fillRounded(painter, fill, 8.0, DistroColors::pressed(button->palette));
      } else if (hover > 0) {
 diff --git a/src/distro/distrostyle.h b/src/distro/distrostyle.h
 index 2bc37a5..e6a0fc2 100644

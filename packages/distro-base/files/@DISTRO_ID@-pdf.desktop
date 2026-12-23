@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Actions=join;
+X-KDE-MinNumberOfUrls=2
+
+[Desktop Action join]
+Name=Combine into One PDF
+Name[it]=Unisci in un solo PDF
+Name[fr]=Combiner en un seul PDF
+Name[de]=Zu einer PDF zusammenfügen
+Name[es]=Combinar en un solo PDF
+Name[nl]=Samenvoegen tot één pdf
+Icon=application-pdf
+Exec=/usr/libexec/@DISTRO_ID@/files-actions pdf-join %F

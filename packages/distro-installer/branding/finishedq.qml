@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import io.calamares.ui 1.0
+import io.calamares.core 1.0
 import "ui"
 
 Rectangle {
@@ -16,20 +17,15 @@ Rectangle {
         width: Math.min(parent.width - 2 * Style.spacingXXL, 560)
         spacing: Style.spacingL
 
-        Rectangle {
+        Image {
             Layout.alignment: Qt.AlignHCenter
-            width: 72
-            height: 72
-            radius: 36
-            color: Style.accent
-            Text {
-                anchors.centerIn: parent
-                text: "✓"
-                color: Style.textOnAccent
-                font.pixelSize: Style.largeTitle + 8
-                font.weight: Font.Bold
-            }
-            scale: 0.6
+            Layout.bottomMargin: Style.spacingS
+            source: "file:/" + Branding.imagePath(Branding.ProductLogo)
+            sourceSize.width: 96
+            sourceSize.height: 96
+            fillMode: Image.PreserveAspectFit
+            Accessible.ignored: true
+            scale: 0.8
             Component.onCompleted: scale = 1
             Behavior on scale { NumberAnimation { duration: Style.slow; easing.type: Style.easingEmphasized } }
         }

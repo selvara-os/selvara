@@ -62,8 +62,8 @@ KCMUtils.SimpleKCM {
                                               i18ndc(root.domain, "@option:radio accent color", "Yellow"),
                                               i18ndc(root.domain, "@option:radio accent color", "Graphite")]
                 Row {
-                    spacing: Kirigami.Units.largeSpacing
-                    rightPadding: 5
+                    spacing: Tokens.spacing.m
+                    rightPadding: Tokens.spacing.xs
                     Accessible.role: Accessible.Grouping
                     Accessible.name: accentRow.text
                     Repeater {
@@ -73,7 +73,7 @@ KCMUtils.SimpleKCM {
                             required property string modelData
                             required property int index
                             readonly property bool selected: Qt.colorEqual(Appearance.accentColor, modelData)
-                            width: Kirigami.Units.iconSizes.medium
+                            width: Tokens.spacing.xl
                             height: width
                             checkable: true
                             checked: selected
@@ -86,29 +86,20 @@ KCMUtils.SimpleKCM {
                             onClicked: Appearance.accentColor = modelData
                             contentItem: Item {}
                             background: Rectangle {
-                                radius: width / 2
+                                // A chip of paint.
+                                radius: Tokens.radius.row
                                 color: swatch.modelData
-                                border.width: 1
-                                border.color: Qt.alpha(Tokens.color.text, 0.35)
                                 // The selection: a ring outside the color, in the text color against
                                 // the card, so it shows on every color in light and dark.
                                 Rectangle {
                                     anchors.fill: parent
-                                    anchors.margins: -5
-                                    radius: width / 2
+                                    anchors.margins: -4
+                                    radius: Tokens.radius.row + 4
                                     color: "transparent"
                                     border.width: 2
                                     border.color: Tokens.color.text
                                     visible: swatch.selected || swatch.visualFocus
                                     opacity: swatch.selected ? 1 : 0.6
-                                }
-                                Rectangle {
-                                    anchors.centerIn: parent
-                                    width: parent.width * 0.32
-                                    height: width
-                                    radius: width / 2
-                                    visible: swatch.selected
-                                    color: Tokens.textOn(swatch.modelData)
                                 }
                             }
                         }
@@ -158,7 +149,8 @@ KCMUtils.SimpleKCM {
             Item {
                 id: preview
                 Layout.fillWidth: true
-                Layout.margins: Tokens.spacing.m
+                Layout.margins: Tokens.spacing.l
+                Layout.topMargin: Tokens.spacing.s
                 Layout.preferredHeight: width * 9 / 16
                 Accessible.role: Accessible.Graphic
                 Accessible.name: i18ndc(root.domain, "@info accessible name", "Preview of a panel over the wallpaper")

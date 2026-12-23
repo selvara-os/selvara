@@ -17,8 +17,8 @@ GlassBackground {
     id: card
 
     required property var notification
-    // Inside another panel (the history): a control-coloured card without a
-    // border, instead of a floating surface.
+    // Inside another panel (the history): it stands on the panel, with a ground
+    // only under the pointer.
     property bool embedded: false
     readonly property bool hovered: hover.hovered
 
@@ -35,7 +35,7 @@ GlassBackground {
     implicitHeight: content.implicitHeight + Tokens.spacing.m * 2
     radius: embedded ? Tokens.radius.tile : Tokens.radius.panel
     glass: !embedded
-    color: embedded ? Tokens.color.control : Tokens.color.panel
+    color: embedded ? (hovered ? Tokens.color.control : "transparent") : Tokens.color.panel
 
     Accessible.role: Accessible.Notification
     Accessible.name: notification.summary || ""
@@ -66,6 +66,8 @@ GlassBackground {
                 Layout.preferredWidth: Tokens.size.icon
                 Layout.preferredHeight: Tokens.size.icon
                 source: card.appIcon
+                isMask: card.appIcon.endsWith("-symbolic")
+                color: Tokens.color.text
             }
             Text {
                 Layout.fillWidth: true

@@ -45,7 +45,8 @@ private Q_SLOTS:
         QCOMPARE(grid(layout, true),
                  QStringList({u"wifi@0.0+2"_s, u"bluetooth@0.2+2"_s, u"airplane@1.0+1"_s, u"donotdisturb@1.1+1"_s, u"darkmode@1.2+1"_s,
                               u"nightlight@1.3+1"_s, u"showdesktop@2.0+1"_s, u"tiling@2.1+1"_s, u"timer@2.2+1"_s, u"keepawake@2.3+1"_s,
-                              u"battery@3.0+4"_s, u"powermode@4.0+4"_s, u"brightness@5.0+4"_s, u"sound@6.0+4"_s, u"media@7.0+4"_s}));
+                              u"keyboard@3.0+4"_s, u"battery@4.0+4"_s, u"powermode@5.0+4"_s, u"brightness@6.0+4"_s, u"sound@7.0+4"_s,
+                              u"media@8.0+4"_s}));
     }
 
     void thePowerModeIsAFullWidthControlOnly()

@@ -77,7 +77,7 @@ QString folderText(int items, qint64 bytes)
     if (items == 0) {
         return i18nc("@info a folder with nothing inside", "Empty folder");
     }
-    return i18ncp("@info the number of items in a folder and their total size", "%1 item, %2", "%1 items, %2", items, KFormat().formatByteSize(bytes));
+    return i18ncp("@info the number of items in a folder and their total size", "%1 item, %2", "%1 items, %2", items, KFormat().formatByteSize(bytes, 1, KFormat::MetricBinaryDialect));
 }
 
 // A large folder takes seconds to measure: the size is reported as it grows,
@@ -313,7 +313,7 @@ void QuickLookBackend::load(int index)
         m_kind = QStringLiteral("folder");
         loadFolder();
     } else {
-        const QString size = KFormat().formatByteSize(info.size());
+        const QString size = KFormat().formatByteSize(info.size(), 1, KFormat::MetricBinaryDialect);
         m_details = size + QStringLiteral(" · ") + QLocale().toString(info.lastModified(), QLocale::ShortFormat);
         if (mimeName == QLatin1String("application/pdf")) {
             m_kind = QStringLiteral("pdf");

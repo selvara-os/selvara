@@ -243,8 +243,8 @@ msgid "Performance is limited because the computer seems to be on your lap."
 msgstr "Le prestazioni sono limitate perché il computer sembra appoggiato sulle gambe."
 
 msgctxt "@info:status why Performance is held back"
-msgid "Performance is limited because the computer is too hot."
-msgstr "Le prestazioni sono limitate perché il computer è troppo caldo."
+msgid "The processor's extra speed is off right now."
+msgstr "La velocità extra del processore è disattivata in questo momento."
 
 msgctxt "@info:status why Performance is held back"
 msgid "Performance is limited by the computer right now."

@@ -48,7 +48,7 @@ KCMUtils.SimpleKCM {
                 Layout.alignment: Qt.AlignHCenter
                 text: kcm.version
                 color: Tokens.color.textSecondary
-                font.family: Tokens.font.data
+                font.family: Tokens.font.family
                 font.pixelSize: Tokens.font.body
             }
         }

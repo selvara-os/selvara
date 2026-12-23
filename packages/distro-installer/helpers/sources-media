@@ -10,12 +10,25 @@ set -eu
 target="$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g')"
 medium=/run/live/medium
 list="${target}/etc/apt/sources.list.d/@DISTRO_ID@-live-medium.list"
+# While installing, packages are not flushed to the disk one file at a time
+# (a power cut means installing again in any case), the manual's index is not
+# rebuilt after each one, and the start-up files are made once, at the end.
+quick="${target}/etc/dpkg/dpkg.cfg.d/@DISTRO_ID@-installing"
+manuals="${target}/var/lib/man-db/auto-update"
 
 if [ "${1:-}" = "-u" ]; then
     umount "${target}${medium}"
     rm -f "${list}"
     rmdir "${target}${medium}" "${target}/run/live" 2>/dev/null || true
-    chroot "${target}" apt-get update || true
+    rm -f "${quick}"
+    [ -e "${manuals}.off" ] && mv "${manuals}.off" "${manuals}"
+    sed -i 's/^update_initramfs=no$/update_initramfs=yes/' "${target}/etc/initramfs-tools/update-initramfs.conf"
+    # The lists of the medium go; those of the internet are read again only
+    # when there is one, instead of waiting for every address to fail.
+    rm -f "${target}/var/lib/apt/lists/"*run_live_medium*
+    if timeout 5 getent hosts deb.debian.org >/dev/null 2>&1; then
+        timeout 120 chroot "${target}" apt-get update || true
+    fi
     # Our package source, off in the image, is on in the installed system
     # (ADR-0202), after the update above so that installing does not
     # reach the network.
@@ -43,4 +56,14 @@ for component in main contrib non-free non-free-firmware; do
     [ -d "${medium}/dists/@DEBIAN_SUITE@/${component}" ] && components="${components} ${component}"
 done
 echo "deb [trusted=yes] file:${medium} @DEBIAN_SUITE@${components:- main}" > "${list}"
-chroot "${target}" apt-get update
+echo "force-unsafe-io" > "${quick}"
+[ -e "${manuals}" ] && mv "${manuals}" "${manuals}.off"
+sed -i 's/^update_initramfs=yes$/update_initramfs=no/' "${target}/etc/initramfs-tools/update-initramfs.conf"
+# With the internet every source, because the browser chosen may need a
+# package from there. Without it only the medium, which has everything the
+# other steps install: no waiting for addresses that cannot answer.
+if timeout 5 getent hosts deb.debian.org >/dev/null 2>&1; then
+    chroot "${target}" apt-get update
+else
+    chroot "${target}" apt-get -o "Dir::Etc::sourcelist=${list#"${target}"}" -o Dir::Etc::sourceparts=- update
+fi

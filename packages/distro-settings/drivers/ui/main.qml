@@ -19,12 +19,15 @@ KCMUtils.SimpleKCM {
         width: Math.min(implicitWidth, root.width * 0.4)
         horizontalAlignment: Text.AlignRight
         wrapMode: Text.WordWrap
-        color: Kirigami.Theme.disabledTextColor
+        color: Tokens.color.textSecondary
     }
 
     SettingsColumn {
         QQC2.Label {
             Layout.fillWidth: true
+            Layout.leftMargin: Tokens.spacing.l
+            Layout.rightMargin: Tokens.spacing.l
+            color: Tokens.color.textSecondary
             wrapMode: Text.WordWrap
             text: i18ndc(root.domain, "@info", "Drivers are the software that lets the system talk to your graphics card and Wi-Fi. Here you can see which ones this computer uses and where they come from.")
         }
@@ -96,7 +99,7 @@ KCMUtils.SimpleKCM {
                 description: i18ndc(root.domain, "@info", "Write it down: you type it once on a blue screen at the next start.")
                 QQC2.Label {
                     text: kcm.keyCode
-                    font.family: Tokens.font.data
+                    font.family: Tokens.font.family
                     font.pixelSize: Tokens.font.title
                     font.weight: Tokens.font.bold
                     color: Tokens.color.text

@@ -36,6 +36,9 @@ Item {
     property real rightReserve: 0
 
     readonly property int cell: 40
+    // The space between two cards in neighbouring cells: a card is this much
+    // smaller than its cells.
+    readonly property int gap: Tokens.spacing.s
     readonly property int edge: Tokens.spacing.l
     readonly property int gridColumns: Math.max(1, Math.floor((width - leftReserve - rightReserve - edge * 2) / cell))
     readonly property int gridRows: Math.max(1, Math.floor((height - topReserve - bottomReserve - edge * 2) / cell))
@@ -388,8 +391,8 @@ Item {
         visible: false
         x: desk.cellX(column)
         y: desk.cellY(row)
-        width: columns * desk.cell
-        height: rows * desk.cell
+        width: columns * desk.cell - desk.gap
+        height: rows * desk.cell - desk.gap
         radius: Tokens.radius.panel
         color: Qt.alpha(good ? Tokens.color.accent : Tokens.color.destructive, 0.14)
         border.width: 2
@@ -424,8 +427,8 @@ Item {
             maxColumns: size.maxColumns
             maxRows: size.maxRows
             roomFor: (columns, rows) => desk.free(frame.column, frame.row, columns, rows, frame.index)
-            width: shownSize.columns * desk.cell
-            height: shownSize.rows * desk.cell
+            width: shownSize.columns * desk.cell - desk.gap
+            height: shownSize.rows * desk.cell - desk.gap
             // Kept on the screen when it is smaller than where it was saved;
             // the saved place itself is left as it is.
             x: desk.cellX(Math.min(column, Math.max(0, desk.gridColumns - shownSize.columns)))
@@ -478,8 +481,8 @@ Item {
 
             // The cell nearest to where the card is now, kept on the grid.
             function nearest() {
-                return Qt.point(Math.max(0, Math.min(desk.gridColumns - frame.width / desk.cell, Math.round((x - desk.leftReserve - desk.edge) / desk.cell))),
-                                Math.max(0, Math.min(desk.gridRows - frame.height / desk.cell, Math.round((y - desk.topReserve - desk.edge) / desk.cell))));
+                return Qt.point(Math.max(0, Math.min(desk.gridColumns - shownSize.columns, Math.round((x - desk.leftReserve - desk.edge) / desk.cell))),
+                                Math.max(0, Math.min(desk.gridRows - shownSize.rows, Math.round((y - desk.topReserve - desk.edge) / desk.cell))));
             }
             onXChanged: if (dragging) showHint()
             onYChanged: if (dragging) showHint()
@@ -507,8 +510,8 @@ Item {
                 }
                 x = Qt.binding(() => desk.cellX(Math.min(frame.column, Math.max(0, desk.gridColumns - frame.shownSize.columns))));
                 y = Qt.binding(() => desk.cellY(Math.min(frame.row, Math.max(0, desk.gridRows - frame.shownSize.rows))));
-                width = Qt.binding(() => frame.shownSize.columns * desk.cell);
-                height = Qt.binding(() => frame.shownSize.rows * desk.cell);
+                width = Qt.binding(() => frame.shownSize.columns * desk.cell - desk.gap);
+                height = Qt.binding(() => frame.shownSize.rows * desk.cell - desk.gap);
             }
             onMoveByKeys: (columns, rows) => {
                 const c = frame.column + columns;

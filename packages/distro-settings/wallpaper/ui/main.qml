@@ -141,7 +141,7 @@ KCMUtils.SimpleKCM {
 
                 Text {
                     Layout.fillWidth: true
-                    Layout.leftMargin: Tokens.spacing.m
+                    Layout.leftMargin: Tokens.spacing.l
                     text: section.modelData.name
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
@@ -163,6 +163,8 @@ KCMUtils.SimpleKCM {
                 Item {
                     id: gridArea
                     Layout.fillWidth: true
+                    Layout.leftMargin: Tokens.spacing.l
+                    Layout.rightMargin: Tokens.spacing.l
                     implicitHeight: grid.contentHeight
 
                     GridView {
@@ -370,23 +372,6 @@ KCMUtils.SimpleKCM {
                 QQC2.Button {
                     text: i18ndc(root.domain, "@action:button", "Choose Folder")
                     onClicked: rotationFolderDialog.open()
-                }
-            }
-        }
-
-        SettingsGroup {
-            title: i18ndc(root.domain, "@title:group", "Login and lock screen")
-            footer: i18ndc(root.domain, "@info", "The picture behind the login screen and the lock screen, blurred.")
-            SettingsRow {
-                text: i18ndc(root.domain, "@label", "Picture")
-                QQC2.ComboBox {
-                    id: loginPicture
-                    textRole: "name"
-                    valueRole: "value"
-                    model: kcm.loginChoices
-                    currentIndex: Math.max(0, indexOfValue(kcm.loginBackground))
-                    onActivated: kcm.loginBackground = currentValue
-                    Accessible.name: i18ndc(root.domain, "@label accessible name", "Login and lock screen picture")
                 }
             }
         }

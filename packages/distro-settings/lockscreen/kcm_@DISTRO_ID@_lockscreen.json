@@ -1,0 +1,14 @@
+{
+    "Categories": "Qt;KDE;X-KDE-settings-workspace;",
+    "KPlugin": {
+        "Description": "Picture, clock, notifications and when the screen locks",
+        "Description[it]": "Immagine, orologio, notifiche e quando si blocca lo schermo",
+        "Icon": "system-lock-screen",
+        "Name": "Lock Screen",
+        "Name[it]": "Schermata di blocco"
+    },
+    "X-KDE-Keywords": "lock screen,login screen,lock,password,clock,style,picture,background,wallpaper,notifications,sleep,automatically,timeout,shortcut",
+    "X-KDE-Keywords[it]": "schermata di blocco,schermata di accesso,blocco,password,orologio,stile,immagine,sfondo,notifiche,sospensione,automaticamente,scorciatoia",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 20
+}

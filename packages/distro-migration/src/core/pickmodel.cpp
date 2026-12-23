@@ -533,6 +533,15 @@ void PickModel::clearSelection()
     selectionUpdated();
 }
 
+void PickModel::selectAll()
+{
+    m_selection.clear();
+    for (const auto &root : m_roots) {
+        m_selection.set(root->path, true);
+    }
+    selectionUpdated();
+}
+
 void PickModel::selectionUpdated()
 {
     if (rowCount() > 0) {

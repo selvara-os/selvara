@@ -85,6 +85,9 @@ ClipboardHistory::ClipboardHistory(QObject *parent)
     }
     // Deleted content is overwritten with zeros at once, not only at VACUUM.
     QSqlQuery(m_db).exec(u"PRAGMA secure_delete = ON"_s);
+    // The file stays consistent after a crash; a power cut may lose the last
+    // copy, not worth a wait for an old hard disk at every Ctrl+C.
+    QSqlQuery(m_db).exec(u"PRAGMA synchronous = NORMAL"_s);
     QSqlQuery(m_db).exec(u"CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, text TEXT NOT NULL UNIQUE, used INTEGER NOT NULL, pinned INTEGER NOT NULL DEFAULT 0)"_s);
     // Older databases only had text.
     if (!hasColumn(m_db, u"kind"_s)) {
@@ -167,6 +170,8 @@ void ClipboardHistory::add(const ClipboardContent::Content &content)
     if (!m_db.isOpen()) {
         return;
     }
+    // One write to the disk for the new entry and what it pushes out.
+    m_db.transaction();
     QSqlQuery query(m_db);
     query.prepare(u"INSERT INTO items (text, used, kind, data, width, height) VALUES (?, ?, ?, ?, ?, ?) "
                   "ON CONFLICT(text) DO UPDATE SET used = excluded.used"_s);
@@ -188,7 +193,10 @@ void ClipboardHistory::add(const ClipboardContent::Content &content)
         needsThumbnail = idQuery.value(1).toBool();
     }
     m_currentId = id;
+    query.finish();
+    idQuery.finish();
     prune();
+    m_db.commit();
     load();
 
     if (id == 0 || !needsThumbnail) {
@@ -265,7 +273,6 @@ void ClipboardHistory::setThumbnail(qint64 id, const QByteArray &png)
     for (int row = 0; row < m_visible.size(); ++row) {
         Item &item = m_items[m_visible.at(row)];
         if (item.id == id) {
-            item.thumbnail = png;
             item.thumbnailUrl = u"data:image/png;base64,"_s + QString::fromLatin1(png.toBase64());
             Q_EMIT dataChanged(index(row, 0), index(row, 0), {ThumbnailRole});
             break;
@@ -321,20 +328,41 @@ void ClipboardHistory::load()
         item.used = QDateTime::fromSecsSinceEpoch(query.value(3).toLongLong());
         item.pinned = query.value(4).toBool();
         item.imageSize = QSize(query.value(5).toInt(), query.value(6).toInt());
-        item.thumbnail = query.value(7).toByteArray();
-        if (!item.thumbnail.isEmpty()) {
-            item.thumbnailUrl = u"data:image/png;base64,"_s + QString::fromLatin1(item.thumbnail.toBase64());
+        if (const QByteArray thumbnail = query.value(7).toByteArray(); !thumbnail.isEmpty()) {
+            item.thumbnailUrl = u"data:image/png;base64,"_s + QString::fromLatin1(thumbnail.toBase64());
         }
         m_items.append(item);
     }
-    m_visible.clear();
+    m_visible = matching();
+    endResetModel();
+    Q_EMIT countChanged();
+}
+
+QList<int> ClipboardHistory::matching() const
+{
+    QList<int> rows;
     for (int i = 0; i < m_items.size(); ++i) {
         const Item &item = m_items.at(i);
+        if (m_filterKind >= 0 && item.kind != m_filterKind) {
+            continue;
+        }
         // Pictures have no text to match: they show while the search is empty.
         if (m_filterText.isEmpty() || (item.kind != int(Kind::Image) && item.text.contains(m_filterText, Qt::CaseInsensitive))) {
-            m_visible.append(i);
+            rows.append(i);
         }
     }
+    return rows;
+}
+
+void ClipboardHistory::refilter()
+{
+    // From memory: the disk is not read while someone types.
+    const QList<int> rows = matching();
+    if (rows == m_visible) {
+        return;
+    }
+    beginResetModel();
+    m_visible = rows;
     endResetModel();
     Q_EMIT countChanged();
 }
@@ -433,8 +461,23 @@ void ClipboardHistory::setFilterText(const QString &text)
         return;
     }
     m_filterText = text;
-    load();
+    refilter();
     Q_EMIT filterTextChanged();
+}
+
+int ClipboardHistory::filterKind() const
+{
+    return m_filterKind;
+}
+
+void ClipboardHistory::setFilterKind(int kind)
+{
+    if (kind == m_filterKind) {
+        return;
+    }
+    m_filterKind = kind;
+    refilter();
+    Q_EMIT filterKindChanged();
 }
 
 QString ClipboardHistory::activeApp() const

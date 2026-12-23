@@ -8,3 +8,12 @@ BrowseThroughArchives=true
 ShowStatusBar=FullWidth
 # The icon size slider at the right of the status line, like Finder's.
 ShowZoomSlider=true
+
+# Copy to and Move to in the right-click menu, with the folders to choose.
+[ContextMenu]
+ShowCopyMoveMenu=true
+
+# Pictures large enough to tell one from another.
+[IconsMode]
+IconSize=64
+PreviewSize=96

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 @DISTRO_MAINTAINER@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copies the system from the installation medium to the disk, with every
+# processor (in place of Calamares' unpackfs, which uses one).
+---
+type:       "job"
+name:       "@DISTRO_ID@-copy"
+interface:  "python"
+script:     "main.py"
+weight:     12

@@ -21,7 +21,7 @@ find_package(KF6 6.10.0 REQUIRED COMPONENTS Config WindowSystem)
 
 ecm_add_qml_module(@DISTRO_ID@design URI "org.@DISTRO_ID@.design" VERSION 1.0 GENERATE_PLUGIN_SOURCE)
 target_sources(@DISTRO_ID@design PRIVATE src/appearance.cpp src/appearance.h src/greetersupport.cpp src/greetersupport.h
-    src/motionclock.cpp src/motionclock.h src/spring.cpp src/spring.h src/windowblur.cpp src/windowblur.h src/wheelscroll.cpp src/wheelscroll.h)
+    src/motionclock.cpp src/motionclock.h src/spring.cpp src/spring.h src/windowblur.cpp src/windowblur.h src/wheelscroll.cpp src/wheelscroll.h src/worddelete.cpp src/worddelete.h)
 target_include_directories(@DISTRO_ID@design PRIVATE src)
 set_source_files_properties(src/Tokens.qml src/ImageTokens.qml src/Motion.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 ecm_target_qml_sources(@DISTRO_ID@design SOURCES src/Tokens.qml src/ImageTokens.qml src/Motion.qml src/SettingsGroup.qml src/SettingsRow.qml src/SettingsColumn.qml src/SegmentedControl.qml

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "controllayout.h"
-#include "lockclockconfig.h"
 
 #include <KConfigGroup>
 #include <KConfigWatcher>
@@ -13,7 +12,6 @@
 
 #include <QDir>
 #include <QFileInfo>
-#include <QProcess>
 #include <QRegularExpression>
 #include <QUrl>
 
@@ -22,10 +20,7 @@
 
 using namespace Qt::StringLiterals;
 
-// Settings > Personalisation: the choices that make the desktop one's own, in
-// one place with a live preview. Accent, glass and window buttons are
-// written through the Appearance singleton of the design module by the page;
-// this module holds the Control Center, and leads to the Taskbar page.
+// Settings > Control Center: which controls it shows and in what order.
 class PersonalisationModule : public KQuickConfigModule
 {
     Q_OBJECT
@@ -34,15 +29,12 @@ class PersonalisationModule : public KQuickConfigModule
     // hiddenTiles. The Control Center arranges and resizes the same ones.
     Q_PROPERTY(QVariantList shownTiles READ shownTiles NOTIFY changed)
     Q_PROPERTY(QVariantList hiddenTiles READ hiddenTiles NOTIFY changed)
-    // The clock of the login and lock screens (LockClockSettings.qml).
-    Q_PROPERTY(QObject *lockClock READ lockClock CONSTANT)
 
 public:
     PersonalisationModule(QObject *parent, const KPluginMetaData &data)
         : KQuickConfigModule(parent, data)
         , m_config(KSharedConfig::openConfig(u"@DISTRO_ID@rc"_s))
         , m_watcher(KConfigWatcher::create(m_config))
-        , m_lockClock(new LockClockConfig(this))
     {
         setButtons(NoAdditionalButton);
         connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
@@ -50,17 +42,6 @@ public:
                 Q_EMIT changed();
             }
         });
-    }
-
-    QObject *lockClock() const
-    {
-        return m_lockClock;
-    }
-
-    // Another page of Settings.
-    Q_INVOKABLE void openPage(const QString &id) const
-    {
-        QProcess::startDetached(u"@DISTRO_ID@-settings"_s, {id});
     }
 
     QVariantList shownTiles() const
@@ -148,6 +129,9 @@ private:
         } else if (id == u"keepawake"_s) {
             name = i18nc("@item Control Center tile", "Keep Awake");
             icon = u"system-suspend-hibernate-symbolic"_s;
+        } else if (id == u"keyboard"_s) {
+            name = i18nc("@item Control Center tile", "Keyboard");
+            icon = u"input-keyboard-virtual-symbolic"_s;
         } else if (id == u"battery"_s) {
             name = i18nc("@item Control Center tile", "Battery");
             icon = u"battery-good-symbolic"_s;
@@ -172,7 +156,6 @@ private:
 
     KSharedConfig::Ptr m_config;
     KConfigWatcher::Ptr m_watcher;
-    LockClockConfig *m_lockClock;
 };
 
 K_PLUGIN_CLASS_WITH_JSON(PersonalisationModule, "kcm_@DISTRO_ID@_personalisation.json")

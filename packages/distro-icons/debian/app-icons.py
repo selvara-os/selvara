@@ -1,240 +1,290 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Davide
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Draws the icons of the @DISTRO_NAME@ system apps (docs/beta1-spec.md 9.1).
+"""Draws the icons of the @DISTRO_NAME@ system apps (ADR-0980).
 
 Usage: app-icons.py THEMES_DIR [PREVIEW_DIR]
 
-Every icon is a clean geometric symbol in the app's colour on a 1024 grid,
-with no tile behind it: the shell draws a highlight behind the icon when
-the pointer is over it or the app is active. The same file serves every
-size, so the symbols are drawn with strokes and shapes that stay readable
-at 16 pixels. The light and the dark theme get the same symbols.
+One family: every icon is a real, solid object made of a few flat shapes
+on a 64 grid, with no tile, no outline and no gradient. All of them share
+one small palette (forest greens, wood, cream, clay, honey, slate), and a
+darker shade of the same colour is the only depth. They stay readable at
+16 pixels. The light theme gets a deeper cream, so that paper does not
+vanish on a light bar.
 
-Only gradients, paths and opacity are used: Qt's SVG renderer, which
-draws the icons, has no filters. With PREVIEW_DIR the icons are also
-written there as flat files, for checking.
+Only shapes, rotation and one clip are used: Qt's SVG renderer, which draws
+the icons, has no filters. With PREVIEW_DIR the icons are also written there
+as flat files, for checking.
 """
 
-import math
+import re
 import sys
 from pathlib import Path
 
-GRID = 1024
-SYMBOL_SCALE = 1.42
-CENTRE = GRID / 2
+GREEN, GREEN_DARK, MOSS = "#2F9470", "#1E6B51", "#A6D3AE"
+CREAM, CREAM_DARK, CREAM_INK = "#F6EFE2", "#E2D5BE", "#BBAA8D"
+CLAY, CLAY_DARK = "#DE6E47", "#B5502F"
+HONEY = "#EFBB4E"
+BLUE, BLUE_DARK = "#6C97C9", "#456E9F"
+SLATE, SLATE_LIGHT, STEEL = "#2B3037", "#4A525D", "#69737F"
+WOOD, WOOD_DARK, BARK = "#E4B981", "#BC854D", "#7D4D2E"
+# What the light theme has in place of the creams.
+LIGHT = {CREAM: "#EAD9B8", CREAM_DARK: "#D2BC90", CREAM_INK: "#A08A5E"}
 
 
-def ink_gradient(name, top, bottom):
-    return (f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="790">'
-            f'<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>')
+def icon(symbol, variant):
+    if variant == "light":
+        for dark, light in LIGHT.items():
+            symbol = symbol.replace(dark, light)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n'
+            f"{symbol}\n</svg>\n")
 
 
-def icon(symbol, colour):
-    """The whole icon: the symbol alone, on a transparent canvas, scaled up
-    so that it fills the grid the way a symbol on a tile used to. It paints
-    with url(#ink) (the app's colour as a gradient) and url(#inkLight) (a
-    lighter tint of it). The shell draws a highlight behind it when the
-    pointer is over it or the app is active."""
-    top, bottom = colour
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{GRID}" height="{GRID}" viewBox="0 0 {GRID} {GRID}">',
-        "<defs>",
-        # In the grid's own units: a straight line has no height of its
-        # own for a gradient to span.
-        ink_gradient("ink", top, bottom),
-        ink_gradient("inkLight", mix(top, "#FFFFFF", 0.55), mix(bottom, "#FFFFFF", 0.45)),
-        "</defs>",
-        f'<g transform="translate({CENTRE:g} {CENTRE:g}) scale({SYMBOL_SCALE}) translate({-CENTRE:g} {-CENTRE:g})">',
-        symbol,
-        "</g>",
-        "</svg>",
-    ]
-    return "\n".join(parts) + "\n"
+def rect(x, y, w, h, r, fill):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
 
 
-def mix(a, b, t):
-    """a moved towards b by t."""
-    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
-    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(ca, cb))
+def path(d, fill):
+    return f'<path d="{d}" fill="{fill}"/>'
 
 
-def line(points, width=56, colour="url(#ink)", close=False):
-    d = "M" + " L".join(f"{x},{y}" for x, y in points) + (" Z" if close else "")
+def dot(x, y, r, fill):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>'
+
+
+def line(d, colour, width):
     return (f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" '
             'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def rounded(x, y, w, h, r, fill="url(#ink)", stroke=None, width=0):
-    if stroke:
-        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="none" stroke="{stroke}" '
-                f'stroke-width="{width}" stroke-linejoin="round"/>')
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
-
-
-def gear():
-    """Eight rounded teeth around a ring."""
-    teeth = 8
-    outer, inner = 268, 206
-    points = []
-    for i in range(teeth * 4):
-        angle = 2 * math.pi * i / (teeth * 4) - math.pi / 2
-        radius = outer if i % 4 in (1, 2) else inner
-        points.append((CENTRE + radius * math.cos(angle), CENTRE + radius * math.sin(angle)))
-    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in points) + " Z"
-    hole = 92
-    ring = (f"M{CENTRE - hole},{CENTRE} a{hole},{hole} 0 1,0 {2 * hole},0 a{hole},{hole} 0 1,0 {-2 * hole},0 Z")
-    return (f'<path d="{d} {ring}" fill="url(#ink)" fill-rule="evenodd" stroke="url(#ink)" '
-            'stroke-width="34" stroke-linejoin="round"/>')
-
-
-def folder():
+def files():
+    """An open folder with a page in it."""
     return "".join([
-        f'<path d="M262,330 a40,40 0 0 1 40,-40 h150 a40,40 0 0 1 32,16 l34,44 h220 a40,40 0 0 1 40,40 v40 H262 Z" fill="url(#ink)"/>',
-        rounded(262, 386, 500, 348, 44, "url(#ink)"),
-        rounded(262, 452, 500, 282, 44, "url(#inkLight)"),
-    ])
-
-
-def terminal():
-    return "".join([
-        line([(320, 384), (448, 512), (320, 640)], 64),
-        line([(520, 660), (704, 660)], 64),
+        path("M6 17a5 5 0 0 1 5-5h12a5 5 0 0 1 3.600 1.500L30 17h23a5 5 0 0 1 5 5v26H6z", BLUE_DARK),
+        rect(12, 20, 40, 26, 2.5, CREAM),
+        path("M3.500 30.500A3 3 0 0 1 6.500 27h51a3 3 0 0 1 3 3.500L57.300 50a5 5 0 0 1-5 4H11.700a5 5 0 0 1-5-4z", BLUE),
     ])
 
 
 def store():
+    """A shop with its awning."""
     return "".join([
-        f'<path d="M420,420 V380 a92,92 0 0 1 184,0 V420" fill="none" stroke="url(#ink)" stroke-width="52" stroke-linecap="round"/>',
-        f'<path d="M296,420 H728 a26,26 0 0 1 26,29 L728,716 a56,56 0 0 1 -56,50 H352 a56,56 0 0 1 -56,-50 L270,449 A26,26 0 0 1 296,420 Z" fill="url(#ink)"/>',
-        line([(430, 588), (494, 652), (604, 538)], 54, "#FFFFFF"),
+        rect(10, 24, 44, 32, 4, CREAM_DARK),
+        rect(16, 37, 13, 19, 2, GREEN_DARK),
+        rect(34, 37, 14, 11, 2, BLUE),
+        *(path(f"M{8 + i * 12} 10h12v17a6 6 0 0 1-12 0z", CLAY if i % 2 == 0 else CREAM) for i in range(4)),
+        rect(6, 8, 52, 7, 3, CLAY_DARK),
     ])
 
 
-def preview():
+def settings():
+    """Three sliders."""
+    rows = ((18, 38, HONEY), (30, 22, CLAY), (42, 34, MOSS))
+    return rect(6, 8, 52, 48, 10, SLATE_LIGHT) + "".join(
+        rect(14, y, 36, 4, 2, SLATE) + dot(x, y + 2, 6, colour) for y, x, colour in rows)
+
+
+def terminal():
     return "".join([
-        '<g transform="rotate(-6 470 470)">',
-        rounded(250, 290, 440, 340, 48, stroke="url(#ink)", width=52),
-        f'<path d="M290,600 L390,486 a24,24 0 0 1 36,0 L520,592" fill="none" stroke="url(#ink)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>',
-        '<circle cx="574" cy="398" r="40" fill="url(#ink)"/>',
-        "</g>",
-        '<circle cx="624" cy="626" r="104" fill="none" stroke="url(#inkLight)" stroke-width="40"/>',
-        '<circle cx="624" cy="626" r="104" fill="none" stroke="url(#ink)" stroke-width="28"/>',
-        line([(700, 702), (772, 774)], 64),
+        rect(5, 9, 54, 46, 10, SLATE_LIGHT),
+        rect(8, 12, 48, 40, 7.5, SLATE),
+        line("M17 24l9 8-9 8", CREAM, 5.5),
+        rect(32, 36.5, 14, 6.5, 1.5, MOSS),
     ])
 
 
 def text_editor():
+    """A written page and a pencil."""
     return "".join([
-        rounded(302, 252, 360, 488, 48, stroke="url(#ink)", width=52),
-        line([(378, 380), (586, 380)], 40, "url(#inkLight)"),
-        line([(378, 470), (586, 470)], 40, "url(#inkLight)"),
-        line([(378, 560), (500, 560)], 40, "url(#inkLight)"),
-        '<g transform="rotate(40 640 600)">',
-        rounded(612, 380, 64, 300, 18, "url(#ink)"),
-        f'<path d="M612,686 L676,686 L644,756 Z" fill="url(#ink)"/>',
+        rect(7, 6, 40, 52, 5, CREAM),
+        *(rect(14, y, w, 3.6, 1.8, CREAM_INK) for y, w in ((17, 23), (25, 20), (33, 15), (41, 10))),
+        '<g transform="translate(-4.500 1) rotate(38 46 38) translate(0 1.500)">',
+        rect(41, 12, 11, 33, 0, CLAY),
+        rect(41, 12, 5.5, 33, 0, CLAY_DARK),
+        rect(41, 6, 11, 8, 3, STEEL),
+        path("M41 45h11l-5.500 12z", WOOD),
+        path("M44.700 53h3.600l-1.800 4z", SLATE),
         "</g>",
     ])
 
 
-def activity_monitor():
-    """A window with the line of a live reading."""
+def mail():
+    """An envelope closed with sealing wax."""
     return "".join([
-        rounded(262, 292, 500, 440, 64, stroke="url(#ink)", width=52),
-        line([(330, 552), (420, 552), (478, 424), (556, 626), (608, 512), (694, 512)], 48, "url(#inkLight)"),
+        rect(5, 13, 54, 39, 5, CREAM),
+        path("M5 18a5 5 0 0 1 5-5h44a5 5 0 0 1 5 5L35.500 36.500a5.500 5.500 0 0 1-7 0z", CREAM_DARK),
+        dot(32, 36, 8.5, CLAY),
+        dot(32, 36, 4.5, CLAY_DARK),
+    ])
+
+
+def activity_monitor():
+    bars = ((14, 14, MOSS), (24, 25, MOSS), (34, 19, MOSS), (44, 31, HONEY))
+    return rect(6, 8, 52, 48, 10, GREEN_DARK) + "".join(rect(x, 48 - h, 7, h, 2.5, colour) for x, h, colour in bars)
+
+
+def preview():
+    """A framed picture of hills."""
+    return "".join([
+        rect(5, 9, 54, 46, 5, CREAM),
+        '<clipPath id="view"><rect x="10" y="14" width="44" height="36" rx="2"/></clipPath><g clip-path="url(#view)">',
+        rect(10, 14, 44, 36, 0, BLUE),
+        dot(41, 24, 6, HONEY),
+        path("M6 50l16-20 14 20z", GREEN),
+        path("M24 50l14-15 20 17z", GREEN_DARK),
+        "</g>",
+    ])
+
+
+def slice_of_wood(x, y, r, fill):
+    """A disc a little uneven, as a cut trunk is."""
+    n = [round(r * k, 1) for k in (.62, .42, 1.04, 1.05, .58, .4, .97, .98, .6, .45, 1.02, .55)]
+    d = (f"M{x - r} {y}c0-{n[0]} {n[1]}-{n[2]} {n[3]}-{r}c{n[4]} 0 {r} {n[5]} {n[6]} {n[7]}"
+         f"c0 {n[8]}-{n[9]} {r}-{n[10]} {r}c-{n[11]} 0-{r}-{n[1]}-{r}-{n[7]}z")
+    return path(d, fill)
+
+
+def rings():
+    """The rings of a tree trunk (ADR-0464)."""
+    return "".join([
+        slice_of_wood(32, 32, 27, BARK),
+        slice_of_wood(32, 32, 22.5, WOOD),
+        slice_of_wood(31, 33, 17, WOOD_DARK),
+        slice_of_wood(31, 33, 14, WOOD),
+        slice_of_wood(30, 34, 9, WOOD_DARK),
+        slice_of_wood(30, 34, 6, WOOD),
+        dot(29.5, 34.5, 2.2, BARK),
+        path("M30 34L50.500 19l3 5z", BARK),
     ])
 
 
 def welcome():
-    """The sun rising over the horizon: a beginning."""
-    rays = []
-    for i in range(5):
-        angle = math.pi + math.pi * (i + 1) / 6
-        x1, y1 = CENTRE + 200 * math.cos(angle), 600 + 200 * math.sin(angle)
-        x2, y2 = CENTRE + 264 * math.cos(angle), 600 + 264 * math.sin(angle)
-        rays.append(line([(round(x1), round(y1)), (round(x2), round(y2))], 44))
+    """A door opening on the light."""
     return "".join([
-        f'<path d="M352,600 a160,160 0 0 1 320,0 Z" fill="url(#ink)"/>',
-        line([(260, 664), (764, 664)], 52),
-        line([(360, 740), (664, 740)], 40, "url(#inkLight)"),
-        *rays,
+        rect(13, 5, 38, 54, 4, GREEN_DARK),
+        rect(18, 10, 28, 49, 1.5, HONEY),
+        path("M18 10l19 6v43l-19 0z", GREEN),
+        dot(32.5, 37, 2.3, CREAM),
     ])
 
 
 def installer():
+    """A parcel."""
     return "".join([
-        line([(512, 262), (512, 492)], 56),
-        line([(420, 404), (512, 496), (604, 404)], 56),
-        rounded(282, 572, 460, 176, 52, stroke="url(#ink)", width=52),
-        '<circle cx="652" cy="660" r="26" fill="url(#ink)"/>',
+        path("M7 24l6-13a3 3 0 0 1 2.700-1.700h32.600A3 3 0 0 1 51 11l6 13z", WOOD_DARK),
+        rect(7, 23, 50, 34, 4, WOOD),
+        path("M27 9.300h10l2 13.700v9H25v-9z", CREAM),
+        line("M32 35v13M25.500 42.500l6.500 6.500 6.500-6.500", BARK, 5),
+    ])
+
+
+def migration():
+    """A suitcase."""
+    return "".join([
+        line("M24 17v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5", SLATE_LIGHT, 5),
+        rect(5, 16, 54, 40, 7, CLAY),
+        rect(14, 16, 7, 40, 0, CLAY_DARK),
+        rect(43, 16, 7, 40, 0, CLAY_DARK),
+        rect(13, 31, 9, 7, 2, HONEY),
+        rect(42, 31, 9, 7, 2, HONEY),
     ])
 
 
 def crash_report():
+    """Two plasters."""
+    strip = (rect(2, 22, 60, 20, 10, WOOD) + rect(21, 22, 22, 20, 0, CREAM)
+             + "".join(dot(x, y, 1.7, WOOD_DARK) for x in (9, 15, 49, 55) for y in (28, 36)))
+    return "".join(f'<g transform="rotate({angle} 32 32)">{strip}</g>' for angle in (-45, 45))
+
+
+def calendar():
     return "".join([
-        rounded(318, 252, 388, 520, 52, stroke="url(#ink)", width=52),
-        line([(512, 388), (512, 540)], 60),
-        '<circle cx="512" cy="636" r="36" fill="url(#ink)"/>',
+        rect(7, 9, 50, 48, 7, CREAM),
+        path("M7 16a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v7H7z", CLAY),
+        rect(18, 4, 5, 11, 2.5, SLATE_LIGHT),
+        rect(41, 4, 5, 11, 2.5, SLATE_LIGHT),
+        *(rect(x, y, 7, 7, 2, GREEN if (x, y) == (39, 40) else CREAM_INK) for y in (30, 40) for x in (17, 28, 39)),
     ])
 
 
-def mail():
-    """An envelope: a rounded outline and the flap folding down to its
-    middle."""
+def calculator():
+    return rect(10, 5, 44, 54, 8, SLATE_LIGHT) + rect(16, 11, 32, 12, 3, MOSS) + "".join(
+        rect(x, y, 8, 7, 2.2, CLAY if x == 40 else CREAM) for y in (28, 37.5, 47) for x in (16, 28, 40))
+
+
+def screenshot():
+    """A camera."""
     return "".join([
-        rounded(262, 330, 500, 364, 60, stroke="url(#ink)", width=52),
-        line([(300, 382), (512, 560), (724, 382)], 52),
+        path("M21 15l3-6a3 3 0 0 1 2.700-1.700h10.600A3 3 0 0 1 40 9l3 6z", SLATE_LIGHT),
+        rect(5, 14, 54, 41, 8, SLATE_LIGHT),
+        rect(5, 25, 54, 18, 0, CLAY),
+        dot(32, 34, 15, CREAM),
+        dot(32, 34, 10.5, SLATE),
+        dot(28.5, 30.5, 3, BLUE),
+        dot(51, 20, 2.3, HONEY),
     ])
 
 
-def rings():
-    """Rings (ADR-0464): the rings of a tree trunk, each a little uneven,
-    the newest outside, with the pith in the middle."""
-    paths = []
-    for index, (radius, width, ink) in enumerate([(276, 46, "url(#ink)"), (200, 40, "url(#inkLight)"),
-                                                   (128, 36, "url(#ink)")]):
-        points = []
-        for i in range(96):
-            t = 2 * math.pi * i / 96
-            wobble = 1 + 0.035 * math.sin(3 * t + index * 1.7) + 0.02 * math.sin(5 * t + index * 0.9)
-            points.append(f"{CENTRE + radius * wobble * math.cos(t):.1f},{CENTRE + radius * wobble * math.sin(t):.1f}")
-        paths.append(f'<path d="M{" L".join(points)} Z" fill="none" stroke="{ink}" stroke-width="{width}" '
-                     'stroke-linejoin="round"/>')
-    paths.append(f'<circle cx="{CENTRE}" cy="{CENTRE}" r="44" fill="url(#ink)"/>')
-    return "".join(paths)
+def keyboard():
+    """A keyboard."""
+    keys = [rect(x, y, 6, 6, 1.6, CREAM) for y in (22, 31) for x in (11, 20, 29, 38, 47)]
+    return "".join([rect(4, 14, 56, 37, 7, SLATE_LIGHT), *keys,
+                    rect(11, 40, 6, 6, 1.6, CREAM), rect(20, 40, 24, 6, 1.6, MOSS), rect(47, 40, 6, 6, 1.6, CLAY)])
 
 
-def migration():
-    """Two disks and an arrow going from one to the other."""
+def panorama():
+    """Windows laid out side by side."""
     return "".join([
-        rounded(236, 366, 220, 292, 44, stroke="url(#ink)", width=48),
-        rounded(568, 366, 220, 292, 44, "url(#ink)"),
-        line([(462, 512), (562, 512)], 48),
-        f'<path d="M520,452 L586,512 L520,572" fill="none" stroke="url(#ink)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>',
+        rect(5, 10, 31, 25, 4, BLUE),
+        rect(40, 10, 19, 25, 4, HONEY),
+        rect(5, 39, 19, 15, 4, MOSS),
+        rect(28, 39, 31, 15, 4, CLAY),
     ])
 
 
-# name: (symbol, (top, bottom) colour). system-file-manager is Files (our
-# Dolphin), the terminal icon is the Terminal's (kitty, Alacritty and Konsole
-# show it too).
+def windows_app():
+    """A program's window with a parcel in it."""
+    return "".join([
+        rect(5, 9, 54, 46, 7, CREAM),
+        path("M5 16a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v5H5z", BLUE_DARK),
+        dot(13, 15, 2.2, CREAM),
+        dot(20, 15, 2.2, CREAM),
+        rect(21, 30, 22, 18, 2, WOOD),
+        rect(21, 26, 22, 7, 1.5, WOOD_DARK),
+        rect(29, 26, 6, 12, 0, HONEY),
+    ])
+
+
+# name: drawing. system-file-manager is Files (our Dolphin), the terminal
+# icon is the Terminal's (kitty, Alacritty and Konsole show it too).
 ICONS = {
-    "@DISTRO_ID@-settings": (gear, ("#A3AAB4", "#6B737E")),
-    "@DISTRO_ID@-store": (store, ("#4FD3A4", "#22A07A")),
-    "@DISTRO_ID@-preview": (preview, ("#B192F2", "#7E4FD1")),
-    "@DISTRO_ID@-text-editor": (text_editor, ("#F4A65C", "#DB6F22")),
-    "@DISTRO_ID@-mail": (mail, ("#6DB9F7", "#2F7CE0")),
-    "@DISTRO_ID@-monitor": (activity_monitor, ("#5FD3E0", "#1F8FA8")),
-    "@DISTRO_ID@-welcome": (welcome, ("#F7CF5E", "#E0A421")),
-    "@DISTRO_ID@-installer": (installer, ("#4FD3A4", "#22A07A")),
-    "@DISTRO_ID@-crashreport": (crash_report, ("#F7867D", "#D5413C")),
-    "@DISTRO_ID@-rings": (rings, ("#D7A86E", "#A8743A")),
-    "@DISTRO_ID@-migration": (migration, ("#7BC8F0", "#2F8FC9")),
-    "system-file-manager": (folder, ("#5FB0F6", "#2777D1")),
-    "@DISTRO_ID@-terminal": (terminal, ("#5FE3A9", "#21A672")),
-    "Alacritty": (terminal, ("#5FE3A9", "#21A672")),
-    "alacritty": (terminal, ("#5FE3A9", "#21A672")),
+    "@DISTRO_ID@-settings": settings,
+    "@DISTRO_ID@-store": store,
+    "@DISTRO_ID@-preview": preview,
+    "@DISTRO_ID@-text-editor": text_editor,
+    "@DISTRO_ID@-mail": mail,
+    "@DISTRO_ID@-monitor": activity_monitor,
+    "@DISTRO_ID@-welcome": welcome,
+    "@DISTRO_ID@-installer": installer,
+    "@DISTRO_ID@-crashreport": crash_report,
+    "@DISTRO_ID@-rings": rings,
+    "@DISTRO_ID@-migration": migration,
+    "@DISTRO_ID@-calendar": calendar,
+    "@DISTRO_ID@-calculator": calculator,
+    "@DISTRO_ID@-panorama": panorama,
+    "@DISTRO_ID@-windows-app": windows_app,
+    "@DISTRO_ID@-keyboard": keyboard,
+    "system-file-manager": files,
+    "spectacle": screenshot,
+    "org.kde.spectacle": screenshot,
+    "@DISTRO_ID@-screenshot": screenshot,
+    "@DISTRO_ID@-terminal": terminal,
+    "Alacritty": terminal,
+    "alacritty": terminal,
 }
+# Their packages install the hicolor version themselves: data/*.svg there is
+# this script's drawing for the dark theme.
+OWN_FALLBACK = {f"@DISTRO_ID@-{app}" for app in ("calendar", "calculator", "panorama", "windows-app")}
 
 # Where each version goes in the icon themes: the scalable folder and the
 # fixed sizes, which would otherwise win at small sizes.
@@ -394,15 +444,42 @@ def template_folder_icons(themes):
             path.write_text(drawing[:end] + TEMPLATE_PAGE + drawing[end:], encoding="utf-8")
 
 
+# WhiteSur's bright folders in the blue of ours, flat, with a cream symbol.
+FOLDER_BLUES = {
+    "#60c0f0": BLUE, "#60c4fb": BLUE, "#3ab8fb": BLUE,
+    "#27affa": BLUE_DARK, "#009ef8": BLUE_DARK, "#14629f": CREAM,
+}
+
+
+def folder_colours(themes):
+    """Recolours every blue folder of WhiteSur, in every theme and size
+    (links keep pointing at the changed files)."""
+    for theme in themes.glob("WhiteSur*"):
+        for path in sorted((theme / "places").rglob("*.svg")):
+            if path.is_symlink():
+                continue
+            text = path.read_text(encoding="utf-8")
+            changed = text
+            for old, new in FOLDER_BLUES.items():
+                changed = changed.replace(old, new).replace(old.upper(), new)
+            if changed != text:
+                # The symbol was a faint shadow; now it is painted on.
+                changed = re.sub(r' opacity="\.15"\s*/>', f' fill="{CREAM}" opacity=".88"/>', changed)
+                # The glow under the folder is a picture in the old blue.
+                changed = re.sub(r"<image\b[^>]*/>|<image\b.*?</image>", "", changed, flags=re.S)
+                path.write_text(changed, encoding="utf-8")
+
+
 def main():
     themes = Path(sys.argv[1])
     text_file_icon(themes)
     trash_icons(themes)
     template_folder_icons(themes)
+    folder_colours(themes)
     preview_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     for variant, theme in THEMES.items():
-        for name, (draw, colour) in ICONS.items():
-            text = icon(draw(), colour)
+        for name, draw in ICONS.items():
+            text = icon(draw(), variant)
             for folder_name in FOLDERS:
                 target = own_folder(themes / theme / "apps" / folder_name)
                 path = target / f"{name}.svg"
@@ -413,7 +490,7 @@ def main():
                 target = themes / PAPIRUS_DARK / "scalable" / "apps"
                 target.mkdir(parents=True, exist_ok=True)
                 (target / f"{name}.svg").write_text(text, encoding="utf-8")
-            if variant == "light" and name.startswith("@DISTRO_ID@-"):
+            if variant == "light" and name.startswith("@DISTRO_ID@-") and name not in OWN_FALLBACK:
                 target = themes / FALLBACK / "scalable" / "apps"
                 target.mkdir(parents=True, exist_ok=True)
                 (target / f"{name}.svg").write_text(text, encoding="utf-8")

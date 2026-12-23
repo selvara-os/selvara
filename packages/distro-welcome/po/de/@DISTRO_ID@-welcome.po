@@ -465,3 +465,55 @@ msgstr "Links"
 msgctxt "@option:radio the taskbar's position"
 msgid "Right"
 msgstr "Rechts"
+
+msgctxt "@title"
+msgid "Bring your things with you"
+msgstr "Nimm deine Sachen mit"
+
+msgctxt "@info"
+msgid "Coming from another Linux? If it is still on this computer, or on a disk you connect, everything can come here."
+msgstr "Kommst du von einem anderen Linux? Wenn es noch auf diesem Computer oder auf einem angeschlossenen Datenträger ist, kann alles hierher."
+
+msgctxt "@info, %1 is the name of a disk, %2 its size"
+msgid "Another Linux disk is on this computer: %1, %2. Your things can come from there."
+msgstr "Auf diesem Computer ist ein weiterer Linux-Datenträger: %1, %2. Deine Sachen können von dort kommen."
+
+msgctxt "@info, %1 is the size of a disk"
+msgid "Another Linux disk of %1 is on this computer. Your things can come from there."
+msgstr "Auf diesem Computer ist ein weiterer Linux-Datenträger mit %1. Deine Sachen können von dort kommen."
+
+msgctxt "@info"
+msgid "The other system is only read: nothing there is moved, changed or deleted. You choose what comes and see a summary first."
+msgstr "Das andere System wird nur gelesen: Dort wird nichts verschoben, geändert oder gelöscht. Du wählst aus, was kommt, und siehst vorher eine Übersicht."
+
+msgctxt "@label"
+msgid "Files"
+msgstr "Dateien"
+
+msgctxt "@info"
+msgid "Documents, pictures, music, videos, downloads and any other folder"
+msgstr "Dokumente, Bilder, Musik, Videos, Downloads und jeder andere Ordner"
+
+msgctxt "@label"
+msgid "Browser"
+msgstr "Browser"
+
+msgctxt "@info"
+msgid "Bookmarks, and saved passwords and extensions where possible"
+msgstr "Lesezeichen und, wo möglich, gespeicherte Passwörter und Erweiterungen"
+
+msgctxt "@label"
+msgid "Wi-Fi and apps"
+msgstr "WLAN und Apps"
+
+msgctxt "@info"
+msgid "Your networks with their passwords, and the apps you had"
+msgstr "Deine Netzwerke mit Passwörtern und die Apps, die du hattest"
+
+msgctxt "@action:button"
+msgid "Bring My Things"
+msgstr "Meine Sachen holen"
+
+msgctxt "@action:button"
+msgid "Look for Another System"
+msgstr "Anderes System suchen"

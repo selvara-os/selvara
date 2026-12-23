@@ -1,0 +1,22 @@
+Description: The ground of a selected wide picture goes around it
+ In the grid the selected picture stands on a square ground. A landscape
+ picture is wider than that square, which showed only above it.
+Author: @DISTRO_MAINTAINER@
+Forwarded: not-needed
+Last-Update: 2026-12-23
+---
+--- a/src/kitemviews/kstandarditemlistwidget.cpp
++++ b/src/kitemviews/kstandarditemlistwidget.cpp
+@@ -386,7 +386,11 @@
+         const qreal iconSize = styleOption().iconSize;
+         const qreal arriving = 1.0 - selectionShare();
+         const qreal shrink = arriving > 0 && DistroMotion::movement() ? arriving * 7 : 0;
+-        const QRectF ground = QRectF((size().width() - iconSize) / 2.0, styleOption().padding, iconSize, iconSize).adjusted(-7 + shrink, -5 + shrink, 7 - shrink, 2 - shrink);
++        QRectF ground = QRectF((size().width() - iconSize) / 2.0, styleOption().padding, iconSize, iconSize).adjusted(-7 + shrink, -5 + shrink, 7 - shrink, 2 - shrink);
++        if (m_iconRect.width() > ground.width() - 10) {
++            // A wide picture reaches over that square: an even frame around it.
++            ground = m_iconRect.adjusted(-5 + shrink, -5 + shrink, 5 - shrink, 5 - shrink);
++        }
+         QColor color = DistroColors::veil(styleOption().palette, 0.09, 0.065);
+         color.setAlphaF(color.alphaF() * (isSelected() ? 1.0 : 0.7 * hoverOpacity()));
+         painter->save();

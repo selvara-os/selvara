@@ -94,3 +94,8 @@ msgstr "Prullenbak op het bureaublad tonen"
 msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
 msgstr "Schijven en USB-sticks staan op het bureaublad als ze aan zijn gezet in Instellingen > Achtergrond."
 
+msgid "Organize"
+msgstr "Ordenen"
+
+msgid "More"
+msgstr "Meer"

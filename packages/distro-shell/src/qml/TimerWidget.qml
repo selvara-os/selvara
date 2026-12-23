@@ -262,7 +262,7 @@ Item {
         WidgetHeader {
             id: phaseLabel
             Layout.fillWidth: true
-            visible: root.focusOn || root.height >= 160
+            visible: root.focusOn || root.height >= 150
             iconName: "timer-symbolic"
             title: root.focusOn ? root.phaseText() : i18nc("@info:whatsthis accessible name of a widget", "Timer")
             Accessible.role: Accessible.StaticText
@@ -364,19 +364,25 @@ Item {
             spacing: Tokens.spacing.xs
 
             ShellButton {
+                // Three alike; with the reset between them, as wide as their words.
+                Layout.fillWidth: true
+                Layout.preferredWidth: resetButton.visible ? implicitWidth : 1
                 visible: !root.running
                 text: i18nc("@action:button a countdown one minute shorter", "−1 min")
                 onClicked: root.addMinutes(-1)
             }
             ShellButton {
                 Layout.fillWidth: true
+                Layout.preferredWidth: resetButton.visible && !root.running ? implicitWidth : 1
                 primary: !root.running
                 text: root.running ? i18nc("@action:button stop a countdown for now", "Pause")
                                    : i18nc("@action:button start a countdown", "Start")
                 onClicked: root.toggle()
             }
             ShellButton {
+                id: resetButton
                 Layout.fillWidth: root.running
+                Layout.preferredWidth: root.running ? 1 : implicitWidth
                 visible: root.running || root.finished || root.remaining < root.length - 0.5
                 implicitWidth: root.running ? 0 : implicitHeight
                 iconName: root.running ? "" : "edit-undo-symbolic"
@@ -385,6 +391,8 @@ Item {
                 onClicked: root.reset()
             }
             ShellButton {
+                Layout.fillWidth: true
+                Layout.preferredWidth: resetButton.visible ? implicitWidth : 1
                 visible: !root.running
                 text: i18nc("@action:button a countdown one minute longer", "+1 min")
                 onClicked: root.addMinutes(1)

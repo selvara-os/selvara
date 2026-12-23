@@ -94,3 +94,8 @@ msgstr "Mostrar la papelera en el escritorio"
 msgid "Disks and USB drives appear on the desktop when turned on in Settings > Wallpaper."
 msgstr "Los discos y las memorias USB aparecen en el escritorio cuando se activan en Ajustes > Fondo de pantalla."
 
+msgid "Organize"
+msgstr "Organizar"
+
+msgid "More"
+msgstr "Más"

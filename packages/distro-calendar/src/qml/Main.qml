@@ -92,8 +92,8 @@ ApplicationWindow {
                         background: Rectangle {
                             radius: Tokens.radius.row
                             color: modelData.id === backend.store.selectedCalendar ? Tokens.color.selectionTint : "transparent"
-                            border.width: modelData.id === backend.store.selectedCalendar ? 1 : 0
-                            border.color: Tokens.color.accent
+                            border.width: parent && parent.visualFocus ? 2 : 0
+                            border.color: Tokens.color.focusRing
                         }
                     }
                 }

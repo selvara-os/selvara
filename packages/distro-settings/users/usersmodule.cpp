@@ -19,7 +19,6 @@
 #include <QFileInfo>
 #include <QFont>
 #include <QImage>
-#include <QLinearGradient>
 #include <QPainter>
 #include <QProcess>
 #include <QSaveFile>
@@ -105,8 +104,7 @@ class UsersModule : public KQuickConfigModule
     Q_PROPERTY(QString userName READ userName CONSTANT)
     Q_PROPERTY(QString realName READ realName NOTIFY changed)
     Q_PROPERTY(QString initial READ initial NOTIFY changed)
-    Q_PROPERTY(QString colorA READ colorA NOTIFY changed)
-    Q_PROPERTY(QString colorB READ colorB NOTIFY changed)
+    Q_PROPERTY(QString initialColor READ initialColor NOTIFY changed)
     Q_PROPERTY(QString pictureUrl READ pictureUrl NOTIFY changed)
     Q_PROPERTY(bool administrator READ administrator NOTIFY changed)
     Q_PROPERTY(bool canChangeType READ canChangeType NOTIFY changed)
@@ -145,8 +143,7 @@ public:
     QString userName() const { return m_userName; }
     QString realName() const { return m_realName; }
     QString initial() const { return UsersPlan::initialOf(m_realName, m_userName); }
-    QString colorA() const { return UsersPlan::colorsFor(m_userName).first.name(); }
-    QString colorB() const { return UsersPlan::colorsFor(m_userName).second.name(); }
+    QString initialColor() const { return UsersPlan::colorFor(m_userName).name(); }
     QString pictureUrl() const { return m_pictureUrl; }
     bool administrator() const { return m_admin; }
     bool canChangeType() const { return m_available && (!m_admin || UsersPlan::canLeaveAdmins(readFile(u"/etc/group"_s), m_userName)); }
@@ -460,19 +457,15 @@ private:
     static QImage initialPicture(const QString &realName, const QString &userName)
     {
         QImage image(pictureSize, pictureSize, QImage::Format_ARGB32);
-        const auto colors = UsersPlan::colorsFor(userName);
-        QLinearGradient gradient(0, 0, pictureSize, pictureSize);
-        gradient.setColorAt(0, colors.first);
-        gradient.setColorAt(1, colors.second);
         QPainter painter(&image);
         painter.setRenderHint(QPainter::Antialiasing);
         painter.setRenderHint(QPainter::TextAntialiasing);
-        painter.fillRect(image.rect(), gradient);
-        QFont font(u"Geist"_s);
+        painter.fillRect(image.rect(), UsersPlan::colorFor(userName));
+        QFont font(u"Source Sans 3"_s);
         font.setPixelSize(pictureSize * 52 / 100);
         font.setWeight(QFont::DemiBold);
         painter.setFont(font);
-        painter.setPen(Qt::white);
+        painter.setPen(QColor(0xF6, 0xEF, 0xE2));
         painter.drawText(image.rect(), Qt::AlignCenter, UsersPlan::initialOf(realName, userName));
         painter.end();
         return image;
